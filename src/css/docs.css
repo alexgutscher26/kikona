@@ -920,6 +920,109 @@
   gap: 6px;
 }
 
+.cli-peer-hint {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px 8px 14px;
+  border-top: 1px solid var(--inset-divider);
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.cli-peer-hint-copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cli-peer-hint-copy > span {
+  color: var(--text-dimmed);
+}
+
+.cli-peer-hint-copy > code {
+  overflow: hidden;
+  color: var(--text-secondary);
+  font-family: 'Google Sans Code', monospace;
+  font-size: 11.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.framework-tabs {
+  display: flex;
+  gap: 3px;
+  margin: -2px 0 8px;
+  padding: 3px;
+  border-radius: 9px;
+  background: var(--surface-ghost-track);
+  width: max-content;
+  max-width: 100%;
+}
+
+.framework-tab {
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  transition:
+    background-color var(--transition-base),
+    color var(--transition-base);
+}
+
+.framework-tab:hover {
+  color: var(--text-primary);
+}
+
+.framework-tab[data-active] {
+  background: var(--action-control-selected);
+  border-color: var(--action-control-selected-border);
+  color: var(--color-accent);
+}
+
+.docs-embed-note {
+  margin: 0 0 10px;
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+  line-height: 1.55;
+}
+
+.docs-embed-note code {
+  padding: 0.1em 0.35em;
+  border-radius: 5px;
+  background: var(--surface-ghost);
+  color: var(--text-primary);
+  font-family: 'Google Sans Code', monospace;
+  font-size: 0.85em;
+}
+
+.docs-embed-open {
+  display: inline-flex;
+  height: 32px;
+  align-items: center;
+  padding: 0 10px;
+  border: 1px solid var(--action-control-border);
+  border-radius: 7px;
+  background: var(--action-control-bg);
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.docs-embed-open:hover {
+  background: var(--action-control-hover);
+  color: var(--text-primary);
+}
+
 .install-options-trigger {
   display: inline-flex;
   height: 32px;

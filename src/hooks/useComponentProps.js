@@ -1,5 +1,7 @@
 import { useQueryStates } from 'nuqs';
-import { useCallback, useMemo, useRef } from 'react';
+import { useCallback, useEffect, useMemo, useRef } from 'react';
+import { EMBED_MESSAGE_TYPE, normalizeEmbedProps } from '../utils/embed';
+
 import { useColorMode } from '../components/setup/color-mode';
 import { getBackgroundLightProps } from '../constants/backgroundThemeProps';
 import { announce } from '../utils/announce';
@@ -102,6 +104,23 @@ export function useComponentProps(defaultProps) {
     },
     [effectiveDefaultProps, setQueryState]
   );
+
+  const inEmbed = typeof window !== 'undefined' && window.location.pathname.startsWith('/embed/');
+
+  useEffect(() => {
+    if (!inEmbed) return undefined;
+
+    const onMessage = event => {
+      if (event.source !== window.parent) return;
+      const data = event.data;
+      if (!data || data.type !== EMBED_MESSAGE_TYPE) return;
+      const updates = normalizeEmbedProps(data.props, defaultPropsRef.current);
+      if (Object.keys(updates).length > 0) updateProps(updates);
+    };
+
+    window.addEventListener('message', onMessage);
+    return () => window.removeEventListener('message', onMessage);
+  }, [inEmbed, updateProps]);
 
   const resetProps = useCallback(() => {
     const resetState = {};

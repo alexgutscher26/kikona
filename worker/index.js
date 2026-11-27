@@ -4,9 +4,10 @@ import { handleMcp } from './mcp.js';
 import { handleExample } from './example.js';
 import { handleAccount } from './account.js';
 import { handleUsage } from './usage.js';
+import { handlePublicApi } from './api.js';
 import { withSecurityHeaders } from './securityHeaders.js';
 
-const RESERVED_PREFIXES = new Set(['tools', 'guides', 'c', 'r', 'assets', 'og', 'api']);
+const RESERVED_PREFIXES = new Set(['tools', 'guides', 'c', 'r', 'embed', 'assets', 'og', 'api']);
 const IMMUTABLE_PREFIXES = ['/assets/video/', '/assets/fonts/'];
 
 const withImmutableCache = (response, pathname) => {
@@ -53,6 +54,10 @@ export default {
       return withSecurityHeaders(await handleMcp(request, env, url));
     }
 
+    if (url.pathname === '/api/components.json' || url.pathname === '/api/search') {
+      return withSecurityHeaders(await handlePublicApi(request, env, url));
+    }
+
     if (url.pathname === '/api/example') {
       return withSecurityHeaders(await handleExample(request, env));
     }
@@ -63,6 +68,13 @@ export default {
 
     if (url.pathname === '/api/favorites' || url.pathname.startsWith('/api/auth/')) {
       return withSecurityHeaders(await handleAccount(request, env, url));
+    }
+
+    // Embeds are client-rendered by the SPA; serve the shell and let the
+    // /embed/:category/:subcategory route pick the demo.
+    if (url.pathname.startsWith('/embed/') && (request.method === 'GET' || request.method === 'HEAD')) {
+      const shell = await env.ASSETS.fetch(new Request(new URL('/', url), request));
+      return withSecurityHeaders(shell, { embeddable: true });
     }
 
     const removed = REMOVED_ROUTES[url.pathname];
@@ -88,6 +100,8 @@ export default {
       }
     }
     const response = await env.ASSETS.fetch(request);
-    return withSecurityHeaders(withImmutableCache(response, url.pathname));
+    return withSecurityHeaders(withImmutableCache(response, url.pathname), {
+      embeddable: url.pathname.startsWith('/embed/')
+    });
   }
 };

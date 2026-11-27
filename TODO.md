@@ -21,12 +21,12 @@ snapshot and **Start here** are refreshed on every pass.
 | Generated manifest | 201 entries in `src/constants/componentManifest.js`; `getComponentCatalog()` filters the 2 hidden                                                          |
 | Public assets      | `public/assets` 2,565 files / 157 MB · `public/og` 199 / 8.7 MB · `public/r` 805 / 18.9 MB                                                                 |
 | Sitemap URLs       | 217                                                                                                                                                        |
-| Tests              | 20 files / 124 tests — all pass                                                                                                                            |
+| Tests              | 24 files / 145 tests — all pass                                                                                                                            |
 | Build              | green 2026-11-27 (manifest → registry → llms/sitemap/rss → Vite → `og:routes` → `verify:seo`; 437 route documents)                                         |
 | `npm run lint`     | green                                                                                                                                                      |
 | CI                 | nightly (`.github/workflows/nightly.yml`: build, coverage, route/demo/a11y/visual Playwright) + PR Lighthouse budgets (`.github/workflows/lighthouse.yml`) |
 | Unreferenced media | none — latest audit (2,764 files scanned, 2026-11-27) allowlists 106 studio thumbnails (see §14)                                                           |
-| Open work          | 0 P0 · 8 P1 · 29 P2 · 9 P3 (plus the first-commit reminder in §0)                                                                                          |
+| Open work          | 0 P0 · 8 P1 · 25 P2 · 9 P3 (plus the first-commit reminder in §0)                                                                                          |
 
 **Start here** — open work that unblocks the most:
 
@@ -272,10 +272,10 @@ chunk. Vendor and worker chunks are exempt from the 500 KB route budget; the lar
 
 ### Installation & integration
 
-- [ ] **P2 / S** Copy install command per package manager (exists) + "also install these peer deps" hint
-- [ ] **P2 / M** Framework tabs for snippets (React, Next.js client component, Astro)
-- [ ] **P2 / M** Public JSON API: `/api/components.json`, `/api/search?q=` built from the same catalogue
-- [ ] **P2 / M** Embeds: `<iframe>` preview with `postMessage` prop control
+- [x] **P2 / S** Copy install command per package manager (exists) + "also install these peer deps" hint — `CliInstallation` now shows the selected manager's peer install command beside the CLI command, with a copy button. `parseDependencies` treats the old `None` placeholder as empty, so the Manual tab and hint no longer try to install a package named `None`; covered by `src/utils/dependencies.test.js`
+- [x] **P2 / M** Framework tabs for snippets (React, Next.js client component, Astro) — the Usage section has React / Next.js / Astro tabs. Next.js prepends `'use client'` once; Astro moves imports into frontmatter and adds `client:only="react"` to the island. `src/utils/frameworkSnippets.js` + tests
+- [x] **P2 / M** Public JSON API: `/api/components.json`, `/api/search?q=` built from the same catalogue — `worker/api.js` reads `public/mcp/catalogue.json` through `env.ASSETS`, serves a 199-component summary and ranked search with CORS and cache headers; `scripts/api.test.js` covers summaries, filters, limits, preflight and the unavailable-catalogue path
+- [x] **P2 / M** Embeds: `<iframe>` preview with `postMessage` prop control — `/embed/:category/:subcategory` renders the demo without docs chrome (`src/pages/EmbedPage.jsx`), the hook accepts validated `kinora:set-props` messages, and the Code tab's Embed section copies an iframe + parent script. Embed responses switch to `frame-ancestors *`; tests cover URL building, validation and headers
 - [x] **P3 / L** Vue/Svelte ports pipeline (dropped: the sibling-port artwork and links went with the Kinora rebrand)
 
 ### Personal & social

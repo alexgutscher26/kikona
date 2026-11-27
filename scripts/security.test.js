@@ -117,6 +117,30 @@ test('removed component URLs answer 410 instead of a soft 404', async () => {
   assert.match(await response.text(), /was removed/);
 });
 
+test('embed routes are frameable while the rest of the site is not', async () => {
+  const assets = { fetch: async () => new Response('<!doctype html><title>embed</title>') };
+  const response = await worker.fetch(new Request('https://kinora.dev/embed/backgrounds/silk'), { ASSETS: assets });
+  assert.equal(response.status, 200);
+  assert.match(response.headers.get('Content-Security-Policy'), /frame-ancestors \*/);
+  assert.doesNotMatch(response.headers.get('Content-Security-Policy'), /frame-ancestors 'none'/);
+
+  const docs = await worker.fetch(new Request('https://kinora.dev/backgrounds/silk'), { ASSETS: assets });
+  assert.match(docs.headers.get('Content-Security-Policy'), /frame-ancestors 'none'/);
+});
+
+test('embed routes serve the SPA shell instead of a static 404', async () => {
+  const requested = [];
+  const assets = {
+    fetch: async request => {
+      requested.push(new URL(request.url).pathname);
+      return new Response('<!doctype html><title>app</title>', { status: 200 });
+    }
+  };
+  const response = await worker.fetch(new Request('https://kinora.dev/embed/backgrounds/silk'), { ASSETS: assets });
+  assert.equal(response.status, 200);
+  assert.deepEqual(requested, ['/']);
+});
+
 test('withSecurityHeaders applies both headers without dropping existing ones', () => {
   const response = new Response('ok', { headers: { 'Cache-Control': 'no-store' } });
   const secured = withSecurityHeaders(response);

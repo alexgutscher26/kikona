@@ -6,9 +6,11 @@ import { getLanguage } from '../../utils/utils';
 import { useComponentPropsContext } from '../../hooks/useComponentPropsContext';
 import { injectPropsIntoCode } from '../../utils/codeGeneration';
 import CliInstallation from './CliInstallation';
+import EmbedSection from './EmbedSection';
 import CodeHighlighter, { CodeCopyButton } from './CodeHighlighter';
 import CodeOptions, { CSS, Tailwind, TSCSS, TSTailwind } from './CodeOptions';
 import CodeSection from './CodeSection';
+import { FRAMEWORKS, buildFrameworkSnippet, frameworkLanguage } from '../../utils/frameworkSnippets';
 
 const SKIP_KEYS = new Set(['tailwind', 'css', 'tsTailwind', 'tsCode', 'dependencies']);
 const AI_EXAMPLES_ENABLED = import.meta.env.VITE_AI_EXAMPLES === '1';
@@ -18,6 +20,7 @@ const CodeExample = ({ codeObject, componentName }) => {
   const { props, defaultProps, hasChanges, demoOnlyProps, computedProps } = useComponentPropsContext();
   const [aiExample, setAiExample] = useState('');
   const [aiLoading, setAiLoading] = useState(false);
+  const [framework, setFramework] = useState('react');
 
   const dynamicUsage = useMemo(() => {
     if (!usage || !componentName || !props || Object.keys(props).length === 0) return usage;
@@ -25,6 +28,11 @@ const CodeExample = ({ codeObject, componentName }) => {
     const mergedProps = { ...props, ...computedProps };
     return injectPropsIntoCode(usage, mergedProps, {}, componentName, demoOnlyProps);
   }, [usage, props, computedProps, componentName, demoOnlyProps]);
+
+  const frameworkSnippet = useMemo(
+    () => buildFrameworkSnippet(dynamicUsage, componentName, framework),
+    [dynamicUsage, componentName, framework]
+  );
 
   const generateExample = async () => {
     const mergedProps = { ...props, ...computedProps };
@@ -76,13 +84,35 @@ const CodeExample = ({ codeObject, componentName }) => {
                   {aiLoading ? 'Generating…' : 'Generate with AI'}
                 </button>
               )}
-              <CodeCopyButton codeString={dynamicUsage} />
+              <CodeCopyButton codeString={frameworkSnippet} />
             </>
           }
         >
-          <CodeHighlighter snippetId="usage" language="jsx" codeString={dynamicUsage} showCopyButton={false} />
+          <div className="framework-tabs" role="tablist" aria-label="Framework">
+            {FRAMEWORKS.map(item => (
+              <button
+                key={item.id}
+                type="button"
+                role="tab"
+                aria-selected={framework === item.id}
+                className="framework-tab"
+                data-active={framework === item.id || undefined}
+                onClick={() => setFramework(item.id)}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
+          <CodeHighlighter
+            snippetId={`usage-${framework}`}
+            language={frameworkLanguage(framework)}
+            codeString={frameworkSnippet}
+            showCopyButton={false}
+          />
         </CodeSection>
       )}
+
+      {dynamicUsage && <EmbedSection componentName={componentName} />}
 
       {aiExample && (
         <CodeSection

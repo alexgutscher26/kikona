@@ -67,6 +67,24 @@ Kinora works with the shadcn MCP server, so Claude Code, Cursor, Codex, VS Code 
 
 Then connect your client, for example `npx shadcn@latest mcp init --client claude`, and ask for what you need. Kinora also runs a read-only MCP server at `https://kinora.dev/mcp` for catalogue search, prop schemas and install commands. See the [MCP guide](https://kinora.dev/get-started/mcp) for every client.
 
+### Public JSON API and embeds
+
+The Worker exposes the same generated catalogue as JSON, with CORS enabled:
+
+- `GET https://kinora.dev/api/components.json` returns every visible component, its category, tags, dependencies and the shadcn/jsrepo commands for each variant. Prop schemas stay in the MCP catalogue.
+- `GET https://kinora.dev/api/search?q=glow` ranks matches by name, tags and description. Optional `category=` and `limit=` (1–50) narrow the result.
+
+Every component page also has a Code-tab **Embed** section with a copyable iframe. Embeds live at `/embed/<category>/<slug>` without the docs chrome, and accept props through the query string or a parent message:
+
+```js
+iframe.contentWindow.postMessage(
+  { type: 'kinora:set-props', props: { text: 'Hello', speed: 4 } },
+  'https://kinora.dev'
+);
+```
+
+Only keys the demo declares are accepted, values are coerced to the declared prop type, and the iframe is `frame-ancestors *` while the rest of the site stays unframeable. The parent receives `{ type: 'kinora:ready' }` once the embed mounts.
+
 ## Deployment
 
 Kinora is a Cloudflare Worker: `worker/index.js` serves the generated pages from `dist` and runs on asset misses for legacy redirects, removed URLs and `/health`. There is no Node server to run in production.

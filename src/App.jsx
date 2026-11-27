@@ -15,6 +15,7 @@ const loadKit = () => import('./pages/KitPage');
 const loadSponsors = () => import('./pages/SponsorsPage');
 const loadAiVisibility = () => import('./pages/AiVisibilityPage');
 const loadStudio = () => import('./pages/StudioPage');
+const loadEmbed = () => import('./pages/EmbedPage');
 const loadChakra = () => import('./components/setup/ChakraScope');
 
 const LandingPage = lazy(loadLanding);
@@ -26,6 +27,7 @@ const KitPage = lazy(loadKit);
 const SponsorsPage = lazy(loadSponsors);
 const AiVisibilityPage = lazy(loadAiVisibility);
 const StudioPage = lazy(loadStudio);
+const EmbedPage = lazy(loadEmbed);
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 const AdventGift = lazy(() => import('./components/common/AdventCalendar/AdventGift'));
 const ChakraScope = lazy(loadChakra);
@@ -45,16 +47,21 @@ function AppContent() {
   usePrefetchOnIntent(PREFETCH_RULES);
   const { pathname } = useLocation();
   const landing = pathname === '/';
+  const embed = pathname.startsWith('/embed/');
   const [showGift, setShowGift] = useState(landing);
 
   useEffect(() => {
+    if (embed) {
+      setShowGift(false);
+      return undefined;
+    }
     if (landing) {
       setShowGift(true);
       return undefined;
     }
     const id = window.setTimeout(() => setShowGift(true), 6000);
     return () => window.clearTimeout(id);
-  }, [landing]);
+  }, [landing, embed]);
   const routes = (
     <Routes>
       <Route exact path="/" element={<LandingPage />} />
@@ -64,6 +71,7 @@ function AppContent() {
       <Route exact path="/pages/ai-visibility" element={<AiVisibilityPage />} />
       <Route exact path="/pages/studio" element={<StudioPage />} />
       <Route exact path="/changelog" element={<Navigate to="/get-started/changelog" replace />} />
+      <Route path="/embed/:category/:subcategory" element={<EmbedPage />} />
       <Route path="/c/:category" element={<CategoryIndexRoute />} />
       <Route path="/c/:category/:subcategory" element={<DocsRoute prefix="/c" />} />
       <Route path="/:category/:subcategory" element={<DocsRoute />} />
@@ -80,7 +88,7 @@ function AppContent() {
         <RouteErrorBoundary key={pathname}>
           <Suspense fallback={null}>{landing ? routes : <ChakraScope>{routes}</ChakraScope>}</Suspense>
         </RouteErrorBoundary>
-        {showGift && (
+        {!embed && showGift && (
           <Suspense fallback={null}>
             <AdventGift />
           </Suspense>

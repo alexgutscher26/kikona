@@ -47,14 +47,26 @@ export const PERMISSIONS_POLICY = [
   'usb=()'
 ].join(', ');
 
+// Embed routes are intentionally frameable by any origin; the rest of the site is not.
+export const EMBEDDABLE_CONTENT_SECURITY_POLICY = CONTENT_SECURITY_POLICY.replace(
+  "frame-ancestors 'none'",
+  'frame-ancestors *'
+);
+
 export const SECURITY_HEADERS = {
   'Content-Security-Policy': CONTENT_SECURITY_POLICY,
   'Permissions-Policy': PERMISSIONS_POLICY
 };
 
-export const withSecurityHeaders = response => {
+export const EMBEDDABLE_SECURITY_HEADERS = {
+  ...SECURITY_HEADERS,
+  'Content-Security-Policy': EMBEDDABLE_CONTENT_SECURITY_POLICY
+};
+
+export const withSecurityHeaders = (response, { embeddable = false } = {}) => {
   const headers = new Headers(response.headers);
-  for (const [name, value] of Object.entries(SECURITY_HEADERS)) headers.set(name, value);
+  const policy = embeddable ? EMBEDDABLE_SECURITY_HEADERS : SECURITY_HEADERS;
+  for (const [name, value] of Object.entries(policy)) headers.set(name, value);
   return new Response(response.body, {
     status: response.status,
     statusText: response.statusText,

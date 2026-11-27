@@ -4,6 +4,7 @@ import { useActiveRoute } from '../../hooks/useActiveRoute';
 import { useOptions } from '../context/OptionsContext/useOptions';
 import { useMemo, useState, useEffect, useRef, useCallback } from 'react';
 import { generateCliCommands } from '../../utils/cli';
+import { parseDependencies } from '../../utils/dependencies';
 import { useInstallation } from '../../hooks/useInstallation';
 import { colors } from '../../constants/colors';
 import CodeSection from './CodeSection';
@@ -159,6 +160,8 @@ const CliInstallation = ({ deps }) => {
   );
 
   const hasManual = !!commands?.manual;
+  const peerDeps = useMemo(() => parseDependencies(deps), [deps]);
+  const peerInstall = commands?.manual?.[pkg] || '';
 
   useEffect(() => {
     if (!hasManual && mode === 'manual') {
@@ -290,6 +293,15 @@ const CliInstallation = ({ deps }) => {
         onScroll={updateScrollMeta}
         onScrollbarMouseDown={handleScrollbarMouseDown}
       />
+      {mode === 'cli' && peerDeps.length > 0 && peerInstall && (
+        <div className="cli-peer-hint">
+          <div className="cli-peer-hint-copy">
+            <span>Also install these peer deps</span>
+            <code title={peerInstall}>{peerDeps.join(' ')}</code>
+          </div>
+          <CodeCopyButton codeString={peerInstall} />
+        </div>
+      )}
     </CodeSection>
   );
 };
