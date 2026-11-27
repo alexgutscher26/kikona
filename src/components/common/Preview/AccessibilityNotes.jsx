@@ -40,7 +40,7 @@ const AccessibilityNotes = ({ componentName, description, category, propCount = 
         <article className="a11y-notes-card">
           <h3>Contrast</h3>
           <p>
-            The docs chrome uses <code>--text-muted</code> at 7.7:1 or better on both themes. When recolouring this
+            The docs chrome uses <code>--text-muted</code> at 7.5:1 or better on both themes. When recolouring this
             component, keep body text at 4.5:1 against its surface (3:1 for large text and UI boundaries) and check both
             light and dark presets.
           </p>

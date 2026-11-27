@@ -20,13 +20,13 @@ snapshot and **Start here** are refreshed on every pass.
 | Registry           | 201 components, 804 item JSONs (4 variants each)                                                                                                           |
 | Generated manifest | 201 entries in `src/constants/componentManifest.js`; `getComponentCatalog()` filters the 2 hidden                                                          |
 | Public assets      | `public/assets` 2,565 files / 157 MB · `public/og` 199 / 8.7 MB · `public/r` 805 / 18.9 MB                                                                 |
-| Sitemap URLs       | 214                                                                                                                                                        |
+| Sitemap URLs       | 217                                                                                                                                                        |
 | Tests              | 9 files / 61 tests — all pass                                                                                                                              |
-| Build              | green 2026-11-27 (manifest → registry → llms/sitemap/rss → Vite → `og:routes` → `verify:seo`; 430 route documents)                                         |
+| Build              | green 2026-11-27 (manifest → registry → llms/sitemap/rss → Vite → `og:routes` → `verify:seo`; 436 route documents)                                         |
 | `npm run lint`     | green                                                                                                                                                      |
 | CI                 | nightly (`.github/workflows/nightly.yml`: build, coverage, route/demo/a11y/visual Playwright) + PR Lighthouse budgets (`.github/workflows/lighthouse.yml`) |
 | Unreferenced media | none — latest audit (2,764 files scanned, 2026-11-27) allowlists 106 studio thumbnails (see §14)                                                           |
-| Open work          | 0 P0 · 14 P1 · 45 P2 · 21 P3 (plus the first-commit reminder in §0)                                                                                        |
+| Open work          | 0 P0 · 14 P1 · 39 P2 · 21 P3 (plus the first-commit reminder in §0)                                                                                        |
 
 **Start here** — open work that unblocks the most:
 
@@ -213,12 +213,12 @@ chunk. Vendor and worker chunks are exempt from the 500 KB route budget; the lar
 
 - [x] **P1 / M** `CONTRIBUTING.md` now has a component authoring guide on top of the branch/PR rules, static delivery and SEO checks. Covers the four variants and their folders/registry items, the rules shared by all of them (client directive, scalar-default parity, self-contained sources, parent-relative sizing, scoped CSS, exported `<Name>Props`), preset conventions (`LOOK`/`PRESETS`/`PRESET_OPTIONS`/`presetProps`), and the eight things a component needs before review — each mapped to the check that enforces it
 - [x] **P1 / S** Documented `scripts/removeComponent.js` in `CONTRIBUTING.md` — dry run vs `--apply`, the `--slug`/`--name`/`--root` flags, everything it prunes, why its warnings need a human, the regeneration chain, and a symptom → fix table for a missed generation step (registry count, manifest, sitemap/llms/rss, OG prune, asset audit)
-- [ ] **P2 / M** Migrate `src/docs/*.jsx` to MDX for easier contribution
-- [ ] **P2 / M** Docs search: index props, descriptions, tags (tags already exist in metadata) — client-side index is enough
-- [ ] **P2 / M** Per-component changelog page rendered from `Information.updates[]` (data already exists, unused in the docs)
-- [ ] **P2 / M** Recipes section: "hero background + text animation", "dashboard shell", "glass card + hover" — combination guides sell components
-- [ ] **P2 / M** Migration guides: v1 → v2 API changes per component
-- [ ] **P2 / S** "Edit this page" links to GitHub
+- [x] **P2 / M** Migrated the docs pages to MDX — `@mdx-js/rollup` runs before the React plugin, `MDXProvider` maps Markdown to the existing `docs-*` classes and fenced code to `CodeBlock`, and `scripts/mdx/unwrapNestedParagraphs.js` lifts the paragraphs MDX generates inside JSX paragraphs/links so the markup stays valid. `Introduction`, `Installation`, `Frameworks`, `McpServer` and `Changelog` are `.mdx` now (the changelog feed stayed a component); authors keep writing the same JSX components
+- [x] **P2 / S** Search now covers props — `npm run search:index` generates `src/constants/searchIndex.js` from the demo prop tables (199 components, 167 with props, 3,812 prop names), `docsIndex.js` adds the guides, and `componentSearch` scores exact/partial prop matches so the dialog shows a `prop: name` badge and jumps straight to the component
+- [x] **P2 / S** Every component page renders its recorded changes from `Information.updates[]` in a Changelog section under the demo (newest first, dated), so the existing data is visible without a separate route
+- [x] **P2 / M** `/get-started/recipes` — hero background + text reveal (Silk + SplitText), dashboard shell (BorderGlow + SpotlightCard) and glass card with hover (SpotlightCard + CSS), each with the component links, add command and code; wired into the sidebar, prev/next, sitemap and `llms.txt`
+- [x] **P2 / S** `/get-started/upgrading` — the library has no release tags, so instead of an invented v1 → v2 diff the page documents the real upgrade workflow (scratch install → diff → check props → test) and lists every component's recorded `updates[]` newest first (144 entries)
+- [x] **P2 / S** Every docs page header has an "Edit this page" link to `github.com/kinora-ui/kinora/blob/main/src/docs/<file>.mdx`
 - [x] **P2 / M** Framework guides at `/get-started/frameworks` — one add command for all four, then Next.js App Router (`'use client'` is already in every file, `dynamic(ssr: false)` only works inside a client component), Vite (directive ignored, the CSS import must survive, Tailwind v4-only utilities), Remix/React Router (SSR-safe render, hydration flag, `ClientOnly` for module-scope `window`) and Astro islands (`client:visible`/`client:only`, serializable props). Wired into the sidebar, the prev/next chain, `pageMetadata`, the sitemap and `llms.txt`
 - [ ] **P2 / M** Document the registry (`public/r/*.json`) schema and how to consume it outside shadcn/jsrepo
 - [ ] **P2 / S** Re-add an FAQ, but curated (the landing FAQ was removed deliberately; docs-level FAQ is different)
