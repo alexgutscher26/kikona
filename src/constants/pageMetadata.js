@@ -15,6 +15,14 @@ export const PAGE_METADATA = {
     intro:
       'Every component installs as source code you own. Pull it in with one CLI command, or copy the files by hand.'
   },
+  '/get-started/frameworks': {
+    title: 'Use Kinora in Next.js, Vite, Remix and Astro | Kinora',
+    heading: 'Frameworks',
+    description:
+      'Install Kinora components in Next.js App Router, Vite, Remix or React Router, and Astro islands, with the client directive, SSR and canvas caveats for each.',
+    intro:
+      'Components are plain React source, so the add command is the same everywhere. What changes is where the component is allowed to run.'
+  },
   '/get-started/mcp': {
     title: 'React Component Registry MCP Setup | Kinora',
     heading: 'MCP Server',

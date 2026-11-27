@@ -86,7 +86,7 @@
 
 .ln-sp-empty {
   margin: 0;
-  color: rgba(255, 255, 255, 0.4);
+  color: var(--text-dimmed);
   font-family: 'Geist', sans-serif;
   font-size: 13px;
 }
@@ -118,7 +118,7 @@
 }
 
 :root[data-theme='light'] .ln-sp-empty {
-  color: #a1a1aa;
+  color: var(--text-dimmed);
 }
 
 :root[data-theme='light'] .ln-sp-name {

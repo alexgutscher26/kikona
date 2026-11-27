@@ -93,6 +93,11 @@ const DOC_LINKS = [
     note: 'Manual copy and CLI commands (jsrepo, shadcn).'
   },
   {
+    label: 'Frameworks',
+    url: 'https://www.kinora.dev/get-started/frameworks',
+    note: 'Next.js App Router, Vite, Remix/React Router and Astro islands, with the client directive, SSR and canvas caveats.'
+  },
+  {
     label: 'MCP Setup',
     url: 'https://www.kinora.dev/get-started/mcp',
     note: 'Set up a MCP server to help you with development.'

@@ -90,7 +90,7 @@ const Installation = () => {
       <p className="docs-paragraph">The code is yours now, so change the styles, props or behavior however you like.</p>
 
       <DocsButtonBar
-        next={{ label: 'MCP Server', route: '/get-started/mcp' }}
+        next={{ label: 'Frameworks', route: '/get-started/frameworks' }}
         previous={{ label: 'Introduction', route: '/get-started/introduction' }}
       />
     </section>

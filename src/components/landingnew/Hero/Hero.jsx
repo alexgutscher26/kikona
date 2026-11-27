@@ -152,7 +152,7 @@ function ScrubColor({ value, swatches, label, onChange }) {
       <button
         type="button"
         className="lh-scrub lh-value"
-        aria-label={label}
+        aria-label={`${label}, ${value}`}
         aria-expanded={open}
         onClick={() => setOpen(current => !current)}
       >

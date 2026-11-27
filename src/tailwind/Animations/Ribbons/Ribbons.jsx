@@ -419,6 +419,9 @@ export default function Ribbons({
       }
     };
 
+    const motionQuery = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+    let reduceMotion = Boolean(motionQuery?.matches);
+
     const frame = now => {
       state.raf = 0;
       if (!state.alive) return;
@@ -433,6 +436,10 @@ export default function Ribbons({
           state.alive = false;
           return;
         }
+      }
+      if (reduceMotion) {
+        draw();
+        return;
       }
       const dt = state.last ? Math.min(0.05, (now - state.last) / 1000) : 1 / 60;
       state.last = now;
@@ -449,8 +456,22 @@ export default function Ribbons({
     };
 
     const wake = () => {
-      if (!state.raf && state.alive && state.visible) state.raf = requestAnimationFrame(frame);
+      if (!state.alive || !state.visible) return;
+      if (reduceMotion) {
+        if (!state.raf) frame(performance.now());
+        return;
+      }
+      if (!state.raf) state.raf = requestAnimationFrame(frame);
     };
+
+    const onMotionChange = event => {
+      reduceMotion = event.matches;
+      cancelAnimationFrame(state.raf);
+      state.raf = 0;
+      state.last = 0;
+      wake();
+    };
+    motionQuery?.addEventListener?.('change', onMotionChange);
 
     const onMove = event => {
       const rect = container.getBoundingClientRect();
@@ -502,6 +523,7 @@ export default function Ribbons({
       resizeObserver.disconnect();
       visibility.disconnect();
       canvas.removeEventListener('webglcontextlost', onLost);
+      motionQuery?.removeEventListener?.('change', onMotionChange);
       window.removeEventListener('pointermove', onMove);
       window.removeEventListener('pointerdown', onMove);
       engineRef.current = null;
@@ -518,7 +540,7 @@ export default function Ribbons({
 
   return (
     <div ref={containerRef} className={`pointer-events-none relative h-full w-full ${className}`.trim()} style={style}>
-      <canvas ref={canvasRef} className="block h-full w-full" />
+      <canvas ref={canvasRef} className="block h-full w-full" aria-hidden="true" />
     </div>
   );
 }

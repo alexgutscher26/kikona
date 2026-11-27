@@ -26,7 +26,7 @@ snapshot and **Start here** are refreshed on every pass.
 | `npm run lint`     | green                                                                                                                                                      |
 | CI                 | nightly (`.github/workflows/nightly.yml`: build, coverage, route/demo/a11y/visual Playwright) + PR Lighthouse budgets (`.github/workflows/lighthouse.yml`) |
 | Unreferenced media | none — latest audit (2,764 files scanned, 2026-11-27) allowlists 106 studio thumbnails (see §14)                                                           |
-| Open work          | 0 P0 · 21 P1 · 50 P2 · 22 P3 (plus the first-commit reminder in §0)                                                                                        |
+| Open work          | 0 P0 · 19 P1 · 50 P2 · 22 P3 (plus the first-commit reminder in §0)                                                                                        |
 
 **Start here** — open work that unblocks the most:
 
@@ -210,8 +210,8 @@ chunk. Vendor and worker chunks are exempt from the 500 KB route budget; the lar
 
 ## 7. Docs & content (P1/P2)
 
-- [ ] **P1 / M** Extend the existing `CONTRIBUTING.md` (53 lines: branch/PR rules, static delivery, SEO checks) with a component authoring guide — variant rules (content/tailwind/ts-default/ts-tailwind), preset conventions, docs requirements
-- [ ] **P1 / S** Document `scripts/removeComponent.js` in `CONTRIBUTING.md` (dry-run vs `--apply`, what it prunes, how to recover if a generation step is missed)
+- [x] **P1 / M** `CONTRIBUTING.md` now has a component authoring guide on top of the branch/PR rules, static delivery and SEO checks. Covers the four variants and their folders/registry items, the rules shared by all of them (client directive, scalar-default parity, self-contained sources, parent-relative sizing, scoped CSS, exported `<Name>Props`), preset conventions (`LOOK`/`PRESETS`/`PRESET_OPTIONS`/`presetProps`), and the eight things a component needs before review — each mapped to the check that enforces it
+- [x] **P1 / S** Documented `scripts/removeComponent.js` in `CONTRIBUTING.md` — dry run vs `--apply`, the `--slug`/`--name`/`--root` flags, everything it prunes, why its warnings need a human, the regeneration chain, and a symptom → fix table for a missed generation step (registry count, manifest, sitemap/llms/rss, OG prune, asset audit)
 - [ ] **P2 / M** Migrate `src/docs/*.jsx` to MDX for easier contribution
 - [ ] **P2 / M** Docs search: index props, descriptions, tags (tags already exist in metadata) — client-side index is enough
 - [ ] **P2 / M** Per-component changelog page rendered from `Information.updates[]` (data already exists, unused in the docs)

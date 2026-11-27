@@ -666,7 +666,7 @@ const MetaBalls = ({
 
   return (
     <div ref={containerRef} className={`metaballs-container ${className}`.trim()} style={style}>
-      <canvas ref={canvasRef} className="metaballs-canvas" />
+      <canvas ref={canvasRef} className="metaballs-canvas" role="img" aria-label="Animated metaballs effect" />
     </div>
   );
 };

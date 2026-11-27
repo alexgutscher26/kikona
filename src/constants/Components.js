@@ -1,6 +1,7 @@
 const getStarted = {
   introduction: () => import('../docs/Introduction.jsx'),
   installation: () => import('../docs/Installation.jsx'),
+  frameworks: () => import('../docs/Frameworks.jsx'),
   mcp: () => import('../docs/McpServer.jsx'),
   changelog: () => import('../docs/Changelog.jsx')
 };

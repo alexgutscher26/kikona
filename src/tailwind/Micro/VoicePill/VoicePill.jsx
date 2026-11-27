@@ -148,6 +148,7 @@ export default function VoicePill({
   className = ''
 }) {
   const [listening, setListening] = useState(false);
+  const reduceMotion = useRef(window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ?? false);
   const [pressed, setPressed] = useState(false);
   const [input, setInput] = useState('pointer');
   const timeRef = useRef(null);
@@ -206,7 +207,7 @@ export default function VoicePill({
       if (timeRef.current.textContent !== text) timeRef.current.textContent = text;
     }
     if (s.listening && c.waveform && waveRef.current) drawWave(s, waveRef.current, s.env, c.accentColor, c.floor);
-    s.raf = s.listening ? requestAnimationFrame(frame) : 0;
+    s.raf = s.listening && !reduceMotion.current ? requestAnimationFrame(frame) : 0;
   };
 
   const begin = kind => {
@@ -224,7 +225,11 @@ export default function VoicePill({
     if (timeRef.current) timeRef.current.textContent = '0:00';
     setListening(true);
     setInput(kind);
-    if (!s.raf) s.raf = requestAnimationFrame(frame);
+    if (reduceMotion.current) {
+      if (c.waveform && waveRef.current) drawWave(s, waveRef.current, Math.max(c.floor, 0.35), c.accentColor, c.floor);
+    } else if (!s.raf) {
+      s.raf = requestAnimationFrame(frame);
+    }
     c.onStart?.({ source: c.reactive });
     if (c.reactive === 'mic') openMic(s).catch(() => end('mic-denied'));
   };
@@ -315,6 +320,14 @@ export default function VoicePill({
       else begin('key');
     }
   };
+
+  useEffect(() => {
+    if (!listening || !reduceMotion.current) return undefined;
+    const id = window.setInterval(() => {
+      if (timeRef.current) timeRef.current.textContent = clock(performance.now() - st.current.startedAt);
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, [listening]);
 
   useEffect(() => {
     if (!pressed) return undefined;
