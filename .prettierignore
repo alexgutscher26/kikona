@@ -32,6 +32,11 @@ Thumbs.db
 coverage/
 *.tsbuildinfo
 registry.json
+src/constants/BadgeData.js
+src/constants/bundleSizes.js
+src/constants/componentManifest.js
+src/constants/kitDependencies.js
+src/constants/searchIndex.js
 
 # Other
 Components.js

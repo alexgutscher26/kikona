@@ -102,7 +102,16 @@ const main = async () => {
     process.exit(1);
   }
 
-  let category = findCategory(valueOf('--category') ?? positional[0]);
+  const providedCategory = valueOf('--category') ?? positional[0];
+  let category = findCategory(providedCategory);
+  if (!category && providedCategory) {
+    console.error(
+      `Unknown category. Use one of: ${Object.values(CATEGORIES)
+        .map(item => item.label)
+        .join(', ')}.`
+    );
+    process.exit(1);
+  }
   if (!category) category = await promptCategory();
   if (!category) {
     console.error(
@@ -114,6 +123,10 @@ const main = async () => {
   }
 
   const rawName = valueOf('--name') ?? positional[1];
+  if (!rawName && !process.stdin.isTTY) {
+    console.error('Missing component name. Pass it as the second argument or with --name.');
+    process.exit(1);
+  }
   const name = toPascal(rawName ?? (await ask('Component name (PascalCase): ')));
   if (!/^[A-Z][A-Za-z0-9]*$/.test(name)) {
     console.error(`Invalid component name "${rawName ?? ''}". Use letters and numbers, starting with a capital.`);
@@ -479,7 +492,7 @@ export const ${camel} = {
   const arrayEnd = categories.indexOf(']', arrayStart);
   if (arrayStart < 0 || arrayEnd < 0) throw new Error(`Could not read the ${category.label} subcategory list.`);
   const arrayBody = categories.slice(arrayStart + 'subcategories: ['.length, arrayEnd);
-  const before = categories.slice(0, arrayEnd).replace(/\s*$/, '');
+  const before = categories.slice(0, arrayEnd).replace(/[\s,]*$/, '');
   const nextCategories = arrayBody.includes('\n')
     ? `${before},\n      '${displayName}'\n    ${categories.slice(arrayEnd)}`
     : `${before}, '${displayName}'${categories.slice(arrayEnd)}`;
@@ -494,7 +507,8 @@ export const ${camel} = {
     throw new Error(`Could not find the ${category.constant} loader block in src/constants/Components.js.`);
   const blockEnd = components.indexOf('\n};', blockStart);
   if (blockEnd < 0) throw new Error(`Could not find the end of the ${category.constant} loader block.`);
-  const nextComponents = `${components.slice(0, blockEnd)},\n${loader}${components.slice(blockEnd)}`;
+  const beforeLoader = components.slice(0, blockEnd).replace(/,\s*$/, '');
+  const nextComponents = `${beforeLoader},\n${loader}${components.slice(blockEnd)}`;
 
   const existing = Object.keys(files).filter(relative => exists(relative));
   if (existing.length && !force) {

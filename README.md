@@ -94,12 +94,12 @@ npm run dev
 
 `npm run dev` starts two processes with `concurrently`:
 
-| Process        | URL                     | What it does                                                                                           |
-| -------------- | ----------------------- | ------------------------------------------------------------------------------------------------------ |
-| `registry:dev` | —                       | Watches the component sources and rebuilds `public/r` with jsrepo.                                     |
-| `vite`         | `http://127.0.0.1:5179` | The docs site. Vite picks the next free port if 5179 is taken, so check its banner for the actual URL. |
+| Process        | URL                     | What it does                                                                                                                       |
+| -------------- | ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `registry:dev` | —                       | Watches the component sources and rebuilds `public/r` with jsrepo.                                                                 |
+| `vite`         | `http://127.0.0.1:5173` | The docs site. Vite uses port 5173 by default and picks the next free port if it is taken, so check its banner for the actual URL. |
 
-Set `PORT` to override the Vite port, or run the two processes in separate terminals with `npm run registry:dev` and `npx vite --port 5179`. The registry watcher must be running for `npx shadcn add @kinora/...` to see local edits.
+Run the two processes in separate terminals when you want a fixed port: `npm run registry:dev` and `npx vite --port 5179`. The registry watcher must be running for `npx shadcn add @kinora/...` to see local edits.
 
 Quality gates: `npm run lint`, `npm run format:check`, `npm test`, `npm run typecheck:scripts` and `npm run build`. The pre-commit hook runs ESLint and Prettier on staged files through `lint-staged`; `.github/workflows/pr.yml` runs the same checks plus the production build and `verify:seo` on every pull request.
 

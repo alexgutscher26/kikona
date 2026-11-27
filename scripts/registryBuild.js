@@ -30,8 +30,10 @@ const INPUTS = [
   'src/constants/Information.js',
   'src/constants/Categories.js',
   'src/utils/dependencies.js',
+  'scripts/generateManifest.js',
   'jsrepo.config.ts',
-  'package.json'
+  'package.json',
+  'package-lock.json'
 ];
 
 const args = new Set(process.argv.slice(2));

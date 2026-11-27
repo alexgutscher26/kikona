@@ -14,30 +14,31 @@ snapshot and **Start here** are refreshed on every pass.
 
 **Current state snapshot** (verified 2026-11-27)
 
-| Thing              | Value                                                                                                                                                      |
-| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Components         | 201 in `Information.js` — 199 visible + 2 hidden (`EvilEye`, `FlyingButton`)                                                                               |
-| Registry           | 201 components, 804 item JSONs (4 variants each)                                                                                                           |
-| Generated manifest | 201 entries in `src/constants/componentManifest.js`; `getComponentCatalog()` filters the 2 hidden                                                          |
-| Public assets      | `public/assets` 2,565 files / 157 MB · `public/og` 199 / 8.7 MB · `public/r` 805 / 18.9 MB                                                                 |
-| Sitemap URLs       | 223                                                                                                                                                        |
-| Tests              | 29 files / 156 tests — all pass                                                                                                                            |
-| Build              | green 2026-11-27 (manifest → registry → llms/sitemap/rss → Vite → `og:routes` → `verify:seo`; 437 route documents)                                         |
-| `npm run lint`     | green                                                                                                                                                      |
-| CI                 | nightly (`.github/workflows/nightly.yml`: build, coverage, route/demo/a11y/visual Playwright) + PR Lighthouse budgets (`.github/workflows/lighthouse.yml`) |
-| Unreferenced media | none — latest audit (2,764 files scanned, 2026-11-27) allowlists 106 studio thumbnails (see §14)                                                           |
-| Open work          | 0 P0 · 8 P1 · 10 P2 · 6 P3 (plus the first-commit reminder in §0)                                                                                          |
+| Thing              | Value                                                                                                                                             |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Components         | 201 in `Information.js` — 199 visible + 2 hidden (`EvilEye`, `FlyingButton`)                                                                      |
+| Registry           | 201 components, 804 item JSONs (4 variants each)                                                                                                  |
+| Generated manifest | 201 entries in `src/constants/componentManifest.js`; `getComponentCatalog()` filters the 2 hidden                                                 |
+| Public assets      | `public/assets` 2,565 files / 157 MB · `public/og` 199 / 8.7 MB · `public/r` 805 / 18.9 MB                                                        |
+| Sitemap URLs       | 223                                                                                                                                               |
+| Tests              | 29 files / 177 tests — all pass                                                                                                                   |
+| Build              | green 2026-11-27 (manifest → registry → llms/sitemap/rss → Vite → `og:routes` → `verify:seo`; 443 route documents)                                |
+| `npm run lint`     | green                                                                                                                                             |
+| CI                 | PR checks (`.github/workflows/pr.yml`: format, lint, tooling types, tests, build, `verify:seo`) + nightly Playwright/coverage + PR preview deploy |
+| Unreferenced media | none — latest audit (2,764 files scanned, 2026-11-27) allowlists 106 studio thumbnails (see §14)                                                  |
+| Open work          | 0 P0 · 0 P1 · 5 P2 · 4 P3 (plus the first-commit reminder in §0)                                                                                  |
 
 **Start here** — open work that unblocks the most:
 
-1. §8 — add a PR workflow alongside the nightly job (`lint` → `test:coverage` → `build` → `verify:seo`).
-2. §11 — add `.env*` and `.freebuff/` to `.gitignore` before the first commit.
-3. §6 — add JSON-LD per component and category, matching visible breadcrumbs.
+1. §11 — add `.env*` and `.freebuff/` to `.gitignore` before the first commit.
+2. §6 — add JSON-LD per component and category, matching visible breadcrumbs.
+3. §7 — document the registry (`public/r/*.json`) schema and how to consume it outside shadcn/jsrepo.
 
 ---
 
 ## 0. Recently done (context, keep for reference)
 
+- [x] **2026-11-27** — shipped the eleven developer-experience items in §8: husky + lint-staged, `format:check` in CI, a PR checks workflow, a full `new:component` scaffold, JSDoc `checkJs` for the tooling, `/playground`, `--dry-run` on the generators, registry input hashing, `.editorconfig`, a documented dev port layout and `previews:record --filter`
 - [x] **2026-11-27** — shipped the eight discovery items in §9: a ⌘K command palette with actions, Surprise me, tag chips, four sort modes, a side-by-side compare page, `nuqs`-backed filter deep links, a What's new digest and three curated collections
 - [x] **2026-11-27** — shipped the ten playground/code items in §9: shareable `?preset=` links, component download, StackBlitz/CodeSandbox, JS↔TS and CSS↔Tailwind diffs, prompt constraints, an opt-in sandboxed live editor, remembered props, randomize, WebM capture and 1×/2×/3× PNG export
 - [x] **2026-11-27** — completed the ten-item accessibility pass in §5: skip link and landmarks, global focus rings, contrast tokens, reduced motion across all canvas/WebGL variants, live-region announcements, search combobox semantics, canvas summaries and a per-component Accessibility tab
@@ -232,17 +233,17 @@ chunk. Vendor and worker chunks are exempt from the 500 KB route budget; the lar
 
 ## 8. Developer experience (P1/P2)
 
-- [ ] **P1 / S** Pre-commit hook (husky + lint-staged) running lint + prettier on changed files
-- [ ] **P1 / S** `npm run format:check` in CI (prettier is configured but never enforced)
-- [ ] **P1 / M** Add a PR workflow: install → lint → test → build → `verify:seo` (the nightly job already runs build, coverage and Playwright); preview deploy per PR
-- [ ] **P1 / S** `npm run new:component` improvements: prompt for category, generate all 4 variants + demo + preset + code module + Information stub + Categories entry
-- [ ] **P2 / M** Convert `scripts/*.js` tooling to TypeScript (or add JSDoc `checkJs`) — 27 scripts, zero type coverage
-- [ ] **P2 / S** Add a `/playground` route listing every component with its demo, for internal QA (not linked publicly). It must not execute user code; a runner would need a sandboxed iframe (`sandbox="allow-scripts"`, no `allow-same-origin`), never `eval` in the app origin
-- [ ] **P2 / M** A `--dry-run` mode for every generator script (`registry`, `og`, `sitemap`, `rss`, `llms`)
-- [ ] **P2 / S** Cache `registry:build` input hashing so CI doesn't rebuild unchanged components
-- [ ] **P2 / S** `.editorconfig` for cross-editor consistency
-- [ ] **P3 / M** Replace `concurrently` dev script with a lighter runner or document the port layout
-- [ ] **P3 / S** Add `--filter` to `previews:record` so a single component's video can be re-recorded
+- [x] **P1 / S** Pre-commit hook (husky + lint-staged) running lint + prettier on changed files — `husky`'s `prepare` script installs `.husky/pre-commit`, which runs `lint-staged`; the config runs `eslint --fix` + `prettier --write` on JS/JSX and Prettier on JSON/Markdown/CSS/YAML/HTML
+- [x] **P1 / S** `npm run format:check` in CI (prettier is configured but never enforced) — added the script, formatted the existing tree and wired it into `.github/workflows/pr.yml`
+- [x] **P1 / M** Add a PR workflow: install → lint → test → build → `verify:seo` (the nightly job already runs build, coverage and Playwright); preview deploy per PR — `.github/workflows/pr.yml` runs format, lint, `typecheck:scripts`, the Node suite, the full build and `verify:seo`; the existing `preview.yml` still creates and tears down a per-PR Wrangler Preview
+- [x] **P1 / S** `npm run new:component` improvements: prompt for category, generate all 4 variants + demo + preset + code module + Information stub + Categories entry — the rewritten generator prompts for a category (or accepts `--category`/positional), creates all four variants, demo, preset, code module, metadata block, category entry and `Components.js` loader, formats everything with Prettier, and supports `--dry-run`/`--force`
+- [x] **P2 / M** Convert `scripts/*.js` tooling to TypeScript (or add JSDoc `checkJs`) — `tsconfig.scripts.json` enables `checkJs` for `scripts/**/*.js` (tests excluded) and `npm run typecheck:scripts` is green and in CI
+- [x] **P2 / S** Add a `/playground` route listing every component with its demo, for internal QA (not linked publicly). It must not execute user code; a runner would need a sandboxed iframe (`sandbox="allow-scripts"`, no `allow-same-origin`), never `eval` in the app origin — `/playground` lists the catalogue with a filter and loads the selected demo in an `allow-scripts` iframe at `/embed/...`; it is `noindex, nofollow`, absent from navigation, the sitemap and `PAGE_METADATA`
+- [x] **P2 / M** A `--dry-run` mode for every generator script (`registry`, `og`, `sitemap`, `rss`, `llms`) — `scripts/dryRun.js` backs `registry:build`, `og:images`, `sitemap`, `rss`, `llms:text`, plus `manifest`, `search:index`, `mcp:catalogue`, `kit:data`, `headers`, `changelog`, `bundle:sizes` and `og:routes`
+- [x] **P2 / S** Cache `registry:build` input hashing so CI doesn't rebuild unchanged components — `scripts/registryBuild.js` hashes the four variant folders, metadata, categories, dependency helper, jsrepo config and `package.json`; a matching `.cache/registry-inputs.json` skips the jsrepo build (`--force`/`--no-cache` overrides). The PR workflow restores `.cache`
+- [x] **P2 / S** `.editorconfig` for cross-editor consistency — added at the repo root (UTF-8, LF, 2-space indent, final newline, trimmed trailing whitespace)
+- [x] **P3 / M** Replace `concurrently` dev script with a lighter runner or document the port layout — kept `concurrently` and documented both processes and the Vite port in the README's Development section, including `PORT` and separate-terminal alternatives
+- [x] **P3 / S** Add `--filter` to `previews:record` so a single component's video can be re-recorded — `--filter` is a case-insensitive regex over key, base, slug and category, composable with `--only`/`--category`
 
 ---
 
