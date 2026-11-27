@@ -9,6 +9,7 @@ export const SHOWCASE_ITEMS = [
     name: 'Izadoesdev',
     url: 'https://app.databuddy.cc/login',
     using: '<Iridescence />',
+    legacy: true,
     image: '/assets/showcase/showcase-izadoesdev.webp'
   },
   {

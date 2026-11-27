@@ -11,6 +11,7 @@ import usePrefetchOnIntent from './hooks/usePrefetchOnIntent';
 const loadLanding = () => import('./pages/LandingPage');
 const loadDocs = () => import('./routes/DocsRoutes');
 const loadShowcase = () => import('./pages/ShowcasePage');
+const loadKit = () => import('./pages/KitPage');
 const loadSponsors = () => import('./pages/SponsorsPage');
 const loadAiVisibility = () => import('./pages/AiVisibilityPage');
 const loadStudio = () => import('./pages/StudioPage');
@@ -21,6 +22,7 @@ const DocsRoute = lazy(() => loadDocs().then(module => ({ default: module.DocsRo
 const CategoryIndexRoute = lazy(() => loadDocs().then(module => ({ default: module.CategoryIndexRoute })));
 const FavoritesRoute = lazy(() => loadDocs().then(module => ({ default: module.FavoritesRoute })));
 const ShowcasePage = lazy(loadShowcase);
+const KitPage = lazy(loadKit);
 const SponsorsPage = lazy(loadSponsors);
 const AiVisibilityPage = lazy(loadAiVisibility);
 const StudioPage = lazy(loadStudio);
@@ -32,6 +34,7 @@ const withChakra = load => () => Promise.all([load(), loadChakra()]);
 
 const PREFETCH_RULES = [
   { test: path => path === '/showcase', load: withChakra(loadShowcase) },
+  { test: path => path === '/kit', load: withChakra(loadKit) },
   { test: path => path === '/sponsors', load: withChakra(loadSponsors) },
   { test: path => path === '/pages/studio', load: withChakra(loadStudio) },
   { test: path => path.startsWith('/pages'), load: withChakra(loadAiVisibility) },
@@ -56,6 +59,7 @@ function AppContent() {
     <Routes>
       <Route exact path="/" element={<LandingPage />} />
       <Route exact path="/showcase" element={<ShowcasePage />} />
+      <Route exact path="/kit" element={<KitPage />} />
       <Route exact path="/sponsors" element={<SponsorsPage />} />
       <Route exact path="/pages/ai-visibility" element={<AiVisibilityPage />} />
       <Route exact path="/pages/studio" element={<StudioPage />} />

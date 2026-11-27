@@ -2,9 +2,11 @@ import { findComponentBySlug } from '../src/utils/routeMatch.js';
 import { REMOVED_ROUTES } from '../src/constants/removedRoutes.js';
 import { handleMcp } from './mcp.js';
 import { handleExample } from './example.js';
+import { handleAccount } from './account.js';
+import { handleUsage } from './usage.js';
 import { withSecurityHeaders } from './securityHeaders.js';
 
-const RESERVED_PREFIXES = new Set(['tools', 'guides', 'c', 'r', 'assets', 'og']);
+const RESERVED_PREFIXES = new Set(['tools', 'guides', 'c', 'r', 'assets', 'og', 'api']);
 const IMMUTABLE_PREFIXES = ['/assets/video/', '/assets/fonts/'];
 
 const withImmutableCache = (response, pathname) => {
@@ -53,6 +55,14 @@ export default {
 
     if (url.pathname === '/api/example') {
       return withSecurityHeaders(await handleExample(request, env));
+    }
+
+    if (url.pathname === '/api/usage') {
+      return withSecurityHeaders(await handleUsage(request, env, url));
+    }
+
+    if (url.pathname === '/api/favorites' || url.pathname.startsWith('/api/auth/')) {
+      return withSecurityHeaders(await handleAccount(request, env, url));
     }
 
     const removed = REMOVED_ROUTES[url.pathname];

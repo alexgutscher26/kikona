@@ -71,6 +71,11 @@ test('_headers caches HTML, media, bundles and registry JSON separately', () => 
   for (const pattern of ['/assets/*.js', '/assets/*.css']) {
     assert.ok(blocks.get(pattern).includes('Cache-Control: public, max-age=31536000, immutable'), pattern);
   }
+  assert.deepEqual(blocks.get('/mcp/*'), [
+    'Access-Control-Allow-Origin: *',
+    '! Cache-Control',
+    'Cache-Control: public, max-age=300'
+  ]);
 });
 
 test('script-src has no unsafe-inline and index.html has no inline event handlers', () => {

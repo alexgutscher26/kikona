@@ -5,6 +5,7 @@ import { getSavedComponents } from '../utils/favorites';
 import { componentMetadata } from '../constants/Information';
 import ComponentList from '../components/common/ComponentList';
 import KitBuilder from '../components/common/KitBuilder';
+import FavoritesTools from '../components/common/FavoritesTools';
 import usePageSEO from '../hooks/usePageSEO';
 import { PAGE_METADATA } from '../constants/pageMetadata';
 
@@ -34,6 +35,7 @@ const FavoritesPage = () => {
 
   return (
     <Box>
+      <FavoritesTools savedKeys={savedKeys} onChange={setSavedKeys} />
       <KitBuilder componentKeys={Object.keys(savedList)} />
       <ComponentList title="Favorites" list={savedList} hasDeleteButton sorting="none" />
       <BackToTopButton />

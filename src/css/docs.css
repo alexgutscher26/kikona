@@ -1437,6 +1437,116 @@
   color: var(--text-primary);
 }
 
+.changelog-subscribe {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 1.5rem 0 0.5rem;
+  padding: 18px 20px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  background: var(--surface-ghost-track);
+}
+
+.changelog-subscribe-title {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.changelog-subscribe-text {
+  max-width: 44ch;
+  margin: 4px 0 0;
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+  line-height: 1.55;
+}
+
+.changelog-subscribe-actions {
+  display: flex;
+  align-items: flex-end;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.changelog-newsletter {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 260px;
+}
+
+.changelog-newsletter-label {
+  color: var(--text-dimmed);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.changelog-newsletter-row {
+  display: flex;
+  gap: 6px;
+}
+
+.changelog-newsletter-row input {
+  min-width: 0;
+  flex: 1;
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--border-secondary);
+  border-radius: 8px;
+  background: var(--bg-body);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 0.8125rem;
+}
+
+.changelog-newsletter-row input:focus-visible,
+.changelog-newsletter-row button:focus-visible,
+.changelog-newsletter-fallback:focus-visible {
+  outline: 2px solid var(--text-link);
+  outline-offset: 2px;
+}
+
+.changelog-newsletter-row button {
+  height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--border-secondary);
+  border-radius: 8px;
+  background: var(--action-control-bg);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.changelog-newsletter-row button:hover {
+  background: var(--action-control-hover);
+}
+
+.changelog-newsletter-note {
+  margin: 0;
+  color: var(--text-dimmed);
+  font-size: 0.6875rem;
+}
+
+.changelog-newsletter-fallback {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.changelog-newsletter-fallback:hover {
+  color: var(--text-primary);
+}
+
 .changelog-month {
   margin-top: 2.75rem;
 }
@@ -1567,6 +1677,24 @@
   .changelog-day {
     grid-template-columns: minmax(0, 1fr);
     gap: 6px;
+  }
+
+  .changelog-subscribe {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .changelog-subscribe-actions {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+  }
+
+  .changelog-newsletter {
+    width: 100%;
+    min-width: 0;
   }
 }
 

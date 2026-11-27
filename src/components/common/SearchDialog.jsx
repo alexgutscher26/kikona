@@ -53,32 +53,26 @@ function searchComponents(query) {
   // Requests like "find me a dark glowing background" do not match every token, so add a forgiving
   // ranking over the same descriptions and tags when the query reads like a sentence.
   if (isNaturalLanguageQuery(query)) {
-    const seen = new Set(results.map(result => result.path));
-    const natural = rankNaturalLanguage(SEARCH_ENTRIES, query, 10).filter(({ item }) => !seen.has(item.path));
-    for (const { item, score, reasons } of natural) {
-      results.push({
-        title: item.title,
-        path: item.path,
-        categoryLabel: item.categoryLabel,
-        isDoc: Boolean(item.isDoc),
-        matchLabel: `${item.categoryLabel} · ${reasons.join(' · ')}`,
-        score: Math.min(score, 60)
-      });
-    }
-  }
+    const reasonLabel = reason => {
+      const [kind, value] = reason.split(':');
+      if (kind === 'category') return '';
+      if (kind === 'name') return `name: ${value}`;
+      if (kind === 'tag') return `tag: ${value}`;
+      if (kind === 'prop') return `prop: ${value}`;
+      if (kind === 'description') return `“${value}”`;
+      return reason;
+    };
 
-  // Requests like "find me a dark glowing background" do not match every token, so add a forgiving
-  // ranking over the same descriptions and tags when the query reads like a sentence.
-  if (isNaturalLanguageQuery(query)) {
     const seen = new Set(results.map(result => result.path));
     const natural = rankNaturalLanguage(SEARCH_ENTRIES, query, 10).filter(({ item }) => !seen.has(item.path));
     for (const { item, score, reasons } of natural) {
+      const labels = reasons.map(reasonLabel).filter(Boolean);
       results.push({
         title: item.title,
         path: item.path,
         categoryLabel: item.categoryLabel,
         isDoc: Boolean(item.isDoc),
-        matchLabel: `${item.categoryLabel} · ${reasons.join(' · ')}`,
+        matchLabel: `${item.categoryLabel}${labels.length ? ` · ${labels.join(' · ')}` : ''}`,
         score: Math.min(score, 60)
       });
     }

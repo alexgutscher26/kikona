@@ -40,6 +40,9 @@ jobs:
           npm run audit:assets
           npm run media:budget
 
+      - name: Showcase entries are valid
+        run: npm run showcase:check
+
       - name: Back up generated catalogues
         uses: actions/upload-artifact@v4
         with:
@@ -47,6 +50,7 @@ jobs:
           path: |
             public/r
             public/og
+            public/mcp
             public/llms.txt
             public/sitemap.xml
             public/rss.xml

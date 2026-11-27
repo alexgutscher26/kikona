@@ -1,0 +1,15 @@
+.component-usage {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  margin-top: 12px;
+  padding: 0 9px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  background: var(--surface-ghost-track);
+  color: var(--text-dimmed);
+  font-family: 'Geist Mono', monospace;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+}

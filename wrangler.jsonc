@@ -2,6 +2,9 @@
   "name": "kinora",
   "main": "worker/index.js",
   "compatibility_date": "2025-06-15",
+  "vars": {
+    "APP_ORIGIN": "https://kinora.dev"
+  },
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",

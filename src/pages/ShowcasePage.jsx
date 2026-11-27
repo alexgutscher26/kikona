@@ -29,7 +29,7 @@ const ShowcasePage = () => {
             <p className="showcase-subtitle">See how developers around the world are using Kinora in their projects.</p>
           </div>
           <a
-            href="https://docs.google.com/forms/d/e/1FAIpQLSdlzugJovfr5HPon3YAi8YYSSRuackqX8XIXSeeQmSQypNc7w/viewform?usp=dialog"
+            href="https://github.com/kinora-ui/kinora/issues/new?template=3-showcase-submission.yml"
             target="_blank"
             rel="noreferrer"
             className="showcase-submit-btn"

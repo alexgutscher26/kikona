@@ -18,7 +18,7 @@ export const CONTENT_SECURITY_POLICY = [
   "object-src 'none'",
   "frame-ancestors 'none'",
   "frame-src 'none'",
-  "form-action 'self'",
+  "form-action 'self' https://buttondown.com",
   "manifest-src 'self'",
   `script-src 'self' ${INLINE_SCRIPT_HASHES.map(hash => `'${hash}'`).join(' ')} https://cdn.jsdelivr.net`,
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",

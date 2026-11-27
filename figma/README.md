@@ -14,6 +14,8 @@ Figma layers. Components are WebGL/CSS/React, so a vector import would not repro
 3. Select `figma/manifest.json`.
 4. Run **Plugins → Development → Kinora**.
 
+The manifest uses the local id `kinora-local`. If Figma refuses it, create a new plugin once via **Plugins → Development → New Plugin…**, copy the generated `id` into `figma/manifest.json`, then import the manifest.
+
 The plugin is not published to the Figma Community, so it needs no review or account setup.
 
 ## Use

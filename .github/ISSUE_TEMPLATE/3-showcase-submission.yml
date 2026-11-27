@@ -1,0 +1,49 @@
+name: Showcase submission
+description: Share a project that uses Kinora components.
+title: '[Showcase]: '
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for building with Kinora. A maintainer reviews every submission and captures a screenshot before it goes live.
+
+        Please only submit projects you own or have permission to feature. NSFW, spam and affiliate-only pages are not accepted.
+  - type: input
+    id: name
+    attributes:
+      label: Your name or project name
+      placeholder: Ada Lovelace
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Live project URL
+      description: A public https URL that shows the component in use.
+      placeholder: https://example.com
+    validations:
+      required: true
+  - type: input
+    id: components
+    attributes:
+      label: Kinora components used
+      description: List the component names, separated by commas.
+      placeholder: Silk, SpotlightCard
+    validations:
+      required: true
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Screenshot or preview link
+      description: Optional. Attach a screenshot after opening the issue, or paste a link to one.
+    validations:
+      required: false
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Checklist
+      options:
+        - label: The project is publicly reachable and the Kinora component is visible without signing in.
+          required: true
+        - label: I own this project or have permission to have it featured.
+          required: true

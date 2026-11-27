@@ -16,6 +16,8 @@
     "audit:licenses": "node ./scripts/licenseAudit.js",
     "health": "node ./scripts/healthReport.js",
     "changelog": "node ./scripts/generateChangelog.js",
+    "showcase:check": "node ./scripts/showcase.js --check",
+    "showcase:add": "node ./scripts/showcase.js --add",
     "manifest": "node ./scripts/generateManifest.js",
     "search:index": "node ./scripts/generateSearchIndex.js",
     "mcp:catalogue": "node ./scripts/generateMcpCatalogue.js",

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import Breadcrumbs from './Breadcrumbs';
+import ComponentUsage from './ComponentUsage';
 import '../../css/docs-overview.css';
 
 export const DocsOverview = ({ seo }) => (
@@ -16,6 +17,7 @@ export const DocsOverview = ({ seo }) => (
     <p className="docs-overview-description" title={seo.intro}>
       {seo.intro}
     </p>
+    <ComponentUsage path={seo.path} />
   </header>
 );
 

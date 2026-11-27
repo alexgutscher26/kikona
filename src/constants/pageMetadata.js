@@ -88,5 +88,12 @@ export const PAGE_METADATA = {
     description: 'Your saved Kinora components on this browser.',
     intro: 'Your saved Kinora components on this browser.',
     robots: 'noindex, follow'
+  },
+  '/kit': {
+    title: 'Shared Kinora Kit | Components and Install Commands',
+    heading: 'Shared kit',
+    description: 'A shared Kinora kit with its components, dependencies and install commands.',
+    intro: 'A shared Kinora kit with its components, dependencies and install commands.',
+    robots: 'noindex, follow'
   }
 };
