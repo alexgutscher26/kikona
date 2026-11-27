@@ -1,0 +1,34 @@
+{
+  "home": ["label-content-name-mismatch", "link-name"],
+  "category:Text Animations": ["aria-hidden-focus", "button-name", "link-name"],
+  "category:Animations": ["aria-hidden-focus", "button-name", "link-name"],
+  "category:Components": ["aria-hidden-focus", "button-name", "link-name"],
+  "category:Micro": ["aria-hidden-focus", "button-name", "link-name"],
+  "category:Backgrounds": ["aria-hidden-focus", "button-name", "link-name"],
+  "component:TextAnimations/CountUp": [
+    "aria-hidden-focus",
+    "aria-required-children",
+    "label-content-name-mismatch",
+    "link-name"
+  ],
+  "component:Animations/StarBorder": [
+    "aria-hidden-focus",
+    "aria-required-children",
+    "label-content-name-mismatch",
+    "link-name"
+  ],
+  "component:Components/BounceCards": [
+    "aria-hidden-focus",
+    "aria-required-children",
+    "label-content-name-mismatch",
+    "link-name"
+  ],
+  "component:Micro/SquishSwitch": ["aria-hidden-focus", "aria-required-children", "link-name"],
+  "component:Backgrounds/ShapeGrid": [
+    "aria-hidden-focus",
+    "aria-required-children",
+    "label-content-name-mismatch",
+    "link-name"
+  ],
+  "not-found": ["link-name"]
+}

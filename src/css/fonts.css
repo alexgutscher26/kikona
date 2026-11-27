@@ -1,0 +1,43 @@
+/* Geist Sans — variable font */
+@font-face {
+  font-family: 'Geist';
+  src: url('/assets/fonts/geist-sans-variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Geist Sans Italic — variable font */
+@font-face {
+  font-family: 'Geist';
+  src: url('/assets/fonts/geist-sans-italic-variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Geist Mono — variable font */
+@font-face {
+  font-family: 'Geist Mono';
+  src: url('/assets/fonts/geist-mono-variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Geist Mono Italic — variable font */
+@font-face {
+  font-family: 'Geist Mono';
+  src: url('/assets/fonts/geist-mono-italic-variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* CSS custom properties for easy usage */
+:root {
+  --font-geist-sans: 'Geist', sans-serif;
+  --font-geist-mono:
+    'Geist Mono', ui-monospace, SFMono-Regular, 'Roboto Mono', Menlo, Monaco, 'Liberation Mono', 'DejaVu Sans Mono',
+    'Courier New', monospace;
+}

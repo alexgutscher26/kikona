@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Kinora OG card</title>
+    <style>
+      @font-face {
+        font-family: 'Geist';
+        src: url('/fonts/geist-sans/Geist-Variable.woff2') format('woff2');
+        font-weight: 100 900;
+        font-style: normal;
+        font-display: block;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        background: #0b0913;
+      }
+
+      body {
+        font-family:
+          'Geist',
+          system-ui,
+          -apple-system,
+          'Segoe UI',
+          sans-serif;
+        color: #fff;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .plate {
+        position: absolute;
+        inset: 0;
+        width: 1200px;
+        height: 630px;
+        object-fit: cover;
+      }
+
+      .card {
+        position: absolute;
+        inset: 0;
+        padding: 54px 64px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .mark {
+        width: 44px;
+        height: 44px;
+        flex: none;
+        border-radius: 13px;
+        background: #fff;
+        display: grid;
+        place-items: center;
+        box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.9);
+      }
+
+      .mark svg {
+        width: 24px;
+        height: 22px;
+        display: block;
+      }
+
+      .wordmark {
+        font-size: 30px;
+        font-weight: 600;
+        letter-spacing: -0.045em;
+        line-height: 1;
+      }
+
+      .content {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 44px;
+      }
+
+      .copy {
+        max-width: 520px;
+        padding-bottom: 6px;
+      }
+
+      h1 {
+        font-size: 78px;
+        font-weight: 600;
+        line-height: 0.98;
+        letter-spacing: -0.045em;
+        text-wrap: balance;
+      }
+
+      .sub {
+        margin-top: 16px;
+        font-size: 25px;
+        line-height: 1.25;
+        letter-spacing: -0.01em;
+        color: #a8a3b8;
+      }
+
+      .media {
+        width: 552px;
+        height: 430px;
+        flex: none;
+        position: relative;
+        overflow: hidden;
+        border-radius: 24px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: linear-gradient(155deg, #1a1428 0%, #0d0b14 100%);
+        box-shadow:
+          0 44px 80px -34px rgba(0, 0, 0, 0.85),
+          0 0 0 1px rgba(0, 0, 0, 0.3) inset;
+      }
+
+      .media[hidden] {
+        display: none;
+      }
+
+      .media img,
+      .media video {
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: cover;
+      }
+    </style>
+  </head>
+
+  <body>
+    <img class="plate" src="/base.png" alt="" />
+
+    <div class="card">
+      <div class="brand">
+        <span class="mark">
+          <svg viewBox="0 0 67 61" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path
+              d="M24 13v35M45 13 24 30.5 45 48"
+              stroke="#120F17"
+              stroke-width="7.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </span>
+        <span class="wordmark">Kinora</span>
+      </div>
+
+      <div class="content">
+        <div class="copy">
+          <h1 id="title"></h1>
+          <p class="sub" id="sub"></p>
+        </div>
+        <div class="media" id="media" hidden></div>
+      </div>
+    </div>
+
+    <script>
+      (() => {
+        const params = new URLSearchParams(location.search);
+        const token = params.get('token') || '';
+        const title = params.get('title') || '';
+        const sub = params.get('sub') || '';
+        const image = params.get('image');
+        const video = params.get('video');
+        const fit = params.get('fit') === 'contain' ? 'contain' : 'cover';
+        const media = document.getElementById('media');
+        const titleEl = document.getElementById('title');
+        const subEl = document.getElementById('sub');
+
+        window.__og = { token, status: 'loading' };
+        const finish = (source, frame) => {
+          window.__og = { token, status: 'ready', source, frame: frame || null };
+        };
+        const fail = message => {
+          window.__og = { token, status: 'error', message: String(message) };
+        };
+        window.addEventListener('error', event => fail(event.message || 'Script error'));
+
+        if (!title) {
+          fail('The card needs a title.');
+          return;
+        }
+        titleEl.textContent = title;
+        if (sub) subEl.textContent = sub;
+        else subEl.remove();
+
+        /** Shrink the headline until it fits in at most three lines next to the media inset. */
+        const fitTitle = () => {
+          let size = 78;
+          titleEl.style.fontSize = `${size}px`;
+          while (size > 40 && titleEl.scrollHeight > size * 0.98 * 3.05) {
+            size -= 2;
+            titleEl.style.fontSize = `${size}px`;
+          }
+        };
+
+        const show = node => {
+          node.style.objectFit = fit;
+          media.hidden = false;
+          media.appendChild(node);
+        };
+
+        const loadImage = src =>
+          new Promise((resolve, reject) => {
+            const img = new Image();
+            img.onload = () => resolve(img);
+            img.onerror = () => reject(new Error(`Could not load ${src}`));
+            img.src = src;
+          });
+
+        const loadVideoFrame = src =>
+          new Promise((resolve, reject) => {
+            const el = document.createElement('video');
+            el.muted = true;
+            el.playsInline = true;
+            el.preload = 'auto';
+            const timer = setTimeout(() => reject(new Error(`Timed out on ${src}`)), 10000);
+
+            const done = frame => {
+              clearTimeout(timer);
+              resolve({ el, frame });
+            };
+
+            el.addEventListener(
+              'error',
+              () => {
+                clearTimeout(timer);
+                reject(new Error(`Could not load ${src}`));
+              },
+              { once: true }
+            );
+
+            el.addEventListener(
+              'loadeddata',
+              () => {
+                const duration = Number.isFinite(el.duration) ? el.duration : 0;
+                const target = Math.min(1.6, duration > 0 ? duration * 0.35 : 1.6);
+                if (target < 0.05) {
+                  done({ time: el.currentTime, width: el.videoWidth, height: el.videoHeight });
+                  return;
+                }
+                el.addEventListener(
+                  'seeked',
+                  () => done({ time: el.currentTime, width: el.videoWidth, height: el.videoHeight }),
+                  { once: true }
+                );
+                el.currentTime = target;
+              },
+              { once: true }
+            );
+
+            el.src = src;
+            el.load();
+          });
+
+        const run = async () => {
+          const plate = document.querySelector('.plate');
+          await Promise.all([
+            plate.complete ? Promise.resolve() : new Promise(resolve => (plate.onload = resolve)),
+            document.fonts.load('600 78px Geist'),
+            document.fonts.load('600 30px Geist'),
+            document.fonts.load('400 25px Geist')
+          ]);
+          fitTitle();
+
+          try {
+            if (image) {
+              show(await loadImage(image));
+              finish('live');
+            } else if (video) {
+              const { el, frame } = await loadVideoFrame(video);
+              show(el);
+              finish('video', frame);
+            } else {
+              finish('base');
+            }
+          } catch (error) {
+            finish('base', { error: error.message });
+          }
+
+          // Two frames so the plate, chips and media are painted before the screenshot lands.
+          requestAnimationFrame(() => requestAnimationFrame(() => finish(window.__og.source, window.__og.frame)));
+        };
+
+        run().catch(error => fail(error.message));
+      })();
+    </script>
+  </body>
+</html>

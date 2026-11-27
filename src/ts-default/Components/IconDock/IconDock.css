@@ -1,0 +1,157 @@
+.icon-dock {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 28px;
+  border: 1px solid #232327;
+  background: #131316;
+  box-shadow:
+    0 24px 60px rgb(0 0 0 / 0.5),
+    inset 0 1px 0 rgb(255 255 255 / 0.04);
+}
+
+.icon-dock__filter {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.icon-dock__liquid {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.24s ease;
+}
+
+.icon-dock__drop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 18px;
+  background: #44444f;
+  will-change: transform, width;
+}
+
+.icon-dock__drop--lead {
+  background: #45454f;
+}
+
+.icon-dock__drop--tail {
+  background: #2c2c35;
+}
+
+.icon-dock--labels .icon-dock__drop {
+  border-radius: 999px;
+}
+
+.icon-dock--labels {
+  gap: 4px;
+  padding: 12px;
+  border-radius: 999px;
+}
+
+.icon-dock__item {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 1 var(--id-size, 60px);
+  width: var(--id-size, 60px);
+  min-width: 36px;
+  height: var(--id-size, 60px);
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 18px;
+  background: rgb(28 28 32 / 0.74);
+  color: #a9a9b3;
+  cursor: pointer;
+  transition:
+    background-color 0.22s ease,
+    color 0.22s ease;
+}
+
+.icon-dock__item[data-lit='true'] {
+  background: rgb(24 24 28 / 0.16);
+  color: #ffffff;
+}
+
+.icon-dock__item:focus-visible {
+  outline: 2px solid #f0a63c;
+  outline-offset: 3px;
+}
+
+.icon-dock--labels .icon-dock__item {
+  flex: none;
+  width: auto;
+  height: auto;
+  padding: 10px 16px;
+  gap: 9px;
+  border-radius: 999px;
+  background: transparent;
+  color: #c8c8d1;
+}
+
+.icon-dock--labels .icon-dock__item[data-lit='true'] {
+  color: #ffffff;
+}
+
+.icon-dock__icon {
+  display: inline-flex;
+  width: 42%;
+  height: 42%;
+  color: var(--id-color, currentColor);
+}
+
+.icon-dock__icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.icon-dock--labels .icon-dock__icon {
+  width: 19px;
+  height: 19px;
+}
+
+.icon-dock__label {
+  position: relative;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.1px;
+  white-space: nowrap;
+}
+
+.icon-dock__divider {
+  position: relative;
+  z-index: 1;
+  align-self: center;
+  flex: none;
+  width: 1px;
+  height: calc(var(--id-size, 60px) * 0.44);
+  margin: 0 2px;
+  background: #2f2f36;
+}
+
+@media (max-width: 620px) {
+  .icon-dock {
+    gap: 8px;
+  }
+
+  .icon-dock--labels {
+    flex-wrap: wrap;
+    border-radius: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icon-dock__drop,
+  .icon-dock__liquid {
+    transition: opacity 0.2s ease;
+  }
+}

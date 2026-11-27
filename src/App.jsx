@@ -1,0 +1,99 @@
+import { lazy, Suspense, useEffect, useState } from 'react';
+import { Navigate, Route, BrowserRouter as Router, Routes, useLocation } from 'react-router-dom';
+import { NuqsAdapter } from 'nuqs/adapters/react-router/v6';
+import Providers from './components/layout/Providers';
+import RouteErrorBoundary from './components/common/RouteErrorBoundary';
+import SkipLink from './components/common/SkipLink';
+import LiveRegion from './components/common/LiveRegion';
+import { ActiveRouteProvider } from './components/context/ActiveRouteContext/ActiveRouteContext';
+import usePrefetchOnIntent from './hooks/usePrefetchOnIntent';
+
+const loadLanding = () => import('./pages/LandingPage');
+const loadDocs = () => import('./routes/DocsRoutes');
+const loadShowcase = () => import('./pages/ShowcasePage');
+const loadSponsors = () => import('./pages/SponsorsPage');
+const loadAiVisibility = () => import('./pages/AiVisibilityPage');
+const loadStudio = () => import('./pages/StudioPage');
+const loadChakra = () => import('./components/setup/ChakraScope');
+
+const LandingPage = lazy(loadLanding);
+const DocsRoute = lazy(() => loadDocs().then(module => ({ default: module.DocsRoute })));
+const CategoryIndexRoute = lazy(() => loadDocs().then(module => ({ default: module.CategoryIndexRoute })));
+const FavoritesRoute = lazy(() => loadDocs().then(module => ({ default: module.FavoritesRoute })));
+const ShowcasePage = lazy(loadShowcase);
+const SponsorsPage = lazy(loadSponsors);
+const AiVisibilityPage = lazy(loadAiVisibility);
+const StudioPage = lazy(loadStudio);
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
+const AdventGift = lazy(() => import('./components/common/AdventCalendar/AdventGift'));
+const ChakraScope = lazy(loadChakra);
+
+const withChakra = load => () => Promise.all([load(), loadChakra()]);
+
+const PREFETCH_RULES = [
+  { test: path => path === '/showcase', load: withChakra(loadShowcase) },
+  { test: path => path === '/sponsors', load: withChakra(loadSponsors) },
+  { test: path => path === '/pages/studio', load: withChakra(loadStudio) },
+  { test: path => path.startsWith('/pages'), load: withChakra(loadAiVisibility) },
+  { test: path => path !== '/', load: withChakra(loadDocs) }
+];
+
+function AppContent() {
+  usePrefetchOnIntent(PREFETCH_RULES);
+  const { pathname } = useLocation();
+  const landing = pathname === '/';
+  const [showGift, setShowGift] = useState(landing);
+
+  useEffect(() => {
+    if (landing) {
+      setShowGift(true);
+      return undefined;
+    }
+    const id = window.setTimeout(() => setShowGift(true), 6000);
+    return () => window.clearTimeout(id);
+  }, [landing]);
+  const routes = (
+    <Routes>
+      <Route exact path="/" element={<LandingPage />} />
+      <Route exact path="/showcase" element={<ShowcasePage />} />
+      <Route exact path="/sponsors" element={<SponsorsPage />} />
+      <Route exact path="/pages/ai-visibility" element={<AiVisibilityPage />} />
+      <Route exact path="/pages/studio" element={<StudioPage />} />
+      <Route exact path="/changelog" element={<Navigate to="/get-started/changelog" replace />} />
+      <Route path="/c/:category" element={<CategoryIndexRoute />} />
+      <Route path="/c/:category/:subcategory" element={<DocsRoute prefix="/c" />} />
+      <Route path="/:category/:subcategory" element={<DocsRoute />} />
+      <Route path="/favorites" element={<FavoritesRoute />} />
+      <Route path="*" element={<NotFoundPage />} />
+    </Routes>
+  );
+
+  return (
+    <>
+      <SkipLink />
+      <LiveRegion />
+      <Providers>
+        <RouteErrorBoundary key={pathname}>
+          <Suspense fallback={null}>{landing ? routes : <ChakraScope>{routes}</ChakraScope>}</Suspense>
+        </RouteErrorBoundary>
+        {showGift && (
+          <Suspense fallback={null}>
+            <AdventGift />
+          </Suspense>
+        )}
+      </Providers>
+    </>
+  );
+}
+
+export default function App() {
+  return (
+    <Router>
+      <NuqsAdapter>
+        <ActiveRouteProvider>
+          <AppContent />
+        </ActiveRouteProvider>
+      </NuqsAdapter>
+    </Router>
+  );
+}

@@ -1,0 +1,38 @@
+import { findComponentBySlug } from '../src/utils/routeMatch.js';
+
+const RESERVED_PREFIXES = new Set(['tools', 'guides', 'c', 'r', 'assets', 'og']);
+const IMMUTABLE_PREFIXES = ['/assets/video/', '/assets/fonts/'];
+
+const withImmutableCache = (response, pathname) => {
+  if (!response.ok || !IMMUTABLE_PREFIXES.some(prefix => pathname.startsWith(prefix))) return response;
+  const headers = new Headers(response.headers);
+  headers.set('Cache-Control', 'public, max-age=31536000, immutable');
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers
+  });
+};
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    if (request.method === 'GET' || request.method === 'HEAD') {
+      const segments = url.pathname.split('/').filter(Boolean);
+      const isAlias =
+        segments.length === 1 ||
+        (segments.length === 2 && !RESERVED_PREFIXES.has(segments[0])) ||
+        (segments.length === 3 && segments[0] === 'c');
+      const match = isAlias ? findComponentBySlug(segments.at(-1)) : null;
+      if (match) {
+        const destination = `${segments[0] === 'c' && segments.length === 3 ? '/c' : ''}${match.path}`;
+        if (url.pathname !== destination) {
+          url.pathname = destination;
+          return Response.redirect(url.toString(), 301);
+        }
+      }
+    }
+    const response = await env.ASSETS.fetch(request);
+    return withImmutableCache(response, url.pathname);
+  }
+};

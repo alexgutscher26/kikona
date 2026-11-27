@@ -1,0 +1,319 @@
+.deploy-pipeline {
+  --dp-width: 460px;
+  --dp-surface: #0e0e10;
+  --dp-line: #232327;
+  --dp-row: #1a1a1d;
+  --dp-tile: #242428;
+  --dp-log: #17171a;
+  --dp-ink: #f3f3f4;
+  --dp-muted: #8e8e96;
+  --dp-dim: #64646c;
+  --dp-warn: #f0a63c;
+  --dp-warn-bg: #38260c;
+  --dp-error: #f2707a;
+  --dp-error-bg: #3a1216;
+  --dp-ok: #0e0e10;
+  --dp-radius: 22px;
+  --dp-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  width: min(var(--dp-width), 100%);
+  color: var(--dp-ink);
+  font-family: 'Geist', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.deploy-pipeline__card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px;
+  border: 1px solid var(--dp-line);
+  border-radius: var(--dp-radius);
+  background: var(--dp-surface);
+  box-shadow: 0 24px 60px rgb(0 0 0 / 45%);
+}
+
+.deploy-pipeline__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.deploy-pipeline__title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  line-height: 1.2;
+}
+
+.deploy-pipeline__spark {
+  display: inline-flex;
+  width: 20px;
+  height: 20px;
+  color: var(--dp-ink);
+}
+
+.deploy-pipeline__spark svg {
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+}
+
+.deploy-pipeline__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: #202024;
+  color: var(--dp-muted);
+  cursor: pointer;
+  transition:
+    color 160ms ease,
+    background 160ms ease;
+}
+
+.deploy-pipeline__close svg {
+  width: 13px;
+  height: 13px;
+}
+
+.deploy-pipeline__close:hover {
+  color: var(--dp-ink);
+  background: #292930;
+}
+
+.deploy-pipeline__close:focus-visible {
+  outline: 2px solid var(--dp-warn);
+  outline-offset: 2px;
+}
+
+.deploy-pipeline__sub {
+  margin: 0 0 4px;
+  color: var(--dp-muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.deploy-pipeline__steps {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.deploy-pipeline__item {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.deploy-pipeline__step {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 14px;
+  border: 1px solid transparent;
+  border-radius: 16px;
+  background: var(--dp-row);
+  transition:
+    background 240ms ease,
+    border-color 240ms ease,
+    opacity 240ms ease;
+}
+
+.deploy-pipeline__step[data-status='idle'] {
+  opacity: 0.66;
+}
+
+.deploy-pipeline__step[data-status='active'] {
+  border-color: #33333a;
+  background: #1e1e22;
+}
+
+.deploy-pipeline__step[data-status='error'] {
+  border-color: #4a1c21;
+}
+
+.deploy-pipeline__tile {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background: var(--dp-tile);
+  color: var(--dp-ink);
+}
+
+.deploy-pipeline__tile svg {
+  width: 19px;
+  height: 19px;
+}
+
+.deploy-pipeline__body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.deploy-pipeline__step-title {
+  font-size: 15.5px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+  line-height: 1.25;
+}
+
+.deploy-pipeline__desc {
+  color: var(--dp-muted);
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+.deploy-pipeline__status {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid #34343a;
+  border-radius: 50%;
+  color: var(--dp-dim);
+  transition:
+    background 220ms var(--dp-ease),
+    border-color 220ms var(--dp-ease),
+    color 220ms var(--dp-ease);
+}
+
+.deploy-pipeline__status svg {
+  width: 15px;
+  height: 15px;
+  stroke-width: 2.4;
+}
+
+.deploy-pipeline__status[data-status='done'] {
+  border-color: transparent;
+  background: var(--dp-ink);
+  color: var(--dp-ok);
+}
+
+.deploy-pipeline__status[data-status='active'] {
+  border-color: var(--dp-warn);
+  background: var(--dp-warn-bg);
+  color: var(--dp-warn);
+}
+
+.deploy-pipeline__status[data-status='active'] svg {
+  animation: dp-spin 900ms linear infinite;
+}
+
+.deploy-pipeline__status[data-status='bypassed'] {
+  border-color: transparent;
+  background: var(--dp-warn-bg);
+  color: var(--dp-warn);
+}
+
+.deploy-pipeline__status[data-status='error'] {
+  border-color: transparent;
+  background: var(--dp-error-bg);
+  color: var(--dp-error);
+}
+
+.deploy-pipeline__log {
+  margin: 6px 4px 0 14px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--dp-log);
+  color: var(--dp-muted);
+  font-family: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11.75px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.deploy-pipeline__action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  margin-top: 6px;
+  padding: 13px 16px;
+  border: 1px solid #2c2c31;
+  border-radius: 14px;
+  background: #1d1d20;
+  color: var(--dp-ink);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: -0.1px;
+  cursor: pointer;
+  transition:
+    background 180ms ease,
+    border-color 180ms ease,
+    opacity 180ms ease;
+}
+
+.deploy-pipeline__action svg {
+  width: 15px;
+  height: 15px;
+}
+
+.deploy-pipeline__action:hover:not(:disabled) {
+  background: #26262b;
+  border-color: #3a3a42;
+}
+
+.deploy-pipeline__action:focus-visible {
+  outline: 2px solid var(--dp-warn);
+  outline-offset: 2px;
+}
+
+.deploy-pipeline__action:disabled {
+  opacity: 0.7;
+  cursor: default;
+}
+
+.deploy-pipeline__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@keyframes dp-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .deploy-pipeline__status[data-status='active'] svg {
+    animation: none;
+  }
+
+  .deploy-pipeline__step,
+  .deploy-pipeline__status,
+  .deploy-pipeline__action {
+    transition: none;
+  }
+}

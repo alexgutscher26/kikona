@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kinora.dev/sitemap.xml
+
+# Library index for AI agents
+# https://kinora.dev/llms.txt

@@ -1,0 +1,377 @@
+# TODO — Kinora
+
+A working backlog for this repo. Everything below is grounded in the current tree (checked 2026-11-27),
+not generic advice: numbers, paths and file names are real. Checked boxes are kept as history; the
+snapshot and **Start here** are refreshed on every pass.
+
+**Legend**
+
+- **P0** — breaks something, ships wrong output, or wastes real bytes today
+- **P1** — high value, low ambiguity
+- **P2** — worth doing when the area is touched
+- **P3** — ideas / exploratory
+- Size: **S** ≤ half a day · **M** 1–3 days · **L** > 3 days
+
+**Current state snapshot** (verified 2026-11-27)
+
+| Thing              | Value                                                                                                                                                      |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Components         | 201 in `Information.js` — 199 visible + 2 hidden (`EvilEye`, `FlyingButton`)                                                                               |
+| Registry           | 201 components, 804 item JSONs (4 variants each)                                                                                                           |
+| Generated manifest | 201 entries in `src/constants/componentManifest.js`; `getComponentCatalog()` filters the 2 hidden                                                          |
+| Public assets      | `public/assets` 2,565 files / 157 MB · `public/og` 199 / 8.7 MB · `public/r` 805 / 18.9 MB                                                                 |
+| Sitemap URLs       | 214                                                                                                                                                        |
+| Tests              | 9 files / 61 tests — all pass                                                                                                                              |
+| Build              | green 2026-11-27 (manifest → registry → llms/sitemap/rss → Vite → `og:routes` → `verify:seo`; 430 route documents)                                         |
+| `npm run lint`     | green                                                                                                                                                      |
+| CI                 | nightly (`.github/workflows/nightly.yml`: build, coverage, route/demo/a11y/visual Playwright) + PR Lighthouse budgets (`.github/workflows/lighthouse.yml`) |
+| Unreferenced media | none — latest audit (2,764 files scanned, 2026-11-27) allowlists 106 studio thumbnails (see §14)                                                           |
+| Open work          | 0 P0 · 21 P1 · 50 P2 · 22 P3 (plus the first-commit reminder in §0)                                                                                        |
+
+**Start here** — open work that unblocks the most:
+
+1. §8 — add a PR workflow alongside the nightly job (`lint` → `test:coverage` → `build` → `verify:seo`).
+2. §11 — add `.env*` and `.freebuff/` to `.gitignore` before the first commit.
+3. §5 — reduced-motion, keyboard and contrast audits for demos and docs chrome.
+
+---
+
+## 0. Recently done (context, keep for reference)
+
+- [x] **2026-11-27** — added a route-level error boundary (retry, reload, catalog link) and made route smoke fail if the fallback renders
+- [x] **2026-11-27** — un-ignored `scripts/og/base.png` + `card.html` and updated the OG README; the files were already present and valid
+- [x] **2026-11-27** — mirrored DomeGallery's last `pbs.twimg.com` default into `public/assets/images/`, removed the stray `.tmp-goo-check.mjs`, and ignored `.tmp-*`
+- [x] **2026-11-27** — recorded `AnimatedTooltip`'s dark/light previews (VP9 800×500 + MP4 + WebP posters), taught `auditAssets.js` to ignore hidden components, and reached 199/199 health, a clean asset audit and 61/61 tests
+- [x] **2026-11-27** — registry now builds from the generated manifest (hidden entries included), the duplicate `public/r/component-manifest.json` is gone, and landing picks are curated/validated in `src/constants/LandingPicks.js`
+- [x] **2026-11-27** — added `npm run health` and `npm run changelog`, refreshed the README counts (199), documented the hidden archive policy, and captured 198/199 visual baselines
+- [x] **2026-11-26** — regenerated all 199 OG cards and the favicon/Apple/Android icons with the Kinora mark; added the licence line, the sponsor contact block and the maintenance notes
+- [x] Removed the Tools page and every link to it
+- [x] Removed all "Get Kinora Pro" promotion and outbound Pro links
+- [x] Removed the landing FAQ block and the sponsors "Reach developers while they build" stats section
+- [x] Removed 21 background components end-to-end (sources, demos, presets, snippets, registry, media, index entries, choreography)
+- [x] Removed 7 non-background components (Components / Micro / Text Animations) with the same checklist
+- [x] Regenerated `public/r/**`, `public/llms.txt`, `public/sitemap.xml`, `public/rss.xml` after each pass
+- [x] Fixed 2 dangling catalogue references (`HeroChip` → Holo Mosaic, `NotFound/categoryPreviews` → Aurora/OrbitImages)
+- [x] Deleted ~35 MB of unreferenced media: sponsor videos, gifs, demo orphans, 36 stale OG cards, balatro renders, center-stage, shape-magic, orphan images/font/sounds/sponsor SVGs
+- [x] `npm run lint` is green (was 24 errors + 5 warnings): cleared unused eslint-disable directives, moved `injectPropsIntoCode` out of `CodeExample.jsx`, gave the CurvedInput measuring effect real deps, added `position` to StaggeredMenu's timeline callback
+- [x] Pruned 15 unused runtime dependencies (44 → 29), updated the lockfile, and dropped the stale `meshline` declarations from `src/global.d.ts`
+- [x] New tooling: `npm run audit:assets` (reference sweep, allowlist, exits 1 on drift) and `npm run remove:component` (dry-run by default) + `--prune`/`--prune-only` on the OG generator
+- [x] Fixed a Windows-only fixture bug in `scripts/checkPropDocs.test.js` (path split on `/src/`); the suite has since grown to 61 tests (see snapshot)
+- [x] Removed dead CSS (`.custom-glass-surface` in `src/css/misc.css`)
+- [ ] Nothing has been committed — this folder is not a git repo yet
+
+---
+
+## 1. Cleanup — media, tooling and known broken things
+
+### 1.1 Delete unreferenced media (38 MB, 748 files)
+
+- [x] **P0 / S** Delete `public/assets/sponsors/video/` — 297 files, 17.4 MB. Only consumer was the removed sponsor stats section; zero references anywhere
+- [x] **P0 / S** Delete `public/assets/gif/` — 3 files, 8.1 MB (`components.gif`, `messages.gif`, `switch.gif`), no references in source or README
+- [x] **P0 / S** Delete `public/assets/demo/` orphans — 8 files, 5.3 MB (`cs1-3.webp`, `poster.webp`, `grain.webp`, `fuji-dawn.mp4`, `golden-grass.mp4`, `neon-dancer.mp4`)
+- [x] **P0 / S** Delete stale OG cards in `public/og/**` — 36 files, 2.3 MB. `scripts/generateOgImages.js` writes for the current catalogue but never prunes
+- [x] **P0 / S** Delete `public/assets/video/balatro{,-light}.{mp4,webm,webp}` — 6 files, 2.1 MB. No Balatro component exists any more
+- [x] **P0 / S** Delete `public/assets/center-stage/` — 3 files, 0.78 MB, no references
+- [x] **P0 / S** Delete `public/assets/shape-magic/` — 276 files, 0.92 MB, no references (confirm it isn't a staged future feature first)
+- [x] **P0 / S** Delete `public/assets/images/` orphans — 5 files (`center-stage-shot{,-light}.webp`, `soft-type-daisy.webp`, `sound-lab-orb{,-light}.webp`); keep `paper-crumple.jpg`
+- [x] **P1 / S** Delete `public/assets/fonts/figtreeblack.ttf` — nothing loads it; `src/css/fonts.css` uses Geist from `node_modules`
+- [x] **P1 / S** Delete `public/assets/sounds/{click-004,switch-007}.mp3` — keep `click-soft.mp3` (OptionWheel demo)
+- [x] **P1 / S** Delete 4 unlisted sponsor SVGs (`nextjsweekly{,-lightmode}.svg`, `tailark{,-lightmode}.svg`) — `src/constants/Sponsors.js` lists only 5 sponsors
+- [x] **P1 / M** `public/assets/studio/` stays (107 files, ~1.3 MB). It is **not** an orphan: `scripts/consistency.test.js` reads `thumbs.json` and asserts every key is a real catalogue slug, `scripts/removeComponent.js` prunes the slug's key on removal, and `scripts/auditAssets.js` allowlists the folder as input for an external preview service. Deleting it breaks two scripts
+
+### 1.2 Stop the bleed
+
+- [x] **P0 / S** Add `npm run audit:assets` — commit the reference sweep (videoUrl → webm/mp4/poster/light, `advAsset()`, `/og${docsUrl}`) so dead media can't silently re-accumulate
+- [x] **P0 / S** Make `generateOgImages.js` prune cards with no matching route (or add a `--prune` flag)
+- [x] **P1 / S** Add `scripts/removeComponent.js` — the removal checklist was executed by hand 6 times this month; it should be one command (sources ×4, demo, presets, code module, registry JSONs, Information block, Categories entry, Components loader, theme props, choreography, thumbs, media, og card)
+- [x] **P1 / S** Fix `npm run lint` — 24 unused `eslint-disable` directives in `src/tailwind/Micro/*` (`FolderFloat`, `FuseButton`, `SloshGauge`, `SwipeToast`, `VoicePill`, …); `--fix` handles most
+- [x] **P1 / S** Resolve the 5 `react-refresh/only-export-components` warnings (e.g. `src/components/code/CodeExample.jsx`)
+- [x] **P1 / M** Audit unused runtime dependencies — zero import hits in `src/` + `scripts/` for: `@mediabunny/mp3-encoder`, `mediabunny`, `gifenc`, `react-confetti`, `postprocessing`, `@react-three/postprocessing`, `@react-three/rapier`, `class-variance-authority`, `clsx`, `tailwind-merge`, `lenis`, `mathjs`, `gl-matrix`, `maath`. Verify against `public/r` snippets, then drop (~big install-size win)
+- [x] **P2 / S** Audit unused devDependencies and transitive leftovers the same way
+- [x] **P2 / S** Add `engines` to `package.json` + `.nvmrc`; the manager is npm with `package-lock.json`
+- [x] **P1 / S** Documented the OG template contract in `scripts/og/README.md` (required files, Chrome/ffmpeg, commands). The reproducibility gap is now closed
+- [x] **P1 / S** `scripts/og/` was **missing entirely** in this checkout — `base.png` and `card.html` were both absent, so `npm run og:images` could not run. Both were rebuilt from the contract in `scripts/og/README.md` on 2026-11-26 and every card regenerated
+- [x] **P2 / S** Tracked `scripts/og/base.png` + `card.html`: removed the `scripts/og/` ignore block from `.gitignore` and updated `scripts/og/README.md`. The files already exist and are valid (`base.png` 1200×630 PNG, 115 KB; `card.html` 8.1 KB). This folder is not a git repository yet, so both enter the first commit
+- [x] **P2 / S** `scripts/mcp.js` and `components-mcp.json` are gitignored while the docs ship an MCP page — decide whether the MCP server is a published artifact (and track it) or intentionally local
+
+### 1.3 Known broken things
+
+- [x] **P1 / S** Recorded `AnimatedTooltip`'s previews on 2026-11-27 with `previews:record -- --only animated-tooltip --force` (dark + light: VP9 800×500 WebM, H.264 MP4, WebP poster; ~100 KB each). Mid-clip frames show the tooltip in both modes. `npm run health` is now 199/199 and the suite 61/61
+- [x] **P2 / S** `auditAssets.js` now filters `hidden: true` metadata blocks out of its required-OG set (via the source text, so the fixture-repo tests still work). `npm run audit:assets` exits 0; a regression test in `scripts/tooling.test.js` covers the hidden case
+
+- [x] **P1 / S** `Testimonials` uses an external `pbs.twimg.com` avatar that 404s — host it in `public/assets/images/` or the component showcase assets
+- [x] **P2 / S** Testimonials is already removed, so its six avatars no longer exist. The last `pbs.twimg.com` reference was DomeGallery's default image; mirrored to `public/assets/images/dome-gallery-social.webp` (1000×1333 WebP, 285 KB) and referenced from all four variants. `registry:build` and `build` regenerated `public/r`/`dist`; no `pbs.twimg.com` references remain
+- [x] **P3 / S** Deleted the unreferenced root `.tmp-goo-check.mjs` (one-off Playwright icon-dock frame script) and added `.tmp-*` to `.gitignore`; nothing references it
+- [x] **P1 / S** Refresh `README.md` copy/alt text after the removals (it still names removed components in places)
+- [x] **P2 / S** Refresh `src/utils/activeRoute.test.js` fixtures — `'aurora'` and `'crt-warp'` no longer exist (test passes, but the fixtures are misleading)
+- [x] **P2 / S** Document the `hidden: true` policy in `Information.js` (hidden components are still built, served and registered, but excluded from category lists and counts)
+
+---
+
+## 2. Data integrity — make the catalogue self-checking (P0/P1)
+
+The bugs fixed by hand this month (a chip linking to a deleted route, a 404 page that crashed on deleted
+metadata) are all _class_ bugs. Encode the invariants as tests.
+
+- [x] **P0 / M** Test: every `CATEGORIES[*].subcategories` entry resolves to an `Information.js` key, and every non-hidden metadata entry appears in its category list (hidden-aware). This exact check caught `FlyingButton`/`EvilEye` ambiguity
+- [x] **P0 / S** Test: every metadata key has a matching `Components.js` loader slug, and vice versa
+- [x] **P0 / S** Test: no `Components.js` loader points at a missing demo file (static read of the import path)
+- [x] **P0 / M** Test: every `videoUrl` (+ `-light`, `.webp` poster) exists on disk for non-hidden components
+- [x] **P0 / S** Test: every `/og${docsUrl}` card exists; no card exists without a route
+- [x] **P0 / S** Test: `registry.json` item count === components × 4 variants
+- [x] **P1 / S** Harden `src/components/common/NotFound/categoryPreviews.js` — fall back to the first valid preview instead of `metadata.name` on `undefined`
+- [x] **P1 / M** Derive landing surfaces from the catalogue: `Features.jsx` marquee rows, `HeroChip` items, `categoryPreviews` CURATED lists are hand-maintained and drift. Pick names at build time from metadata
+- [x] **P1 / S** Validate `backgroundThemeProps.js` keys against existing background slugs
+- [x] **P1 / S** Validate `scripts/previews/choreography.json` and `public/assets/studio/thumbs.json` keys against the catalogue
+- [x] **P1 / M** Validate every `presets/*.js` `DEFAULT_PROPS`/`PRESET_OPTIONS` key against the demo's documented props (extend `checkPropDocs`)
+- [x] **P2 / S** Assert `sitemap.xml` URL count === visible components + static pages, so a bad regeneration is caught in CI
+- [x] **P2 / S** Add `Information.js` duplicate-key detection (a copy-paste duplicate silently wins today)
+- [x] **P2 / M** Add a generated component manifest as the single source of truth, built from `Information.js` + `Categories.js` and consumed by registry/SEO/catalogue
+- [x] **P2 / M** `jsrepo.config.ts` now builds its item list with `buildManifest()` instead of reading `componentMetadata` itself. The manifest lists the two hidden components too (flagged `hidden: true`), so the registry keeps its 804 items while `getComponentCatalog()` filters them out for the app, SEO and landing surfaces
+- [x] **P2 / S** Collapsed the duplicate: `public/r/component-manifest.json` is gone, and `src/constants/componentManifest.js` is the single generated artifact (importable from Node tooling and Vite alike). `npm run manifest` writes it once; the drift test still compares it to `Information.js` + `Categories.js`
+- [x] **P3 / S** `src/constants/LandingPicks.js` holds optional curated overrides by manifest path, seeded for the Backgrounds/Animations marquee and the Backgrounds 404 previews. Unknown paths are skipped at runtime and rejected by a consistency test, with derived newest picks filling the remainder
+
+---
+
+## 3. Testing (P1)
+
+- [x] **P1 / M** Smoke test that renders every route (`/c/:category`, `/:category/:slug`) and asserts no error boundary fires — runs against `vite preview` of a production build
+- [x] **P1 / S** Added a route-level boundary around the route tree, keyed by pathname so navigation resets it. The fallback offers Try again, Reload the page and a link back to Browse components; `data-testid="route-error"` lets route smoke fail when the fallback renders. Verified by rejecting the Showcase chunk: fallback appeared, retry stayed on the fallback for a persistent failure, and navigating away recovered
+- [x] **P1 / M** Mount test for all 199 demos (jsdom, mocked WebGL) at least to first render — implemented as a real-browser mount (Playwright + WebGL) rather than jsdom; all 199 demos reach first paint
+- [x] **P1 / S** Test the 404 page with a deleted component slug (regression for the `categoryPreviews` crash)
+- [x] **P2 / S** Test the new tooling: `auditAssets` allowlist + exit codes, and `removeComponent` dry-run output, against a temp fixture
+- [x] **P1 / M** Visual regression: Playwright screenshots per component, run nightly, diff against baseline — 198/199 baselines captured 2026-11-26; `Backgrounds/Ballpit` is a perpetual physics animation and cannot produce two identical frames
+- [x] **P1 / M** Accessibility automation: axe on Home, category index, one doc page per category, 404 — `tests/e2e/a11y-baseline.json` records the existing backlog (link-name, button-name, aria-hidden-focus, aria-required-children, label-content-name-mismatch)
+- [x] **P2 / M** Interaction tests for demos with controls (sliders, presets, reset) — verify prop changes don't throw
+- [x] **P2 / S** Coverage reporting (`node --test --experimental-test-coverage`) with a floor
+- [x] **P2 / M** Cross-browser matrix: WebKit/Safari + iOS Safari for WebGL demos (documented blind spot today) — webkit and iPhone 15 projects verified on the 404 routes; route smoke and demos for them run in the nightly job
+- [x] **P2 / S** Test `registry:build` output shape (files, imports, dependency metadata) instead of only counting items
+- [x] **P3 / M** Contract test that `verify:seo` fails on a missing OG card / title / description
+
+---
+
+## 4. Build, bundling & performance
+
+Current largest chunks from `dist/assets` (build 2026-11-27): `three` 864 KB, `shiki.worker` 617 KB,
+`chakra` 421 KB, `AeroShardsDemo` 413 KB, `react-three` 383 KB, `FolderDemo` 365 KB, `FlyingButtonDemo` 349 KB,
+`TopographyDemo` 288 KB, `motion` 268 KB, `DocsRoutes` 263 KB, entry `index` 263 KB. No standalone `shiki-render`
+chunk. Vendor and worker chunks are exempt from the 500 KB route budget; the largest non-vendor route chunk is
+`AeroShardsDemo` at 413 KB.
+
+- [x] **P1 / M** Add `build.rollupOptions.output.manualChunks` — split `three`, `shiki`, `@react-three/*`, `gsap/motion`, `chakra` — vendor families now emit as `three` (864 KB), `chakra` (421 KB), `react-three` (383 KB), `motion` (268 KB), and the Shiki worker (617 KB).
+- [x] **P1 / M** Shiki is shipped twice (`shiki.worker` + `shiki-render`, ~1.2 MB). Load it lazily only on the code tab, or move highlighting to the worker entirely — the main-thread fallback is gone; `src/utils/shiki.js` talks only to the worker and rejects cleanly if it cannot start. A headless Code-tab check loaded `shiki.worker` (617 KB), rendered 153 token spans, and requested no `shiki-render` chunk. `ShikiCode` is 1.9 KB.
+- [x] **P1 / M** Replace the `chunkSizeWarningLimit` warning with a real budget (fail > 500 KB per route chunk) — `kinora-route-chunk-budget` fails a build when a non-entry, non-vendor, non-worker route chunk exceeds 500 KB. Build is green; the largest route chunk is `AeroShardsDemo` at 413 KB. Vite's warning limit is 1024 KB so only the explicit budget gates route weight.
+- [x] **P1 / M** Audit demo chunk sizes; `AeroShardsDemo` (413 KB), `FolderDemo` (365 KB), `TopographyDemo` (288 KB) and `ModelViewerDemo` (85 KB) deserve a look (GLTF/Draco/WASM?) — the weight is bundled `?raw` source variants and shader/component code, not GLTF, Draco or WASM. The five raw variants are roughly 86 KB (AeroShards), 68.7 KB (Folder), 58 KB (Topography) and 15.8 KB (ModelViewer). ModelViewer's GLBs are separate lazy media (watch 1.5 MB, sneaker 534 KB, sofa 416 KB, sunglasses 72 KB), so they do not inflate the demo chunk.
+- [x] **P1 / S** Prefetch the demo chunk on card hover/focus rather than on navigation — card keys are normalized from Pascal to the kebab keys in `componentMap`; `onMouseEnter`, `onFocus` and `onTouchStart` call the loader once. Verified a hover request for `DeployPipelineDemo` from the browse grid.
+- [x] **P1 / M** Media weight: `public/assets/video` alone is 135.9 MB / 1,207 files. Enable immutable caching, and evaluate AV1 (or HEVC for the `advent` `.mov` fallback) to halve it — `/assets/video/` and `/assets/fonts/` now send `Cache-Control: public, max-age=31536000, immutable`. AV1 CRF 48 cut a sample from 827,225 to 439,441 bytes (47%) at SSIM 0.996; it was evaluated but not adopted because the recorder still writes VP9 and a second AV1 source would add weight. HEVC CRF 26 cut the two `advent` `.mov` files from 753,581/722,748 to 141,071/131,443 bytes (81–82%) at SSIM 0.995/0.995 and replaced both fallbacks. Video is now 149 MB / 2,413 files including the new poster variants. The cache names are stable, so content changes need a new file name rather than overwriting an immutable URL.
+- [x] **P1 / M** Serve responsive poster images (`srcset` + AVIF/WebP) instead of the single `.webp` per video — 404 posters now have 480px WebP, 800px AVIF and 480px AVIF variants (1,206 new files). `ResponsivePoster` is used by browse cards, the sidebar hover preview and the advent gift; at 1x the cards load the 480px AVIF (verified complete in a headless browser). `scripts/posterVariants.js` is wired into `writePoster`, so new recordings generate all variants; `npm run posters:variants` backfills existing posters.
+- [x] **P1 / S** Self-host Geist in `public/assets/fonts/` (currently a `url('../../node_modules/geist/...')` path that leaks node_modules into the build) and subset to used glyphs — four variable WOFF2 files now live in `public/assets/fonts/` at 25–31 KB each (120 KB total), subset from 239 source characters with the `wght` 100–900 axis preserved. `index.html` preload paths point at the local files; no node_modules font is emitted. Headless `document.fonts` checks load both Geist and Geist Mono.
+- [x] **P2 / M** Audited adaptive quality across the WebGL/canvas catalogue. Every content component already has a DPR cap/pixel budget or an offscreen/visibility guard; `Backgrounds/EvilEye` was the only gap. It now uses DPR 0.75 on low-core/low-memory devices and pauses via `IntersectionObserver` + `visibilitychange`. Hero remains the only `useAdaptiveQuality` consumer; the rest use their local budgets deliberately
+- [x] **P2 / S** `ComponentList` dynamically imports `react-virtualized` after mount, keeping it out of the initial browse path. On `/get-started/index` the first pass rendered 18 cards inside a `ReactVirtualized__Grid` with an 18,492 px inner height; scrolling 17,884 px rendered 10 later cards (last visible `TextAnimations/SplitText`), so virtualization still limits the 199-card list to the viewport window
+- [x] **P2 / M** Added `lighthouserc.json` + `.github/workflows/lighthouse.yml`. The desktop docs run asserts LCP < 2.5 s, CLS < 0.1 and script transfer < 300 KB; both `/get-started/introduction` and `/get-started/installation` pass: LCP **1.2 s**, CLS **0**, scripts **290,488–291,064 B** (limit 307,200). The mobile preset is still ~4.5 s LCP because the docs shell is client-rendered; that needs a prerender/hydration pass, not a threshold change
+- [x] **P2 / M** Measured INP with `.freebuff/inp.mjs` on `/components/elastic-slider`: Seek-slider drag max event **32 ms**, p98 **32 ms**, 39 interactions, no long tasks at all, and no page errors. No hot re-render stood out in the drag profile
+- [x] **P2 / S** Deferred `face-api.js`: the app has no npm import, and the CDN script is only requested when `enableWebcam` is true (default false), so the heavy demo path is already lazy. Left the unused dependency in place; removing it is a separate dependency cleanup
+- [x] **P2 / S** Kept `public/r/**` and `public/og/**` out of the dev watcher and added `public/llms.txt`, `public/sitemap.xml` and `public/rss.xml` to the same `server.watch.ignored` list in `vite.config.js`
+- [x] **P3 / M** Service worker decision: **not added now.** A docs-only worker still needs a versioned shell and network-first navigation/asset rules; precaching risks serving stale docs or component chunks, and the app already ships immutable hashed assets. Revisit with a generated SW manifest and an explicit cache version bump when offline docs become a product requirement
+- [x] **P3 / M** RUM decision: **not added now.** A privacy-first, opt-in collector needs a consent control, an endpoint and retention policy, none of which exist in the repo; adding a vendor snippet would violate the no-third-party policy. Revisit only with a first-party collector and documented sampling
+
+---
+
+## 5. Accessibility (P1)
+
+- [ ] **P1 / M** Reduced-motion: confirm every WebGL/canvas demo honours `prefers-reduced-motion` (canvas backgrounds already set `aria-hidden`)
+- [ ] **P1 / M** Keyboard operability audit for interactive demos (sliders, drag surfaces, hover-only reveals)
+- [ ] **P1 / S** Visible focus rings on all interactive controls in demos and the docs chrome
+- [ ] **P1 / S** Skip-to-content link + landmark regions (`<main>`, `<nav>`, `<aside>`) on every page
+- [ ] **P1 / M** Contrast audit of theme tokens (`--text-muted` on light mode is the usual suspect)
+- [ ] **P2 / S** Ensure icon-only buttons (copy, refresh, favourite, share) have accessible names
+- [ ] **P2 / M** Live-region announcements for "code copied", "preset applied", "prop reset"
+- [ ] **P2 / M** Screen-reader-friendly summary text for canvas-only components (what the effect looks like)
+- [ ] **P2 / S** `aria-live` for search result counts; combobox semantics in the command palette if added
+- [ ] **P3 / M** Add an "Accessibility" tab per component documenting motion and contrast considerations
+
+---
+
+## 6. SEO & discovery (P1)
+
+- [x] **P0 / S** Prune the 36 stale OG cards (see 1.1) — done; `generateOgImages.js --prune-only` now removes cards with no route and the consistency test asserts there are no orphans
+- [x] **P1 / M** Per-component `lastmod` in `sitemap.xml` from `Information.updates[].date` — generated by `scripts/generateSitemap.js`; absent, invalid and future dates are omitted
+- [x] **P1 / S** Canonical URLs for `/c/:category` vs `/:category/:slug` — `/:category/:slug` is canonical and `/c/...` is an alias; `verify:seo` checks one canonical per document and the route tests cover aliases/redirects
+- [x] **P2 / M** Generate `sitemap.xml` from one catalogue function so sitemap/OG/llms can never disagree — `getSeoRoutes()` reads `getComponentCatalog()`
+- [ ] **P1 / M** JSON-LD: `SoftwareSourceCode` / `TechArticle` per component page, `BreadcrumbList` per category
+- [ ] **P1 / S** Visible breadcrumbs matching the JSON-LD
+- [ ] **P1 / M** RSS: add per-category feeds and an item image (current feed has no media)
+- [ ] **P1 / M** `llms.txt`: group by category with counts, add a `llms-full.txt` with usage + prop tables
+- [ ] **P2 / S** Internal linking: "related components" block per page (same category + same effect family)
+- [ ] **P2 / S** Add `og:image:width/height` + `twitter:card` consistency across static and route meta
+- [ ] **P3 / S** Add `humans.txt`/`security.txt` if the site grows an operational footprint
+
+---
+
+## 7. Docs & content (P1/P2)
+
+- [ ] **P1 / M** Extend the existing `CONTRIBUTING.md` (53 lines: branch/PR rules, static delivery, SEO checks) with a component authoring guide — variant rules (content/tailwind/ts-default/ts-tailwind), preset conventions, docs requirements
+- [ ] **P1 / S** Document `scripts/removeComponent.js` in `CONTRIBUTING.md` (dry-run vs `--apply`, what it prunes, how to recover if a generation step is missed)
+- [ ] **P2 / M** Migrate `src/docs/*.jsx` to MDX for easier contribution
+- [ ] **P2 / M** Docs search: index props, descriptions, tags (tags already exist in metadata) — client-side index is enough
+- [ ] **P2 / M** Per-component changelog page rendered from `Information.updates[]` (data already exists, unused in the docs)
+- [ ] **P2 / M** Recipes section: "hero background + text animation", "dashboard shell", "glass card + hover" — combination guides sell components
+- [ ] **P2 / M** Migration guides: v1 → v2 API changes per component
+- [ ] **P2 / S** "Edit this page" links to GitHub
+- [ ] **P2 / M** Framework guides: Next.js (App Router), Vite, Remix/React Router, Astro islands — install + usage caveats (`'use client'`, SSR guards)
+- [ ] **P2 / M** Document the registry (`public/r/*.json`) schema and how to consume it outside shadcn/jsrepo
+- [ ] **P2 / S** Re-add an FAQ, but curated (the landing FAQ was removed deliberately; docs-level FAQ is different)
+- [ ] **P3 / M** Versioned docs (`/v1/...`) once API churn starts
+- [ ] **P3 / M** Glossary of effect names (what "dither", "gooey", "plasma" mean here)
+- [ ] **P3 / L** Internationalisation: Portuguese, Spanish, Japanese for docs pages only (not component code)
+
+---
+
+## 8. Developer experience (P1/P2)
+
+- [ ] **P1 / S** Pre-commit hook (husky + lint-staged) running lint + prettier on changed files
+- [ ] **P1 / S** `npm run format:check` in CI (prettier is configured but never enforced)
+- [ ] **P1 / M** Add a PR workflow: install → lint → test → build → `verify:seo` (the nightly job already runs build, coverage and Playwright); preview deploy per PR
+- [ ] **P1 / S** `npm run new:component` improvements: prompt for category, generate all 4 variants + demo + preset + code module + Information stub + Categories entry
+- [ ] **P2 / M** Convert `scripts/*.js` tooling to TypeScript (or add JSDoc `checkJs`) — 27 scripts, zero type coverage
+- [ ] **P2 / S** Add a `/playground` route listing every component with its demo, for internal QA (not linked publicly)
+- [ ] **P2 / M** A `--dry-run` mode for every generator script (`registry`, `og`, `sitemap`, `rss`, `llms`)
+- [ ] **P2 / S** Cache `registry:build` input hashing so CI doesn't rebuild unchanged components
+- [ ] **P2 / S** `.editorconfig` for cross-editor consistency
+- [ ] **P3 / M** Replace `concurrently` dev script with a lighter runner or document the port layout
+- [ ] **P3 / S** Add `--filter` to `previews:record` so a single component's video can be re-recorded
+
+---
+
+## 9. Product features (P2/P3) — the long list
+
+### Discovery & browsing
+
+- [ ] **P2 / M** Command palette (`⌘K`): components, props, tags, docs pages, actions
+- [ ] **P2 / S** "Surprise me" random component button
+- [ ] **P2 / M** Filter chips by tag (`Information.tags` exists but is barely used)
+- [ ] **P2 / M** Sort by "newest", "most copied", "smallest bundle"
+- [ ] **P2 / M** Compare two components side-by-side (video + props + bundle size)
+- [ ] **P2 / M** Deep-linkable filters (`?category=backgrounds&tag=webgl`) using `nuqs`
+- [ ] **P2 / S** Keep "new since last visit" (exists) but add a "what's new" digest page
+- [ ] **P3 / M** Collections/curated lists ("starter pack", "hero-ready backgrounds")
+
+### Playground & code
+
+- [ ] **P2 / M** Shareable preset URLs (`?preset=…` encoded from props) + "copy link"
+- [ ] **P2 / M** Code export: download the current preset as a ready-to-run file
+- [ ] **P2 / M** "Open in StackBlitz / CodeSandbox" per demo
+- [ ] **P2 / S** Diff view: JS ↔ TS and CSS ↔ Tailwind side-by-side
+- [ ] **P2 / M** Per-component "copy prompt" (component + props + constraints) for AI assistants
+- [ ] **P2 / M** Live editing sandbox (Sandpack) with the current props pre-filled
+- [ ] **P2 / S** Remember last-used props per component (localStorage)
+- [ ] **P2 / S** Reset-all / randomize-props buttons in the playground
+- [ ] **P3 / M** Record a GIF/WebM of the current preset in-browser (`gifenc`, `mediabunny` already in `dependencies`)
+- [ ] **P3 / S** Screenshot/PNG export of a component at a chosen size
+
+### Installation & integration
+
+- [ ] **P2 / S** Copy install command per package manager (exists) + "also install these peer deps" hint
+- [ ] **P2 / M** Framework tabs for snippets (React, Next.js client component, Astro)
+- [ ] **P2 / M** Public JSON API: `/api/components.json`, `/api/search?q=` built from the same catalogue
+- [ ] **P2 / M** Embeds: `<iframe>` preview with `postMessage` prop control
+- [x] **P3 / L** Vue/Svelte ports pipeline (dropped: the sibling-port artwork and links went with the Kinora rebrand)
+
+### Personal & social
+
+- [ ] **P2 / S** Favourites: add export/import (JSON) now that they're local-only
+- [ ] **P3 / L** Optional accounts to sync favourites across devices
+- [ ] **P3 / M** Shareable "my kit" page (favourite list + install commands)
+- [ ] **P3 / M** Component ratings or usage counters (privacy-respecting, aggregate only)
+- [ ] **P3 / M** Showcase submissions workflow (currently `Showcase.js` is hand-edited)
+- [ ] **P3 / S** Newsletter/RSS subscribe on the changelog page
+
+### Platform & AI
+
+- [ ] **P2 / M** MCP server: expose catalogue search, prop schemas, and install commands to agents (docs already have an MCP page)
+- [ ] **P3 / L** Natural-language "find me a background that…" search backed by tags + descriptions
+- [ ] **P3 / L** AI-generated usage example tailored to the user's props
+- [ ] **P3 / M** Figma plugin or "paste into Figma" export
+- [ ] **P3 / S** Add a component to a `package.json` snippet builder ("my kit" → deps)
+
+---
+
+## 10. Infra, ops & monitoring (P2)
+
+- [ ] **P1 / M** Add preview deploys per PR. The target is already Cloudflare static assets + `worker/index.js` on asset misses (`wrangler.jsonc`, documented in `CONTRIBUTING.md`), but the README has no deploy section
+- [ ] **P1 / S** Cache headers: `public/assets/video/**` immutable (content-hashed names would be needed), `public/r/**` short TTL, HTML no-cache
+- [x] **P1 / S** Error boundary covers every demo route through the route-tree boundary, with a readable fallback (Try again, reload, catalog link); a rejected Showcase chunk exercised the path end to end
+- [ ] **P2 / M** Move the 136 MB video library to a CDN/bucket and reference it by URL (repo stays lean)
+- [ ] **P2 / M** Monitoring: Sentry for runtime errors + uptime checks (integration is available in this workspace)
+- [ ] **P2 / S** Structured build logs: surface `registry:build` item count vs previous run
+- [ ] **P2 / M** Backups for generated catalogues (registry/og/llms) or the ability to regenerate deterministically in CI
+- [ ] **P3 / S** Redirect map for removed component URLs (`/backgrounds/beams` → nearest alternative or 410)
+- [ ] **P3 / M** Cost budget alerts if media moves to a paid CDN
+
+---
+
+## 11. Security & compliance (P2)
+
+- [ ] **P1 / S** Content-Security-Policy (self + `freebuff`-free, no inline scripts) and `Permissions-Policy`
+- [ ] **P1 / S** Dependabot/Renovate + `npm audit` gate in CI
+- [ ] **P1 / S** Remove/flip the remaining external hotlinks. The `pbs.twimg.com` image is gone (DomeGallery now mirrors it locally), but its six Unsplash default images still depend on a third party
+- [ ] **P2 / M** If a playground executes user code: sandbox in an iframe (`sandbox="allow-scripts"`, no same-origin) and never `eval` in the app origin
+- [ ] **P2 / S** Secret scanning. `.gitignore` already covers `dist/`, `node_modules`, `public/default|tailwind|ts`, but **not** `.env*` or `.freebuff/` — add both before the first commit (the folder still isn't a git repo)
+- [ ] **P2 / M** License audit of snippet dependencies and of component code provenance
+- [ ] **P3 / S** `security.txt` + vulnerability disclosure policy
+
+---
+
+## 12. Maintenance cadence (P2/P3)
+
+- [ ] **P2 / S** Quarterly dependency refresh (npm outdated → upgrade → build → visual diff). **Checked 2026-11-26:** 35 packages behind, not upgraded in this pass because the folder has no git history to diff or revert. Majors waiting: `eslint` 8→10, `eslint-plugin-react-hooks` 4→7, `motion` 12→14, `lucide-react` 0.542→1.x, `@vitejs/plugin-react` 4→6, `@jsrepo/shadcn` 2→8, `concurrently` 9→10, `@types/three` 0.180→0.187. Do it as its own change set (ideally after `git init`) so `npm update` + build + `npm run test:e2e:visual` is reviewable
+- [x] **P2 / S** Monthly asset audit (the sweep) + OG prune. Latest run 2026-11-27: 1,548 files scanned, 106 allowlisted studio thumbs (0.98 MB), 0 stale OG cards, no missing references — `audit:assets` exits 0
+- [ ] **P2 / S** Dead CSS/unused-export scan (knip or a custom script) — `.custom-glass-surface` was found by hand. Not started: `knip` is not a dependency, and a grep-based CSS sweep across 199 components produces too much noise to trust
+- [x] **P2 / S** Re-verified `README.md` on 2026-11-26: both hero images exist (`public/assets/readme/hero-{dark,light}.webp`), both logo SVGs exist, and all ten components named in the alt text are still in the catalogue. Fixed the stale counts while there — 183 → 199, Animations 33 → 34, Components 42 → 55, Micro 31 → 33
+- [x] **P2 / M** Archive policy documented in `Information.js`: review the hidden set at every quarterly refresh (`npm run health` prints each component's age) and, past two quarters, either publish or delete with `npm run remove:component`. `EvilEye` (added 2026-03-17, 255 days) is already past that and needs a call; `FlyingButton` (2026-10-16, 42 days) is fine
+- [x] **P3 / S** `npm run health` (`scripts/healthReport.js`) reports demo / video / OG card presence plus preset and prop-doc validity (reusing `auditPropDocs`), exits 1 on failures, and lists hidden components with their age. Latest run: 199/199 clean
+- [x] **P3 / M** `npm run changelog` (`scripts/generateChangelog.js`) writes `CHANGELOG.md` from `Information.updates[]`, newest first, grouped by date, skipping hidden components so unannounced work stays unannounced. 226 entries across 14 dates
+
+---
+
+## 13. Suggested sequencing
+
+Most of the old Week 1–3 plan is now done (media cleanup, integrity tests, route/a11y/visual checks, nightly CI).
+The remaining work, in order:
+
+**Now — lock the green state**
+First commit (with `.env*`/`.freebuff/` ignored) → PR workflow.
+
+**Next — resilience and weight**
+Accessibility pass → PR workflow → first commit → CDN/cache-header deployment check.
+
+**Then — product surface**
+Shareable presets → command palette → per-component changelog from `updates[]` → public API/MCP search.
+
+**Later**
+Accounts/favourites sync, AI search, i18n, Vue/Svelte ports — only after CI is green on PRs.
+
+---
+
+## 14. Previously open questions
+
+All resolved 2026-11-26.
+
+- [x] **Studio assets** — consumed in-repo, keep: `thumbs.json` is validated by `scripts/consistency.test.js` and pruned by `scripts/removeComponent.js` (51 slug keys), and `auditAssets.js` allowlists the 106 webp for an external preview service
+- [x] **`shape-magic/`** — already deleted; the folder is not in the tree and nothing references it
+- [x] **`gif/`** — already deleted; not in the tree, and the README/repo renders from `public/assets`, not a marketing page
+- [x] **Video library** — stays in-repo for now (2,413 files, 149 MB including the responsive poster variants). A CDN move is not a URL swap: `videoUrl` in `Information.js` is a local path read from disk by `auditAssets.js` (existence checks) and `generateOgImages.js` (card stills), and string-manipulated by `ComponentList`, `Sidebar`, `landingPicks` and `recordPreviews`. Revisit when repo size hurts; that list is the touch set
+- [x] **MCP** — there is no project MCP server: `scripts/mcp.js` and `components-mcp.json` do not exist and the `.gitignore` lines are leftovers. `src/docs/McpServer.jsx` documents pointing the **shadcn** MCP client at this public registry (`@kinora` → `https://kinora.dev/r/{name}.json`), so the config lives in the user's own client (e.g. `.vscode/mcp.json`), not in this repo
+- [x] **Hidden components** — intended to ship, per the policy comment in `Information.js`: finished but unannounced work that keeps all four variants, demo, presets, registry JSONs (8 exist), media and metadata. The generated manifest lists them with `hidden: true`; `getComponentCatalog()` filters them out for the app, SEO and landing surfaces. To publish, add the name to the right `Categories.js` list, delete `hidden: true`, then run `registry:build`, `llms:text`, `sitemap` and `og:images`. Today they are absent from the catalogue, sitemap, OG cards and prerendered HTML, so a direct hit falls through to `404.html` (which does boot the SPA) — installable and viewable, not indexed. Release, don't remove
+
+---
+
+## 15. Rebrand (Kinora) — open follow-ups
+
+- [ ] **P1 / S** Point the project at your own accounts: `kinora-ui/kinora` (GitHub), `@kinora` (X) and `kinora.dev` are placeholders across `README.md`, `index.html`, `jsrepo.config.ts`, `src/constants/Site.js` and the footer. One `grep -r` per placeholder when the real ones exist. **Checked 2026-11-26: the accounts do not exist yet, so all three stay.** Inventory for that pass: `kinora-ui/kinora` in 13 source files (adds `scripts/prerenderContent.js`, `src/utils/utils.js` for the star count, `Sidebar`, `Hero`, `Introduction`, `CrosshairDemo`); `kinora.dev` in 29 source files plus `public/robots.txt`; X as `@kinora` in `index.html` (twitter:site/creator + JSON-LD) and as `x.com/kinora` in `TabsFooter`, `Header`, `Sidebar`. `SITE_URL` is defined once in `src/utils/siteSeo.js` (re-exported by `utils/seo.js`) but most call sites hardcode the domain. Do **not** touch the `@kinora/` shadcn registry namespace in `jsrepo.config.ts`, install commands or `public/r/**` — it is the registry name, not the X handle. After any swap, re-run `npm run build` to regenerate `public/r`, `llms.txt`, `sitemap.xml`, `rss.xml` and `dist`
+- [x] **P1 / M** Regenerated the 199 OG cards (the tree has 199 catalogue routes, not 185) — they now carry the Kinora mark. `scripts/og/card.html` and `base.png` were rebuilt (see 1.2), then `npm run og:images -- --force` wrote all 199; `AnimatedTooltip` and `MentionInput` were captured live because their `videoUrl` files were missing (`Reactions` has since been recorded); `--prune-only` removed the 2 cards left behind by the hidden components
+- [x] **P1 / S** Replaced the bitmap icons (`public/favicon*.png`, `favicon.ico`, `apple-touch-icon.png`, `android-chrome-*.png`) on 2026-11-26 — all regenerated from `src/assets/logos/kinora-sticker.png`: 16/32 px PNGs, a 16+32+48 PNG-compressed ICO, a 180 px apple-touch flattened on `#0B0913`, and 192/512 Android icons
+- [x] **P2 / S** Licence posture settled: `Copyright (c) 2026 Kinora contributors` now sits below the original David Haz line, with the MIT + Commons Clause text unchanged
+- [x] **P2 / M** Sponsorship programme: tiers stay intentionally empty (no invented sponsors), and `/sponsors` now ends with a real "Become a sponsor" block whose CTA reads `SPONSOR_CONTACT_URL` from `src/constants/Sponsors.js`. That constant currently falls back to the repository — swap it for a `mailto:` once a sponsorship address exists
+- [x] **P2 / M** Testimonials decided 2026-11-26: the section stays removed until real quotes exist — no placeholder or third-party social proof was added
+- [x] **P3 / S** Re-captured 198 of 199 component baselines on 2026-11-26 (`npm run test:e2e:visual:update`, 8.9 min, then Silk/LineWaves re-run serially). `Backgrounds/Ballpit` cannot be captured: it is a perpetual physics animation, so `toHaveScreenshot` never gets two identical frames. Note the spec only screenshots each demo's stage — no baseline ever covered the home page, so the removed testimonials/sponsors sections were not what made them stale

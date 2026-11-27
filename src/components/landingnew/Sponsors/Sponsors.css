@@ -1,0 +1,130 @@
+.ln-sp {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 48px 24px 8px;
+}
+
+.ln-sp-title {
+  margin: 0;
+  color: #fff;
+  font-family: 'Geist', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.55;
+}
+
+.ln-sp-tier {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.ln-sp-tier-title {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.5);
+  font-family: 'Geist', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+
+.ln-sp-grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.ln-sp-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 18px;
+  border: 1px solid var(--shell-border, #ffffff1c);
+  border-radius: var(--radius-md, 12px);
+  background: var(--bg-elevated, #ffffff08);
+  text-decoration: none;
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease;
+}
+
+.ln-sp-card:hover {
+  border-color: var(--shell-border-strong, #ffffff33);
+  background: var(--bg-elevated-hover, #ffffff12);
+}
+
+.ln-sp-card:focus-visible {
+  outline: 2px solid var(--color-accent, #a78bfa);
+  outline-offset: 3px;
+}
+
+.ln-sp-well {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+}
+
+.ln-sp-logo {
+  display: block;
+  width: auto;
+  max-width: 160px;
+  max-height: 34px;
+}
+
+.ln-sp-empty {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.4);
+  font-family: 'Geist', sans-serif;
+  font-size: 13px;
+}
+
+.ln-sp-name {
+  color: rgba(255, 255, 255, 0.72);
+  font-family: 'Geist', sans-serif;
+  font-size: 12.5px;
+}
+
+.ln-sp-cta {
+  color: rgba(255, 255, 255, 0.55);
+  font-family: 'Geist', sans-serif;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.ln-sp-cta:hover {
+  color: #fff;
+}
+
+:root[data-theme='light'] .ln-sp-title {
+  color: #18181b;
+}
+
+:root[data-theme='light'] .ln-sp-tier-title,
+:root[data-theme='light'] .ln-sp-cta {
+  color: #71717a;
+}
+
+:root[data-theme='light'] .ln-sp-empty {
+  color: #a1a1aa;
+}
+
+:root[data-theme='light'] .ln-sp-name {
+  color: #3f3f46;
+}
+
+:root[data-theme='light'] .ln-sp-cta:hover {
+  color: #18181b;
+}

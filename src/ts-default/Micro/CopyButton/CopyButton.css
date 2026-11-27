@@ -1,0 +1,208 @@
+.copy-button {
+  position: relative;
+  display: inline-flex;
+}
+
+.copy-button__button {
+  --cb-bg: #18181b;
+  --cb-bg-hover: #27272a;
+  --cb-ink: #fafafa;
+  position: relative;
+  display: inline-flex;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0 18px;
+  overflow: visible;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  background: var(--cb-bg);
+  color: var(--cb-ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  cursor: pointer;
+  user-select: none;
+  isolation: isolate;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 8px 20px rgba(0, 0, 0, 0.16);
+  transition:
+    background-color 200ms ease,
+    color 200ms ease,
+    border-color 200ms ease,
+    transform 150ms ease,
+    box-shadow 200ms ease;
+}
+
+.copy-button__button:hover:not(:disabled) {
+  background: var(--cb-bg-hover);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 10px 24px rgba(0, 0, 0, 0.2);
+}
+
+.copy-button__button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.copy-button__button:focus-visible {
+  outline: 2px solid #a78bfa;
+  outline-offset: 3px;
+}
+
+.copy-button__button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.copy-button__button[data-size='sm'] {
+  height: 38px;
+  gap: 8px;
+  padding: 0 14px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+.copy-button__button[data-size='lg'] {
+  height: 52px;
+  gap: 11px;
+  padding: 0 22px;
+  border-radius: 14px;
+  font-size: 15px;
+}
+
+.copy-button__button[data-size='sm'] .copy-button__icon {
+  width: 15px;
+  height: 15px;
+}
+
+.copy-button__button[data-size='lg'] .copy-button__icon {
+  width: 20px;
+  height: 20px;
+}
+
+.copy-button__button[data-copied] {
+  border-color: rgba(255, 255, 255, 0.18);
+  background: #0f9f6e;
+  color: #ffffff;
+}
+
+.copy-button__button[data-copied]:hover:not(:disabled) {
+  background: #0d8f63;
+}
+
+.copy-button[data-dark] .copy-button__button {
+  --cb-bg: #fafafa;
+  --cb-bg-hover: #e7e7e9;
+  --cb-ink: #18181b;
+  border-color: rgba(0, 0, 0, 0.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    0 8px 20px rgba(0, 0, 0, 0.22);
+}
+
+.copy-button[data-dark] .copy-button__button[data-copied] {
+  border-color: rgba(255, 255, 255, 0.18);
+  background: #0f9f6e;
+  color: #ffffff;
+}
+
+.copy-button[data-dark] .copy-button__button[data-copied]:hover:not(:disabled) {
+  background: #0d8f63;
+}
+
+.copy-button__ring {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border: 1.5px solid rgba(16, 185, 129, 0.65);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.copy-button__icon {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: 18px;
+  height: 18px;
+  flex: none;
+  place-items: center;
+}
+
+.copy-button__icon svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
+
+.copy-button__copy-icon {
+  transform-origin: center;
+  transition:
+    opacity 180ms ease,
+    transform 220ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.copy-button__button[data-copied] .copy-button__copy-icon {
+  opacity: 0;
+  transform: scale(0.7);
+}
+
+.copy-button__check {
+  stroke-width: 2.4;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 300ms cubic-bezier(0.65, 0, 0.35, 1) 60ms;
+}
+
+.copy-button__button[data-copied] .copy-button__check {
+  stroke-dashoffset: 0;
+}
+
+.copy-button__label {
+  position: relative;
+  z-index: 1;
+  display: inline-grid;
+}
+
+.copy-button__text {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: translateY(5px);
+  transition:
+    opacity 180ms ease,
+    transform 180ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.copy-button__text[data-show] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.copy-button__status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .copy-button__button,
+  .copy-button__copy-icon,
+  .copy-button__check,
+  .copy-button__text {
+    transition-duration: 0.01ms;
+  }
+}

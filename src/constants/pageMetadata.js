@@ -1,0 +1,67 @@
+export const PAGE_METADATA = {
+  '/get-started/introduction': {
+    title: 'Introduction to Kinora | Free React Components',
+    heading: 'Introduction',
+    description:
+      'Free, open source animated React components and backgrounds in JavaScript or TypeScript, with plain CSS or Tailwind. See what is inside, how to install it and how it works with AI.',
+    intro:
+      'Kinora is a free, open source library of animated React components and backgrounds that you copy into your project and make your own.'
+  },
+  '/get-started/installation': {
+    title: 'Install Kinora Components | Kinora',
+    heading: 'Installation',
+    description:
+      'Install Kinora components with the shadcn or jsrepo CLI, or copy the source. Choose JavaScript or TypeScript and CSS or Tailwind.',
+    intro:
+      'Every component installs as source code you own. Pull it in with one CLI command, or copy the files by hand.'
+  },
+  '/get-started/mcp': {
+    title: 'React Component Registry MCP Setup | Kinora',
+    heading: 'MCP Server',
+    description:
+      'Connect your coding agent to the Kinora registry through the shadcn MCP server to discover and install components.',
+    intro: 'Connect your coding agent to the Kinora registry through the shadcn MCP server.'
+  },
+  '/get-started/changelog': {
+    title: 'Kinora Changelog | New Components and Updates',
+    heading: 'Changelog',
+    description: 'Keep up with the newest additions to Kinora.',
+    intro: 'Keep up with the newest additions to Kinora.'
+  },
+  '/pages/ai-visibility': {
+    title: 'AI Visibility Landing Page Template | Kinora',
+    heading: 'AI Visibility',
+    description:
+      'A minimal light and dark landing page template for an AI visibility tool, with a dashboard hero, pricing and FAQ.',
+    intro: 'A landing page template for a tool that gets brands named in ChatGPT, Claude and Google.'
+  },
+  '/pages/studio': {
+    title: 'Design & Development Studio Template | Kinora',
+    heading: 'Studio',
+    description:
+      'A warm, editorial landing page template for design and development studios, with selected work, services, process, packages and contact.',
+    intro:
+      'A landing page template for design and development studios, with a portfolio, productized packages and a contact section.'
+  },
+  '/showcase': {
+    title: 'Kinora - Showcase',
+    heading: 'Showcase',
+    description: 'See how developers around the world are using Kinora components in their projects.',
+    intro: 'See how developers around the world are using Kinora in their projects.'
+  },
+  '/sponsors': {
+    title: 'Kinora - Sponsors',
+    heading: 'Sponsors',
+    description:
+      'Sponsors keep Kinora free and open source. Meet the teams supporting the components, and see how to support the project.',
+    intro:
+      'Kinora is free and open source. Sponsors are what keep every component free to use, and keep new ones shipping.'
+  },
+  '/favorites': {
+    title: 'Kinora - Favorites',
+    heading: 'Favorites',
+    description: 'Your saved Kinora components on this browser.',
+    intro: 'Your saved Kinora components on this browser.',
+    robots: 'noindex, follow'
+  }
+};

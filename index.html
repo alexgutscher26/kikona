@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script id="rb-boot-script">
+      (() => {
+        const root = document.documentElement;
+        let theme = 'dark';
+        try {
+          if (localStorage.getItem('kinora-theme') === 'light') theme = 'light';
+        } catch {}
+        root.setAttribute('data-theme', theme);
+        root.setAttribute('data-rb-boot', '');
+
+        const finish = () => {
+          clearTimeout(deadline);
+          root.removeAttribute('data-rb-boot');
+          document.getElementById('rb-boot-loader')?.remove();
+          window.removeEventListener('pageshow', onPageShow);
+          delete window.__RB_FINISH_BOOT__;
+        };
+        const onPageShow = event => {
+          if (event.persisted) finish();
+        };
+        const deadline = setTimeout(finish, 10000);
+        window.__RB_FINISH_BOOT__ = finish;
+        window.addEventListener('pageshow', onPageShow);
+      })();
+    </script>
+    <style id="rb-boot-style">
+      :root {
+        --rb-boot-bg: #120f17;
+        --rb-boot-ink: #fff;
+        background: var(--rb-boot-bg);
+      }
+      :root[data-theme='light'] {
+        --rb-boot-bg: #fff;
+        --rb-boot-ink: #27272a;
+      }
+      #rb-boot-loader {
+        display: none;
+      }
+      html[data-rb-boot],
+      html[data-rb-boot] body {
+        overflow: hidden;
+      }
+      html[data-rb-boot] #root {
+        visibility: hidden;
+      }
+      html[data-rb-boot]:has(#root [data-prerendered='true']) #root {
+        visibility: visible;
+      }
+      html[data-rb-boot]:has(#root [data-prerendered='true']) #rb-boot-loader {
+        display: none;
+      }
+      html[data-rb-boot] #rb-boot-loader {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--rb-boot-bg);
+      }
+      #rb-boot-loader svg {
+        width: 40px;
+        height: 40px;
+        opacity: 0.6;
+        animation: ln-loader-pulse 1.8s ease-in-out infinite;
+      }
+      #rb-boot-loader path {
+        fill: var(--rb-boot-ink);
+      }
+      @keyframes ln-loader-pulse {
+        0%,
+        100% {
+          opacity: 0.3;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.7;
+          transform: scale(1.08);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #rb-boot-loader svg {
+          animation: none;
+        }
+      }
+    </style>
+    <!-- Basic Meta Tags -->
+    <meta name="theme-color" content="#120F17" />
+    <meta name="author" content="Kinora" />
+    <meta
+      name="description"
+      content="Free, open source React components for animated text, backgrounds, interactive cards and micro interactions. Explore live demos and copy the source."
+    />
+
+    <!-- Font -->
+    <link rel="preload" href="/assets/fonts/geist-sans-variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/geist-mono-variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&amp;family=Gochi+Hand&amp;family=Press+Start+2P&amp;family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&amp;display=swap"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&amp;family=Gochi+Hand&amp;family=Press+Start+2P&amp;family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&amp;display=swap"
+      />
+    </noscript>
+
+    <!-- Icons -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" type="image/png" href="/favicon-16x16.png" sizes="16x16" />
+    <link rel="icon" type="image/png" href="/favicon-32x32.png" sizes="32x32" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="Kinora" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="alternate" type="application/rss+xml" title="Kinora changelog" href="https://kinora.dev/rss.xml" />
+
+    <!-- Open Graph (OG) - Facebook, LinkedIn, etc. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Kinora — Free Animated React Components" />
+    <meta
+      property="og:description"
+      content="Free, open source React components for animated text, backgrounds, interactive cards and micro interactions. Explore live demos and copy the source."
+    />
+    <meta property="og:image" content="https://kinora.dev/og.jpg" />
+    <meta property="og:image:alt" content="Kinora: free animated React components for creative websites." />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:url" content="https://kinora.dev" />
+    <meta property="og:site_name" content="Kinora" />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter Card - Twitter Sharing -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@kinora" />
+    <meta name="twitter:creator" content="@kinora" />
+    <meta name="twitter:title" content="Kinora — Free Animated React Components" />
+    <meta
+      name="twitter:description"
+      content="Free, open source React components for animated text, backgrounds, interactive cards and micro interactions. Explore live demos and copy the source."
+    />
+    <meta name="twitter:image" content="https://kinora.dev/og.jpg" />
+    <meta name="twitter:image:alt" content="Kinora: free animated React components for creative websites." />
+
+    <!-- Robots Meta Tag (canonical is set per-route by usePageSEO) -->
+    <meta name="robots" content="index, follow" />
+
+    <!-- Structured Data (JSON-LD for SEO) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Kinora",
+        "url": "https://kinora.dev",
+        "description": "Free, open source React components for animated text, backgrounds, interactive cards and micro interactions. Explore live demos and copy the source.",
+        "image": "https://kinora.dev/og.jpg",
+        "sameAs": ["https://github.com/kinora-ui/kinora", "https://x.com/kinora"],
+        "author": {
+          "@type": "Organization",
+          "name": "Kinora",
+          "url": "https://kinora.dev"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Kinora",
+          "url": "https://kinora.dev",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://kinora.dev/apple-touch-icon.png"
+          }
+        }
+      }
+    </script>
+    <title>Kinora — Free Animated React Components</title>
+  </head>
+
+  <body>
+    <div id="rb-boot-loader" role="status" aria-label="Loading Kinora">
+      <svg width="32" height="32" viewBox="0 0 67 61" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="1" y="1" width="65" height="59" rx="16" fill="white" />
+        <path
+          d="M24 13v35M45 13 24 30.5 45 48"
+          stroke="#120F17"
+          stroke-width="7.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </div>
+    <!--rb-app-start-->
+    <div id="root"></div>
+    <!--rb-app-end-->
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

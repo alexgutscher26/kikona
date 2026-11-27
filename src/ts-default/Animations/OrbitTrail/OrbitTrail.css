@@ -1,0 +1,112 @@
+.orbit-trail {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--ot-size, 340px);
+  height: var(--ot-size, 340px);
+  isolation: isolate;
+  pointer-events: none;
+}
+
+.orbit-trail__core {
+  position: relative;
+  z-index: 2;
+  width: calc(var(--ot-size, 340px) * 0.13);
+  height: calc(var(--ot-size, 340px) * 0.13);
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, #ffffff 0%, #d9d9e3 42%, #6f6f80 100%);
+  box-shadow:
+    inset 0 -3px 8px rgb(0 0 0 / 0.35),
+    0 0 0 1px rgb(255 255 255 / 0.08);
+  animation: orbit-trail-core 4.5s ease-in-out infinite;
+}
+
+.orbit-trail--glow .orbit-trail__core::after {
+  content: '';
+  position: absolute;
+  inset: -70%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(240 166 60 / 0.34) 0%, rgb(139 92 246 / 0.16) 42%, transparent 72%);
+  filter: blur(10px);
+  z-index: -1;
+}
+
+.orbit-trail__ring {
+  position: absolute;
+  inset: 0;
+  display: block;
+  animation: orbit-trail-spin var(--ot-duration, 9s) linear infinite;
+  will-change: transform;
+}
+
+.orbit-trail__ring::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(var(--ot-radius, 120px) * 2);
+  height: calc(var(--ot-radius, 120px) * 2);
+  margin: calc(var(--ot-radius, 120px) * -1) 0 0 calc(var(--ot-radius, 120px) * -1);
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--ot-color, #f0a63c) 16%, transparent);
+}
+
+.orbit-trail__comet {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transform: rotate(var(--ot-angle, 0deg));
+}
+
+.orbit-trail__comet i {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--ot-dot, 6px);
+  height: var(--ot-dot, 6px);
+  margin: calc(var(--ot-dot, 6px) / -2) 0 0 calc(var(--ot-dot, 6px) / -2);
+  border-radius: 50%;
+  background: var(--ot-color, #f0a63c);
+  transform: rotate(calc(var(--ot-step, 0) * -3.2deg)) translateX(var(--ot-radius, 120px))
+    scale(calc(1 - var(--ot-step, 0) * 0.085));
+  opacity: calc(1 - var(--ot-step, 0) * 0.082);
+  box-shadow: 0 0 8px var(--ot-color, #f0a63c);
+}
+
+.orbit-trail--glow .orbit-trail__comet i {
+  box-shadow:
+    0 0 6px var(--ot-color, #f0a63c),
+    0 0 18px color-mix(in srgb, var(--ot-color, #f0a63c) 65%, transparent);
+}
+
+.orbit-trail--paused .orbit-trail__ring,
+.orbit-trail--paused .orbit-trail__core {
+  animation-play-state: paused;
+}
+
+@keyframes orbit-trail-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbit-trail-core {
+  0%,
+  100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+
+  50% {
+    transform: scale(1.08);
+    filter: brightness(1.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-trail__ring,
+  .orbit-trail__core {
+    animation: none;
+  }
+}

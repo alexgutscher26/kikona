@@ -1,0 +1,157 @@
+.route-error {
+  display: grid;
+  min-height: 100svh;
+  place-items: center;
+  padding: 32px 20px;
+  background: radial-gradient(60% 45% at 50% 0%, rgba(168, 85, 247, 0.13), transparent 70%), var(--bg-body);
+  color: var(--text-primary);
+}
+
+.route-error-panel {
+  width: min(560px, 100%);
+  padding: clamp(26px, 5vw, 44px);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-xl);
+  background: var(--bg-card);
+  box-shadow: var(--shadow-elevated);
+}
+
+.route-error-kicker {
+  color: var(--color-primary);
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.route-error-title {
+  margin: 14px 0 0;
+  color: var(--text-primary);
+  font-size: clamp(1.9rem, 4vw, 2.6rem);
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.route-error-lede {
+  margin: 12px 0 0;
+  color: var(--text-muted);
+  font-size: 15px;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.route-error-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+.route-error-retry,
+.route-error-home {
+  display: inline-flex;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 18px;
+  border-radius: 11px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 550;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  transition:
+    background-color var(--transition-base),
+    border-color var(--transition-base),
+    transform var(--dur-press) var(--ease-out);
+}
+
+.route-error-retry {
+  border: 1px solid var(--text-primary);
+  background: var(--text-primary);
+  color: var(--bg-body);
+  cursor: pointer;
+}
+
+.route-error-retry:hover {
+  filter: brightness(1.08);
+}
+
+.route-error-home {
+  border: 1px solid var(--border-primary);
+  background: transparent;
+  color: var(--text-primary);
+}
+
+.route-error-home:hover {
+  background: var(--bg-hover);
+  border-color: var(--text-muted);
+}
+
+.route-error-retry:active,
+.route-error-home:active {
+  transform: scale(0.97);
+}
+
+.route-error-retry:focus-visible,
+.route-error-home:focus-visible,
+.route-error-reload:focus-visible,
+.route-error-details summary:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.route-error-details {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-primary);
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.route-error-details summary {
+  width: fit-content;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.route-error-details pre {
+  margin: 12px 0 0;
+  padding: 12px;
+  overflow: auto;
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-sm);
+  background: var(--bg-body);
+  color: var(--text-secondary);
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 12px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.route-error-reload {
+  margin-top: 14px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.route-error-reload:hover {
+  color: var(--text-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route-error-retry,
+  .route-error-home {
+    transition: none;
+  }
+}

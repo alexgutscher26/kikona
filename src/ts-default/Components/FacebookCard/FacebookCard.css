@@ -1,0 +1,230 @@
+.facebook-card {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  color: inherit;
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.facebook-card__label {
+  opacity: 0.78;
+}
+
+.facebook-card__trigger {
+  position: relative;
+  display: inline-flex;
+}
+
+.facebook-card__link {
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.facebook-card__link:hover {
+  text-decoration: underline;
+}
+
+.facebook-card__link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.facebook-card__popover {
+  position: absolute;
+  bottom: calc(100% + 16px);
+  left: 50%;
+  z-index: 50;
+  width: 320px;
+  max-width: calc(100vw - 32px);
+  margin-left: -160px;
+  padding: 16px;
+  border: 1px dashed #d4d4d4;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.95);
+  color: #171717;
+  box-shadow:
+    0 24px 48px -24px rgba(0, 0, 0, 0.28),
+    0 2px 8px rgba(0, 0, 0, 0.06);
+  text-align: left;
+  transform-origin: bottom center;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.facebook-card__popover::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  height: 18px;
+}
+
+.facebook-card[data-dark] .facebook-card__popover {
+  border-color: #2e2e2e;
+  background: rgba(18, 18, 20, 0.9);
+  color: #f5f5f5;
+  box-shadow:
+    0 24px 48px -24px rgba(0, 0, 0, 0.75),
+    0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+.facebook-card__cover {
+  position: relative;
+  height: 96px;
+  overflow: hidden;
+  margin: -16px -16px 0;
+  border-radius: 16px 16px 0 0;
+  background: #f5f5f5;
+}
+
+.facebook-card[data-dark] .facebook-card__cover {
+  background: #262626;
+}
+
+.facebook-card__banner {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.facebook-card__banner-fallback {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(120deg, #dbeafe 0%, #bfdbfe 55%, #93c5fd 100%);
+}
+
+.facebook-card[data-dark] .facebook-card__banner-fallback {
+  background: linear-gradient(120deg, #262626 0%, #171717 100%);
+}
+
+.facebook-card__profile {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.facebook-card__avatar {
+  position: relative;
+  z-index: 10;
+  width: 72px;
+  height: 72px;
+  margin-top: -40px;
+  border: 4px solid #ffffff;
+  border-radius: 50%;
+  background: #f5f5f5;
+  object-fit: cover;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+.facebook-card[data-dark] .facebook-card__avatar {
+  border-color: #121214;
+  background: #262626;
+  box-shadow: none;
+}
+
+.facebook-card__avatar-fallback {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  width: 72px;
+  height: 72px;
+  margin-top: -40px;
+  align-items: center;
+  justify-content: center;
+  border: 4px solid #ffffff;
+  border-radius: 50%;
+  background: linear-gradient(140deg, #1877f2, #60a5fa);
+  color: #ffffff;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.facebook-card[data-dark] .facebook-card__avatar-fallback {
+  border-color: #121214;
+}
+
+.facebook-card__badge {
+  display: flex;
+  margin-top: 8px;
+  color: #1877f2;
+}
+
+.facebook-card[data-dark] .facebook-card__badge {
+  color: #4599ff;
+}
+
+.facebook-card__icon {
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+}
+
+.facebook-card__identity {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: left;
+}
+
+.facebook-card__name {
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.facebook-card__meta {
+  overflow: hidden;
+  color: #737373;
+  font-size: 13px;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.facebook-card[data-dark] .facebook-card__meta {
+  color: #a1a1aa;
+}
+
+.facebook-card__meta strong {
+  color: #404040;
+  font-weight: 600;
+}
+
+.facebook-card[data-dark] .facebook-card__meta strong {
+  color: #e4e4e7;
+}
+
+.facebook-card__bio {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 8px 0 0;
+  color: #404040;
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.facebook-card[data-dark] .facebook-card__bio {
+  color: #e4e4e7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .facebook-card__link {
+    transition: none;
+  }
+}
