@@ -71,7 +71,7 @@ const DEFAULT_PROPS = {
 
 const ElectricLogoDemo = () => {
   const [key, forceRerender] = useForceRerender();
-  const { props, updateProp, updateProps, resetProps, hasChanges } = useComponentProps(DEFAULT_PROPS);
+  const { randomizeProps, props, updateProp, updateProps, resetProps, hasChanges } = useComponentProps(DEFAULT_PROPS);
   const {
     color,
     glowColor,
@@ -252,7 +252,13 @@ const ElectricLogoDemo = () => {
   );
 
   return (
-    <ComponentPropsProvider props={props} defaultProps={DEFAULT_PROPS} resetProps={resetAll} hasChanges={hasChanges}>
+    <ComponentPropsProvider
+      randomizeProps={randomizeProps}
+      props={props}
+      defaultProps={DEFAULT_PROPS}
+      resetProps={resetAll}
+      hasChanges={hasChanges}
+    >
       <TabsLayout>
         <PreviewTab>
           <Box position="relative" className="demo-container" h={500} p={0} overflow="hidden">

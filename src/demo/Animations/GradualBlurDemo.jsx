@@ -485,7 +485,7 @@ const BasicScene = ({ ink, blur, position, target }) => (
 );
 
 const GradualBlurDemo = () => {
-  const { props, updateProp, updateProps, resetProps, hasChanges } = useComponentProps(DEFAULT_PROPS);
+  const { randomizeProps, props, updateProp, updateProps, resetProps, hasChanges } = useComponentProps(DEFAULT_PROPS);
   const { demo, preset, smoothScroll, tintColor, tintAmount, depth, position, target, ...look } = props;
   const theme = useColorModeValue('light', 'dark');
   const ink = INK[theme];
@@ -505,6 +505,7 @@ const GradualBlurDemo = () => {
 
   return (
     <ComponentPropsProvider
+      randomizeProps={randomizeProps}
       props={props}
       defaultProps={DEFAULT_PROPS}
       resetProps={resetProps}

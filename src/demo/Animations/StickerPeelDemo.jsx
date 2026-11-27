@@ -222,7 +222,8 @@ const propData = [
 
 const StickerPeelDemo = () => {
   const [key, forceRerender] = useForceRerender();
-  const { props, defaultProps, updateProp, updateProps, resetProps, hasChanges } = useComponentProps(DEFAULT_PROPS);
+  const { randomizeProps, props, defaultProps, updateProp, updateProps, resetProps, hasChanges } =
+    useComponentProps(DEFAULT_PROPS);
   const { preset, sticker, ...settings } = props;
   const imageSrc = STICKERS[sticker] || reactBits;
 
@@ -233,6 +234,7 @@ const StickerPeelDemo = () => {
 
   return (
     <ComponentPropsProvider
+      randomizeProps={randomizeProps}
       props={props}
       defaultProps={DEFAULT_PROPS}
       resetProps={resetProps}

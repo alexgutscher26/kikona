@@ -185,7 +185,7 @@ const propData = [
 
 const PixelBlastDemo = () => {
   const [key, forceRerender] = useForceRerender();
-  const { colorMode } = useColorMode();
+  const { randomizeProps, colorMode } = useColorMode();
   const { props, updateProp, updateProps, resetProps, hasChanges } = useComponentProps(DEFAULT_PROPS);
   const { preset, ...settings } = props;
 
@@ -195,6 +195,7 @@ const PixelBlastDemo = () => {
 
   return (
     <ComponentPropsProvider
+      randomizeProps={randomizeProps}
       props={props}
       defaultProps={DEFAULT_PROPS}
       resetProps={resetProps}

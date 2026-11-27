@@ -24,7 +24,9 @@ const CACHE_RULES = [
   // HTML documents (and anything else without a narrower rule) revalidate on every load.
   ['/*', ['Cache-Control: no-cache']],
   // Images, posters and audio in the public folder: stable names, short-lived cache.
-  ['/assets/*', ['! Cache-Control', 'Cache-Control: public, max-age=86400']],
+  // CORS is open here because the live sandbox loads the app's module scripts
+  // and fonts from an opaque-origin iframe, where every fetch is cross-origin.
+  ['/assets/*', ['Access-Control-Allow-Origin: *', '! Cache-Control', 'Cache-Control: public, max-age=86400']],
   // Preview clips are large; their names do not change, so replacing one needs a purge.
   ['/assets/video/*', ['! Cache-Control', 'Cache-Control: public, max-age=31536000, immutable']],
   // Vite emits content-hashed bundles under /assets, so these can never go stale.

@@ -140,7 +140,8 @@ const swapColor = (value, light) => {
 
 const SideRaysDemo = () => {
   const [key, forceRerender] = useForceRerender();
-  const { props, defaultProps, updateProp, updateProps, resetProps, hasChanges } = useComponentProps(DEFAULT_PROPS);
+  const { randomizeProps, props, defaultProps, updateProp, updateProps, resetProps, hasChanges } =
+    useComponentProps(DEFAULT_PROPS);
   const { preset, ...settings } = props;
   const colors = {
     rayColor1: swapColor(settings.rayColor1, settings.lightMode),
@@ -153,6 +154,7 @@ const SideRaysDemo = () => {
 
   return (
     <ComponentPropsProvider
+      randomizeProps={randomizeProps}
       props={props}
       defaultProps={DEFAULT_PROPS}
       resetProps={resetProps}

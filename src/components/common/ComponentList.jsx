@@ -4,7 +4,9 @@ import { HugeiconsIcon } from '@hugeicons/react';
 import { ArrowDown01Icon, Cancel01Icon, Search01Icon, Tick02Icon } from '@hugeicons/core-free-icons';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
-import { Link as RouterLink } from 'react-router-dom';
+import { Link as RouterLink, useNavigate } from 'react-router-dom';
+import { Shuffle } from 'lucide-react';
+import { parseAsString, useQueryState } from 'nuqs';
 import { FiTrash2 } from 'react-icons/fi';
 import { RiHeartFill, RiHeartLine } from 'react-icons/ri';
 import { toast } from 'sonner';
@@ -12,6 +14,10 @@ import { announce } from '../../utils/announce';
 import { componentMetadata } from '../../constants/Information';
 import { rankComponentSearch } from '../../utils/componentSearch';
 import { mediaUrl } from '../../utils/media';
+import { componentPath, fromPascal, slugify } from '../../utils/componentPath';
+import { getBundleKb } from '../../utils/bundleSize';
+import { getCopyCounts } from '../../utils/copyCounts';
+import { collectTags, tagsFor } from '../../utils/tags';
 import {
   getSavedComponents,
   isComponentSaved,
@@ -34,6 +40,17 @@ import '../../css/docs-overview.css';
 const CARD_RADIUS = 16;
 const SORT_NAME = 'A to Z';
 const SORT_NEWEST = 'Newest';
+const SORT_MOST_COPIED = 'Most copied';
+const SORT_SMALLEST = 'Smallest bundle';
+const SORT_SLUGS = {
+  [SORT_NAME]: 'az',
+  [SORT_NEWEST]: 'newest',
+  [SORT_MOST_COPIED]: 'copied',
+  [SORT_SMALLEST]: 'smallest'
+};
+const SORT_FROM_SLUG = Object.fromEntries(
+  Object.entries(SORT_SLUGS).map(([label, value]) => [value, label])
+);
 const EMPTY_SET = new Set();
 
 const FAV_BTN_STYLE = {
@@ -115,14 +132,6 @@ const ToolbarSelect = ({ collection, value, onChange, name, label, width, disabl
   </Select.Root>
 );
 
-const slug = str => (str || '').replace(/\s+/g, '-').toLowerCase();
-const fromPascal = str =>
-  (str || '')
-    .replace(/([a-z0-9])([A-Z])/g, '$1 $2')
-    .replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2')
-    .replace(/_/g, ' ')
-    .trim();
-
 const squash = value => value.toLowerCase().replace(/[^a-z0-9]/g, '');
 
 const revealsHidden = (item, term) => {
@@ -144,13 +153,25 @@ const ComponentList = ({
   breadcrumbs = []
 }) => {
   const scrollRef = useRef(null);
+  const navigate = useNavigate();
   const GAP_PX = 16;
+  const initialSort = sorting === 'newest' ? SORT_NEWEST : sorting === 'alphabetical' ? SORT_NAME : null;
+  const [sortParam, setSortParam] = useQueryState('sort', parseAsString);
   const [hoveredKey, setHoveredKey] = useState(null);
   const [virtualized, setVirtualized] = useState(null);
-  const [sortMode, setSortMode] = useState(
-    sorting === 'newest' ? SORT_NEWEST : sorting === 'alphabetical' ? SORT_NAME : null
-  );
+  const [sortMode, setSortMode] = useState(() => SORT_FROM_SLUG[sortParam] ?? initialSort);
+  const [copyCounts, setCopyCounts] = useState(() => getCopyCounts());
   const previewMediaAllowed = usePreviewMediaAllowed();
+
+  useEffect(() => {
+    const update = () => setCopyCounts(getCopyCounts());
+    window.addEventListener('copies:updated', update);
+    return () => window.removeEventListener('copies:updated', update);
+  }, []);
+
+  useEffect(() => {
+    if (showSortControl) setSortMode(SORT_FROM_SLUG[sortParam] ?? initialSort);
+  }, [sortParam, showSortControl, initialSort]);
   const clearSlotRef = useRef(null);
   const clearBtnRef = useRef(null);
   const prefetchedDemos = useRef(new Set());
@@ -198,7 +219,8 @@ const ComponentList = ({
         title,
         description: meta?.description ?? '',
         videoUrl: meta?.videoUrl ?? '',
-        tags: Array.isArray(meta?.tags) ? meta.tags : [],
+        tags: tagsFor(meta),
+        bundleKb: getBundleKb(meta?.name ?? comp),
         docsUrl: meta?.docsUrl,
         isNew: NEW_KEYS.has(fullKey),
         added: meta?.added ?? '',
@@ -216,6 +238,17 @@ const ComponentList = ({
 
     if (sortMode === SORT_NEWEST) {
       arr = arr.sort((a, b) => b.added.localeCompare(a.added) || a.title.localeCompare(b.title));
+    } else if (sortMode === SORT_MOST_COPIED) {
+      arr = arr.sort(
+        (a, b) =>
+          (copyCounts[b.key] || 0) - (copyCounts[a.key] || 0) ||
+          b.added.localeCompare(a.added) ||
+          a.title.localeCompare(b.title)
+      );
+    } else if (sortMode === SORT_SMALLEST) {
+      arr = arr.sort(
+        (a, b) => (a.bundleKb ?? Infinity) - (b.bundleKb ?? Infinity) || a.title.localeCompare(b.title)
+      );
     } else if (sortMode === SORT_NAME) {
       arr = arr.sort((a, b) => {
         if (a.isNewSinceLastVisit !== b.isNewSinceLastVisit) return a.isNewSinceLastVisit ? -1 : 1;
@@ -224,7 +257,7 @@ const ComponentList = ({
       });
     }
     return arr;
-  }, [list, newSinceLastVisit, sortMode]);
+  }, [copyCounts, list, newSinceLastVisit, sortMode]);
 
   const categoriesList = useMemo(
     () => [
@@ -236,15 +269,32 @@ const ComponentList = ({
     []
   );
   const categories = useMemo(() => createListCollection({ items: categoriesList }), [categoriesList]);
-  const sortOptions = useMemo(() => createListCollection({ items: [SORT_NAME, SORT_NEWEST] }), []);
+  const sortOptions = useMemo(
+    () => createListCollection({ items: [SORT_NAME, SORT_NEWEST, SORT_MOST_COPIED, SORT_SMALLEST] }),
+    []
+  );
 
-  const [selectedCategory, setSelectedCategory] = useState(categories.items[0]);
+  const [categoryParam, setCategoryParam] = useQueryState('category', parseAsString);
+  const [tagParam, setTagParam] = useQueryState('tag', parseAsString);
+  const [selectedCategory, setSelectedCategory] = useState(
+    () => categoriesList.find(option => slugify(option) === categoryParam) ?? categories.items[0]
+  );
+  const [tagFilter, setTagFilter] = useState(() => tagParam || null);
   const [search, setSearch] = useState('');
   const [newOnly, setNewOnly] = useState(false);
 
   useEffect(() => {
     setSelectedCategory(prev => (categories.items.includes(prev) ? prev : categories.items[0]));
   }, [categories.items]);
+
+  useEffect(() => {
+    if (!showCategoryFilter) return;
+    setSelectedCategory(categoriesList.find(option => slugify(option) === categoryParam) ?? categories.items[0]);
+  }, [categories.items, categoriesList, categoryParam, showCategoryFilter]);
+
+  useEffect(() => {
+    setTagFilter(tagParam || null);
+  }, [tagParam]);
 
   useEffect(() => {
     let mounted = true;
@@ -276,18 +326,19 @@ const ComponentList = ({
     return items
       .filter(item => !item.hidden || revealsHidden(item, term))
       .filter(item => (all || item.categoryLabel === selectedCategory) && (!newOnly || item.isNewSinceLastVisit))
+      .filter(item => !tagFilter || item.tags.includes(tagFilter))
       .map(item => ({ item, match: term ? rankComponentSearch(item, term) : { score: 1 } }))
       .filter(({ match }) => Boolean(match))
       .sort((a, b) => (term ? b.match.score - a.match.score : 0))
       .map(({ item }) => item);
-  }, [items, newOnly, selectedCategory, search, showCategoryFilter]);
+  }, [items, newOnly, selectedCategory, search, showCategoryFilter, tagFilter]);
   const controlsDisabled = items.length === 0;
   const hasCategoryFilter = showCategoryFilter && selectedCategory !== categories.items[0];
   const newSinceLastVisitCount = useMemo(
     () => items.filter(item => !item.hidden && item.isNewSinceLastVisit).length,
     [items]
   );
-  const hasActiveFilters = hasCategoryFilter || newOnly || search.trim().length > 0;
+  const hasActiveFilters = hasCategoryFilter || newOnly || Boolean(tagFilter) || search.trim().length > 0;
   const showNewStatus = newSinceLastVisitCount > 0 && (!hasActiveFilters || newOnly);
 
   const [debouncedSearch, setDebouncedSearch] = useState(search);
@@ -296,7 +347,8 @@ const ComponentList = ({
     return () => clearTimeout(id);
   }, [search]);
 
-  const showClear = !controlsDisabled && (hasCategoryFilter || newOnly || (debouncedSearch?.trim()?.length ?? 0) > 0);
+  const showClear =
+    !controlsDisabled && (hasCategoryFilter || newOnly || Boolean(tagFilter) || (debouncedSearch?.trim()?.length ?? 0) > 0);
 
   useGSAP(() => {
     const slot = clearSlotRef.current;
@@ -324,9 +376,44 @@ const ComponentList = ({
 
   const getColumnsForWidth = useCallback(w => (w >= 700 ? 3 : w >= 480 ? 2 : 1), []);
 
+  const availableTags = useMemo(() => {
+    const tags = collectTags(items);
+    const active = tagFilter
+      ? tags.find(entry => entry.tag === tagFilter) ?? { tag: tagFilter, count: 0 }
+      : null;
+    const rest = active ? tags.filter(entry => entry.tag !== active.tag) : tags;
+    return [...(active ? [active] : []), ...rest].slice(0, 15);
+  }, [items, tagFilter]);
+
+  const changeCategory = value => {
+    setSelectedCategory(value);
+    if (showCategoryFilter) setCategoryParam(value === categories.items[0] ? null : slugify(value));
+  };
+
+  const changeSort = value => {
+    setSortMode(value);
+    if (showSortControl) setSortParam(SORT_SLUGS[value] ?? null);
+  };
+
+  const toggleTag = tag => {
+    const next = tagFilter === tag ? null : tag;
+    setTagFilter(next);
+    setTagParam(next);
+  };
+
+  const surprise = () => {
+    const pool = items.filter(item => !item.hidden);
+    if (!pool.length) return;
+    const pick = pool[Math.floor(Math.random() * pool.length)];
+    navigate(componentPath(pick.key, basePath));
+  };
+
   const clearFilters = () => {
     setSearch('');
     setSelectedCategory(categories.items[0]);
+    setCategoryParam(null);
+    setTagFilter(null);
+    setTagParam(null);
     setNewOnly(false);
   };
 
@@ -339,21 +426,33 @@ const ComponentList = ({
         {title ? (
           <div className="docs-catalog-heading">
             <h1 className="docs-catalog-title">{title}</h1>
-            <div className="docs-catalog-status" aria-live="polite">
-              {showNewStatus ? (
-                <button
-                  type="button"
-                  onClick={() => setNewOnly(value => !value)}
-                  aria-pressed={newOnly}
-                  title={newOnly ? 'Show all components' : 'Show new components'}
-                >
-                  {newOnly ? filtered.length : newSinceLastVisitCount} new since your last visit
-                </button>
-              ) : hasActiveFilters ? (
-                <span>
-                  {filtered.length} {filtered.length === 1 ? 'component' : 'components'} found
-                </span>
-              ) : null}
+            <div className="docs-catalog-heading-actions">
+              <button
+                type="button"
+                className="docs-tool docs-surprise"
+                onClick={surprise}
+                disabled={controlsDisabled}
+                title="Jump to a random component"
+              >
+                <Shuffle size={14} aria-hidden="true" />
+                Surprise me
+              </button>
+              <div className="docs-catalog-status" aria-live="polite">
+                {showNewStatus ? (
+                  <button
+                    type="button"
+                    onClick={() => setNewOnly(value => !value)}
+                    aria-pressed={newOnly}
+                    title={newOnly ? 'Show all components' : 'Show new components'}
+                  >
+                    {newOnly ? filtered.length : newSinceLastVisitCount} new since your last visit
+                  </button>
+                ) : hasActiveFilters ? (
+                  <span>
+                    {filtered.length} {filtered.length === 1 ? 'component' : 'components'} found
+                  </span>
+                ) : null}
+              </div>
             </div>
           </div>
         ) : null}
@@ -390,7 +489,7 @@ const ComponentList = ({
             <ToolbarSelect
               collection={categories}
               value={selectedCategory}
-              onChange={setSelectedCategory}
+              onChange={changeCategory}
               name="component-list-category-filter"
               label="Filter by category"
               width="180px"
@@ -402,7 +501,7 @@ const ComponentList = ({
             <ToolbarSelect
               collection={sortOptions}
               value={sortMode}
-              onChange={setSortMode}
+              onChange={changeSort}
               name="component-list-sort"
               label="Sort components"
               width="130px"
@@ -432,6 +531,25 @@ const ComponentList = ({
             </button>
           </Box>
         </Flex>
+
+        {availableTags.length > 0 ? (
+          <div className="docs-tag-chips" role="group" aria-label="Filter by tag">
+            {availableTags.map(({ tag, count }) => (
+              <button
+                key={tag}
+                type="button"
+                className="docs-tag-chip"
+                aria-pressed={tagFilter === tag}
+                onClick={() => toggleTag(tag)}
+              >
+                {tag}
+                <span className="docs-tag-chip-count" aria-hidden="true">
+                  {count}
+                </span>
+              </button>
+            ))}
+          </div>
+        ) : null}
       </header>
 
       <Box mt={4}>
@@ -493,7 +611,7 @@ const ComponentList = ({
                         return <div key={key} style={style} />;
                       }
                       const item = filtered[index];
-                      const to = `${basePath}/${slug(fromPascal(item.categoryKey))}/${slug(fromPascal(item.componentKey))}`;
+                      const to = componentPath(item.key, basePath);
                       const isSaved = savedSet.has(item.key) || isComponentSaved(item.key);
                       const isLastCol = columnIndex === columnCount - 1;
 
@@ -521,10 +639,10 @@ const ComponentList = ({
                             overflow="hidden"
                             onMouseEnter={() => {
                               setHoveredKey(item.key);
-                              prefetchDemo(slug(fromPascal(item.componentKey)));
+                              prefetchDemo(slugify(fromPascal(item.componentKey)));
                             }}
-                            onFocus={() => prefetchDemo(slug(fromPascal(item.componentKey)))}
-                            onTouchStart={() => prefetchDemo(slug(fromPascal(item.componentKey)))}
+                            onFocus={() => prefetchDemo(slugify(fromPascal(item.componentKey)))}
+                            onTouchStart={() => prefetchDemo(slugify(fromPascal(item.componentKey)))}
                             onMouseLeave={() => setHoveredKey(prev => (prev === item.key ? null : prev))}
                           >
                             <Box
@@ -690,11 +808,7 @@ const ComponentList = ({
                 .sort((a, b) => a.title.localeCompare(b.title))
                 .map(item => (
                   <li key={item.key}>
-                    <RouterLink
-                      to={`${basePath}/${slug(fromPascal(item.categoryKey))}/${slug(fromPascal(item.componentKey))}`}
-                    >
-                      {item.title}
-                    </RouterLink>
+                    <RouterLink to={componentPath(item.key, basePath)}>{item.title}</RouterLink>
                   </li>
                 ))}
             </ul>

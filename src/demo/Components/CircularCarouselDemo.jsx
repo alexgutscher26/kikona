@@ -86,7 +86,7 @@ const DEFAULT_PROPS = {
 
 const CircularCarouselDemo = () => {
   const [key, forceRerender] = useForceRerender();
-  const { props, updateProp, updateProps, resetProps, hasChanges } = useComponentProps(DEFAULT_PROPS);
+  const { randomizeProps, props, updateProp, updateProps, resetProps, hasChanges } = useComponentProps(DEFAULT_PROPS);
   const {
     preset,
     intro,
@@ -287,7 +287,13 @@ const CircularCarouselDemo = () => {
   );
 
   return (
-    <ComponentPropsProvider props={props} defaultProps={DEFAULT_PROPS} resetProps={resetProps} hasChanges={hasChanges}>
+    <ComponentPropsProvider
+      randomizeProps={randomizeProps}
+      props={props}
+      defaultProps={DEFAULT_PROPS}
+      resetProps={resetProps}
+      hasChanges={hasChanges}
+    >
       <TabsLayout>
         <PreviewTab>
           <Box position="relative" className="demo-container" h={560} p={0} overflow="hidden">

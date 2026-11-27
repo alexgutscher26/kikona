@@ -391,7 +391,7 @@ const BasicScene = ({ settings, formatName, color, onValue }) => {
 
 const CounterDemo = () => {
   const [key, forceRerender] = useForceRerender();
-  const { props, updateProp, resetProps, hasChanges } = useComponentProps(DEFAULT_PROPS);
+  const { randomizeProps, props, updateProp, resetProps, hasChanges } = useComponentProps(DEFAULT_PROPS);
   const { demo, textColor, formatName, ...settings } = props;
   const theme = useColorModeValue('light', 'dark');
   const ink = useColorModeValue('#18181b', '#f4f4f5');
@@ -416,6 +416,7 @@ const CounterDemo = () => {
 
   return (
     <ComponentPropsProvider
+      randomizeProps={randomizeProps}
       props={props}
       defaultProps={DEFAULT_PROPS}
       resetProps={resetProps}

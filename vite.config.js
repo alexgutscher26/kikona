@@ -70,6 +70,10 @@ export default defineConfig({
     routeChunkBudget()
   ],
   server: {
+    // The Code tab's live sandbox loads the app from a sandboxed iframe, whose
+    // origin is opaque (`null`). Vite's default localhost-only CORS allowlist
+    // rejects it, so the module scripts would never load in development.
+    cors: { origin: '*' },
     hmr: true,
     watch: {
       ignored: [

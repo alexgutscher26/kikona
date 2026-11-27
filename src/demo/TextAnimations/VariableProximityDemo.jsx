@@ -170,7 +170,8 @@ const VariableProximityDemo = () => {
   const containerRef = useRef(null);
   const ink = useColorModeValue('#18181b', '#ffffff');
 
-  const { props, defaultProps, updateProp, updateProps, resetProps, hasChanges } = useComponentProps(DEFAULT_PROPS);
+  const { randomizeProps, props, defaultProps, updateProp, updateProps, resetProps, hasChanges } =
+    useComponentProps(DEFAULT_PROPS);
   const {
     preset,
     restWeight,
@@ -203,6 +204,7 @@ const VariableProximityDemo = () => {
 
   return (
     <ComponentPropsProvider
+      randomizeProps={randomizeProps}
       props={props}
       defaultProps={DEFAULT_PROPS}
       resetProps={resetProps}

@@ -138,7 +138,8 @@ const propData = [
 
 const GhostCursorDemo = () => {
   const [key, forceRerender] = useForceRerender();
-  const { props, defaultProps, updateProp, updateProps, resetProps, hasChanges } = useComponentProps(DEFAULT_PROPS);
+  const { randomizeProps, props, defaultProps, updateProp, updateProps, resetProps, hasChanges } =
+    useComponentProps(DEFAULT_PROPS);
   const { preset, color, ...settings } = props;
   const theme = useColorModeValue('light', 'dark');
   const picked = `#${String(color || LOOK.color)
@@ -154,6 +155,7 @@ const GhostCursorDemo = () => {
 
   return (
     <ComponentPropsProvider
+      randomizeProps={randomizeProps}
       props={props}
       defaultProps={DEFAULT_PROPS}
       resetProps={resetProps}

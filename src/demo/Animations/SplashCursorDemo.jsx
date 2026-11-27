@@ -107,7 +107,7 @@ const propData = [
 
 const SplashCursorDemo = () => {
   const [key, forceRerender] = useForceRerender();
-  const { props, updateProp, updateProps, resetProps, hasChanges } = useComponentProps(DEFAULT_PROPS);
+  const { randomizeProps, props, updateProp, updateProps, resetProps, hasChanges } = useComponentProps(DEFAULT_PROPS);
   const { preset, colors, ...settings } = props;
   const theme = useColorModeValue('light', 'dark');
   const swap = theme === 'light' ? LIGHT_SWAP : DARK_SWAP;
@@ -120,6 +120,7 @@ const SplashCursorDemo = () => {
 
   return (
     <ComponentPropsProvider
+      randomizeProps={randomizeProps}
       props={props}
       defaultProps={DEFAULT_PROPS}
       resetProps={resetProps}

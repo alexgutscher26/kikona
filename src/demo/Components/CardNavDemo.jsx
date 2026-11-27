@@ -217,7 +217,8 @@ const propData = [
 
 const CardNavDemo = () => {
   const [key, forceRerender] = useForceRerender();
-  const { props, defaultProps, updateProp, updateProps, resetProps, hasChanges } = useComponentProps(DEFAULT_PROPS);
+  const { randomizeProps, props, defaultProps, updateProp, updateProps, resetProps, hasChanges } =
+    useComponentProps(DEFAULT_PROPS);
   const { preset, accentColor, accentCard, descriptions, showCta, ...settings } = props;
   const theme = useColorModeValue('light', 'dark');
   const ctaDefault = useColorModeValue('#18181b', '#f4f4f5');
@@ -248,6 +249,7 @@ const CardNavDemo = () => {
 
   return (
     <ComponentPropsProvider
+      randomizeProps={randomizeProps}
       props={props}
       defaultProps={DEFAULT_PROPS}
       resetProps={resetProps}

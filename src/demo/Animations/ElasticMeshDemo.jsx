@@ -129,7 +129,8 @@ const propData = [
 ];
 
 const ElasticMeshDemo = () => {
-  const { props, defaultProps, updateProp, updateProps, resetProps, hasChanges } = useComponentProps(DEFAULT_PROPS);
+  const { randomizeProps, props, defaultProps, updateProp, updateProps, resetProps, hasChanges } =
+    useComponentProps(DEFAULT_PROPS);
   const { preset, content, text, ...settings } = props;
   const theme = useColorModeValue('light', 'dark');
   const [key, forceRerender] = useForceRerender();
@@ -152,6 +153,7 @@ const ElasticMeshDemo = () => {
 
   return (
     <ComponentPropsProvider
+      randomizeProps={randomizeProps}
       props={props}
       defaultProps={DEFAULT_PROPS}
       resetProps={resetProps}

@@ -1,5 +1,5 @@
 import { useContext } from 'react';
-import { RotateCcw } from 'lucide-react';
+import { Dices, RotateCcw } from 'lucide-react';
 import CustomizeActionsContext from './CustomizeContext';
 
 const Customize = ({ children }) => {
@@ -10,6 +10,17 @@ const Customize = ({ children }) => {
       <div className="customize-heading">
         <h2>Customize</h2>
         <div className="customize-heading-actions">
+          {actions?.randomize && (
+            <button
+              type="button"
+              className="customize-heading-action"
+              onClick={actions.randomize}
+              title="Randomize numeric, boolean and colour props"
+            >
+              <Dices size={14} aria-hidden="true" />
+              <span>Randomize</span>
+            </button>
+          )}
           {actions?.reset && (
             <button
               type="button"

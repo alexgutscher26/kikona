@@ -96,7 +96,7 @@ const IMAGE_FIT_OPTIONS = [
 ];
 
 const InfiniteSpiralDemo = () => {
-  const { props, updateProp, resetProps, hasChanges } = useComponentProps(DEFAULT_PROPS);
+  const { randomizeProps, props, updateProp, resetProps, hasChanges } = useComponentProps(DEFAULT_PROPS);
 
   const propData = useMemo(
     () => [
@@ -175,7 +175,13 @@ const InfiniteSpiralDemo = () => {
   );
 
   return (
-    <ComponentPropsProvider props={props} defaultProps={DEFAULT_PROPS} resetProps={resetProps} hasChanges={hasChanges}>
+    <ComponentPropsProvider
+      randomizeProps={randomizeProps}
+      props={props}
+      defaultProps={DEFAULT_PROPS}
+      resetProps={resetProps}
+      hasChanges={hasChanges}
+    >
       <TabsLayout>
         <PreviewTab>
           <Box position="relative" className="demo-container" h={620} p={0} overflow="hidden">

@@ -67,7 +67,7 @@ const LIGHT_PROPS = {
 
 const PatternWavesDemo = () => {
   const [key, forceRerender] = useForceRerender();
-  const { props, updateProp, updateProps, resetProps, hasChanges } = useComponentProps(DEFAULT_PROPS);
+  const { randomizeProps, props, updateProp, updateProps, resetProps, hasChanges } = useComponentProps(DEFAULT_PROPS);
   const themedProps = useThemedProps(props, DEFAULT_PROPS, LIGHT_PROPS);
 
   const choosePreset = value => {
@@ -231,6 +231,7 @@ const PatternWavesDemo = () => {
 
   return (
     <ComponentPropsProvider
+      randomizeProps={randomizeProps}
       props={themedProps}
       defaultProps={DEFAULT_PROPS}
       resetProps={resetProps}

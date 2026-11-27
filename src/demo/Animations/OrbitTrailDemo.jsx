@@ -23,7 +23,7 @@ const DEFAULT_PROPS = {
 };
 
 const OrbitTrailDemo = () => {
-  const { props, updateProp, resetProps, hasChanges } = useComponentProps(DEFAULT_PROPS);
+  const { randomizeProps, props, updateProp, resetProps, hasChanges } = useComponentProps(DEFAULT_PROPS);
   const { count, size, speed, dotSize, glow, paused } = props;
 
   const propData = useMemo(
@@ -67,7 +67,13 @@ const OrbitTrailDemo = () => {
   );
 
   return (
-    <ComponentPropsProvider props={props} defaultProps={DEFAULT_PROPS} resetProps={resetProps} hasChanges={hasChanges}>
+    <ComponentPropsProvider
+      randomizeProps={randomizeProps}
+      props={props}
+      defaultProps={DEFAULT_PROPS}
+      resetProps={resetProps}
+      hasChanges={hasChanges}
+    >
       <TabsLayout>
         <PreviewTab>
           <Box

@@ -32,7 +32,7 @@ const LANGUAGE_OPTIONS = [
 ];
 
 const QuoteSwitchDemo = () => {
-  const { props, updateProp, resetProps, hasChanges } = useComponentProps(DEFAULT_PROPS);
+  const { randomizeProps, props, updateProp, resetProps, hasChanges } = useComponentProps(DEFAULT_PROPS);
   const { language, fontSize, authorSize, labelSize, duration, color } = props;
 
   const ink = useColorModeValue(color === DEFAULT_PROPS.color ? '#18181b' : color, color);
@@ -91,7 +91,13 @@ const QuoteSwitchDemo = () => {
   );
 
   return (
-    <ComponentPropsProvider props={props} defaultProps={DEFAULT_PROPS} resetProps={resetProps} hasChanges={hasChanges}>
+    <ComponentPropsProvider
+      randomizeProps={randomizeProps}
+      props={props}
+      defaultProps={DEFAULT_PROPS}
+      resetProps={resetProps}
+      hasChanges={hasChanges}
+    >
       <TabsLayout>
         <PreviewTab>
           <Box

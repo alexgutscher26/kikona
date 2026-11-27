@@ -340,7 +340,8 @@ const BasicScene = ({ magnet: settings, ink }) => (
 const SCENES = { buttons: ButtonsScene, dock: DockScene, card: CardScene, basic: BasicScene };
 
 const MagnetDemo = () => {
-  const { props, defaultProps, updateProp, updateProps, resetProps, hasChanges } = useComponentProps(DEFAULT_PROPS);
+  const { randomizeProps, props, defaultProps, updateProp, updateProps, resetProps, hasChanges } =
+    useComponentProps(DEFAULT_PROPS);
   const { demo, preset, stiffness, damping, ...settings } = props;
   const ink = useColorModeValue(INK.light, INK.dark);
   const spring = useMemo(() => ({ stiffness, damping }), [stiffness, damping]);
@@ -354,6 +355,7 @@ const MagnetDemo = () => {
 
   return (
     <ComponentPropsProvider
+      randomizeProps={randomizeProps}
       props={props}
       defaultProps={DEFAULT_PROPS}
       resetProps={resetProps}

@@ -116,7 +116,7 @@ const propData = [
 
 const ProfileCardDemo = () => {
   const [key, forceRerender] = useForceRerender();
-  const { props, updateProp, resetProps, hasChanges } = useComponentProps(DEFAULT_PROPS);
+  const { randomizeProps, props, updateProp, resetProps, hasChanges } = useComponentProps(DEFAULT_PROPS);
   const { iconPattern, backdropColor, ...settings } = props;
   const theme = useColorModeValue('light', 'dark');
   const iconUrl = iconPattern ? '/assets/demo/iconpattern.png' : undefined;
@@ -132,6 +132,7 @@ const ProfileCardDemo = () => {
 
   return (
     <ComponentPropsProvider
+      randomizeProps={randomizeProps}
       props={props}
       defaultProps={DEFAULT_PROPS}
       resetProps={resetProps}

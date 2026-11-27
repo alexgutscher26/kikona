@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Check, Copy } from 'lucide-react';
+import { recordCopyForPath } from '../../utils/copyCounts';
 import { useInstallation } from '../../hooks/useInstallation';
 import { useOptions } from '../context/OptionsContext/useOptions';
 import { generateDependencyCommands, getTypeDependencies } from '../../utils/dependencies';
@@ -27,6 +28,7 @@ const Dependencies = ({ dependencyList = [] }) => {
   const copyCommand = async () => {
     try {
       await navigator.clipboard.writeText(command);
+      recordCopyForPath();
       setCopied(true);
     } catch {
       setCopied(false);

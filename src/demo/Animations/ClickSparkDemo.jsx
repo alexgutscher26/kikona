@@ -206,7 +206,8 @@ const Action = ({ ink, icon, count, active, tone, actionRef, onClick, label }) =
 
 const ClickSparkDemo = () => {
   const [key, forceRerender] = useForceRerender();
-  const { props, defaultProps, updateProp, updateProps, resetProps, hasChanges } = useComponentProps(DEFAULT_PROPS);
+  const { randomizeProps, props, defaultProps, updateProp, updateProps, resetProps, hasChanges } =
+    useComponentProps(DEFAULT_PROPS);
   const { demo, preset, sparkColor, ...settings } = props;
   const theme = useColorModeValue('light', 'dark');
   const ink = INK[theme];
@@ -260,6 +261,7 @@ const ClickSparkDemo = () => {
 
   return (
     <ComponentPropsProvider
+      randomizeProps={randomizeProps}
       props={props}
       defaultProps={DEFAULT_PROPS}
       resetProps={resetProps}

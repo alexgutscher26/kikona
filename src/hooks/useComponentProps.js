@@ -1,6 +1,15 @@
 import { useQueryStates } from 'nuqs';
-import { useCallback, useEffect, useMemo, useRef } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { EMBED_MESSAGE_TYPE, normalizeEmbedProps } from '../utils/embed';
+import {
+  buildPresetUrl,
+  clearStoredProps,
+  randomizeProps as buildRandomProps,
+  readPresetFromSearch,
+  readStoredProps,
+  serializePresetProps,
+  writeStoredProps
+} from '../utils/preset';
 
 import { useColorMode } from '../components/setup/color-mode';
 import { getBackgroundLightProps } from '../constants/backgroundThemeProps';
@@ -50,6 +59,23 @@ const createParser = defaultValue => {
   };
 };
 
+/**
+ * A shared preset wins over remembered props, and the URL always wins over
+ * both. Remembered props are skipped entirely when the URL carries a preset or
+ * any prop, so a link never gets overwritten by the visitor's last visit.
+ */
+const getInitialState = defaultProps => {
+  if (typeof window === 'undefined') return { preset: {}, stored: {} };
+
+  const params = new URLSearchParams(window.location.search);
+  const hasUrlProps = [...params.keys()].some(key => key === 'preset' || Object.hasOwn(defaultProps, key));
+
+  return {
+    preset: readPresetFromSearch(window.location.search, defaultProps) || {},
+    stored: hasUrlProps ? {} : readStoredProps(window.location.pathname, defaultProps) || {}
+  };
+};
+
 export function useComponentProps(defaultProps) {
   const defaultPropsRef = useRef(defaultProps);
   const { colorMode } = useColorMode();
@@ -71,41 +97,81 @@ export function useComponentProps(defaultProps) {
 
   const [queryState, setQueryState] = useQueryStates(parsers);
 
+  const [initialState] = useState(() => getInitialState(defaultPropsRef.current));
+  const [presetProps, setPresetProps] = useState(initialState.preset);
+  const [restoredProps, setRestoredProps] = useState(initialState.stored);
+  const [embedOverrides, setEmbedOverrides] = useState({});
+
+  const inEmbed = typeof window !== 'undefined' && window.location.pathname.startsWith('/embed/');
+
   const props = useMemo(() => {
-    const merged = { ...effectiveDefaultProps };
+    const merged = { ...effectiveDefaultProps, ...presetProps, ...restoredProps };
     for (const [key, value] of Object.entries(queryState)) {
       if (value !== null) {
         merged[key] = value;
       }
     }
-    return merged;
-  }, [effectiveDefaultProps, queryState]);
+    return { ...merged, ...embedOverrides };
+  }, [effectiveDefaultProps, presetProps, restoredProps, queryState, embedOverrides]);
 
   const hasChanges = useMemo(() => {
-    return Object.values(queryState).some(v => v !== null);
-  }, [queryState]);
+    if (Object.values(queryState).some(value => value !== null)) return true;
+    return (
+      Object.keys(presetProps).length > 0 ||
+      Object.keys(restoredProps).length > 0 ||
+      Object.keys(embedOverrides).length > 0
+    );
+  }, [queryState, presetProps, restoredProps, embedOverrides]);
 
-  const updateProp = useCallback(
-    (name, value) => {
-      const newValue = sameValue(value, effectiveDefaultProps[name]) ? null : value;
-      setQueryState({ [name]: newValue });
-    },
-    [effectiveDefaultProps, setQueryState]
-  );
-
-  const updateProps = useCallback(
+  const applyUpdates = useCallback(
     updates => {
+      if (inEmbed) {
+        setEmbedOverrides(previous => {
+          const next = { ...previous };
+          for (const [name, value] of Object.entries(updates)) {
+            if (sameValue(value, effectiveDefaultProps[name])) delete next[name];
+            else next[name] = value;
+          }
+          return next;
+        });
+        return;
+      }
+
+      // A preset or remembered value would otherwise shadow a prop the user
+      // has just set back to its default, so drop it from those layers first.
+      const names = Object.keys(updates);
+      const withoutNames = previous => {
+        if (!names.some(name => Object.hasOwn(previous, name))) return previous;
+        const next = { ...previous };
+        for (const name of names) delete next[name];
+        return next;
+      };
+      setPresetProps(withoutNames);
+      setRestoredProps(withoutNames);
+
       const newState = {};
       for (const [name, value] of Object.entries(updates)) {
         newState[name] = sameValue(value, effectiveDefaultProps[name]) ? null : value;
       }
       setQueryState(newState);
-      if ('preset' in updates) announce(`Preset applied: ${updates.preset}`);
     },
-    [effectiveDefaultProps, setQueryState]
+    [inEmbed, effectiveDefaultProps, setQueryState]
   );
 
-  const inEmbed = typeof window !== 'undefined' && window.location.pathname.startsWith('/embed/');
+  const updateProp = useCallback(
+    (name, value) => {
+      applyUpdates({ [name]: value });
+    },
+    [applyUpdates]
+  );
+
+  const updateProps = useCallback(
+    updates => {
+      applyUpdates(updates);
+      if ('preset' in updates) announce(`Preset applied: ${updates.preset}`);
+    },
+    [applyUpdates]
+  );
 
   useEffect(() => {
     if (!inEmbed) return undefined;
@@ -115,25 +181,62 @@ export function useComponentProps(defaultProps) {
       const data = event.data;
       if (!data || data.type !== EMBED_MESSAGE_TYPE) return;
       const updates = normalizeEmbedProps(data.props, defaultPropsRef.current);
-      if (Object.keys(updates).length > 0) updateProps(updates);
+      if (Object.keys(updates).length > 0) applyUpdates(updates);
     };
 
     window.addEventListener('message', onMessage);
     return () => window.removeEventListener('message', onMessage);
-  }, [inEmbed, updateProps]);
+  }, [inEmbed, applyUpdates]);
+
+  // Remember the last configuration per component. Skipped inside embeds: a
+  // host page's props should never overwrite the visitor's own settings.
+  useEffect(() => {
+    if (inEmbed || typeof window === 'undefined') return undefined;
+
+    const pathname = window.location.pathname;
+    const timer = window.setTimeout(() => {
+      writeStoredProps(pathname, props, effectiveDefaultProps);
+    }, 300);
+
+    return () => window.clearTimeout(timer);
+  }, [props, effectiveDefaultProps, inEmbed]);
 
   const resetProps = useCallback(() => {
+    if (typeof window !== 'undefined' && !inEmbed) clearStoredProps(window.location.pathname);
+
+    setPresetProps({});
+    setRestoredProps({});
+    setEmbedOverrides({});
+
     const resetState = {};
     for (const key of Object.keys(defaultPropsRef.current)) {
       resetState[key] = null;
     }
     setQueryState(resetState);
     announce('Props reset to defaults');
-  }, [setQueryState]);
+  }, [inEmbed, setQueryState]);
+
+  const randomizeProps = useCallback(() => {
+    const updates = buildRandomProps(props, effectiveDefaultProps);
+    if (Object.keys(updates).length === 0) {
+      announce('Nothing to randomize for this component');
+      return;
+    }
+    applyUpdates(updates);
+    announce('Props randomized');
+  }, [props, effectiveDefaultProps, applyUpdates]);
 
   const getShareUrl = useCallback(() => {
-    return window.location.href;
-  }, []);
+    if (typeof window === 'undefined') return '';
+
+    return buildPresetUrl({
+      origin: window.location.origin,
+      pathname: window.location.pathname,
+      search: window.location.search,
+      props,
+      defaultProps: effectiveDefaultProps
+    });
+  }, [props, effectiveDefaultProps]);
 
   return {
     props,
@@ -141,8 +244,10 @@ export function useComponentProps(defaultProps) {
     updateProp,
     updateProps,
     resetProps,
+    randomizeProps,
     hasChanges,
-    getShareUrl
+    getShareUrl,
+    changedProps: useMemo(() => serializePresetProps(props, effectiveDefaultProps), [props, effectiveDefaultProps])
   };
 }
 

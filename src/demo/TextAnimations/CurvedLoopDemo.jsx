@@ -220,7 +220,8 @@ const propData = [
 ];
 
 const CurvedLoopDemo = () => {
-  const { props, defaultProps, updateProp, updateProps, resetProps, hasChanges } = useComponentProps(DEFAULT_PROPS);
+  const { randomizeProps, props, defaultProps, updateProp, updateProps, resetProps, hasChanges } =
+    useComponentProps(DEFAULT_PROPS);
   const { preset, color, separatorColor, ...settings } = props;
   const ink = useColorModeValue('#18181b', '#ffffff');
   const bends = settings.shape === 'arc' || settings.shape === 'wave';
@@ -237,6 +238,7 @@ const CurvedLoopDemo = () => {
 
   return (
     <ComponentPropsProvider
+      randomizeProps={randomizeProps}
       props={props}
       defaultProps={DEFAULT_PROPS}
       resetProps={resetProps}

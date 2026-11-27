@@ -150,7 +150,7 @@ const propData = [
 ];
 
 const SpecularButtonDemo = () => {
-  const { props, updateProp, updateProps, resetProps, hasChanges } = useComponentProps(DEFAULT_PROPS);
+  const { randomizeProps, props, updateProp, updateProps, resetProps, hasChanges } = useComponentProps(DEFAULT_PROPS);
   const { preset, ...settings } = props;
   const theme = useColorModeValue('light', 'dark');
 
@@ -180,6 +180,7 @@ const SpecularButtonDemo = () => {
 
   return (
     <ComponentPropsProvider
+      randomizeProps={randomizeProps}
       props={props}
       defaultProps={DEFAULT_PROPS}
       resetProps={resetProps}

@@ -378,7 +378,7 @@ const propData = [
 
 const MasonryDemo = () => {
   const [key, forceRerender] = useForceRerender();
-  const { props, updateProp, updateProps, resetProps, hasChanges } = useComponentProps(DEFAULT_PROPS);
+  const { randomizeProps, props, updateProp, updateProps, resetProps, hasChanges } = useComponentProps(DEFAULT_PROPS);
   const { preset, ...settings } = props;
 
   const applyPreset = value => {
@@ -388,6 +388,7 @@ const MasonryDemo = () => {
 
   return (
     <ComponentPropsProvider
+      randomizeProps={randomizeProps}
       props={props}
       defaultProps={DEFAULT_PROPS}
       resetProps={resetProps}

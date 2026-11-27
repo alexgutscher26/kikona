@@ -4,6 +4,8 @@
 // the WebSite JSON-LD block. Both are pinned by SHA-256 so `script-src` never needs 'unsafe-inline'.
 // `scripts/security.test.js` recomputes the hashes from index.html and fails when they drift.
 export const INLINE_SCRIPT_HASHES = [
+  // <script id="rb-sandbox-stub"> — in-memory storage + no-op history for opaque-origin embeds
+  'sha256-WNxN9ORuDL0x+uYoV78ZVwWGHgW11v9uL/I75e8Ug3c=',
   // <script id="rb-boot-script"> — theme + boot loader handoff in index.html
   'sha256-b5Rb7WCBcdak6VkqF/94kOgLZgwbcj2N7zNPf6z3kY0=',
   // <script type="application/ld+json"> — WebSite structured data in index.html
@@ -17,7 +19,8 @@ export const CONTENT_SECURITY_POLICY = [
   "base-uri 'self'",
   "object-src 'none'",
   "frame-ancestors 'none'",
-  "frame-src 'none'",
+  // The Code tab's live sandbox frames /embed/* with sandbox="allow-scripts".
+  "frame-src 'self'",
   "form-action 'self' https://buttondown.com",
   "manifest-src 'self'",
   `script-src 'self' ${INLINE_SCRIPT_HASHES.map(hash => `'${hash}'`).join(' ')} https://cdn.jsdelivr.net`,

@@ -227,7 +227,8 @@ const propData = [
 
 const WarpTextDemo = () => {
   const [key, forceRerender] = useForceRerender();
-  const { props, defaultProps, updateProp, updateProps, resetProps, hasChanges } = useComponentProps(DEFAULT_PROPS);
+  const { randomizeProps, props, defaultProps, updateProp, updateProps, resetProps, hasChanges } =
+    useComponentProps(DEFAULT_PROPS);
   const { preset, text, color, letterSpacing, ...settings } = props;
   const ink = useColorModeValue('#18181b', '#ffffff');
 
@@ -243,6 +244,7 @@ const WarpTextDemo = () => {
 
   return (
     <ComponentPropsProvider
+      randomizeProps={randomizeProps}
       props={props}
       defaultProps={DEFAULT_PROPS}
       resetProps={resetProps}

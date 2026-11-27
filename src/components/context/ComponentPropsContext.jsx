@@ -10,6 +10,7 @@ const ComponentPropsContext = createContext({
   defaultProps: {},
   hasChanges: false,
   resetProps: () => {},
+  randomizeProps: () => {},
   demoOnlyProps: [],
   computedProps: {}
 });
@@ -34,6 +35,7 @@ export function ComponentPropsProvider({
   props,
   defaultProps,
   resetProps,
+  randomizeProps,
   hasChanges,
   demoOnlyProps = [],
   computedProps = {}
@@ -44,10 +46,11 @@ export function ComponentPropsProvider({
       defaultProps,
       hasChanges,
       resetProps,
+      randomizeProps,
       demoOnlyProps,
       computedProps
     }),
-    [props, defaultProps, hasChanges, resetProps, demoOnlyProps, computedProps]
+    [props, defaultProps, hasChanges, resetProps, randomizeProps, demoOnlyProps, computedProps]
   );
 
   return <ComponentPropsContext.Provider value={value}>{children}</ComponentPropsContext.Provider>;

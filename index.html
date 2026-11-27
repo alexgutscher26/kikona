@@ -3,6 +3,43 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!--
+      Sandboxed embeds run with an opaque origin, where localStorage access and
+      history writes throw. The Code tab's live sandbox uses that mode on purpose,
+      so give it in-memory storage and no-op history before the app boots.
+      Normal pages return immediately (origin is never the string "null").
+    -->
+    <script id="rb-sandbox-stub">
+      (() => {
+        if (window.origin !== 'null') return;
+        const memory = () => {
+          const store = new Map();
+          return {
+            getItem: key => (store.has(String(key)) ? store.get(String(key)) : null),
+            setItem: (key, value) => store.set(String(key), String(value)),
+            removeItem: key => store.delete(String(key)),
+            clear: () => store.clear(),
+            key: index => [...store.keys()][index] ?? null,
+            get length() {
+              return store.size;
+            }
+          };
+        };
+        try {
+          Object.defineProperty(window, 'localStorage', { value: memory(), configurable: true });
+        } catch {}
+        try {
+          Object.defineProperty(window, 'sessionStorage', { value: memory(), configurable: true });
+        } catch {}
+        const noop = () => {};
+        try {
+          history.replaceState = noop;
+        } catch {}
+        try {
+          history.pushState = noop;
+        } catch {}
+      })();
+    </script>
     <script id="rb-boot-script">
       (() => {
         const root = document.documentElement;

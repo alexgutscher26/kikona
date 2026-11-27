@@ -1,3 +1,5 @@
+import { collections } from './collections.js';
+
 export const PAGE_METADATA = {
   '/get-started/introduction': {
     title: 'Introduction to Kinora | Free React Components',
@@ -95,5 +97,36 @@ export const PAGE_METADATA = {
     description: 'A shared Kinora kit with its components, dependencies and install commands.',
     intro: 'A shared Kinora kit with its components, dependencies and install commands.',
     robots: 'noindex, follow'
-  }
+  },
+  '/compare': {
+    title: 'Compare Kinora Components | Props and Bundle Size',
+    heading: 'Compare components',
+    description:
+      'Put two Kinora components side by side: the recorded preview, the props each one exposes, its tags and its demo bundle size.',
+    intro:
+      'Two components, side by side: the recorded preview, the props each one exposes, its tags and the size of its demo bundle.'
+  },
+  '/whats-new': {
+    title: "What's New at Kinora | Latest Components and Updates",
+    heading: "What's new",
+    description: 'Components added in the last 90 days and the latest updates to existing Kinora components.',
+    intro: 'Everything that landed in the last 90 days, grouped by month, with the latest component updates.'
+  },
+  '/collections': {
+    title: 'Kinora Collections | Curated Component Sets',
+    heading: 'Collections',
+    description: 'Curated sets of Kinora components: a starter pack, hero-ready backgrounds and micro-interactions.',
+    intro: 'Curated sets that work well together, so you do not have to start from a blank catalogue.'
+  },
+  ...Object.fromEntries(
+    collections.map(collection => [
+      `/collections/${collection.slug}`,
+      {
+        title: `${collection.title} | Kinora Collection`,
+        heading: collection.title,
+        description: collection.description,
+        intro: collection.description
+      }
+    ])
+  )
 };

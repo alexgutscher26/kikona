@@ -191,7 +191,7 @@ const propData = [
 
 const MetaBallsDemo = () => {
   const [key, forceRerender] = useForceRerender();
-  const { props, updateProp, updateProps, resetProps, hasChanges } = useComponentProps(DEFAULT_PROPS);
+  const { randomizeProps, props, updateProp, updateProps, resetProps, hasChanges } = useComponentProps(DEFAULT_PROPS);
   const { preset, color, cursorBallColor, intro, ...settings } = props;
   const ink = useColorModeValue('#18181b', '#ffffff');
   const blobColor = color || ink;
@@ -208,6 +208,7 @@ const MetaBallsDemo = () => {
 
   return (
     <ComponentPropsProvider
+      randomizeProps={randomizeProps}
       props={props}
       defaultProps={DEFAULT_PROPS}
       resetProps={resetProps}

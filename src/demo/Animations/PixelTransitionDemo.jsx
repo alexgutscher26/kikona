@@ -174,7 +174,7 @@ const Photo = ({ src }) => (
 );
 
 const PixelTransitionDemo = () => {
-  const { props, updateProp, updateProps, resetProps, hasChanges } = useComponentProps(DEFAULT_PROPS);
+  const { randomizeProps, props, updateProp, updateProps, resetProps, hasChanges } = useComponentProps(DEFAULT_PROPS);
   const { preset, ...settings } = props;
   const ink = useColorModeValue('#120f17', '#ffffff');
   const [first, second] = useColorModeValue([DAY, NIGHT], [NIGHT, DAY]);
@@ -187,6 +187,7 @@ const PixelTransitionDemo = () => {
 
   return (
     <ComponentPropsProvider
+      randomizeProps={randomizeProps}
       props={props}
       defaultProps={DEFAULT_PROPS}
       resetProps={resetProps}

@@ -75,7 +75,7 @@ const HOVER_OPTIONS = [
 ];
 
 const StarBorderDemo = () => {
-  const { props, updateProp, updateProps, resetProps, hasChanges } = useComponentProps(DEFAULT_PROPS);
+  const { randomizeProps, props, updateProp, updateProps, resetProps, hasChanges } = useComponentProps(DEFAULT_PROPS);
   const { preset, color, trailColor, ...settings } = props;
   const theme = useColorModeValue('light', 'dark');
   const light = theme === 'light';
@@ -203,6 +203,7 @@ const StarBorderDemo = () => {
 
   return (
     <ComponentPropsProvider
+      randomizeProps={randomizeProps}
       props={props}
       defaultProps={DEFAULT_PROPS}
       resetProps={resetProps}

@@ -87,8 +87,11 @@ const UsefulLinks = ({ onClose }) => (
     </Text>
     <Flex direction="column" gap={2}>
       {[
-        { to: 'https://github.com/kinora-ui/kinora', label: 'GitHub', external: true },
+        { to: '/whats-new', label: "What's new" },
+        { to: '/collections', label: 'Collections' },
+        { to: '/compare', label: 'Compare components' },
         { to: '/showcase', label: 'Showcase' },
+        { to: 'https://github.com/kinora-ui/kinora', label: 'GitHub', external: true },
         { to: 'https://x.com/kinora', label: 'Who made this?', external: true }
       ].map(({ to, label, external }) => (
         <Link key={to} to={to} target={external ? '_blank' : undefined} onClick={onClose} display="block" mb={2}>

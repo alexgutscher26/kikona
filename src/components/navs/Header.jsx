@@ -51,10 +51,15 @@ const OPTION_ROW_STYLES = {
 };
 
 // ─── Sub-components ──────────────────────────────────────────────────────────
+const SEARCH_SHORTCUT =
+  typeof navigator !== 'undefined' && /Mac|iPhone|iPad|iPod/.test(navigator.platform) ? '⌘K' : 'Ctrl K';
+
 const SearchButton = ({ onClick }) => (
   <Flex
     as="button"
     onClick={onClick}
+    aria-label="Open command palette"
+    title={`Open command palette (${SEARCH_SHORTCUT})`}
     fontSize="12px"
     h={10}
     pr={2.5}
@@ -76,15 +81,16 @@ const SearchButton = ({ onClick }) => (
       fontSize="10px"
       borderColor={colors.borderPrimary}
       borderRadius="50px"
-      w="20px"
+      minW="20px"
       h="20px"
+      px="6px"
       display="flex"
       alignItems="center"
       justifyContent="center"
       backgroundColor={colors.bgElevated}
       fontWeight={800}
     >
-      /
+      {SEARCH_SHORTCUT}
     </Kbd>
   </Flex>
 );
@@ -214,6 +220,18 @@ const MobileDrawer = ({ isOpen, onClose }) => (
 
               <RouterLink to="/favorites" onClick={onClose} style={{ color: colors.accentMuted }}>
                 Favorites
+              </RouterLink>
+
+              <RouterLink to="/whats-new" onClick={onClose} style={{ color: colors.accentMuted }}>
+                What&apos;s new
+              </RouterLink>
+
+              <RouterLink to="/collections" onClick={onClose} style={{ color: colors.accentMuted }}>
+                Collections
+              </RouterLink>
+
+              <RouterLink to="/compare" onClick={onClose} style={{ color: colors.accentMuted }}>
+                Compare components
               </RouterLink>
 
               <Separator my={4} borderColor={colors.borderPrimary} />

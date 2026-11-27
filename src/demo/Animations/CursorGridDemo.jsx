@@ -222,7 +222,7 @@ const propData = [
 
 const CursorGridDemo = () => {
   const [key, forceRerender] = useForceRerender();
-  const { props, updateProp, updateProps, resetProps, hasChanges } = useComponentProps(DEFAULT_PROPS);
+  const { randomizeProps, props, updateProp, updateProps, resetProps, hasChanges } = useComponentProps(DEFAULT_PROPS);
   const { preset, color, gridColor, ...settings } = props;
   const theme = useColorModeValue('light', 'dark');
   const swap = theme === 'light' ? LIGHT_SWAP : DARK_SWAP;
@@ -235,6 +235,7 @@ const CursorGridDemo = () => {
 
   return (
     <ComponentPropsProvider
+      randomizeProps={randomizeProps}
       props={props}
       defaultProps={DEFAULT_PROPS}
       resetProps={resetProps}

@@ -55,7 +55,7 @@ const TRIGGER_OPTIONS = [
 ];
 
 const ShinyTextDemo = () => {
-  const { props, updateProp, resetProps, hasChanges } = useComponentProps(DEFAULT_PROPS);
+  const { randomizeProps, props, updateProp, resetProps, hasChanges } = useComponentProps(DEFAULT_PROPS);
   const renderedColor = useColorModeValue(props.color === DEFAULT_PROPS.color ? '#71717a' : props.color, props.color);
   const renderedShineColor = useColorModeValue(
     props.shineColor === DEFAULT_PROPS.shineColor ? '#27272a' : props.shineColor,
@@ -144,7 +144,13 @@ const ShinyTextDemo = () => {
   );
 
   return (
-    <ComponentPropsProvider props={props} defaultProps={DEFAULT_PROPS} resetProps={resetProps} hasChanges={hasChanges}>
+    <ComponentPropsProvider
+      randomizeProps={randomizeProps}
+      props={props}
+      defaultProps={DEFAULT_PROPS}
+      resetProps={resetProps}
+      hasChanges={hasChanges}
+    >
       <TabsLayout>
         <PreviewTab>
           <Box position="relative" className="demo-container" minH={400} fontSize="44px" fontWeight="600">

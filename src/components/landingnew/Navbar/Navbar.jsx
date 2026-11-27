@@ -84,6 +84,9 @@ const PageMenu = ({ pathname, onNavigate }) => (
   </div>
 );
 
+const SEARCH_SHORTCUT =
+  typeof navigator !== 'undefined' && /Mac|iPhone|iPad|iPod/.test(navigator.platform) ? '⌘K' : 'Ctrl K';
+
 const Navbar = ({ showDocs }) => {
   const stars = useStars();
   const [scrolled, setScrolled] = useState(false);
@@ -289,10 +292,15 @@ const Navbar = ({ showDocs }) => {
         <div className="ln-navbar-right">
           {showDocs && (
             <>
-              <button className="ln-navbar-icon-btn ln-navbar-search-btn" onClick={toggleSearch} aria-label="Search">
+              <button
+                className="ln-navbar-icon-btn ln-navbar-search-btn"
+                onClick={toggleSearch}
+                aria-label="Open command palette"
+                title={`Open command palette (${SEARCH_SHORTCUT})`}
+              >
                 <LuSearch size={15} />
                 <span className="ln-navbar-search-text">Search...</span>
-                <kbd className="ln-navbar-kbd">/</kbd>
+                <kbd className="ln-navbar-kbd">{SEARCH_SHORTCUT}</kbd>
               </button>
 
               <div className="ln-navbar-prefs-wrapper" onMouseEnter={handlePrefsEnter} onMouseLeave={handlePrefsLeave}>

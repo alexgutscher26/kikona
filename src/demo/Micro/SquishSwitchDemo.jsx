@@ -34,7 +34,7 @@ const DEFAULT_PROPS = {
 const LIGHT = { trackColor: '#d4d4d8', trackOnColor: '#18181b', thumbColor: '#b0b0b3', thumbOnColor: '#d4d4d8' };
 
 const SquishSwitchDemo = () => {
-  const { props, updateProp, resetProps, hasChanges } = useComponentProps(DEFAULT_PROPS);
+  const { randomizeProps, props, updateProp, resetProps, hasChanges } = useComponentProps(DEFAULT_PROPS);
   const {
     disabled,
     trackColor,
@@ -123,7 +123,13 @@ const SquishSwitchDemo = () => {
   );
 
   return (
-    <ComponentPropsProvider props={props} defaultProps={DEFAULT_PROPS} resetProps={resetProps} hasChanges={hasChanges}>
+    <ComponentPropsProvider
+      randomizeProps={randomizeProps}
+      props={props}
+      defaultProps={DEFAULT_PROPS}
+      resetProps={resetProps}
+      hasChanges={hasChanges}
+    >
       <TabsLayout>
         <PreviewTab>
           <Box position="relative" className="demo-container" h={400} overflow="hidden">

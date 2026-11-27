@@ -193,7 +193,7 @@ const ProfileContent = ({ saved, onSave, theme }) => {
 };
 
 const SpotlightCardDemo = () => {
-  const { props, updateProp, resetProps, hasChanges } = useComponentProps(DEFAULT_PROPS);
+  const { randomizeProps, props, updateProp, resetProps, hasChanges } = useComponentProps(DEFAULT_PROPS);
   const theme = useColorModeValue('light', 'dark');
   const [saved, setSaved] = useState(false);
   const inkDefault = theme === 'light' && props.spotlightColor === DEFAULT_PROPS.spotlightColor;
@@ -304,6 +304,7 @@ const SpotlightCardDemo = () => {
 
   return (
     <ComponentPropsProvider
+      randomizeProps={randomizeProps}
       props={props}
       defaultProps={DEFAULT_PROPS}
       resetProps={resetProps}

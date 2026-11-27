@@ -289,7 +289,8 @@ const propData = [
 ];
 
 const EchoTextDemo = () => {
-  const { props, defaultProps, updateProp, updateProps, resetProps, hasChanges } = useComponentProps(DEFAULT_PROPS);
+  const { randomizeProps, props, defaultProps, updateProp, updateProps, resetProps, hasChanges } =
+    useComponentProps(DEFAULT_PROPS);
   const [key, forceRerender] = useForceRerender();
   const { preset, textColor, palette, tint, rampFront, rampBack, ...settings } = props;
   const ink = useColorModeValue('#18181b', '#ffffff');
@@ -316,6 +317,7 @@ const EchoTextDemo = () => {
 
   return (
     <ComponentPropsProvider
+      randomizeProps={randomizeProps}
       props={props}
       defaultProps={DEFAULT_PROPS}
       resetProps={resetProps}

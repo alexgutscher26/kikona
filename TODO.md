@@ -20,13 +20,13 @@ snapshot and **Start here** are refreshed on every pass.
 | Registry           | 201 components, 804 item JSONs (4 variants each)                                                                                                           |
 | Generated manifest | 201 entries in `src/constants/componentManifest.js`; `getComponentCatalog()` filters the 2 hidden                                                          |
 | Public assets      | `public/assets` 2,565 files / 157 MB · `public/og` 199 / 8.7 MB · `public/r` 805 / 18.9 MB                                                                 |
-| Sitemap URLs       | 217                                                                                                                                                        |
-| Tests              | 24 files / 145 tests — all pass                                                                                                                            |
+| Sitemap URLs       | 223                                                                                                                                                        |
+| Tests              | 29 files / 156 tests — all pass                                                                                                                            |
 | Build              | green 2026-11-27 (manifest → registry → llms/sitemap/rss → Vite → `og:routes` → `verify:seo`; 437 route documents)                                         |
 | `npm run lint`     | green                                                                                                                                                      |
 | CI                 | nightly (`.github/workflows/nightly.yml`: build, coverage, route/demo/a11y/visual Playwright) + PR Lighthouse budgets (`.github/workflows/lighthouse.yml`) |
 | Unreferenced media | none — latest audit (2,764 files scanned, 2026-11-27) allowlists 106 studio thumbnails (see §14)                                                           |
-| Open work          | 0 P0 · 8 P1 · 25 P2 · 9 P3 (plus the first-commit reminder in §0)                                                                                          |
+| Open work          | 0 P0 · 8 P1 · 10 P2 · 6 P3 (plus the first-commit reminder in §0)                                                                                          |
 
 **Start here** — open work that unblocks the most:
 
@@ -38,6 +38,8 @@ snapshot and **Start here** are refreshed on every pass.
 
 ## 0. Recently done (context, keep for reference)
 
+- [x] **2026-11-27** — shipped the eight discovery items in §9: a ⌘K command palette with actions, Surprise me, tag chips, four sort modes, a side-by-side compare page, `nuqs`-backed filter deep links, a What's new digest and three curated collections
+- [x] **2026-11-27** — shipped the ten playground/code items in §9: shareable `?preset=` links, component download, StackBlitz/CodeSandbox, JS↔TS and CSS↔Tailwind diffs, prompt constraints, an opt-in sandboxed live editor, remembered props, randomize, WebM capture and 1×/2×/3× PNG export
 - [x] **2026-11-27** — completed the ten-item accessibility pass in §5: skip link and landmarks, global focus rings, contrast tokens, reduced motion across all canvas/WebGL variants, live-region announcements, search combobox semantics, canvas summaries and a per-component Accessibility tab
 - [x] **2026-11-27** — added a route-level error boundary (retry, reload, catalog link) and made route smoke fail if the fallback renders
 - [x] **2026-11-27** — un-ignored `scripts/og/base.png` + `card.html` and updated the OG README; the files were already present and valid
@@ -248,27 +250,27 @@ chunk. Vendor and worker chunks are exempt from the 500 KB route budget; the lar
 
 ### Discovery & browsing
 
-- [ ] **P2 / M** Command palette (`⌘K`): components, props, tags, docs pages, actions
-- [ ] **P2 / S** "Surprise me" random component button
-- [ ] **P2 / M** Filter chips by tag (`Information.tags` exists but is barely used)
-- [ ] **P2 / M** Sort by "newest", "most copied", "smallest bundle"
-- [ ] **P2 / M** Compare two components side-by-side (video + props + bundle size)
-- [ ] **P2 / M** Deep-linkable filters (`?category=backgrounds&tag=webgl`) using `nuqs`
-- [ ] **P2 / S** Keep "new since last visit" (exists) but add a "what's new" digest page
-- [ ] **P3 / M** Collections/curated lists ("starter pack", "hero-ready backgrounds")
+- [x] **P2 / M** Command palette (`⌘K`): components, props, tags, docs pages, actions — the existing dialog now opens with ⌘K/Ctrl K (and still `/` outside inputs), lists seven actions before you type, and filters them with the query. Component results merge the catalogue's derived tags into `searchIndex`, so `webgl`, `cursor` or a prop name finds components; docs pages stay in the same list, and Enter opens the first result
+- [x] **P2 / S** "Surprise me" random component button — in the catalogue heading and the command palette; it picks from the currently visible list, so it respects the category and tag filters, and navigates to the component
+- [x] **P2 / M** Filter chips by tag (`Information.tags` exists but is barely used) — `src/utils/tags.js` merges the curated `tags` field with conservative rules over each name and description, `ComponentList` shows the 15 most common tags with counts, and the active tag is pinned first so a deep link always shows what is filtering
+- [x] **P2 / M** Sort by "newest", "most copied", "smallest bundle" — the sort menu now offers A to Z, Newest, Most copied and Smallest bundle. Copies are counted per component in `kinora:copy-counts` when code or the install command is copied (so "most copied" means this browser, not global analytics); sizes come from `src/constants/bundleSizes.js`, generated from the demo chunks by `npm run bundle:sizes`
+- [x] **P2 / M** Compare two components side-by-side (video + props + bundle size) — `/compare?a=…&b=…` shows two panels with the recorded preview, description, demo bundle size, prop names from `searchIndex`, tags and links, plus a swap button; the pair is deep-linkable and in the sitemap
+- [x] **P2 / M** Deep-linkable filters (`?category=backgrounds&tag=webgl`) using `nuqs` — `ComponentList` keeps `category`, `tag` and `sort` in the URL on the catalogue and category pages, so a filtered view can be shared, bookmarked and restored; clicking a chip or the category/sort controls rewrites the query string
+- [x] **P2 / S** Keep "new since last visit" (exists) but add a "what's new" digest page — `/whats-new` groups components added in the last 90 days by month, with posters and dates, and lists the latest `updates[]` entries; linked from the sidebar, mobile menu and command palette
+- [x] **P3 / M** Collections/curated lists ("starter pack", "hero-ready backgrounds") — `src/constants/collections.js` defines a starter pack, hero-ready backgrounds and micro-interactions; `/collections` shows the cards and `/collections/:slug` reuses the catalogue grid. All three index pages and the three collection pages have `PAGE_METADATA`, prerender metadata and sitemap entries
 
 ### Playground & code
 
-- [ ] **P2 / M** Shareable preset URLs (`?preset=…` encoded from props) + "copy link"
-- [ ] **P2 / M** Code export: download the current preset as a ready-to-run file
-- [ ] **P2 / M** "Open in StackBlitz / CodeSandbox" per demo
-- [ ] **P2 / S** Diff view: JS ↔ TS and CSS ↔ Tailwind side-by-side
-- [ ] **P2 / M** Per-component "copy prompt" (component + props + constraints) for AI assistants
-- [ ] **P2 / M** Live editing sandbox (Sandpack) with the current props pre-filled — must run in a sandboxed iframe (`sandbox="allow-scripts"`, no `allow-same-origin`), never `eval` in the app origin
-- [ ] **P2 / S** Remember last-used props per component (localStorage)
-- [ ] **P2 / S** Reset-all / randomize-props buttons in the playground
-- [ ] **P3 / M** Record a GIF/WebM of the current preset in-browser (`gifenc`, `mediabunny` already in `dependencies`)
-- [ ] **P3 / S** Screenshot/PNG export of a component at a chosen size
+- [x] **P2 / M** Shareable preset URLs (`?preset=…` encoded from props) + "copy link" — `src/utils/preset.js` folds changed props into one base64url `preset` parameter; **Copy share link** (toolbar and overflow menu) builds it from the live props and keeps unrelated query keys. Decoding re-validates every key and type against the demo defaults, so a hand-edited link cannot inject unknown props
+- [x] **P2 / M** Code export: download the current preset as a ready-to-run file — `src/utils/exportPreset.js` writes the active variant with a header (variant, docs, dependencies, usage), adds the sibling CSS import for CSS variants, and downloads the stylesheet beside it
+- [x] **P2 / M** "Open in StackBlitz / CodeSandbox" per demo — both build the same create-react-app file set from the CSS variant and configured props; StackBlitz uses its POST API, CodeSandbox its define API with an in-repo LZ-string port (verified byte-for-byte against `lz-string@1.5.0`)
+- [x] **P2 / S** Diff view: JS ↔ TS and CSS ↔ Tailwind side-by-side — `src/utils/diff.js` aligns rows with an LCS diff (paired replacements, added/removed rows, stats) and `CodeCompare` renders both columns with line numbers and change highlighting
+- [x] **P2 / M** Per-component "copy prompt" (component + props + constraints) for AI assistants — **Copy prompt** now carries a Constraints section (public prop API, client directive, scoped styles, listed dependencies only, reduced motion, accessibility, parent-driven sizing) on top of the configured usage and prop table
+- [x] **P2 / M** Live editing sandbox (Sandpack) with the current props pre-filled — `LiveSandbox` edits the props as JSON and posts validated updates to `/embed/<component>` in an iframe with `sandbox="allow-scripts"` (no `allow-same-origin`), so nothing runs in the app origin. The frame is opt-in (**Start sandbox**), restarts on demand and offers a plain-link fallback. Opaque-origin embeds get in-memory storage and no-op history from `#rb-sandbox-stub` (CSP-pinned), `/assets/*` sends `Access-Control-Allow-Origin: *` so module scripts load, and `frame-src` is `'self'`. Sandpack itself was not added; the panel reuses the real embed route
+- [x] **P2 / S** Remember last-used props per component (localStorage) — `kinora:props:<path>` stores only changed, serializable props (300 ms debounce) and restores them when the URL carries no preset or prop; embeds never read or write it
+- [x] **P2 / S** Reset-all / randomize-props buttons in the playground — **Randomize** sits beside Reset in every demo's Customize header; it jitters numbers around their defaults, flips booleans and moves colours through the accent palette, leaving free-form strings and arrays alone
+- [x] **P3 / M** Record a GIF/WebM of the current preset in-browser — the preview overflow menu records the demo canvas for 5 s with `MediaRecorder` and downloads a WebM. GIF is not produced: `gifenc` and `mediabunny` were removed in the dependency audit and are not in `package.json`, so the zero-dependency path is WebM only. DOM-only demos have no canvas and the action reports that
+- [x] **P3 / S** Screenshot/PNG export of a component at a chosen size — the same menu saves the canvas at 1×, 2× or 3× its pixel size
 
 ### Installation & integration
 

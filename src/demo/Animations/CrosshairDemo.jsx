@@ -58,7 +58,7 @@ const BLEND_OPTIONS = [
 ];
 
 const CrosshairDemo = () => {
-  const { props, updateProp, resetProps, hasChanges } = useComponentProps(DEFAULT_PROPS);
+  const { randomizeProps, props, updateProp, resetProps, hasChanges } = useComponentProps(DEFAULT_PROPS);
   const { scope, ...crosshairProps } = props;
   const containerRef = useRef(null);
   const inkDefault = useColorModeValue(props.color === DEFAULT_PROPS.color, false);
@@ -147,6 +147,7 @@ const CrosshairDemo = () => {
 
   return (
     <ComponentPropsProvider
+      randomizeProps={randomizeProps}
       props={props}
       defaultProps={DEFAULT_PROPS}
       resetProps={resetProps}

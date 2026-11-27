@@ -228,7 +228,8 @@ const propData = [
 ];
 
 const DecryptedTextDemo = () => {
-  const { props, defaultProps, updateProp, updateProps, resetProps, hasChanges } = useComponentProps(DEFAULT_PROPS);
+  const { randomizeProps, props, defaultProps, updateProp, updateProps, resetProps, hasChanges } =
+    useComponentProps(DEFAULT_PROPS);
   const { preset, scrambleColor, ...settings } = props;
   const [key, forceRerender] = useForceRerender();
   const ink = useColorModeValue('#18181b', '#ffffff');
@@ -249,6 +250,7 @@ const DecryptedTextDemo = () => {
 
   return (
     <ComponentPropsProvider
+      randomizeProps={randomizeProps}
       props={props}
       defaultProps={DEFAULT_PROPS}
       resetProps={resetProps}

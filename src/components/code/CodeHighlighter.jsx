@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { colors } from '../../constants/colors';
 import { announce } from '../../utils/announce';
+import { recordCopyForPath } from '../../utils/copyCounts';
 import ShikiCode from './ShikiCode';
 
 const routeExpansionState = {};
@@ -26,6 +27,7 @@ export const CodeCopyButton = ({ codeString }) => {
   const handleCopy = async () => {
     try {
       await navigator.clipboard.writeText(codeString);
+      recordCopyForPath();
       setCopied(true);
       announce('Code copied to clipboard');
       setTimeout(() => setCopied(false), COPY_RESET_MS);

@@ -142,7 +142,7 @@ const propData = [
 ];
 
 const ShapeBlurDemo = () => {
-  const { props, updateProp, updateProps, resetProps, hasChanges } = useComponentProps(DEFAULT_PROPS);
+  const { randomizeProps, props, updateProp, updateProps, resetProps, hasChanges } = useComponentProps(DEFAULT_PROPS);
   const { preset, form, ...settings } = props;
   const ink = useColorModeValue('#120f17', '#ffffff');
   const color = props.color || ink;
@@ -160,6 +160,7 @@ const ShapeBlurDemo = () => {
 
   return (
     <ComponentPropsProvider
+      randomizeProps={randomizeProps}
       props={props}
       defaultProps={DEFAULT_PROPS}
       resetProps={resetProps}

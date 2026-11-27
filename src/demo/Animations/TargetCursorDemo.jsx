@@ -144,7 +144,8 @@ const propData = [
 
 const TargetCursorDemo = () => {
   const stageRef = useRef(null);
-  const { props, defaultProps, updateProp, updateProps, resetProps, hasChanges } = useComponentProps(DEFAULT_PROPS);
+  const { randomizeProps, props, defaultProps, updateProp, updateProps, resetProps, hasChanges } =
+    useComponentProps(DEFAULT_PROPS);
   const { preset, ...settings } = props;
   const theme = useColorModeValue('light', 'dark');
   const photo = `/assets/demo/${theme === 'light' ? 'day' : 'night'}-sky.webp`;
@@ -177,6 +178,7 @@ const TargetCursorDemo = () => {
 
   return (
     <ComponentPropsProvider
+      randomizeProps={randomizeProps}
       props={props}
       defaultProps={DEFAULT_PROPS}
       resetProps={resetProps}

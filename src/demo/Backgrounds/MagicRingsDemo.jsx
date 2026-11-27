@@ -179,7 +179,8 @@ const swapColor = (value, swap) => {
 
 const MagicRingsDemo = () => {
   const [key, forceRerender] = useForceRerender();
-  const { props, defaultProps, updateProp, updateProps, resetProps, hasChanges } = useComponentProps(DEFAULT_PROPS);
+  const { randomizeProps, props, defaultProps, updateProp, updateProps, resetProps, hasChanges } =
+    useComponentProps(DEFAULT_PROPS);
   const { preset, color, colorTwo, ...settings } = props;
   const theme = useColorModeValue('light', 'dark');
   const swap = theme === 'light' ? LIGHT_SWAP : DARK_SWAP;
@@ -192,6 +193,7 @@ const MagicRingsDemo = () => {
 
   return (
     <ComponentPropsProvider
+      randomizeProps={randomizeProps}
       props={props}
       defaultProps={DEFAULT_PROPS}
       resetProps={resetProps}

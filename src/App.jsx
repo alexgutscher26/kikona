@@ -16,6 +16,7 @@ const loadSponsors = () => import('./pages/SponsorsPage');
 const loadAiVisibility = () => import('./pages/AiVisibilityPage');
 const loadStudio = () => import('./pages/StudioPage');
 const loadEmbed = () => import('./pages/EmbedPage');
+const loadExtra = () => import('./routes/ExtraRoutes');
 const loadChakra = () => import('./components/setup/ChakraScope');
 
 const LandingPage = lazy(loadLanding);
@@ -28,6 +29,10 @@ const SponsorsPage = lazy(loadSponsors);
 const AiVisibilityPage = lazy(loadAiVisibility);
 const StudioPage = lazy(loadStudio);
 const EmbedPage = lazy(loadEmbed);
+const CompareRoute = lazy(() => loadExtra().then(module => ({ default: module.CompareRoute })));
+const WhatsNewRoute = lazy(() => loadExtra().then(module => ({ default: module.WhatsNewRoute })));
+const CollectionsRoute = lazy(() => loadExtra().then(module => ({ default: module.CollectionsRoute })));
+const CollectionRoute = lazy(() => loadExtra().then(module => ({ default: module.CollectionRoute })));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 const AdventGift = lazy(() => import('./components/common/AdventCalendar/AdventGift'));
 const ChakraScope = lazy(loadChakra);
@@ -40,6 +45,7 @@ const PREFETCH_RULES = [
   { test: path => path === '/sponsors', load: withChakra(loadSponsors) },
   { test: path => path === '/pages/studio', load: withChakra(loadStudio) },
   { test: path => path.startsWith('/pages'), load: withChakra(loadAiVisibility) },
+  { test: path => /^\/(compare|collections|whats-new)/.test(path), load: withChakra(loadExtra) },
   { test: path => path !== '/', load: withChakra(loadDocs) }
 ];
 
@@ -72,6 +78,10 @@ function AppContent() {
       <Route exact path="/pages/studio" element={<StudioPage />} />
       <Route exact path="/changelog" element={<Navigate to="/get-started/changelog" replace />} />
       <Route path="/embed/:category/:subcategory" element={<EmbedPage />} />
+      <Route path="/compare" element={<CompareRoute />} />
+      <Route path="/whats-new" element={<WhatsNewRoute />} />
+      <Route path="/collections" element={<CollectionsRoute />} />
+      <Route path="/collections/:slug" element={<CollectionRoute />} />
       <Route path="/c/:category" element={<CategoryIndexRoute />} />
       <Route path="/c/:category/:subcategory" element={<DocsRoute prefix="/c" />} />
       <Route path="/:category/:subcategory" element={<DocsRoute />} />

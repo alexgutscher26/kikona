@@ -10,17 +10,112 @@ import {
   Search01Icon,
   TextFontIcon
 } from '@hugeicons/core-free-icons';
+import { Columns2, Heart, History, LayoutGrid, Shuffle, Sparkles, SunMoon } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { componentMetadata } from '../../constants/Information';
 import { docsIndex } from '../../constants/docsIndex';
 import { searchIndex } from '../../constants/searchIndex';
 import { getComponentMatchLabel, rankComponentSearch } from '../../utils/componentSearch';
 import { isNaturalLanguageQuery, rankNaturalLanguage } from '../../utils/naturalLanguageSearch';
+import { componentPath, pickRandomComponent } from '../../utils/componentPath';
+import { tagsFor } from '../../utils/tags';
+import { useColorMode } from '../setup/color-mode';
 import './SearchDialog.css';
 
+// The generated index carries `Information.tags`, which is empty for almost every component. Merge
+// the derived tags used by the catalogue filter so typing "webgl" or "cursor" finds components here
+// too.
+const TAGS_BY_PATH = new Map(
+  Object.values(componentMetadata)
+    .map(meta => {
+      try {
+        return [new URL(meta.docsUrl).pathname, tagsFor(meta)];
+      } catch {
+        return null;
+      }
+    })
+    .filter(Boolean)
+);
+
 const SEARCH_ENTRIES = [
-  ...searchIndex.map(entry => ({ ...entry, title: entry.name, categoryLabel: entry.category })),
+  ...searchIndex.map(entry => ({
+    ...entry,
+    title: entry.name,
+    categoryLabel: entry.category,
+    tags: TAGS_BY_PATH.get(entry.path) ?? entry.tags
+  })),
   ...docsIndex.map(entry => ({ ...entry, categoryLabel: entry.category, isDoc: true }))
 ];
+
+const ACTIONS = [
+  {
+    action: 'surprise',
+    title: 'Surprise me',
+    meta: 'Jump to a random component',
+    keywords: 'random pick dice',
+    icon: Shuffle
+  },
+  {
+    action: 'whats-new',
+    title: "What's new",
+    meta: 'New components and recent updates',
+    keywords: 'digest latest changelog',
+    icon: Sparkles
+  },
+  {
+    action: 'collections',
+    title: 'Collections',
+    meta: 'Curated starter packs',
+    keywords: 'lists packs curated',
+    icon: LayoutGrid
+  },
+  {
+    action: 'compare',
+    title: 'Compare components',
+    meta: 'Two components side by side',
+    keywords: 'versus diff',
+    icon: Columns2
+  },
+  {
+    action: 'favorites',
+    title: 'Favorites',
+    meta: 'Your saved components',
+    keywords: 'saved hearts',
+    icon: Heart
+  },
+  {
+    action: 'theme',
+    title: 'Toggle theme',
+    meta: 'Switch light and dark',
+    keywords: 'dark light mode',
+    icon: SunMoon
+  },
+  {
+    action: 'changelog',
+    title: 'Changelog',
+    meta: 'Every component update',
+    keywords: 'history releases',
+    icon: History
+  }
+];
+
+function searchActions(query) {
+  const normalized = query.trim().toLowerCase();
+  const matches = normalized
+    ? ACTIONS.filter(action =>
+        normalized.split(/\s+/).every(token =>
+          `${action.title} ${action.meta} ${action.keywords}`.toLowerCase().includes(token)
+        )
+      )
+    : ACTIONS;
+
+  return matches.map(action => ({
+    ...action,
+    isAction: true,
+    matchLabel: action.meta,
+    score: 1000
+  }));
+}
 
 function searchComponents(query) {
   if (!query || query.trim() === '') return [];
@@ -92,6 +187,8 @@ const categoryIconMapping = {
 
 const Glyph = ({ icon, size = 16 }) => <HugeiconsIcon icon={icon} size={size} strokeWidth={1.6} aria-hidden="true" />;
 
+const LucideGlyph = ({ icon: Icon, size = 16 }) => <Icon size={size} strokeWidth={1.8} aria-hidden="true" />;
+
 const ResultRow = ({ index, selected, icon, title, badge, meta, trail, onHover, onSelect }) => (
   <div
     id={`search-result-${index}`}
@@ -103,9 +200,7 @@ const ResultRow = ({ index, selected, icon, title, badge, meta, trail, onHover, 
     onMouseMove={onHover}
     onClick={onSelect}
   >
-    <span className="search-row-icon">
-      <Glyph icon={icon} />
-    </span>
+    <span className="search-row-icon">{icon}</span>
     <span className="search-row-text">
       <span className="search-row-title">
         {title}
@@ -130,6 +225,7 @@ const SearchDialog = ({ isOpen, onClose }) => {
   const inputRef = useRef(null);
   const [highlight, setHighlight] = useState(null);
   const navigate = useNavigate();
+  const { toggleColorMode } = useColorMode();
 
   useEffect(() => {
     const t = setTimeout(() => {
@@ -139,7 +235,12 @@ const SearchDialog = ({ isOpen, onClose }) => {
     return () => clearTimeout(t);
   }, [inputValue]);
 
-  const results = useMemo(() => searchComponents(searchValue), [searchValue]);
+  const actionResults = useMemo(() => searchActions(searchValue), [searchValue]);
+  const componentResults = useMemo(() => searchComponents(searchValue), [searchValue]);
+  const results = useMemo(
+    () => [...actionResults, ...componentResults].slice(0, 12),
+    [actionResults, componentResults]
+  );
 
   const handleScroll = e => {
     const { scrollTop, scrollHeight, clientHeight } = e.target;
@@ -156,18 +257,42 @@ const SearchDialog = ({ isOpen, onClose }) => {
     );
   }, [results]);
 
+  const runAction = useCallback(
+    action => {
+      if (action === 'theme') {
+        toggleColorMode();
+        return;
+      }
+      if (action === 'surprise') {
+        const key = pickRandomComponent();
+        if (key) navigate(componentPath(key));
+        return;
+      }
+      const paths = {
+        'whats-new': '/whats-new',
+        collections: '/collections',
+        compare: '/compare',
+        favorites: '/favorites',
+        changelog: '/get-started/changelog'
+      };
+      if (paths[action]) navigate(paths[action]);
+    },
+    [navigate, toggleColorMode]
+  );
+
   const handleSelect = useCallback(
     result => {
       if (!result) return;
 
-      navigate(result.path);
+      if (result.isAction) runAction(result.action);
+      else if (result.path) navigate(result.path);
 
       setInputValue('');
       setSearchValue('');
       setSelectedIndex(-1);
       onClose();
     },
-    [navigate, onClose]
+    [navigate, onClose, runAction]
   );
 
   useEffect(() => {
@@ -177,7 +302,7 @@ const SearchDialog = ({ isOpen, onClose }) => {
         onClose();
         return;
       }
-      if (!searchValue) return;
+      if (!results.length) return;
       if (e.key === 'ArrowDown') {
         e.preventDefault();
         setKeyboardNav(true);
@@ -186,14 +311,14 @@ const SearchDialog = ({ isOpen, onClose }) => {
         e.preventDefault();
         setKeyboardNav(true);
         setSelectedIndex(p => Math.max(p - 1, 0));
-      } else if (e.key === 'Enter' && selectedIndex >= 0) {
+      } else if (e.key === 'Enter') {
         e.preventDefault();
-        handleSelect(results[selectedIndex]);
+        handleSelect(results[selectedIndex >= 0 ? selectedIndex : 0]);
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [results, searchValue, selectedIndex, handleSelect, onClose]);
+  }, [results, selectedIndex, handleSelect, onClose]);
 
   useLayoutEffect(() => {
     const row = selectedIndex >= 0 ? resultsRef.current?.querySelector(`[data-index="${selectedIndex}"]`) : null;
@@ -243,7 +368,7 @@ const SearchDialog = ({ isOpen, onClose }) => {
         className="search-dialog"
         role="dialog"
         aria-modal="true"
-        aria-label="Search components"
+        aria-label="Command palette"
         onClick={e => e.stopPropagation()}
       >
         <div className="search-input-row">
@@ -255,15 +380,15 @@ const SearchDialog = ({ isOpen, onClose }) => {
             className="search-input"
             value={inputValue}
             onChange={e => setInputValue(e.target.value)}
-            placeholder="Search components, categories, or keywords..."
-            aria-label="Search components"
+            placeholder="Search components, props, tags, docs, or type a command..."
+            aria-label="Search or run a command"
             role="combobox"
             aria-autocomplete="list"
-            aria-expanded={Boolean(searchValue)}
+            aria-expanded={results.length > 0}
             aria-controls="search-results"
             aria-activedescendant={selectedIndex >= 0 ? `search-result-${selectedIndex}` : undefined}
           />
-          <button type="button" className="search-kbd" onClick={onClose} aria-label="Close search">
+          <button type="button" className="search-kbd" onClick={onClose} aria-label="Close command palette">
             esc
           </button>
         </div>
@@ -271,63 +396,82 @@ const SearchDialog = ({ isOpen, onClose }) => {
         <p className="sr-only" role="status" aria-live="polite" aria-atomic="true">
           {searchValue
             ? `${results.length} ${results.length === 1 ? 'result' : 'results'} for ${searchValue}`
-            : 'Type to search components'}
+            : `${actionResults.length} actions available`}
         </p>
 
-        {searchValue && (
+        {results.length > 0 && (
           <div className="search-results-wrapper">
             <div
               ref={resultsRef}
               id="search-results"
               className="search-results"
               role="listbox"
-              aria-label="Search results"
+              aria-label="Commands and results"
               onScroll={handleScroll}
             >
-              {results.length > 0 ? (
-                <>
-                  <span
-                    className="search-highlight"
-                    aria-hidden="true"
-                    data-ready={highlight?.ready ? '' : undefined}
-                    style={
-                      highlight
-                        ? {
-                            height: highlight.height,
-                            transform: `translateY(${highlight.y}px)`,
-                            opacity: highlight.visible ? 1 : 0
-                          }
-                        : { opacity: 0 }
+              <span
+                className="search-highlight"
+                aria-hidden="true"
+                data-ready={highlight?.ready ? '' : undefined}
+                style={
+                  highlight
+                    ? {
+                        height: highlight.height,
+                        transform: `translateY(${highlight.y}px)`,
+                        opacity: highlight.visible ? 1 : 0
+                      }
+                    : { opacity: 0 }
+                }
+              />
+
+              {actionResults.length > 0 && <div className="search-group-label">Actions</div>}
+              {actionResults.map((r, i) => (
+                <ResultRow
+                  key={`action-${r.action}`}
+                  index={i}
+                  selected={i === selectedIndex}
+                  icon={<LucideGlyph icon={r.icon} />}
+                  title={r.title}
+                  meta={r.meta}
+                  trail={ArrowTurnBackwardIcon}
+                  onHover={() => i !== selectedIndex && setSelectedIndex(i)}
+                  onSelect={() => handleSelect(r)}
+                />
+              ))}
+
+              {componentResults.length > 0 && <div className="search-group-label">Kinora</div>}
+              {componentResults.map((r, i) => {
+                const index = actionResults.length + i;
+                return (
+                  <ResultRow
+                    key={r.path}
+                    index={index}
+                    selected={index === selectedIndex}
+                    icon={
+                      <Glyph
+                        icon={r.isDoc ? File01Icon : categoryIconMapping[r.categoryLabel] || Search01Icon}
+                      />
                     }
+                    title={r.title}
+                    badge={r.prop ? `prop: ${r.prop}` : undefined}
+                    meta={r.matchLabel}
+                    trail={ArrowTurnBackwardIcon}
+                    onHover={() => index !== selectedIndex && setSelectedIndex(index)}
+                    onSelect={() => handleSelect(r)}
                   />
-
-                  {results.length > 0 && <div className="search-group-label">Kinora</div>}
-
-                  {results.map((r, i) => (
-                    <ResultRow
-                      key={r.path}
-                      index={i}
-                      selected={i === selectedIndex}
-                      icon={r.isDoc ? File01Icon : categoryIconMapping[r.categoryLabel] || Search01Icon}
-                      title={r.title}
-                      badge={r.prop ? `prop: ${r.prop}` : undefined}
-                      meta={r.matchLabel}
-                      trail={ArrowTurnBackwardIcon}
-                      onHover={() => i !== selectedIndex && setSelectedIndex(i)}
-                      onSelect={() => handleSelect(r)}
-                    />
-                  ))}
-                </>
-              ) : (
-                <p className="search-no-results">
-                  No results for <strong>{searchValue}</strong>
-                </p>
-              )}
+                );
+              })}
             </div>
 
             <div className="search-gradient search-gradient-top" style={{ opacity: topGradientOpacity }} />
             <div className="search-gradient search-gradient-bottom" style={{ opacity: bottomGradientOpacity }} />
           </div>
+        )}
+
+        {searchValue && results.length === 0 && (
+          <p className="search-no-results">
+            No results for <strong>{searchValue}</strong>
+          </p>
         )}
 
         <div className="search-footer">

@@ -581,7 +581,8 @@ const BasicScene = ({ settings, icons, fill }) => {
 };
 
 const ElasticSliderDemo = () => {
-  const { props, defaultProps, updateProp, updateProps, resetProps, hasChanges } = useComponentProps(DEFAULT_PROPS);
+  const { randomizeProps, props, defaultProps, updateProp, updateProps, resetProps, hasChanges } =
+    useComponentProps(DEFAULT_PROPS);
   const { demo, preset, fillColor, icons, ...settings } = props;
   const theme = useColorModeValue('light', 'dark');
   const ink = useColorModeValue('#18181b', '#f4f4f5');
@@ -610,6 +611,7 @@ const ElasticSliderDemo = () => {
 
   return (
     <ComponentPropsProvider
+      randomizeProps={randomizeProps}
       props={props}
       defaultProps={DEFAULT_PROPS}
       resetProps={resetProps}

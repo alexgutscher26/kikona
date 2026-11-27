@@ -1,11 +1,22 @@
-import { Children } from 'react';
+import { Children, useMemo, useState } from 'react';
 import { Flex, Text, Icon, Box } from '@chakra-ui/react';
+import { useLocation } from 'react-router-dom';
+import { Download, ExternalLink, GitCompare } from 'lucide-react';
+import { toast } from 'sonner';
 import { useOptions } from '../context/OptionsContext/useOptions';
 import { TbMoodSad } from 'react-icons/tb';
 import IconSelect from './IconSelect';
 import CodeHighlighter, { CodeCopyButton } from './CodeHighlighter';
 import CodeSection from './CodeSection';
+import CodeCompare from './CodeCompare';
 import { colors } from '../../constants/colors';
+import {
+  buildSandboxFiles,
+  componentFileName,
+  downloadPreset,
+  openCodeSandbox,
+  openStackBlitz
+} from '../../utils/exportPreset';
 
 import jsIcon from '../../assets/icons/js.svg';
 import tsIcon from '../../assets/icons/ts.svg';
@@ -43,8 +54,16 @@ const findCodeHighlighter = node => {
   return null;
 };
 
-const CodeOptions = ({ children }) => {
+const variantSnippet = (codeObject, language, style) => {
+  if (!codeObject) return '';
+  if (language === 'TS') return (style === 'TW' ? codeObject.tsTailwind : codeObject.tsCode) || '';
+  return (style === 'TW' ? codeObject.tailwind : codeObject.code) || '';
+};
+
+const CodeOptions = ({ children, codeObject, componentName, usage }) => {
   const { languagePreset, setLanguagePreset, stylePreset, setStylePreset } = useOptions();
+  const { pathname } = useLocation();
+  const [compare, setCompare] = useState(null);
   const currentLang = languagePreset || 'JS';
 
   const buckets = { JS: { css: null, tailwind: null }, TS: { css: null, tailwind: null } };
@@ -71,6 +90,78 @@ const CodeOptions = ({ children }) => {
   const primaryContent = activeParts[0] || activeNode;
   const additionalContent = activeParts.slice(1);
   const activeCode = findCodeHighlighter(primaryContent)?.props?.codeString;
+
+  const activeStyleCode = activeStyle === 'TW' ? 'TW' : 'CSS';
+  const activeSnippet = variantSnippet(codeObject, currentLang, activeStyleCode);
+  const activeCss = activeStyleCode === 'CSS' ? codeObject?.css || '' : '';
+
+  const compareData = useMemo(() => {
+    if (!compare) return null;
+
+    if (compare === 'lang') {
+      return {
+        label: 'JavaScript and TypeScript comparison',
+        left: { title: 'JavaScript', code: variantSnippet(codeObject, 'JS', activeStyleCode) },
+        right: { title: 'TypeScript', code: variantSnippet(codeObject, 'TS', activeStyleCode) }
+      };
+    }
+
+    return {
+      label: 'CSS and Tailwind comparison',
+      left: { title: 'CSS', code: variantSnippet(codeObject, currentLang, 'CSS') },
+      right: { title: 'Tailwind', code: variantSnippet(codeObject, currentLang, 'TW') }
+    };
+  }, [compare, codeObject, activeStyleCode, currentLang]);
+
+  const toggleCompare = value => setCompare(current => (current === value ? null : value));
+
+  const handleDownload = () => {
+    if (!activeSnippet) {
+      toast.error('Nothing to download for this variant');
+      return;
+    }
+    downloadPreset({
+      componentName,
+      source: activeSnippet,
+      css: activeCss,
+      language: currentLang,
+      dependencies: codeObject?.dependencies,
+      usage,
+      docsUrl: pathname
+    });
+    toast.success(`Downloaded ${componentFileName(componentName, currentLang)}`);
+  };
+
+  const buildSandbox = () => {
+    const source = variantSnippet(codeObject, currentLang, 'CSS');
+    if (!source) {
+      toast.error('The sandbox export needs the CSS variant');
+      return null;
+    }
+    return buildSandboxFiles({
+      componentName,
+      source,
+      css: codeObject?.css || '',
+      language: currentLang,
+      dependencies: codeObject?.dependencies,
+      usage,
+      docsUrl: pathname
+    });
+  };
+
+  const handleStackBlitz = () => {
+    const files = buildSandbox();
+    if (!files) return;
+    openStackBlitz(files, { title: `Kinora — ${componentName}`, file: 'src/App.jsx' });
+    toast.success('Opening StackBlitz…');
+  };
+
+  const handleCodeSandbox = () => {
+    const files = buildSandbox();
+    if (!files) return;
+    openCodeSandbox(files, { file: '/src/App.jsx' });
+    toast.success('Opening CodeSandbox…');
+  };
 
   return (
     <>
@@ -112,7 +203,45 @@ const CodeOptions = ({ children }) => {
           </>
         }
       >
-        <Box>{primaryContent}</Box>
+        <Box>
+          <div className="code-tools">
+            <div className="code-tools-group" role="group" aria-label="Compare variants">
+              <button
+                type="button"
+                className="code-tool"
+                aria-pressed={compare === 'lang'}
+                onClick={() => toggleCompare('lang')}
+              >
+                <GitCompare size={14} aria-hidden="true" />
+                JS ↔ TS
+              </button>
+              <button
+                type="button"
+                className="code-tool"
+                aria-pressed={compare === 'style'}
+                onClick={() => toggleCompare('style')}
+              >
+                <GitCompare size={14} aria-hidden="true" />
+                CSS ↔ Tailwind
+              </button>
+            </div>
+            <div className="code-tools-group" role="group" aria-label="Export code">
+              <button type="button" className="code-tool" onClick={handleDownload}>
+                <Download size={14} aria-hidden="true" />
+                Download
+              </button>
+              <button type="button" className="code-tool" onClick={handleStackBlitz}>
+                <ExternalLink size={14} aria-hidden="true" />
+                StackBlitz
+              </button>
+              <button type="button" className="code-tool" onClick={handleCodeSandbox}>
+                <ExternalLink size={14} aria-hidden="true" />
+                CodeSandbox
+              </button>
+            </div>
+          </div>
+          {compareData ? <CodeCompare {...compareData} /> : primaryContent}
+        </Box>
       </CodeSection>
       {additionalContent}
     </>

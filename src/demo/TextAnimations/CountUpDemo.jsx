@@ -235,7 +235,8 @@ const toNumber = (value, fallback) => {
 };
 
 const CountUpDemo = () => {
-  const { props, defaultProps, updateProp, updateProps, resetProps, hasChanges } = useComponentProps(DEFAULT_PROPS);
+  const { randomizeProps, props, defaultProps, updateProp, updateProps, resetProps, hasChanges } =
+    useComponentProps(DEFAULT_PROPS);
   const { preset, decimals, from, to, size, weight, ...settings } = props;
   const [key, forceRerender] = useForceRerender();
 
@@ -262,6 +263,7 @@ const CountUpDemo = () => {
 
   return (
     <ComponentPropsProvider
+      randomizeProps={randomizeProps}
       props={props}
       defaultProps={DEFAULT_PROPS}
       resetProps={resetProps}

@@ -106,7 +106,7 @@ const UploadField = ({ title, file, onPick }) => {
 };
 
 const LanyardDemo = () => {
-  const { props, updateProp, resetProps, hasChanges } = useComponentProps(DEFAULT_PROPS);
+  const { randomizeProps, props, updateProp, resetProps, hasChanges } = useComponentProps(DEFAULT_PROPS);
   const { plainStrap, ...lanyardProps } = props;
   const [key, forceRerender] = useForceRerender();
   const [uploads, setUploads] = useState({ front: null, back: null, strap: null });
@@ -269,6 +269,7 @@ const LanyardDemo = () => {
 
   return (
     <ComponentPropsProvider
+      randomizeProps={randomizeProps}
       props={props}
       defaultProps={DEFAULT_PROPS}
       resetProps={resetAll}

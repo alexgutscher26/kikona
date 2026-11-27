@@ -85,7 +85,7 @@ const APPS = [
 ];
 
 const DockDemo = () => {
-  const { props, updateProp, resetProps, hasChanges } = useComponentProps(DEFAULT_PROPS);
+  const { randomizeProps, props, updateProp, resetProps, hasChanges } = useComponentProps(DEFAULT_PROPS);
   const { feel, ...dockProps } = props;
   const theme = useColorModeValue('light', 'dark');
   const [open, setOpen] = useState(() => new Set(['home', 'mail', 'music']));
@@ -299,6 +299,7 @@ const DockDemo = () => {
 
   return (
     <ComponentPropsProvider
+      randomizeProps={randomizeProps}
       props={props}
       defaultProps={DEFAULT_PROPS}
       resetProps={resetProps}

@@ -251,7 +251,8 @@ const propData = [
 
 const FolderDemo = () => {
   const [key, forceRerender] = useForceRerender();
-  const { props, defaultProps, updateProp, updateProps, resetProps, hasChanges } = useComponentProps(DEFAULT_PROPS);
+  const { randomizeProps, props, defaultProps, updateProp, updateProps, resetProps, hasChanges } =
+    useComponentProps(DEFAULT_PROPS);
   const { preset, content, ...settings } = props;
   const theme = useColorModeValue('light', 'dark');
   const fit = useBreakpointValue({ base: 0.68, md: 1 }) ?? 1;
@@ -267,6 +268,7 @@ const FolderDemo = () => {
 
   return (
     <ComponentPropsProvider
+      randomizeProps={randomizeProps}
       props={props}
       defaultProps={DEFAULT_PROPS}
       resetProps={resetProps}

@@ -490,7 +490,7 @@ const BasicScene = ({ ink, reveal }) => (
 
 const AnimatedContentDemo = () => {
   const [key, forceRerender] = useForceRerender();
-  const { props, updateProp, updateProps, resetProps, hasChanges } = useComponentProps(DEFAULT_PROPS);
+  const { randomizeProps, props, updateProp, updateProps, resetProps, hasChanges } = useComponentProps(DEFAULT_PROPS);
   const { demo, preset, smoothScroll, ...settings } = props;
   const theme = useColorModeValue('light', 'dark');
   const ink = INK[theme];
@@ -504,6 +504,7 @@ const AnimatedContentDemo = () => {
 
   return (
     <ComponentPropsProvider
+      randomizeProps={randomizeProps}
       props={props}
       defaultProps={DEFAULT_PROPS}
       resetProps={resetProps}

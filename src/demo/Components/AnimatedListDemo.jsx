@@ -241,7 +241,7 @@ const propData = [
 
 const AnimatedListDemo = () => {
   const [key, forceRerender] = useForceRerender();
-  const { props, updateProp, updateProps, resetProps, hasChanges } = useComponentProps(DEFAULT_PROPS);
+  const { randomizeProps, props, updateProp, updateProps, resetProps, hasChanges } = useComponentProps(DEFAULT_PROPS);
   const { preset, accentColor, ...settings } = props;
   const theme = useColorModeValue('light', 'dark');
   const ink = useColorModeValue('#27272a', '#f4f4f5');
@@ -261,6 +261,7 @@ const AnimatedListDemo = () => {
 
   return (
     <ComponentPropsProvider
+      randomizeProps={randomizeProps}
       props={props}
       defaultProps={DEFAULT_PROPS}
       resetProps={resetProps}

@@ -28,7 +28,7 @@ const DEFAULT_PROPS = {
 };
 
 const DomeGalleryDemo = () => {
-  const { props, updateProp, resetProps, hasChanges } = useComponentProps(DEFAULT_PROPS);
+  const { randomizeProps, props, updateProp, resetProps, hasChanges } = useComponentProps(DEFAULT_PROPS);
   const { fit, minRadius, maxVerticalRotationDeg, segments, dragDampening, grayscale } = props;
   const overlayBlurColor = useColorModeValue('#ffffff', '#120F17');
 
@@ -141,7 +141,13 @@ const DomeGalleryDemo = () => {
   );
 
   return (
-    <ComponentPropsProvider props={props} defaultProps={DEFAULT_PROPS} resetProps={resetProps} hasChanges={hasChanges}>
+    <ComponentPropsProvider
+      randomizeProps={randomizeProps}
+      props={props}
+      defaultProps={DEFAULT_PROPS}
+      resetProps={resetProps}
+      hasChanges={hasChanges}
+    >
       <TabsLayout>
         <PreviewTab>
           <Box position="relative" className="demo-container" h={500} p={0} overflow="hidden">

@@ -179,7 +179,7 @@ const propData = [
 
 const LetterGlitchDemo = () => {
   const [key, forceRerender] = useForceRerender();
-  const { colorMode } = useColorMode();
+  const { randomizeProps, colorMode } = useColorMode();
   const { props, defaultProps, updateProp, updateProps, resetProps, hasChanges } = useComponentProps(DEFAULT_PROPS);
   const { preset, font, charset, ...settings } = props;
   const fontFamily = FONTS[font] || undefined;
@@ -196,6 +196,7 @@ const LetterGlitchDemo = () => {
 
   return (
     <ComponentPropsProvider
+      randomizeProps={randomizeProps}
       props={props}
       defaultProps={DEFAULT_PROPS}
       resetProps={resetProps}

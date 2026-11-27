@@ -59,7 +59,7 @@ const SHAPE_OPTIONS = [
 ];
 
 const ShapeWavesDemo = () => {
-  const { props, updateProp, resetProps, hasChanges } = useComponentProps(DEFAULT_PROPS);
+  const { randomizeProps, props, updateProp, resetProps, hasChanges } = useComponentProps(DEFAULT_PROPS);
   const themedProps = useThemedProps(props, DEFAULT_PROPS, LIGHT_PROPS);
   const [introKey, setIntroKey] = useState(0);
 
@@ -206,6 +206,7 @@ const ShapeWavesDemo = () => {
 
   return (
     <ComponentPropsProvider
+      randomizeProps={randomizeProps}
       props={themedProps}
       defaultProps={DEFAULT_PROPS}
       resetProps={resetProps}

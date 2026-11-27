@@ -248,7 +248,8 @@ const propData = [
 
 const RotatingTextDemo = () => {
   const [key, forceRerender] = useForceRerender();
-  const { props, defaultProps, updateProp, updateProps, resetProps, hasChanges } = useComponentProps(DEFAULT_PROPS);
+  const { randomizeProps, props, defaultProps, updateProp, updateProps, resetProps, hasChanges } =
+    useComponentProps(DEFAULT_PROPS);
   const { preset, highlightColor, ...settings } = props;
   const primary = useColorModeValue('#8f36e8', '#a855f7');
   const blockColor = highlightColor || primary;
@@ -269,6 +270,7 @@ const RotatingTextDemo = () => {
 
   return (
     <ComponentPropsProvider
+      randomizeProps={randomizeProps}
       props={props}
       defaultProps={DEFAULT_PROPS}
       resetProps={resetProps}

@@ -27,7 +27,7 @@ const DEFAULT_PROPS = {
 };
 
 const StaggeredMenuDemo = () => {
-  const { props, updateProp, resetProps, hasChanges } = useComponentProps(DEFAULT_PROPS);
+  const { randomizeProps, props, updateProp, resetProps, hasChanges } = useComponentProps(DEFAULT_PROPS);
   const { displaySocials, accentColor, menuButtonColor, position } = props;
   const [menuKey, forceMenuRerender] = useForceRerender();
   const logo = useColorModeValue(logoLight, logoDark);
@@ -146,7 +146,13 @@ const StaggeredMenuDemo = () => {
   );
 
   return (
-    <ComponentPropsProvider props={props} defaultProps={DEFAULT_PROPS} resetProps={resetProps} hasChanges={hasChanges}>
+    <ComponentPropsProvider
+      randomizeProps={randomizeProps}
+      props={props}
+      defaultProps={DEFAULT_PROPS}
+      resetProps={resetProps}
+      hasChanges={hasChanges}
+    >
       <TabsLayout>
         <PreviewTab>
           <Box position="relative" className="demo-container demo-container-dots" h={800} overflow="hidden" p={0}>

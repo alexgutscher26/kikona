@@ -207,7 +207,8 @@ const propData = [
 
 const TrueFocusDemo = () => {
   const [key, forceRerender] = useForceRerender();
-  const { props, defaultProps, updateProp, updateProps, resetProps, hasChanges } = useComponentProps(DEFAULT_PROPS);
+  const { randomizeProps, props, defaultProps, updateProp, updateProps, resetProps, hasChanges } =
+    useComponentProps(DEFAULT_PROPS);
   const { preset, ...settings } = props;
   const lightBorder = settings.borderColor.toLowerCase() === '#ffffff' ? '#18181b' : settings.borderColor;
   const borderColor = useColorModeValue(lightBorder, settings.borderColor);
@@ -220,6 +221,7 @@ const TrueFocusDemo = () => {
 
   return (
     <ComponentPropsProvider
+      randomizeProps={randomizeProps}
       props={props}
       defaultProps={DEFAULT_PROPS}
       resetProps={resetProps}

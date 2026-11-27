@@ -2,6 +2,7 @@ import React, { useEffect, useLayoutEffect, useMemo, useRef, useState, useCallba
 import TabsFooter from './TabsFooter';
 
 import { Tabs, Tooltip, Menu, Portal } from '@chakra-ui/react';
+import { ImageDown, Video } from 'lucide-react';
 import { HugeiconsIcon } from '@hugeicons/react';
 import {
   AccessibilityIcon,
@@ -39,6 +40,8 @@ import ComponentUpdates from './ComponentUpdates';
 import { getComponentSEOByPath } from '../../utils/seo';
 import { buildPrompt, getActiveCode } from '../../utils/aiPrompt';
 import AccessibilityNotes from './Preview/AccessibilityNotes';
+import { captureCanvasPng, findDemoCanvas, recordCanvas } from '../../utils/capture';
+import { buildPresetUrl } from '../../utils/preset';
 
 /**
  * Recursively searches React children for a component of the given type
@@ -131,6 +134,7 @@ const TabsLayout = ({ children, className }) => {
   const {
     hasChanges,
     resetProps,
+    randomizeProps,
     props: currentProps,
     defaultProps,
     demoOnlyProps,
@@ -229,17 +233,27 @@ const TabsLayout = ({ children, className }) => {
 
   const copyShareLink = useCallback(async () => {
     try {
-      await navigator.clipboard.writeText(window.location.href);
-      toast.success('Share link copied');
+      const url = buildPresetUrl({
+        origin: window.location.origin,
+        pathname: window.location.pathname,
+        search: window.location.search,
+        props: currentProps,
+        defaultProps
+      });
+      await navigator.clipboard.writeText(url);
+      toast.success('Preset link copied');
       announce('Share link copied to clipboard');
     } catch {
       toast.error('Could not copy the link');
     }
-  }, []);
+  }, [currentProps, defaultProps]);
 
   const [activeTab, setActiveTab] = useState('preview');
   const previewContent = contentMap.PreviewTab;
-  const customizeActions = useMemo(() => ({ reset: resetProps, canReset: hasChanges }), [resetProps, hasChanges]);
+  const customizeActions = useMemo(
+    () => ({ reset: resetProps, canReset: hasChanges, randomize: randomizeProps }),
+    [resetProps, hasChanges, randomizeProps]
+  );
   const [previewWidth, setPreviewWidth] = useState(null);
   const tabsTrackRef = useRef(null);
   const sizeTrackRef = useRef(null);
@@ -281,9 +295,52 @@ const TabsLayout = ({ children, className }) => {
     Promise.resolve(request.call(demo)).catch(() => toast.error('Fullscreen is not available here'));
   }, []);
 
+  const [captureBusy, setCaptureBusy] = useState(false);
+  const captureTarget = useCallback(
+    () => findDemoCanvas(previewRef.current) || findDemoCanvas(document.querySelector('.preview-panel')),
+    []
+  );
+
+  const saveScreenshot = useCallback(
+    async scale => {
+      const canvas = captureTarget();
+      if (!canvas) {
+        toast.error('This demo has no canvas to capture');
+        return;
+      }
+      const saved = await captureCanvasPng(canvas, { scale, name: componentName });
+      if (saved) {
+        toast.success(`PNG saved at ${scale}×`);
+        announce('Screenshot saved');
+      } else {
+        toast.error('Could not capture this canvas');
+      }
+    },
+    [captureTarget, componentName]
+  );
+
+  const saveRecording = useCallback(async () => {
+    const canvas = captureTarget();
+    if (!canvas) {
+      toast.error('This demo has no canvas to record');
+      return;
+    }
+    setCaptureBusy(true);
+    toast.message('Recording 5 seconds…');
+    const saved = await recordCanvas(canvas, { duration: 5000, name: componentName });
+    setCaptureBusy(false);
+    if (saved) {
+      toast.success('WebM saved');
+      announce('Recording saved');
+    } else {
+      toast.error('Could not record this canvas');
+    }
+  }, [captureTarget, componentName]);
+
   const showFavorite = favoriteKey && category !== 'get-started';
   const showFullscreen = category === 'backgrounds' && isPreview && canFullscreen();
-  const hasOverflowActions = showFavorite || Boolean(codeExampleProps) || showFullscreen;
+  const showCapture = category !== 'get-started' && isPreview;
+  const hasOverflowActions = showFavorite || Boolean(codeExampleProps) || showFullscreen || showCapture;
   const widthPresets =
     canResize && frame ? WIDTH_PRESETS.filter(preset => preset.width === null || preset.width < frame.fullWidth) : [];
   const showDemoModes = isBackgrounds && isPreview && demoPresent;
@@ -433,6 +490,34 @@ const TabsLayout = ({ children, className }) => {
                       <Menu.Item value="share" onSelect={copyShareLink} className="docs-menu-item">
                         <MenuIcon icon={Share08Icon} />
                         Copy share link
+                      </Menu.Item>
+                    </MenuGroup>
+                  )}
+                  {showCapture && (
+                    <MenuGroup label="Capture">
+                      {[1, 2, 3].map(scale => (
+                        <Menu.Item
+                          key={scale}
+                          value={`screenshot-${scale}`}
+                          onSelect={() => saveScreenshot(scale)}
+                          className="docs-menu-item"
+                        >
+                          <span className="docs-menu-icon">
+                            <ImageDown size={15} aria-hidden="true" />
+                          </span>
+                          Save PNG · {scale}×
+                        </Menu.Item>
+                      ))}
+                      <Menu.Item
+                        value="recording"
+                        onSelect={saveRecording}
+                        className="docs-menu-item"
+                        disabled={captureBusy}
+                      >
+                        <span className="docs-menu-icon">
+                          <Video size={15} aria-hidden="true" />
+                        </span>
+                        {captureBusy ? 'Recording…' : 'Record 5s WebM'}
                       </Menu.Item>
                     </MenuGroup>
                   )}

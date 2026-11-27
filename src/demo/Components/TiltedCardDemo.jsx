@@ -488,7 +488,8 @@ const propData = [
 
 const TiltedCardDemo = () => {
   const [key, forceRerender] = useForceRerender();
-  const { props, defaultProps, updateProp, updateProps, resetProps, hasChanges } = useComponentProps(DEFAULT_PROPS);
+  const { randomizeProps, props, defaultProps, updateProp, updateProps, resetProps, hasChanges } =
+    useComponentProps(DEFAULT_PROPS);
   const { demo, preset, displayOverlayContent, ...card } = props;
   const theme = useColorModeValue('light', 'dark');
 
@@ -501,6 +502,7 @@ const TiltedCardDemo = () => {
 
   return (
     <ComponentPropsProvider
+      randomizeProps={randomizeProps}
       props={props}
       defaultProps={DEFAULT_PROPS}
       resetProps={resetProps}

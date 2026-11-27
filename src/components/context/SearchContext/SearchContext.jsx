@@ -17,8 +17,19 @@ export function SearchProvider({ children }) {
   }, [isSearchOpen]);
 
   useEffect(() => {
+    const isEditable = target =>
+      target instanceof Element &&
+      Boolean(
+        target.closest(
+          'input, textarea, select, [contenteditable]:not([contenteditable="false"]), [role="textbox"], [role="combobox"], [role="searchbox"]'
+        )
+      );
+
     const onKey = e => {
-      if (e.key === '/') {
+      if ((e.metaKey || e.ctrlKey) && !e.altKey && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        toggleSearch();
+      } else if (e.key === '/' && !isEditable(e.target)) {
         e.preventDefault();
         toggleSearch();
       } else if (e.key === 'Escape') {

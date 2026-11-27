@@ -244,7 +244,8 @@ const propData = [
 ];
 
 const TextLoopDemo = () => {
-  const { props, defaultProps, updateProp, updateProps, resetProps, hasChanges } = useComponentProps(DEFAULT_PROPS);
+  const { randomizeProps, props, defaultProps, updateProp, updateProps, resetProps, hasChanges } =
+    useComponentProps(DEFAULT_PROPS);
   const { preset, textColor, crossInk, ...settings } = props;
   const ink = useColorModeValue('#18181b', '#ffffff');
 
@@ -263,6 +264,7 @@ const TextLoopDemo = () => {
 
   return (
     <ComponentPropsProvider
+      randomizeProps={randomizeProps}
       props={props}
       defaultProps={DEFAULT_PROPS}
       resetProps={resetProps}

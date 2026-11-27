@@ -192,7 +192,7 @@ const propData = [
 
 const FallingTextDemo = () => {
   const [key, forceRerender] = useForceRerender();
-  const { props, updateProp, updateProps, resetProps, hasChanges } = useComponentProps(DEFAULT_PROPS);
+  const { randomizeProps, props, updateProp, updateProps, resetProps, hasChanges } = useComponentProps(DEFAULT_PROPS);
   const { preset, size, ...settings } = props;
   const theme = useColorModeValue('light', 'dark');
   const ink = useColorModeValue('#18181b', '#f4f4f5');
@@ -209,6 +209,7 @@ const FallingTextDemo = () => {
 
   return (
     <ComponentPropsProvider
+      randomizeProps={randomizeProps}
       props={props}
       defaultProps={DEFAULT_PROPS}
       resetProps={resetProps}

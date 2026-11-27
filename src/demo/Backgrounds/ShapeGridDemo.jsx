@@ -143,7 +143,8 @@ const propData = [
 
 const ShapeGridDemo = () => {
   const [key, forceRerender] = useForceRerender();
-  const { props, defaultProps, updateProp, updateProps, resetProps, hasChanges } = useComponentProps(DEFAULT_PROPS);
+  const { randomizeProps, props, defaultProps, updateProp, updateProps, resetProps, hasChanges } =
+    useComponentProps(DEFAULT_PROPS);
   const current = PRESETS[props.preset] ?? PRESETS.classic;
   const darkColors = useMemo(
     () => ({
@@ -163,6 +164,7 @@ const ShapeGridDemo = () => {
 
   return (
     <ComponentPropsProvider
+      randomizeProps={randomizeProps}
       props={themedProps}
       defaultProps={DEFAULT_PROPS}
       resetProps={resetProps}

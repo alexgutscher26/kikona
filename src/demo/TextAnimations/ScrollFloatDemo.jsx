@@ -219,7 +219,8 @@ const ScrollFloatDemo = () => {
   const containerRef = useRef(null);
   const hintRef = useRef(null);
   const [scroller, setScroller] = useState(null);
-  const { props, defaultProps, updateProp, updateProps, resetProps, hasChanges } = useComponentProps(DEFAULT_PROPS);
+  const { randomizeProps, props, defaultProps, updateProp, updateProps, resetProps, hasChanges } =
+    useComponentProps(DEFAULT_PROPS);
   const { preset, colorShift, shiftColor, ...settings } = props;
   const fromColor = colorShift ? shiftColor : 'currentColor';
 
@@ -248,6 +249,7 @@ const ScrollFloatDemo = () => {
 
   return (
     <ComponentPropsProvider
+      randomizeProps={randomizeProps}
       props={props}
       defaultProps={DEFAULT_PROPS}
       resetProps={resetProps}

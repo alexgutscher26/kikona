@@ -7,6 +7,7 @@ import { useComponentPropsContext } from '../../hooks/useComponentPropsContext';
 import { injectPropsIntoCode } from '../../utils/codeGeneration';
 import CliInstallation from './CliInstallation';
 import EmbedSection from './EmbedSection';
+import LiveSandbox from './LiveSandbox';
 import CodeHighlighter, { CodeCopyButton } from './CodeHighlighter';
 import CodeOptions, { CSS, Tailwind, TSCSS, TSTailwind } from './CodeOptions';
 import CodeSection from './CodeSection';
@@ -114,6 +115,8 @@ const CodeExample = ({ codeObject, componentName }) => {
 
       {dynamicUsage && <EmbedSection componentName={componentName} />}
 
+      {componentName && <LiveSandbox componentName={componentName} />}
+
       {aiExample && (
         <CodeSection
           title="AI example"
@@ -131,7 +134,7 @@ const CodeExample = ({ codeObject, componentName }) => {
         if (name === 'code' || name === 'tsCode') {
           return (
             <div key={name}>
-              <CodeOptions>
+              <CodeOptions codeObject={codeObject} componentName={componentName} usage={dynamicUsage}>
                 {tailwind && (
                   <Tailwind>
                     <CodeHighlighter snippetId="code" language="jsx" codeString={tailwind} showCopyButton={false} />

@@ -177,7 +177,7 @@ const propData = [
 ];
 
 const InfiniteMenuDemo = () => {
-  const { props, updateProp, updateProps, resetProps, hasChanges } = useComponentProps(DEFAULT_PROPS);
+  const { randomizeProps, props, updateProp, updateProps, resetProps, hasChanges } = useComponentProps(DEFAULT_PROPS);
   const { preset, ...settings } = props;
   const theme = useColorModeValue('light', 'dark');
   const ink = useColorModeValue('#120f17', '#ffffff');
@@ -190,6 +190,7 @@ const InfiniteMenuDemo = () => {
 
   return (
     <ComponentPropsProvider
+      randomizeProps={randomizeProps}
       props={props}
       defaultProps={DEFAULT_PROPS}
       resetProps={resetProps}
