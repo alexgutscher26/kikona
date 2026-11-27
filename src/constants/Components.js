@@ -1,9 +1,11 @@
 const getStarted = {
-  introduction: () => import('../docs/Introduction.jsx'),
-  installation: () => import('../docs/Installation.jsx'),
-  frameworks: () => import('../docs/Frameworks.jsx'),
-  mcp: () => import('../docs/McpServer.jsx'),
-  changelog: () => import('../docs/Changelog.jsx')
+  introduction: () => import('../docs/Introduction.mdx'),
+  installation: () => import('../docs/Installation.mdx'),
+  frameworks: () => import('../docs/Frameworks.mdx'),
+  recipes: () => import('../docs/Recipes.mdx'),
+  upgrading: () => import('../docs/Upgrading.mdx'),
+  mcp: () => import('../docs/McpServer.mdx'),
+  changelog: () => import('../docs/Changelog.mdx')
 };
 
 const animations = {

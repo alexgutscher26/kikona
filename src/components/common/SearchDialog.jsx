@@ -11,48 +11,44 @@ import {
   TextFontIcon
 } from '@hugeicons/core-free-icons';
 import { useNavigate } from 'react-router-dom';
-import { CATEGORIES } from '../../constants/Categories';
-import { componentMetadata } from '../../constants/Information';
+import { docsIndex } from '../../constants/docsIndex';
+import { searchIndex } from '../../constants/searchIndex';
 import { getComponentMatchLabel, rankComponentSearch } from '../../utils/componentSearch';
 import './SearchDialog.css';
 
-const metadataByPath = new Map(
-  Object.values(componentMetadata).map(metadata => [new URL(metadata.docsUrl).pathname, metadata])
-);
-
-const slug = value => value.replace(/\s+/g, '-').toLowerCase();
+const SEARCH_ENTRIES = [
+  ...searchIndex.map(entry => ({ ...entry, title: entry.name, categoryLabel: entry.category })),
+  ...docsIndex.map(entry => ({ ...entry, categoryLabel: entry.category, isDoc: true }))
+];
 
 function searchComponents(query) {
   if (!query || query.trim() === '') return [];
   const results = [];
-  CATEGORIES.forEach(category => {
-    const { name: categoryName, subcategories } = category;
-    if (categoryName === 'Get Started') return;
+  SEARCH_ENTRIES.forEach(entry => {
+    const match = rankComponentSearch(
+      {
+        title: entry.title,
+        categoryLabel: entry.categoryLabel,
+        description: entry.description,
+        tags: entry.tags,
+        props: entry.props
+      },
+      query
+    );
 
-    subcategories.forEach(componentName => {
-      const path = `/${slug(categoryName)}/${slug(componentName)}`;
-      const metadata = metadataByPath.get(path);
-      const match = rankComponentSearch(
-        {
-          title: componentName,
-          categoryLabel: categoryName,
-          description: metadata?.description,
-          tags: metadata?.tags
-        },
-        query
-      );
-
-      if (match) {
-        results.push({
-          categoryName,
-          componentName,
-          matchLabel: getComponentMatchLabel(categoryName, match.type),
-          score: match.score
-        });
-      }
-    });
+    if (match) {
+      results.push({
+        title: entry.title,
+        path: entry.path,
+        categoryLabel: entry.categoryLabel,
+        isDoc: Boolean(entry.isDoc),
+        prop: match.prop,
+        matchLabel: getComponentMatchLabel(entry.categoryLabel, match.type, match.prop),
+        score: match.score
+      });
+    }
   });
-  return results.sort((a, b) => b.score - a.score || a.componentName.localeCompare(b.componentName)).slice(0, 8);
+  return results.sort((a, b) => b.score - a.score || a.title.localeCompare(b.title)).slice(0, 8);
 }
 
 const categoryIconMapping = {
@@ -134,8 +130,7 @@ const SearchDialog = ({ isOpen, onClose }) => {
     result => {
       if (!result) return;
 
-      const slug = str => str.replace(/\s+/g, '-').toLowerCase();
-      navigate(`/${slug(result.categoryName)}/${slug(result.componentName)}`);
+      navigate(result.path);
 
       setInputValue('');
       setSearchValue('');
@@ -280,11 +275,12 @@ const SearchDialog = ({ isOpen, onClose }) => {
 
                   {results.map((r, i) => (
                     <ResultRow
-                      key={`free-${r.categoryName}-${r.componentName}-${i}`}
+                      key={r.path}
                       index={i}
                       selected={i === selectedIndex}
-                      icon={categoryIconMapping[r.categoryName] || Search01Icon}
-                      title={r.componentName}
+                      icon={r.isDoc ? File01Icon : categoryIconMapping[r.categoryLabel] || Search01Icon}
+                      title={r.title}
+                      badge={r.prop ? `prop: ${r.prop}` : undefined}
                       meta={r.matchLabel}
                       trail={ArrowTurnBackwardIcon}
                       onHover={() => i !== selectedIndex && setSelectedIndex(i)}

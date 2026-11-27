@@ -850,7 +850,7 @@ export default function ShapeGrid({
         ...style
       }}
     >
-      <canvas ref={canvasRef} className="absolute left-0 top-0 block origin-top-left" />
+      <canvas ref={canvasRef} className="absolute left-0 top-0 block origin-top-left" aria-hidden="true" />
     </div>
   );
 }

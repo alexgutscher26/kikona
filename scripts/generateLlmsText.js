@@ -98,6 +98,16 @@ const DOC_LINKS = [
     note: 'Next.js App Router, Vite, Remix/React Router and Astro islands, with the client directive, SSR and canvas caveats.'
   },
   {
+    label: 'Recipes',
+    url: 'https://www.kinora.dev/get-started/recipes',
+    note: 'Hero with a background and text reveal, a dashboard shell, and a glass card with a hover state.'
+  },
+  {
+    label: 'Upgrading',
+    url: 'https://www.kinora.dev/get-started/upgrading',
+    note: 'How to merge component updates into your copy, with the recorded change history.'
+  },
+  {
     label: 'MCP Setup',
     url: 'https://www.kinora.dev/get-started/mcp',
     note: 'Set up a MCP server to help you with development.'

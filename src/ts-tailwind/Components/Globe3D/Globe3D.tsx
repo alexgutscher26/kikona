@@ -466,7 +466,11 @@ const Globe3D: React.FC<Globe3DProps> = ({
               dark ? 'border-zinc-900/95 bg-zinc-50 text-zinc-900' : 'border-white/90 bg-zinc-900 text-zinc-50'
             } ${markerClassName}`}
             data-globe-marker={marker.name}
-            aria-label={marker.label ? `${marker.name}, ${marker.label}` : marker.name}
+            aria-label={
+              marker.src
+                ? `${marker.label || marker.name}${marker.label ? `, ${marker.name}` : ''}`
+                : `${initials(marker.name)} ${marker.label || marker.name}${marker.label ? `, ${marker.name}` : ''}`
+            }
             style={{
               width: markerSize,
               height: markerSize,

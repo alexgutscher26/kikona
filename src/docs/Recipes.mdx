@@ -1,0 +1,201 @@
+import DocPage from '../components/docs/DocPage';
+import DocsButtonBar from './DocsButtonBar';
+import CodeBlock from './CodeBlock';
+
+export const HERO = `import Silk from './Silk';
+import SplitText from './SplitText';
+
+export default function Hero() {
+  return (
+    <section style={{ position: 'relative', minHeight: '100vh', display: 'grid', placeItems: 'center' }}>
+      <div style={{ position: 'absolute', inset: 0 }}>
+        <Silk color="#5227FF" sheen={0.6} glow={0.4} speed={4} />
+      </div>
+
+      <div style={{ position: 'relative', maxWidth: 720, padding: '0 24px', textAlign: 'center' }}>
+        <SplitText tag="h1" text="Interfaces that move" delay={60} duration={0.8} />
+        <p style={{ color: 'rgba(255,255,255,0.72)', marginTop: 16 }}>
+          A shader background and a text reveal are all a hero needs.
+        </p>
+      </div>
+    </section>
+  );
+}`;
+
+export const DASHBOARD = `import BorderGlow from './BorderGlow';
+import SpotlightCard from './SpotlightCard';
+
+const stats = [
+  { label: 'Open rate', value: '64%' },
+  { label: 'Click rate', value: '12%' }
+];
+
+export default function Dashboard() {
+  return (
+    <div style={{ display: 'grid', gridTemplateColumns: '220px 1fr', gap: 16, padding: 16 }}>
+      <nav style={{ display: 'grid', gap: 4, alignContent: 'start' }}>
+        {['Overview', 'Audience', 'Campaigns', 'Settings'].map(item => (
+          <a key={item} href="#" style={{ padding: '8px 10px', borderRadius: 8, color: 'inherit' }}>
+            {item}
+          </a>
+        ))}
+      </nav>
+
+      <BorderGlow borderRadius={20} backgroundColor="#0f0d16" glowColor="124 58 237" glowIntensity={0.9}>
+        <div style={{ padding: 20 }}>
+          <h2 style={{ margin: '0 0 16px' }}>Overview</h2>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 12 }}>
+            {stats.map(stat => (
+              <SpotlightCard key={stat.label} intensity={0.18} spotlightSize={220} borderGlow={0.5}>
+                <div style={{ padding: 18 }}>
+                  <span style={{ fontSize: 12, opacity: 0.6 }}>{stat.label}</span>
+                  <strong style={{ display: 'block', fontSize: 28, marginTop: 4 }}>{stat.value}</strong>
+                </div>
+              </SpotlightCard>
+            ))}
+          </div>
+        </div>
+      </BorderGlow>
+    </div>
+  );
+}`;
+
+export const GLASS_CARD = `import SpotlightCard from './SpotlightCard';
+import './glass-card.css';
+
+export default function PlanCard() {
+  return (
+    <SpotlightCard
+      className="glass-card"
+      spotlightColor="rgba(255,255,255,0.9)"
+      intensity={0.22}
+      spotlightSize={260}
+      borderGlow={0.7}
+      ambient
+      grain={0.35}
+      theme="dark"
+    >
+      <div style={{ padding: 24 }}>
+        <h3 style={{ margin: 0 }}>Studio plan</h3>
+        <p style={{ margin: '8px 0 20px', opacity: 0.7 }}>Unlimited projects, one seat.</p>
+        <strong style={{ fontSize: 32 }}>$24</strong>
+        <span style={{ opacity: 0.6 }}> / month</span>
+      </div>
+    </SpotlightCard>
+  );
+}`;
+
+export const GLASS_CARD_CSS = `.glass-card {
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--spotlight-card-surface) 70%, transparent);
+  backdrop-filter: blur(18px) saturate(140%);
+  transition: transform 240ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.glass-card:hover {
+  transform: translateY(-4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-card {
+    transition: none;
+  }
+
+  .glass-card:hover {
+    transform: none;
+  }
+}`;
+
+<DocPage title="Recipes" source="src/docs/Recipes.mdx">
+  <p className="docs-lead">
+    Components are the parts. These are three combinations that already work, with the props that matter and the layout
+    each one needs.
+  </p>
+
+  <p className="docs-paragraph dim">
+    Each recipe installs its components first: <code>npx shadcn@latest add @kinora/Silk-TS-TW</code>, and so on. The
+    container always gets a height — that is what makes a canvas component visible.
+  </p>
+
+  <h2 className="docs-section-title">Hero background with a text reveal</h2>
+
+  <p className="docs-paragraph">
+    A shader background behind a <code>SplitText</code> headline. The background sits in an absolutely positioned layer,
+    the copy in a relative one, so the text stays legible and selectable while the canvas animates underneath.
+  </p>
+
+  <CodeBlock language="jsx" showLineNumbers>
+    {HERO}
+  </CodeBlock>
+
+  <ul className="docs-list">
+    <li className="docs-list-item">
+      Keep the background&apos;s layer <code>absolute inset: 0</code> and the copy <code>relative</code>; that one
+      detail is the difference between a hero and an unreadable page.
+    </li>
+    <li className="docs-list-item">
+      Raise contrast with a scrim instead of a heavier effect: a <code>linear-gradient</code> overlay from transparent
+      to <code>rgba(0,0,0,0.55)</code> under the text works with every background in the library.
+    </li>
+    <li className="docs-list-item">
+      Both components respect <code>prefers-reduced-motion</code> on their own, so there is nothing extra to wire up.
+    </li>
+  </ul>
+
+  <h2 className="docs-section-title">Dashboard shell</h2>
+
+  <p className="docs-paragraph">
+    A plain grid for the shell, <code>BorderGlow</code> for the main panel and <code>SpotlightCard</code> for the tiles.
+    Keeping the navigation plain HTML means the motion is concentrated where the eye lands.
+  </p>
+
+  <CodeBlock language="jsx" showLineNumbers>
+    {DASHBOARD}
+  </CodeBlock>
+
+  <ul className="docs-list">
+    <li className="docs-list-item">
+      <code>BorderGlow</code> takes its surface from <code>backgroundColor</code>; set it to the page background so the
+      glow reads as light on the edge rather than a floating panel.
+    </li>
+    <li className="docs-list-item">
+      Use one accent per dashboard. Two glowing surfaces at different intensities fight each other; keep the tiles at
+      roughly half the panel&apos;s intensity.
+    </li>
+  </ul>
+
+  <h2 className="docs-section-title">Glass card with a hover state</h2>
+
+  <p className="docs-paragraph">
+    <code>SpotlightCard</code> already tracks the pointer and lights its edge. Add a translucent surface and a small
+    lift for the glass look, then disable both under reduced motion.
+  </p>
+
+  <CodeBlock language="jsx" showLineNumbers>
+    {GLASS_CARD}
+  </CodeBlock>
+
+  <p className="docs-paragraph">
+    The stylesheet uses the component&apos;s own surface variable, so it follows the dark and light theme:
+  </p>
+
+  <CodeBlock language="css" showLineNumbers>
+    {GLASS_CARD_CSS}
+  </CodeBlock>
+
+  <ul className="docs-list">
+    <li className="docs-list-item">
+      <code>backdrop-filter</code> is expensive on large surfaces. Keep glass cards under a few hundred pixels, or drop
+      the blur and keep the translucent background on mobile.
+    </li>
+    <li className="docs-list-item">
+      A 4px lift is enough. If the card sits next to text, animate <code>translateY</code> rather than
+      <code>scale</code> so the type inside stays crisp.
+    </li>
+  </ul>
+
+  <DocsButtonBar
+    next={{ label: 'Upgrading', route: '/get-started/upgrading' }}
+    previous={{ label: 'Frameworks', route: '/get-started/frameworks' }}
+  />
+</DocPage>

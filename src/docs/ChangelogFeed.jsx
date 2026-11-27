@@ -1,9 +1,6 @@
 import { Fragment, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Rss } from 'lucide-react';
-import CopyPageButton from './CopyPageButton';
-import useScrollToTop from '../hooks/useScrollToTop';
-import { CHANGELOG_DESCRIPTION, getChangelogEntries } from '../utils/changelog';
+import { getChangelogEntries } from '../utils/changelog';
 
 const INITIAL_MONTHS = 6;
 const KIND_LABELS = { launch: 'New category', added: 'New', updated: 'Update' };
@@ -58,27 +55,13 @@ const Entry = ({ entry }) => (
   </li>
 );
 
-const Changelog = () => {
+const ChangelogFeed = () => {
   const [showAll, setShowAll] = useState(false);
   const months = useMemo(() => groupByMonth(getChangelogEntries()), []);
   const visibleMonths = showAll ? months : months.slice(0, INITIAL_MONTHS);
 
-  useScrollToTop();
-
   return (
-    <section className="docs-section changelog">
-      <div className="docs-page-header">
-        <h1 className="docs-title">Changelog</h1>
-        <CopyPageButton />
-      </div>
-
-      <p className="docs-lead">{CHANGELOG_DESCRIPTION}</p>
-
-      <a className="changelog-rss" href="/rss.xml" target="_blank" rel="noreferrer">
-        <Rss size={14} aria-hidden="true" />
-        RSS feed
-      </a>
-
+    <>
       {visibleMonths.map(month => (
         <section key={month.month} className="changelog-month" aria-label={month.label}>
           <h2 className="changelog-month-title">{month.label}</h2>
@@ -104,8 +87,8 @@ const Changelog = () => {
           Show earlier months
         </button>
       ) : null}
-    </section>
+    </>
   );
 };
 
-export default Changelog;
+export default ChangelogFeed;

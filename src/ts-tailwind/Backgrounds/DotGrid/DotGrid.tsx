@@ -667,7 +667,7 @@ const DotGrid = ({
 
   return (
     <div className={`relative h-full w-full ${className}`.trim()} style={style}>
-      <canvas ref={canvasRef} className="pointer-events-none absolute inset-0 block h-full w-full" />
+      <canvas ref={canvasRef} className="pointer-events-none absolute inset-0 block h-full w-full" aria-hidden="true" />
     </div>
   );
 };

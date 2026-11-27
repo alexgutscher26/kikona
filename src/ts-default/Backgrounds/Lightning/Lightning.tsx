@@ -675,7 +675,7 @@ const Lightning = ({
     dpr
   ]);
 
-  return <canvas ref={canvasRef} className={`lightning-container ${className}`.trim()} style={style} />;
+  return <canvas ref={canvasRef} className={`lightning-container ${className}`.trim()} style={style} aria-hidden="true" />;
 };
 
 export default Lightning;

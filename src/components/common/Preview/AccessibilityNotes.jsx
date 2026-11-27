@@ -2,13 +2,13 @@ const MOTION_NOTES = {
   backgrounds:
     'This is a decorative canvas or WebGL background. Its source includes a prefers-reduced-motion guard that pauses or simplifies continuous movement, and the canvas is hidden from assistive technology. The demo controls below remain available when motion is reduced.',
   animations:
-    'The motion here is decorative. The source responds to prefers-reduced-motion by skipping or simplifying its entrance and pointer-driven movement; the underlying content and controls stay keyboard reachable.',
+    'The motion here is decorative. Canvas and WebGL sources pause continuous animation when reduced motion is requested, and the global stylesheet collapses CSS transitions. Readable content and the Customize controls stay in the document.',
   'text-animations':
     'The readable text stays in the document while it animates. When reduced motion is requested, the source skips or shortens the animation so the message is shown immediately.',
   components:
-    'Interactive states are exposed as native controls or ARIA widgets. Focus, hover and press states are available without motion, and transitions collapse under prefers-reduced-motion.',
+    'Interactive states are exposed as native controls or ARIA widgets. CSS transitions collapse under prefers-reduced-motion, and canvas or WebGL sources pause continuous animation while keeping their controls available.',
   micro:
-    'This micro-interaction keeps its native control or ARIA role, so it works without pointer gestures. The source falls back to an immediate state change when reduced motion is requested.'
+    'This micro-interaction keeps its native control or ARIA role. CSS transitions collapse under prefers-reduced-motion, and canvas or WebGL sources pause continuous animation while the control remains usable.'
 };
 
 const AccessibilityNotes = ({ componentName, description, category, propCount = 0 }) => {
@@ -32,8 +32,8 @@ const AccessibilityNotes = ({ componentName, description, category, propCount = 
           <h3>Keyboard</h3>
           <p>
             Use <kbd>Tab</kbd> to reach the demo and its Customize controls. Sliders respond to arrow keys plus{' '}
-            <kbd>Home</kbd> and <kbd>End</kbd>; switches toggle with <kbd>Space</kbd> or <kbd>Enter</kbd>. Decorative
-            canvases are kept out of the tab order.
+            <kbd>Home</kbd> and <kbd>End</kbd>; switches toggle with <kbd>Space</kbd>. Decorative canvases are not tab
+            stops.
           </p>
         </article>
 

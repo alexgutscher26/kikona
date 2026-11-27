@@ -13,6 +13,8 @@ const tokenScore = (item, token) => {
   const name = normalize(item.title || item.name);
   const category = normalize(item.categoryLabel || item.category);
   const tags = (item.tags || []).map(normalize);
+  const props = item.props || [];
+  const normalizedProps = props.map(normalize);
   const description = normalize(item.description);
   const flatToken = compact(token);
   const tails = flatToken ? wordTails(name) : [];
@@ -28,6 +30,10 @@ const tokenScore = (item, token) => {
     tagTails.some(tail => tail.some(part => part.startsWith(flatToken)))
   )
     return { score: 62, type: 'tag' };
+  // A documented prop is a strong signal: searching "spotlightColor" should find its component.
+  const exactProp = normalizedProps.findIndex(name => name === token);
+  const partialProp = exactProp >= 0 ? exactProp : normalizedProps.findIndex(name => name.includes(token));
+  if (partialProp >= 0) return { score: 66, type: 'prop', prop: props[partialProp] };
   if (category.includes(token)) return { score: 50, type: 'category' };
   if (description.includes(token)) return { score: 38, type: 'description' };
 
@@ -51,11 +57,12 @@ export const rankComponentSearch = (item, query) => {
 
   const score = matches.reduce((total, match) => total + match.score, 0) / matches.length;
   const weakestMatch = [...matches].sort((a, b) => a.score - b.score)[0];
-  return { score, type: weakestMatch.type };
+  return { score, type: weakestMatch.type, prop: weakestMatch.prop };
 };
 
-export const getComponentMatchLabel = (category, type) => {
+export const getComponentMatchLabel = (category, type, prop) => {
   if (type === 'tag') return `${category} · tag match`;
+  if (type === 'prop') return `${category} · prop: ${prop}`;
   if (type === 'description') return `${category} · description match`;
   if (type === 'category') return `${category} · category match`;
   if (type === 'similar') return `${category} · similar name`;

@@ -1,0 +1,64 @@
+import DocPage from '../components/docs/DocPage';
+import DocsButtonBar from './DocsButtonBar';
+import DocsStep from './DocsStep';
+import CodeBlock from './CodeBlock';
+import UpdatesList from '../components/docs/UpdatesList';
+
+<DocPage title="Upgrading" source="src/docs/Upgrading.mdx">
+  <p className="docs-lead">
+    There is no package to bump: components are files you own. Upgrading means re-adding the current source and merging
+    it into yours.
+  </p>
+
+  <p className="docs-paragraph dim">
+    The library does not use release versions, so there is no v1 → v2 tag to check. What exists is the recorded change
+    history: every component&apos;s <code>updates[]</code> entries below are the user-visible changes, newest first. If
+    you installed before a date, the entries after it are what you are missing.
+  </p>
+
+  <h2 className="docs-section-title">Upgrade one component</h2>
+
+  <ol className="docs-steps">
+    <DocsStep index={1} title="Add the current source to a scratch folder">
+      <p className="docs-step-text">
+        Run the <code>add</code> command in an empty folder so nothing in your app is touched. It writes the same files
+        the docs page shows.
+      </p>
+      <CodeBlock language="bash">npx shadcn@latest add https://kinora.dev/r/Silk-TS-TW.json</CodeBlock>
+    </DocsStep>
+
+    <DocsStep index={2} title="Diff it against your copy">
+      <p className="docs-step-text">
+        Compare the scratch file with yours. Keep your edits, take the upstream ones, and read the notes below for the
+        props or behaviour that changed.
+      </p>
+    </DocsStep>
+
+    <DocsStep index={3} title="Check the props you pass">
+      <p className="docs-step-text">
+        A renamed or removed prop silently does nothing. The component&apos;s Code tab and prop table are always the
+        current API, so re-read the rows for anything you set.
+      </p>
+    </DocsStep>
+
+    <DocsStep index={4} title="Delete the scratch folder and test">
+      <p className="docs-step-text">
+        Run your build, then check the component on desktop and mobile with <code>prefers-reduced-motion</code> enabled.
+      </p>
+    </DocsStep>
+  </ol>
+
+  <h2 className="docs-section-title">Recorded changes by component</h2>
+
+  <p className="docs-paragraph">
+    {`Every entry below is a note recorded when the change shipped. Internal refactors are not recorded, so a
+    component with no entries has not changed in a way you would notice.`}
+  </p>
+
+  <UpdatesList />
+
+  <DocsButtonBar
+    next={{ label: 'MCP Server', route: '/get-started/mcp' }}
+    previous={{ label: 'Recipes', route: '/get-started/recipes' }}
+  />
+</DocPage>

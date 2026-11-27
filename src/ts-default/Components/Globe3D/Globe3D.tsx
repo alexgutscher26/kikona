@@ -461,7 +461,11 @@ const Globe3D: React.FC<Globe3DProps> = ({
             }}
             className={['globe3d__marker', markerClassName].filter(Boolean).join(' ')}
             data-globe-marker={marker.name}
-            aria-label={marker.label ? `${marker.name}, ${marker.label}` : marker.name}
+            aria-label={
+              marker.src
+                ? `${marker.label || marker.name}${marker.label ? `, ${marker.name}` : ''}`
+                : `${initials(marker.name)} ${marker.label || marker.name}${marker.label ? `, ${marker.name}` : ''}`
+            }
             style={{ visibility: 'hidden', opacity: 0 }}
             onPointerEnter={() => {
               pause();

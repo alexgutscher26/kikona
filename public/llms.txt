@@ -15,6 +15,8 @@ Important notes for agents:
 - [Introduction](https://www.kinora.dev/get-started/introduction): What Kinora is, its five categories, the four flavours (JS or TS, CSS or Tailwind), AI features and the license.
 - [Installation](https://www.kinora.dev/get-started/installation): Manual copy and CLI commands (jsrepo, shadcn).
 - [Frameworks](https://www.kinora.dev/get-started/frameworks): Next.js App Router, Vite, Remix/React Router and Astro islands, with the client directive, SSR and canvas caveats.
+- [Recipes](https://www.kinora.dev/get-started/recipes): Hero with a background and text reveal, a dashboard shell, and a glass card with a hover state.
+- [Upgrading](https://www.kinora.dev/get-started/upgrading): How to merge component updates into your copy, with the recorded change history.
 - [MCP Setup](https://www.kinora.dev/get-started/mcp): Set up a MCP server to help you with development.
 
 ## Official ports

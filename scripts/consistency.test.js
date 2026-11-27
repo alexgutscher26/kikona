@@ -12,7 +12,7 @@ import { buildManifest } from './generateManifest.js';
 import { getSeoRoutes } from './seoRoutes.js';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
-const DOC_LOADERS = new Set(['introduction', 'installation', 'frameworks', 'mcp', 'changelog']);
+const DOC_LOADERS = new Set(['introduction', 'installation', 'frameworks', 'recipes', 'upgrading', 'mcp', 'changelog']);
 const VARIANTS = ['JS-CSS', 'JS-TW', 'TS-CSS', 'TS-TW'];
 
 const metadataEntries = () => Object.entries(componentMetadata);

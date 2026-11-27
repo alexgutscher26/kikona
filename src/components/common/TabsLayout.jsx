@@ -35,6 +35,7 @@ import { demoModesFor, demoView } from './Preview/demoModes';
 import PreviewResizer, { PreviewStage } from './Preview/PreviewResizer';
 import { usePreviewFrame } from '../../hooks/usePreviewFrame';
 import { RelatedComponents } from './DocsOverview';
+import ComponentUpdates from './ComponentUpdates';
 import { getComponentSEOByPath } from '../../utils/seo';
 import { buildPrompt, getActiveCode } from '../../utils/aiPrompt';
 import AccessibilityNotes from './Preview/AccessibilityNotes';
@@ -505,6 +506,7 @@ const TabsLayout = ({ children, className }) => {
         />
       </Tabs.Content>
 
+      {category !== 'get-started' && <ComponentUpdates path={`/${category}/${subcategory}`} />}
       {componentSEO && <RelatedComponents seo={componentSEO} />}
       {category !== 'get-started' && <ComponentPager category={category} subcategory={subcategory} />}
 

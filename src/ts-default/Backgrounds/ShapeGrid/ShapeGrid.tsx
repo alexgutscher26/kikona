@@ -852,7 +852,7 @@ export default function ShapeGrid({
         ...style
       }}
     >
-      <canvas ref={canvasRef} className="shape-grid-canvas" />
+      <canvas ref={canvasRef} className="shape-grid-canvas" aria-hidden="true" />
     </div>
   );
 }

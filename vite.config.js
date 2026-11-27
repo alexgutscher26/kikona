@@ -1,5 +1,7 @@
 import react from '@vitejs/plugin-react';
+import mdx from '@mdx-js/rollup';
 import tailwindcss from '@tailwindcss/vite';
+import unwrapNestedParagraphs from './scripts/mdx/unwrapNestedParagraphs.js';
 import path from 'path';
 import safeParser from 'postcss-safe-parser';
 
@@ -60,7 +62,13 @@ const routeChunkBudget = () => ({
 });
 
 export default defineConfig({
-  plugins: [react(), tailwindcss(), routeChunkBudget()],
+  // MDX has to transform `.mdx` before the React plugin sees the file.
+  plugins: [
+    mdx({ providerImportSource: '@mdx-js/react', rehypePlugins: [unwrapNestedParagraphs] }),
+    react(),
+    tailwindcss(),
+    routeChunkBudget()
+  ],
   server: {
     hmr: true,
     watch: {

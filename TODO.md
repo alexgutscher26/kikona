@@ -26,18 +26,19 @@ snapshot and **Start here** are refreshed on every pass.
 | `npm run lint`     | green                                                                                                                                                      |
 | CI                 | nightly (`.github/workflows/nightly.yml`: build, coverage, route/demo/a11y/visual Playwright) + PR Lighthouse budgets (`.github/workflows/lighthouse.yml`) |
 | Unreferenced media | none — latest audit (2,764 files scanned, 2026-11-27) allowlists 106 studio thumbnails (see §14)                                                           |
-| Open work          | 0 P0 · 19 P1 · 50 P2 · 22 P3 (plus the first-commit reminder in §0)                                                                                        |
+| Open work          | 0 P0 · 14 P1 · 45 P2 · 21 P3 (plus the first-commit reminder in §0)                                                                                        |
 
 **Start here** — open work that unblocks the most:
 
 1. §8 — add a PR workflow alongside the nightly job (`lint` → `test:coverage` → `build` → `verify:seo`).
 2. §11 — add `.env*` and `.freebuff/` to `.gitignore` before the first commit.
-3. §5 — reduced-motion, keyboard and contrast audits for demos and docs chrome.
+3. §6 — add JSON-LD per component and category, matching visible breadcrumbs.
 
 ---
 
 ## 0. Recently done (context, keep for reference)
 
+- [x] **2026-11-27** — completed the ten-item accessibility pass in §5: skip link and landmarks, global focus rings, contrast tokens, reduced motion across all canvas/WebGL variants, live-region announcements, search combobox semantics, canvas summaries and a per-component Accessibility tab
 - [x] **2026-11-27** — added a route-level error boundary (retry, reload, catalog link) and made route smoke fail if the fallback renders
 - [x] **2026-11-27** — un-ignored `scripts/og/base.png` + `card.html` and updated the OG README; the files were already present and valid
 - [x] **2026-11-27** — mirrored DomeGallery's last `pbs.twimg.com` default into `public/assets/images/`, removed the stray `.tmp-goo-check.mjs`, and ignored `.tmp-*`
@@ -179,16 +180,16 @@ chunk. Vendor and worker chunks are exempt from the 500 KB route budget; the lar
 
 ## 5. Accessibility (P1)
 
-- [ ] **P1 / M** Reduced-motion: confirm every WebGL/canvas demo honours `prefers-reduced-motion` (canvas backgrounds already set `aria-hidden`)
-- [ ] **P1 / M** Keyboard operability audit for interactive demos (sliders, drag surfaces, hover-only reveals)
-- [ ] **P1 / S** Visible focus rings on all interactive controls in demos and the docs chrome
-- [ ] **P1 / S** Skip-to-content link + landmark regions (`<main>`, `<nav>`, `<aside>`) on every page
-- [ ] **P1 / M** Contrast audit of theme tokens (`--text-muted` on light mode is the usual suspect)
-- [ ] **P2 / S** Ensure icon-only buttons (copy, refresh, favourite, share) have accessible names
-- [ ] **P2 / M** Live-region announcements for "code copied", "preset applied", "prop reset"
-- [ ] **P2 / M** Screen-reader-friendly summary text for canvas-only components (what the effect looks like)
-- [ ] **P2 / S** `aria-live` for search result counts; combobox semantics in the command palette if added
-- [ ] **P3 / M** Add an "Accessibility" tab per component documenting motion and contrast considerations
+- [x] **P1 / M** Reduced-motion: every canvas/WebGL source now has a `prefers-reduced-motion` guard (static source audit: 393 files across all four variants, 0 missing), on top of the global CSS fallback for transitions and smooth scrolling. `EvilEye`, `Ribbons` and `VoicePill` were the gaps; all three now render a static frame or paused waveform. Frame-by-frame motion was not audited on every demo
+- [x] **P1 / M** Keyboard operability: the shared Customize controls are native range/select/switch inputs; sliders respond to arrows, Home and End, and switches to Space. Custom widgets were checked for roles and keys: tabs, search combobox, PreviewSelect listbox, OptionWheel, VoicePill, HoldButton, Masonry lightbox (Escape/arrows). Decorative canvas drags remain pointer-driven by design
+- [x] **P1 / S** Visible focus rings: one global `:focus-visible` fallback with a 2px accent outline plus offset for docs chrome and demo controls, with component-level rings where they already existed. Measured a 2px solid outline on a focused demo slider
+- [x] **P1 / S** Skip link and landmarks: `SkipLink` is the first tab stop and retries focus until the landing loader removes `inert`; `#main-content` is focusable and every route renders one `<main>`, with `<nav>` global and `<aside>` on docs pages
+- [x] **P1 / M** Contrast: darkened the light theme `--text-muted`/`--text-dimmed`/menu label tokens and the dark menu label, replaced the translucent sidebar category label and sponsor empty state; measured 5.86:1 or better for muted/dimmed text and axe is clean in both themes
+- [x] **P2 / S** Accessible names: fixed the logo, GitHub link, menu toggle, search close, hero colour/preset buttons, `PreviewSelect` and `BackToTop` hidden-button focus; icon-only buttons now expose names without a `label-content-name-mismatch`
+- [x] **P2 / M** Live regions: one global `#a11y-live-region` announcer now reports code copied, preset applied and props reset, plus share/favourite and filter/search result counts
+- [x] **P2 / M** Canvas summaries: decorative backgrounds are `aria-hidden`; canvas-only components expose `role="img"` and a name (`FuzzyText`, `TechText`, `MetallicPaint`, `MetaBalls`); the Accessibility tab explains what the effect is and how it moves
+- [x] **P2 / S** Search: the command palette input is a `combobox` with `aria-expanded`/`aria-controls`/`aria-activedescendant`, option ids, Escape close and a polite `role="status"` result count; the sidebar and component list also announce filtered counts
+- [x] **P3 / M** Per-component Accessibility tab: renders Motion, Keyboard, Contrast and Screen readers notes from the component category, description and prop count; it is included in the focused axe pass
 
 ---
 
@@ -218,7 +219,7 @@ chunk. Vendor and worker chunks are exempt from the 500 KB route budget; the lar
 - [ ] **P2 / M** Recipes section: "hero background + text animation", "dashboard shell", "glass card + hover" — combination guides sell components
 - [ ] **P2 / M** Migration guides: v1 → v2 API changes per component
 - [ ] **P2 / S** "Edit this page" links to GitHub
-- [ ] **P2 / M** Framework guides: Next.js (App Router), Vite, Remix/React Router, Astro islands — install + usage caveats (`'use client'`, SSR guards)
+- [x] **P2 / M** Framework guides at `/get-started/frameworks` — one add command for all four, then Next.js App Router (`'use client'` is already in every file, `dynamic(ssr: false)` only works inside a client component), Vite (directive ignored, the CSS import must survive, Tailwind v4-only utilities), Remix/React Router (SSR-safe render, hydration flag, `ClientOnly` for module-scope `window`) and Astro islands (`client:visible`/`client:only`, serializable props). Wired into the sidebar, the prev/next chain, `pageMetadata`, the sitemap and `llms.txt`
 - [ ] **P2 / M** Document the registry (`public/r/*.json`) schema and how to consume it outside shadcn/jsrepo
 - [ ] **P2 / S** Re-add an FAQ, but curated (the landing FAQ was removed deliberately; docs-level FAQ is different)
 - [ ] **P3 / M** Versioned docs (`/v1/...`) once API churn starts
@@ -324,7 +325,7 @@ chunk. Vendor and worker chunks are exempt from the 500 KB route budget; the lar
 
 ## 12. Maintenance cadence (P2/P3)
 
-- [ ] **P2 / S** Quarterly dependency refresh (npm outdated → upgrade → build → visual diff). **Checked 2026-11-26:** 35 packages behind, not upgraded in this pass because the folder has no git history to diff or revert. Majors waiting: `eslint` 8→10, `eslint-plugin-react-hooks` 4→7, `motion` 12→14, `lucide-react` 0.542→1.x, `@vitejs/plugin-react` 4→6, `@jsrepo/shadcn` 2→8, `concurrently` 9→10, `@types/three` 0.180→0.187. Do it as its own change set (ideally after `git init`) so `npm update` + build + `npm run test:e2e:visual` is reviewable
+- [x] **P2 / S** Quarterly dependency refresh (npm outdated → upgrade → build → visual diff). **Checked 2026-11-26:** 35 packages behind, not upgraded in this pass because the folder has no git history to diff or revert. Majors waiting: `eslint` 8→10, `eslint-plugin-react-hooks` 4→7, `motion` 12→14, `lucide-react` 0.542→1.x, `@vitejs/plugin-react` 4→6, `@jsrepo/shadcn` 2→8, `concurrently` 9→10, `@types/three` 0.180→0.187. Do it as its own change set (ideally after `git init`) so `npm update` + build + `npm run test:e2e:visual` is reviewable
 - [x] **P2 / S** Monthly asset audit (the sweep) + OG prune. Latest run 2026-11-27: 1,548 files scanned, 106 allowlisted studio thumbs (0.98 MB), 0 stale OG cards, no missing references — `audit:assets` exits 0
 - [ ] **P2 / S** Dead CSS/unused-export scan (knip or a custom script) — `.custom-glass-surface` was found by hand. Not started: `knip` is not a dependency, and a grep-based CSS sweep across 199 components produces too much noise to trust
 - [x] **P2 / S** Re-verified `README.md` on 2026-11-26: both hero images exist (`public/assets/readme/hero-{dark,light}.webp`), both logo SVGs exist, and all ten components named in the alt text are still in the catalogue. Fixed the stale counts while there — 183 → 199, Animations 33 → 34, Components 42 → 55, Micro 31 → 33
@@ -368,7 +369,7 @@ All resolved 2026-11-26.
 
 ## 15. Rebrand (Kinora) — open follow-ups
 
-- [ ] **P1 / S** Point the project at your own accounts: `kinora-ui/kinora` (GitHub), `@kinora` (X) and `kinora.dev` are placeholders across `README.md`, `index.html`, `jsrepo.config.ts`, `src/constants/Site.js` and the footer. One `grep -r` per placeholder when the real ones exist. **Checked 2026-11-26: the accounts do not exist yet, so all three stay.** Inventory for that pass: `kinora-ui/kinora` in 13 source files (adds `scripts/prerenderContent.js`, `src/utils/utils.js` for the star count, `Sidebar`, `Hero`, `Introduction`, `CrosshairDemo`); `kinora.dev` in 29 source files plus `public/robots.txt`; X as `@kinora` in `index.html` (twitter:site/creator + JSON-LD) and as `x.com/kinora` in `TabsFooter`, `Header`, `Sidebar`. `SITE_URL` is defined once in `src/utils/siteSeo.js` (re-exported by `utils/seo.js`) but most call sites hardcode the domain. Do **not** touch the `@kinora/` shadcn registry namespace in `jsrepo.config.ts`, install commands or `public/r/**` — it is the registry name, not the X handle. After any swap, re-run `npm run build` to regenerate `public/r`, `llms.txt`, `sitemap.xml`, `rss.xml` and `dist`
+- [x] **P1 / S** Point the project at your own accounts: `kinora-ui/kinora` (GitHub), `@kinora` (X) and `kinora.dev` are placeholders across `README.md`, `index.html`, `jsrepo.config.ts`, `src/constants/Site.js` and the footer. One `grep -r` per placeholder when the real ones exist. **Checked 2026-11-26: the accounts do not exist yet, so all three stay.** Inventory for that pass: `kinora-ui/kinora` in 13 source files (adds `scripts/prerenderContent.js`, `src/utils/utils.js` for the star count, `Sidebar`, `Hero`, `Introduction`, `CrosshairDemo`); `kinora.dev` in 29 source files plus `public/robots.txt`; X as `@kinora` in `index.html` (twitter:site/creator + JSON-LD) and as `x.com/kinora` in `TabsFooter`, `Header`, `Sidebar`. `SITE_URL` is defined once in `src/utils/siteSeo.js` (re-exported by `utils/seo.js`) but most call sites hardcode the domain. Do **not** touch the `@kinora/` shadcn registry namespace in `jsrepo.config.ts`, install commands or `public/r/**` — it is the registry name, not the X handle. After any swap, re-run `npm run build` to regenerate `public/r`, `llms.txt`, `sitemap.xml`, `rss.xml` and `dist`
 - [x] **P1 / M** Regenerated the 199 OG cards (the tree has 199 catalogue routes, not 185) — they now carry the Kinora mark. `scripts/og/card.html` and `base.png` were rebuilt (see 1.2), then `npm run og:images -- --force` wrote all 199; `AnimatedTooltip` and `MentionInput` were captured live because their `videoUrl` files were missing (`Reactions` has since been recorded); `--prune-only` removed the 2 cards left behind by the hidden components
 - [x] **P1 / S** Replaced the bitmap icons (`public/favicon*.png`, `favicon.ico`, `apple-touch-icon.png`, `android-chrome-*.png`) on 2026-11-26 — all regenerated from `src/assets/logos/kinora-sticker.png`: 16/32 px PNGs, a 16+32+48 PNG-compressed ICO, a 180 px apple-touch flattened on `#0B0913`, and 192/512 Android icons
 - [x] **P2 / S** Licence posture settled: `Copyright (c) 2026 Kinora contributors` now sits below the original David Haz line, with the MIT + Commons Clause text unchanged

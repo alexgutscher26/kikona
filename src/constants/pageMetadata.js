@@ -23,6 +23,22 @@ export const PAGE_METADATA = {
     intro:
       'Components are plain React source, so the add command is the same everywhere. What changes is where the component is allowed to run.'
   },
+  '/get-started/recipes': {
+    title: 'React Component Recipes: Hero, Dashboard, Glass Card | Kinora',
+    heading: 'Recipes',
+    description:
+      'Three working compositions built from Kinora components: a shader hero with a text reveal, a dashboard shell, and a glass card with a hover state.',
+    intro:
+      'Components are the parts. These are three combinations that already work, with the props that matter and the layout each one needs.'
+  },
+  '/get-started/upgrading': {
+    title: 'Upgrading Kinora Components | Kinora',
+    heading: 'Upgrading',
+    description:
+      'How to pick up component changes when you copied the source, plus the recorded change history for every component.',
+    intro:
+      'There is no package to bump: components are files you own. Upgrading means re-adding the current source and merging it into yours.'
+  },
   '/get-started/mcp': {
     title: 'React Component Registry MCP Setup | Kinora',
     heading: 'MCP Server',

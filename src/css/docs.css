@@ -1293,6 +1293,13 @@
   gap: 1.5rem;
 }
 
+.docs-page-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
 .docs-page-actions {
   display: inline-flex;
   align-items: stretch;

@@ -48,6 +48,11 @@ test.describe('accessibility @a11y', () => {
 
       if (process.env.A11Y_UPDATE) {
         // Refresh mode records what exists today; run it with `--workers=1` so the writes do not race.
+        // Drop entries whose surface no longer exists (the catalogue picks one component per category).
+        const activeNames = new Set(surfaces.map(item => item.name));
+        for (const name of Object.keys(baseline)) {
+          if (!activeNames.has(name)) delete baseline[name];
+        }
         baseline[surface.name] = blocking.map(violation => violation.id).sort();
         fs.writeFileSync(BASELINE, `${JSON.stringify(baseline, null, 2)}\n`);
         return;
