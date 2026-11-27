@@ -11,6 +11,7 @@ import {
 } from '../src/utils/structuredData.js';
 import { getSeoRoutes, getSeoAliases, getSeoRedirects, getRouteFile } from './seoRoutes.js';
 import { escapeHtml, renderContent } from './prerenderContent.js';
+import { writeGenerated } from './dryRun.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = path.join(ROOT, 'dist');
@@ -117,7 +118,7 @@ const main = () => {
     seen.add(page.path);
     const file = path.join(DIST, getRouteFile(page.path));
     fs.mkdirSync(path.dirname(file), { recursive: true });
-    fs.writeFileSync(file, renderPage(template, page, style));
+    writeGenerated(file, renderPage(template, page, style));
   }
   const redirectsPath = path.join(ROOT, 'public/_redirects');
   const manual = fs.existsSync(redirectsPath) ? fs.readFileSync(redirectsPath, 'utf8').trim() : '';
@@ -125,7 +126,7 @@ const main = () => {
     .map(({ from, to }) => `${from} ${to} 301`)
     .join('\n');
   const redirects = [manual, aliases].filter(Boolean).join('\n');
-  fs.writeFileSync(path.join(DIST, '_redirects'), `${redirects}\n`);
+  writeGenerated(path.join(DIST, '_redirects'), `${redirects}\n`);
   console.log(`Static SEO: ${routes.length} readable pages, canonical metadata, explicit redirects and a 404 page.`);
 };
 

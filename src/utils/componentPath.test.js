@@ -13,7 +13,16 @@ test('componentPath builds the docs route from a metadata key', () => {
 test('pickRandomComponent stays inside the visible catalogue', () => {
   const keys = visibleComponentKeys();
   assert.ok(keys.length > 100);
-  assert.equal(pickRandomComponent(() => 0), keys[0]);
-  assert.equal(pickRandomComponent(() => 0.999999), keys[keys.length - 1]);
-  assert.equal(pickRandomComponent(() => 1), keys[keys.length - 1]);
+  assert.equal(
+    pickRandomComponent(() => 0),
+    keys[0]
+  );
+  assert.equal(
+    pickRandomComponent(() => 0.999999),
+    keys[keys.length - 1]
+  );
+  assert.equal(
+    pickRandomComponent(() => 1),
+    keys[keys.length - 1]
+  );
 });

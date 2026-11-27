@@ -5,7 +5,10 @@
  * line appears once with both sides filled, which keeps the columns in step.
  */
 
-export const splitLines = text => String(text ?? '').replace(/\r\n?/g, '\n').split('\n');
+export const splitLines = text =>
+  String(text ?? '')
+    .replace(/\r\n?/g, '\n')
+    .split('\n');
 
 const buildRows = (left, right, ops) => {
   const rows = [];
@@ -86,8 +89,7 @@ export function diffLines(leftText, rightText) {
 
   for (let i = left.length - 1; i >= 0; i -= 1) {
     for (let j = right.length - 1; j >= 0; j -= 1) {
-      table[i][j] =
-        left[i] === right[j] ? table[i + 1][j + 1] + 1 : Math.max(table[i + 1][j], table[i][j + 1]);
+      table[i][j] = left[i] === right[j] ? table[i + 1][j + 1] + 1 : Math.max(table[i + 1][j], table[i][j + 1]);
     }
   }
 

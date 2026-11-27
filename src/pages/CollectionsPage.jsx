@@ -27,7 +27,12 @@ export const CollectionsPage = () => {
   return (
     <>
       <header className="collections-header page-transition-fade">
-        <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'Collections', path: '/collections' }]} />
+        <Breadcrumbs
+          items={[
+            { name: 'Home', path: '/' },
+            { name: 'Collections', path: '/collections' }
+          ]}
+        />
         <h1 className="collections-title">Collections</h1>
         <p className="collections-intro">
           Curated sets that work well together, so you do not have to start from a blank catalogue.
@@ -39,9 +44,7 @@ export const CollectionsPage = () => {
           const base = posterFor(collection.keys[0]);
           return (
             <Link key={collection.slug} to={`/collections/${collection.slug}`} className="collections-card">
-              <span className="collections-card-media">
-                {base ? <ResponsivePoster base={base} /> : null}
-              </span>
+              <span className="collections-card-media">{base ? <ResponsivePoster base={base} /> : null}</span>
               <span className="collections-card-body">
                 <span className="collections-card-title">{collection.title}</span>
                 <span className="collections-card-description">{collection.description}</span>

@@ -28,7 +28,8 @@ const CategoryIndexPage = () => {
   const newSinceLastVisit = useNewSinceLastVisit(Object.keys(list));
   const pageSEO = seo ?? { title: 'Category not found | Kinora', robots: 'noindex, follow' };
   const structuredData = useMemo(
-    () => (seo ? buildCategoryStructuredData({ heading: seo.heading, description: seo.description, path: seo.path }) : null),
+    () =>
+      seo ? buildCategoryStructuredData({ heading: seo.heading, description: seo.description, path: seo.path }) : null,
     [seo]
   );
 

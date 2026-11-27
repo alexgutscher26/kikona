@@ -103,9 +103,9 @@ function searchActions(query) {
   const normalized = query.trim().toLowerCase();
   const matches = normalized
     ? ACTIONS.filter(action =>
-        normalized.split(/\s+/).every(token =>
-          `${action.title} ${action.meta} ${action.keywords}`.toLowerCase().includes(token)
-        )
+        normalized
+          .split(/\s+/)
+          .every(token => `${action.title} ${action.meta} ${action.keywords}`.toLowerCase().includes(token))
       )
     : ACTIONS;
 
@@ -447,11 +447,7 @@ const SearchDialog = ({ isOpen, onClose }) => {
                     key={r.path}
                     index={index}
                     selected={index === selectedIndex}
-                    icon={
-                      <Glyph
-                        icon={r.isDoc ? File01Icon : categoryIconMapping[r.categoryLabel] || Search01Icon}
-                      />
-                    }
+                    icon={<Glyph icon={r.isDoc ? File01Icon : categoryIconMapping[r.categoryLabel] || Search01Icon} />}
                     title={r.title}
                     badge={r.prop ? `prop: ${r.prop}` : undefined}
                     meta={r.matchLabel}

@@ -85,6 +85,24 @@ iframe.contentWindow.postMessage(
 
 Only keys the demo declares are accepted, values are coerced to the declared prop type, and the iframe is `frame-ancestors *` while the rest of the site stays unframeable. The parent receives `{ type: 'kinora:ready' }` once the embed mounts.
 
+## Development
+
+```bash
+npm ci
+npm run dev
+```
+
+`npm run dev` starts two processes with `concurrently`:
+
+| Process        | URL                     | What it does                                                                                           |
+| -------------- | ----------------------- | ------------------------------------------------------------------------------------------------------ |
+| `registry:dev` | —                       | Watches the component sources and rebuilds `public/r` with jsrepo.                                     |
+| `vite`         | `http://127.0.0.1:5179` | The docs site. Vite picks the next free port if 5179 is taken, so check its banner for the actual URL. |
+
+Set `PORT` to override the Vite port, or run the two processes in separate terminals with `npm run registry:dev` and `npx vite --port 5179`. The registry watcher must be running for `npx shadcn add @kinora/...` to see local edits.
+
+Quality gates: `npm run lint`, `npm run format:check`, `npm test`, `npm run typecheck:scripts` and `npm run build`. The pre-commit hook runs ESLint and Prettier on staged files through `lint-staged`; `.github/workflows/pr.yml` runs the same checks plus the production build and `verify:seo` on every pull request.
+
 ## Deployment
 
 Kinora is a Cloudflare Worker: `worker/index.js` serves the generated pages from `dist` and runs on asset misses for legacy redirects, removed URLs and `/health`. There is no Node server to run in production.

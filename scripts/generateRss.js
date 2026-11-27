@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import process from 'process';
 import { fileURLToPath } from 'url';
+import { isDryRun, writeGenerated } from './dryRun.js';
 import { componentMetadata } from '../src/constants/Information.js';
 import { getComponentCatalog } from '../src/utils/catalog.js';
 import { CHANGELOG_DESCRIPTION, getChangelogEntries } from '../src/utils/changelog.js';
@@ -12,6 +13,7 @@ const PUBLIC_DIR = path.join(__dirname, '../public');
 const OUTPUT = path.join(PUBLIC_DIR, 'rss.xml');
 const FEED_DIR = path.join(PUBLIC_DIR, 'rss');
 const LIMIT = 100;
+const dryRun = isDryRun();
 
 const CATEGORY_LABELS = {
   animations: 'Animations',
@@ -96,8 +98,7 @@ ${renderItems(feedEntries)}
 `;
 };
 
-fs.mkdirSync(FEED_DIR, { recursive: true });
-fs.writeFileSync(
+writeGenerated(
   OUTPUT,
   buildFeed({
     title: 'Kinora changelog',
@@ -105,12 +106,13 @@ fs.writeFileSync(
     description: CHANGELOG_DESCRIPTION,
     self: `${SITE}/rss.xml`,
     feedEntries: entries
-  })
+  }),
+  dryRun
 );
 
 for (const [slug, category] of Object.entries(CATEGORY_LABELS)) {
   const categoryEntries = allEntries.filter(entry => entry.category === category).slice(0, LIMIT);
-  fs.writeFileSync(
+  writeGenerated(
     path.join(FEED_DIR, `${slug}.xml`),
     buildFeed({
       title: `Kinora ${category.toLowerCase()} changelog`,
@@ -118,9 +120,14 @@ for (const [slug, category] of Object.entries(CATEGORY_LABELS)) {
       description: `New and updated Kinora ${category.toLowerCase()}.`,
       self: `${SITE}/rss/${slug}.xml`,
       feedEntries: categoryEntries
-    })
+    }),
+    dryRun
   );
 }
 
-console.log(`RSS feed written with ${entries.length} entries to ${path.relative(process.cwd(), OUTPUT)}`);
-console.log(`Category RSS feeds written to ${path.relative(process.cwd(), FEED_DIR)}`);
+console.log(
+  `${dryRun ? '[dry-run] ' : ''}RSS feed ${dryRun ? 'would be written' : 'written'} with ${entries.length} entries to ${path.relative(process.cwd(), OUTPUT)}`
+);
+console.log(
+  `${dryRun ? '[dry-run] ' : ''}Category RSS feeds ${dryRun ? 'would be written' : 'written'} to ${path.relative(process.cwd(), FEED_DIR)}`
+);

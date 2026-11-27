@@ -1,12 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useComponentPropsContext } from '../../hooks/useComponentPropsContext';
-import {
-  EMBED_MESSAGE_TYPE,
-  EMBED_READY_TYPE,
-  buildEmbedPath,
-  normalizeEmbedProps
-} from '../../utils/embed';
+import { EMBED_MESSAGE_TYPE, EMBED_READY_TYPE, buildEmbedPath, normalizeEmbedProps } from '../../utils/embed';
 import CodeSection from './CodeSection';
 
 const isPrimitive = value => ['string', 'number', 'boolean'].includes(typeof value);
@@ -115,9 +110,9 @@ const LiveSandbox = ({ componentName }) => {
       }
     >
       <p className="docs-embed-note">
-        Edit the props as JSON and the frame updates as you type. It is sandboxed with{' '}
-        <code>allow-scripts</code> and no same-origin access, so nothing inside it can touch this page. It loads a
-        second copy of the demo only when you start it.
+        Edit the props as JSON and the frame updates as you type. It is sandboxed with <code>allow-scripts</code> and no
+        same-origin access, so nothing inside it can touch this page. It loads a second copy of the demo only when you
+        start it.
       </p>
       <div className="live-sandbox">
         <textarea

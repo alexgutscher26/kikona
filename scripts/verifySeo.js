@@ -17,6 +17,11 @@ const internalLinks = html => [...html.matchAll(/<a\b[^>]*href="(\/[^"?#]*)/g)].
  * documents also carry route JSON-LD; the generated feeds and llms indexes are checked once after
  * the route pass.
  */
+/**
+ * @param {any} page
+ * @param {string} html
+ * @param {{ dist?: string, validPaths?: Set<string> | string[] }} [options]
+ */
 export const assertDocument = (page, html, { dist, validPaths } = {}) => {
   assert.equal((html.match(/rel="canonical"/g) ?? []).length, 1, `${page.path}: canonical count`);
   assert.ok(html.includes(`<link rel="canonical" href="${SITE_URL}${page.canonicalPath}"`), `${page.path}: canonical`);
@@ -36,8 +41,7 @@ export const assertDocument = (page, html, { dist, validPaths } = {}) => {
   );
   assert.ok(html.includes(`content="${page.robots || 'index, follow'}"`), `${page.path}: robots`);
 
-  const metaContent = (attr, key) =>
-    html.match(new RegExp(`<meta\\s+${attr}="${key}"\\s+content="([^"]*)"`))?.[1];
+  const metaContent = (attr, key) => html.match(new RegExp(`<meta\\s+${attr}="${key}"\\s+content="([^"]*)"`))?.[1];
   assert.equal(metaContent('property', 'og:image:width'), '1200', `${page.path}: og:image:width`);
   assert.equal(metaContent('property', 'og:image:height'), '630', `${page.path}: og:image:height`);
   assert.equal(metaContent('name', 'twitter:card'), 'summary_large_image', `${page.path}: twitter:card`);
@@ -82,8 +86,8 @@ export const assertDocument = (page, html, { dist, validPaths } = {}) => {
   }
 
   if (validPaths) {
-    for (const href of internalLinks(html))
-      assert.ok(validPaths.has(href), `${page.path}: broken internal link ${href}`);
+    const paths = validPaths instanceof Set ? validPaths : new Set(validPaths);
+    for (const href of internalLinks(html)) assert.ok(paths.has(href), `${page.path}: broken internal link ${href}`);
   }
 };
 

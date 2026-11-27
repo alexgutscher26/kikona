@@ -10,13 +10,13 @@ import UpdatesList from '../components/docs/UpdatesList';
     it into yours.
   </p>
 
-  <p className="docs-paragraph dim">
-    The library does not use release versions, so there is no v1 → v2 tag to check. What exists is the recorded change
-    history: every component&apos;s <code>updates[]</code> entries below are the user-visible changes, newest first. If
-    you installed before a date, the entries after it are what you are missing.
-  </p>
+<p className="docs-paragraph dim">
+  The library does not use release versions, so there is no v1 → v2 tag to check. What exists is the recorded change
+  history: every component&apos;s <code>updates[]</code> entries below are the user-visible changes, newest first. If
+  you installed before a date, the entries after it are what you are missing.
+</p>
 
-  <h2 className="docs-section-title">Upgrade one component</h2>
+<h2 className="docs-section-title">Upgrade one component</h2>
 
   <ol className="docs-steps">
     <DocsStep index={1} title="Add the current source to a scratch folder">
@@ -46,16 +46,17 @@ import UpdatesList from '../components/docs/UpdatesList';
         Run your build, then check the component on desktop and mobile with <code>prefers-reduced-motion</code> enabled.
       </p>
     </DocsStep>
+
   </ol>
 
-  <h2 className="docs-section-title">Recorded changes by component</h2>
+<h2 className="docs-section-title">Recorded changes by component</h2>
 
-  <p className="docs-paragraph">
-    {`Every entry below is a note recorded when the change shipped. Internal refactors are not recorded, so a
+<p className="docs-paragraph">
+  {`Every entry below is a note recorded when the change shipped. Internal refactors are not recorded, so a
     component with no entries has not changed in a way you would notice.`}
-  </p>
+</p>
 
-  <UpdatesList />
+<UpdatesList />
 
   <DocsButtonBar
     next={{ label: 'MCP Server', route: '/get-started/mcp' }}

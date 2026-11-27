@@ -33,6 +33,7 @@ const CompareRoute = lazy(() => loadExtra().then(module => ({ default: module.Co
 const WhatsNewRoute = lazy(() => loadExtra().then(module => ({ default: module.WhatsNewRoute })));
 const CollectionsRoute = lazy(() => loadExtra().then(module => ({ default: module.CollectionsRoute })));
 const CollectionRoute = lazy(() => loadExtra().then(module => ({ default: module.CollectionRoute })));
+const PlaygroundRoute = lazy(() => loadExtra().then(module => ({ default: module.PlaygroundRoute })));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 const AdventGift = lazy(() => import('./components/common/AdventCalendar/AdventGift'));
 const ChakraScope = lazy(loadChakra);
@@ -82,6 +83,7 @@ function AppContent() {
       <Route path="/whats-new" element={<WhatsNewRoute />} />
       <Route path="/collections" element={<CollectionsRoute />} />
       <Route path="/collections/:slug" element={<CollectionRoute />} />
+      <Route path="/playground" element={<PlaygroundRoute />} />
       <Route path="/c/:category" element={<CategoryIndexRoute />} />
       <Route path="/c/:category/:subcategory" element={<DocsRoute prefix="/c" />} />
       <Route path="/:category/:subcategory" element={<DocsRoute />} />

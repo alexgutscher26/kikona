@@ -6,9 +6,7 @@ const read = () => {
   try {
     const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
     if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return {};
-    return Object.fromEntries(
-      Object.entries(parsed).filter(([, count]) => Number.isFinite(count) && count > 0)
-    );
+    return Object.fromEntries(Object.entries(parsed).filter(([, count]) => Number.isFinite(count) && count > 0));
   } catch {
     return {};
   }

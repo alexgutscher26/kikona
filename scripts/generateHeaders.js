@@ -11,10 +11,10 @@
  * override `Cache-Control` from `/*`. It detaches the inherited value first (`! Cache-Control`) and
  * then sets its own. Keep broad rules before narrow ones.
  */
-import fs from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
 import { fileURLToPath } from 'node:url';
+import { isDryRun, writeGenerated } from './dryRun.js';
 import { SECURITY_HEADERS } from '../worker/securityHeaders.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -47,9 +47,10 @@ const main = () => {
   });
 
   const contents = `${blocks.join('\n\n')}\n`;
-  fs.writeFileSync(TARGET, contents);
+  const dryRun = isDryRun();
+  writeGenerated(TARGET, contents, dryRun);
   console.log(
-    `Headers: wrote public/_headers (${Object.keys(SECURITY_HEADERS).length} security headers, ${CACHE_RULES.length} cache rules)`
+    `${dryRun ? '[dry-run] would write' : 'Headers: wrote'} public/_headers (${Object.keys(SECURITY_HEADERS).length} security headers, ${CACHE_RULES.length} cache rules)`
   );
 };
 

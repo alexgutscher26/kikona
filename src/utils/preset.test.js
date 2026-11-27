@@ -145,7 +145,11 @@ test('random values stay within safe types', () => {
     assert.ok(integer >= 12 && integer <= 58);
 
     assert.equal(typeof randomPropValue(true), 'boolean');
-    assert.ok(['#a855f7', '#22d3ee', '#f472b6', '#f59e0b', '#34d399', '#60a5fa', '#fb7185', '#c084fc'].includes(randomPropValue('#ffffff')));
+    assert.ok(
+      ['#a855f7', '#22d3ee', '#f472b6', '#f59e0b', '#34d399', '#60a5fa', '#fb7185', '#c084fc'].includes(
+        randomPropValue('#ffffff')
+      )
+    );
     assert.equal(randomPropValue('label'), undefined);
     assert.equal(randomPropValue(['a']), undefined);
   }

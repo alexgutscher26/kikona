@@ -132,7 +132,7 @@ const ComparePage = () => {
   const [bParam, setBParam] = useQueryState('b', parseAsString);
 
   const first = KEYS.includes(aParam) ? aParam : KEYS[0];
-  const second = KEYS.includes(bParam) && bParam !== first ? bParam : KEYS.find(key => key !== first) ?? first;
+  const second = KEYS.includes(bParam) && bParam !== first ? bParam : (KEYS.find(key => key !== first) ?? first);
 
   usePageSEO(
     {
@@ -176,7 +176,12 @@ const ComparePage = () => {
   return (
     <>
       <header className="compare-header page-transition-fade">
-        <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'Compare', path: '/compare' }]} />
+        <Breadcrumbs
+          items={[
+            { name: 'Home', path: '/' },
+            { name: 'Compare', path: '/compare' }
+          ]}
+        />
         <h1 className="compare-title">Compare components</h1>
         <p className="compare-intro">
           Two components, side by side: the recorded preview, the props each one exposes, its tags and the size of its

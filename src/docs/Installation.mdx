@@ -6,18 +6,15 @@ import { VariantCommands, VariantFileName } from '../components/docs/variantPart
 
 export const USAGE = `import SplitText from "./SplitText";
 
-<SplitText
-  text="Hello, you!"
-  delay={100}
-  duration={0.6}
-/>`;
+<SplitText text="Hello, you!" delay={100} duration={0.6} />
+`;
 
 <DocPage title="Installation" source="src/docs/Installation.mdx">
   <p className="docs-lead">
     Every component installs as source code you own. Pull it in with one CLI command, or copy the files by hand.
   </p>
 
-  <h2 className="docs-section-title">With the CLI</h2>
+<h2 className="docs-section-title">With the CLI</h2>
 
   <ol className="docs-steps">
     <DocsStep index={1} title="Run the add command">
@@ -36,9 +33,10 @@ export const USAGE = `import SplitText from "./SplitText";
         {USAGE}
       </CodeBlock>
     </DocsStep>
+
   </ol>
 
-  <h2 className="docs-section-title">By hand</h2>
+<h2 className="docs-section-title">By hand</h2>
 
   <ol className="docs-steps">
     <DocsStep index={1} title="Open a component's Code tab">
@@ -62,11 +60,12 @@ export const USAGE = `import SplitText from "./SplitText";
     <DocsStep index={4} title="Import and use it">
       <p className="docs-step-text">Import and render it the same way as the CLI example above.</p>
     </DocsStep>
+
   </ol>
 
-  <h2 className="docs-section-title">That&apos;s all</h2>
+<h2 className="docs-section-title">That&apos;s all</h2>
 
-  <p className="docs-paragraph">The code is yours now, so change the styles, props or behavior however you like.</p>
+<p className="docs-paragraph">The code is yours now, so change the styles, props or behavior however you like.</p>
 
   <DocsButtonBar
     next={{ label: 'Frameworks', route: '/get-started/frameworks' }}

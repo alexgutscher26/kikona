@@ -28,7 +28,13 @@ const pageBody = page => {
     return `${page.path.startsWith('/c/') ? breadcrumb([{ name: 'Home', path: '/' }], page.heading) : ''}${grid(page.items.map(item => ({ name: item.name, path: item.path, description: item.meta.description })))}`;
   if (page.kind === 'component')
     return `
-    ${breadcrumb([{ name: 'Home', path: '/' }, { name: page.category.name, path: page.category.path }], page.heading)}
+    ${breadcrumb(
+      [
+        { name: 'Home', path: '/' },
+        { name: page.category.name, path: page.category.path }
+      ],
+      page.heading
+    )}
     ${page.previewImage ? `<img src="${escapeHtml(page.previewImage)}" alt="${escapeHtml(page.imageAlt)}" width="1200" height="630" />` : ''}
     <h2>Use ${escapeHtml(page.heading)} in your project</h2>
     ${paragraph('Choose JavaScript or TypeScript and plain CSS or Tailwind. Enable JavaScript for the interactive preview, customization controls and source tabs.')}

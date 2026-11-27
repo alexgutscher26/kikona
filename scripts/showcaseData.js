@@ -11,6 +11,10 @@ const isHttpUrl = value => {
   }
 };
 
+/**
+ * @param {any} entry
+ * @param {{ componentNames?: Set<string>, imageExists?: (image: string) => boolean, seenUrls?: Set<string> }} [options]
+ */
 export const validateShowcaseEntry = (
   entry,
   { componentNames = KNOWN_COMPONENTS, imageExists = () => true, seenUrls = new Set() } = {}

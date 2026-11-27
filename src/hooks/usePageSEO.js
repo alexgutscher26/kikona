@@ -52,14 +52,7 @@ const setRouteStructuredData = structuredData => {
  * crawlers never see duplicates.
  */
 const usePageSEO = (
-  {
-    title = HOME_SEO.title,
-    description = DEFAULT_DESCRIPTION,
-    path,
-    image,
-    imageAlt,
-    robots = 'index, follow'
-  },
+  { title = HOME_SEO.title, description = DEFAULT_DESCRIPTION, path, image, imageAlt, robots = 'index, follow' },
   { structuredData = null, rss = null } = {}
 ) => {
   useEffect(() => {

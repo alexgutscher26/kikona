@@ -7,10 +7,10 @@
  * Hidden components are skipped: `hidden: true` marks finished but unannounced work, so its updates
  * must not appear in a public changelog until the component is published.
  */
-import fs from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
 import { fileURLToPath } from 'node:url';
+import { isDryRun, writeGenerated } from './dryRun.js';
 import { componentMetadata } from '../src/constants/Information.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -58,7 +58,10 @@ export const buildChangelog = () => {
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const { content, entries } = buildChangelog();
-  fs.writeFileSync(OUTPUT, content);
+  const dryRun = isDryRun();
+  writeGenerated(OUTPUT, content, dryRun);
   const days = new Set(entries.map(entry => entry.date)).size;
-  console.log(`Changelog: ${entries.length} updates across ${days} dates written to CHANGELOG.md.`);
+  console.log(
+    `${dryRun ? '[dry-run] would write' : 'Changelog:'} ${entries.length} updates across ${days} dates to CHANGELOG.md.`
+  );
 }

@@ -43,15 +43,7 @@ export function withStylesheetImport(source, componentName) {
   return `${importLine}\n${source}`;
 }
 
-export function buildComponentFile({
-  componentName,
-  source,
-  css,
-  language,
-  dependencies,
-  usage,
-  docsUrl
-}) {
+export function buildComponentFile({ componentName, source, css, language, dependencies, usage, docsUrl }) {
   const variant = `${String(language || 'JS').toUpperCase()}-${css ? 'CSS' : 'TW'}`;
   const deps = parseDependencies(dependencies);
 
@@ -178,15 +170,7 @@ createRoot(document.getElementById('root')).render(<App />);
  * Files for a runnable project. Paths are relative to the project root, which
  * is what both the StackBlitz POST API and CodeSandbox expect.
  */
-export function buildSandboxFiles({
-  componentName,
-  source,
-  css,
-  language,
-  dependencies,
-  usage,
-  docsUrl
-}) {
+export function buildSandboxFiles({ componentName, source, css, language, dependencies, usage, docsUrl }) {
   const componentFile = componentFileName(componentName, language);
   const files = {
     'package.json': buildPackageJson(componentName, dependencies),
@@ -238,10 +222,7 @@ export function downloadPreset(options) {
   const { componentName, css, language } = options;
   if (!options.source) return false;
 
-  const downloaded = downloadText(
-    componentFileName(componentName, language),
-    buildComponentFile(options)
-  );
+  const downloaded = downloadText(componentFileName(componentName, language), buildComponentFile(options));
 
   if (css) {
     setTimeout(() => downloadText(`${componentName}.css`, css, 'text/css;charset=utf-8'), 150);

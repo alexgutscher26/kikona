@@ -5,6 +5,9 @@ import { PAGE_METADATA } from '../src/constants/pageMetadata.js';
 export const getRouteFile = route =>
   route === '/' ? 'index.html' : `${route.slice(1)}${route.endsWith('/index') ? '/index.html' : '.html'}`;
 
+/**
+ * @returns {Array<any>}
+ */
 export const getSeoRoutes = () => {
   const catalog = getComponentCatalog();
   const pages = [

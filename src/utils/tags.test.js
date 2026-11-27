@@ -21,11 +21,7 @@ test('tagsFor does not invent tags for unrelated copy', () => {
 });
 
 test('collectTags counts and orders by frequency, then name', () => {
-  const result = collectTags([
-    { tags: ['text', 'scroll'] },
-    { tags: ['text'] },
-    { tags: ['canvas', 'scroll'] }
-  ]);
+  const result = collectTags([{ tags: ['text', 'scroll'] }, { tags: ['text'] }, { tags: ['canvas', 'scroll'] }]);
   assert.deepEqual(result, [
     { tag: 'scroll', count: 2 },
     { tag: 'text', count: 2 },

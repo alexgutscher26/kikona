@@ -3,6 +3,7 @@ import fs from 'fs';
 import path from 'path';
 import process from 'process';
 import ts from 'typescript';
+import { isDryRun, writeGenerated } from './dryRun.js';
 import { componentManifest } from '../src/constants/componentManifest.js';
 
 const ROOT = process.cwd();
@@ -264,7 +265,10 @@ const walk = (node, visit) => {
 const parseSourceFile = file =>
   ts.createSourceFile(file, fs.readFileSync(file, 'utf8'), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
 
-const clean = value => String(value || '').replace(/\s+/g, ' ').trim();
+const clean = value =>
+  String(value || '')
+    .replace(/\s+/g, ' ')
+    .trim();
 
 const readString = node => {
   if (!node) return '';
@@ -278,13 +282,15 @@ const readString = node => {
 };
 
 const findPropData = ast => {
+  /** @type {any} */
   let initializer;
   walk(ast, node => {
     if (ts.isVariableDeclaration(node) && node.name.getText(ast) === 'propData') initializer = node.initializer;
   });
   if (!initializer) return null;
   if (ts.isCallExpression(initializer) && initializer.expression.getText(ast) === 'useMemo') {
-    initializer = initializer.arguments[0]?.body;
+    const callback = /** @type {any} */ (initializer).arguments[0];
+    initializer = callback?.body;
     if (initializer && ts.isBlock(initializer)) {
       initializer = initializer.statements.find(ts.isReturnStatement)?.expression;
     }
@@ -327,6 +333,7 @@ const resolveModule = (fromFile, specifier) => {
 const readUsage = file => {
   if (!file || !fs.existsSync(file)) return null;
   const ast = parseSourceFile(file);
+  /** @type {string | null} */
   let usage = null;
   walk(ast, node => {
     if (!usage && ts.isPropertyAssignment(node) && node.name.getText(ast) === 'usage') {
@@ -363,7 +370,10 @@ const renderPropTable = rows => {
   return [
     '| Prop | Type | Default | Description |',
     '| --- | --- | --- | --- |',
-    ...rows.map(row => `| ${escapeCell(row.name)} | ${escapeCell(row.type)} | ${escapeCell(row.default)} | ${escapeCell(row.description)} |`)
+    ...rows.map(
+      row =>
+        `| ${escapeCell(row.name)} | ${escapeCell(row.type)} | ${escapeCell(row.default)} | ${escapeCell(row.description)} |`
+    )
   ].join('\n');
 };
 
@@ -391,9 +401,7 @@ const renderFullComponent = item => {
 const generateFullMarkdown = () => {
   const published = componentManifest.filter(item => !item.hidden);
   const sections = FULL_CATEGORY_ORDER.map(category => {
-    const items = published
-      .filter(item => item.category === category)
-      .sort((a, b) => a.name.localeCompare(b.name));
+    const items = published.filter(item => item.category === category).sort((a, b) => a.name.localeCompare(b.name));
     if (!items.length) return '';
     return [`## ${category} (${items.length})`, '', ...items.map(renderFullComponent)].join('\n');
   }).filter(Boolean);
@@ -417,6 +425,7 @@ const generateFullMarkdown = () => {
 };
 
 function main() {
+  const dryRun = isDryRun();
   const categories = collectComponents(
     Object.fromEntries(
       componentManifest
@@ -425,19 +434,22 @@ function main() {
     )
   );
   const md = generateMarkdown(categories);
-  fs.mkdirSync(PUBLIC_DIR, { recursive: true });
-  fs.writeFileSync(OUTPUT_PATH, md, 'utf8');
-  fs.writeFileSync(FULL_OUTPUT_PATH, generateFullMarkdown(), 'utf8');
+  writeGenerated(OUTPUT_PATH, md, dryRun);
+  writeGenerated(FULL_OUTPUT_PATH, generateFullMarkdown(), dryRun);
   const rootFile = path.join(ROOT, 'llms.txt');
-  if (rootFile !== OUTPUT_PATH && fs.existsSync(rootFile)) {
+  if (!dryRun && rootFile !== OUTPUT_PATH && fs.existsSync(rootFile)) {
     try {
       fs.unlinkSync(rootFile);
     } catch {
       /* ignore */
     }
   }
-  console.log(`Generated ${path.relative(ROOT, OUTPUT_PATH)} with dynamic component index.`);
-  console.log(`Generated ${path.relative(ROOT, FULL_OUTPUT_PATH)} with usage and prop tables.`);
+  console.log(
+    `${dryRun ? '[dry-run] would generate' : 'Generated'} ${path.relative(ROOT, OUTPUT_PATH)} with dynamic component index.`
+  );
+  console.log(
+    `${dryRun ? '[dry-run] would generate' : 'Generated'} ${path.relative(ROOT, FULL_OUTPUT_PATH)} with usage and prop tables.`
+  );
 }
 
 main();

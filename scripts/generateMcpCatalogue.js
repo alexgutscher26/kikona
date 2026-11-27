@@ -10,6 +10,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { isDryRun, writeGenerated } from './dryRun.js';
 import { VARIANTS } from '../src/constants/Information.js';
 import { getComponentCatalog } from '../src/utils/catalog.js';
 import { readPropSchema } from './checkPropDocs.js';
@@ -64,11 +65,11 @@ const entries = getComponentCatalog().map(item => {
 });
 
 const body = `${JSON.stringify({ version: 1, components: entries })}\n`;
-fs.mkdirSync(path.dirname(OUTPUT), { recursive: true });
-fs.writeFileSync(OUTPUT, body);
+const dryRun = isDryRun();
+writeGenerated(OUTPUT, body, dryRun);
 
 const props = entries.reduce((total, entry) => total + entry.props.length, 0);
 const bytes = new TextEncoder().encode(body).length;
 console.log(
-  `MCP catalogue: ${entries.length} components, ${props} props, ${(bytes / 1024).toFixed(0)} KB → public/mcp/catalogue.json`
+  `${dryRun ? '[dry-run] would write' : 'MCP catalogue:'} ${entries.length} components, ${props} props, ${(bytes / 1024).toFixed(0)} KB → public/mcp/catalogue.json`
 );

@@ -75,6 +75,7 @@ const parseArgs = argv => {
   const options = {
     only: null,
     category: null,
+    filter: null,
     modes: ['dark', 'light'],
     site: null,
     workers: 3,
@@ -92,6 +93,7 @@ const parseArgs = argv => {
     const arg = argv[i];
     if (arg === '--only') options.only = new Set(argv[++i].split(',').map(value => value.trim()));
     else if (arg === '--category') options.category = new Set(argv[++i].split(',').map(value => value.trim()));
+    else if (arg === '--filter') options.filter = argv[++i];
     else if (arg === '--mode') options.modes = argv[++i] === 'both' ? ['dark', 'light'] : [argv[i]];
     else if (arg === '--site') options.site = argv[++i].replace(/\/$/, '');
     else if (arg === '--workers') options.workers = Math.max(1, Number(argv[++i]) || 1);
@@ -352,6 +354,7 @@ const compileTimeline = spec => {
   const segments = [];
   const presses = [];
   const discrete = [];
+  /** @type {any} */
   let position = { point: OUTSIDE };
   let free = -Infinity;
   const glideTo = (target, end) => {
@@ -1016,9 +1019,11 @@ const main = async () => {
   fs.mkdirSync(options.masters, { recursive: true });
 
   const jobs = [];
+  const filter = options.filter ? new RegExp(options.filter, 'i') : null;
   for (const item of catalog()) {
     if (options.only && !options.only.has(item.slug)) continue;
     if (options.category && !options.category.has(item.category)) continue;
+    if (filter && !filter.test(`${item.key} ${item.base} ${item.slug} ${item.category}`)) continue;
     for (const mode of options.modes) {
       const name = mode === 'light' ? `${item.base}-light` : item.base;
       const outputs = {

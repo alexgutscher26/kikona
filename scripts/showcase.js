@@ -115,7 +115,7 @@ const main = async () => {
   });
   if (errors.length) throw new Error(errors.join('; '));
 
-  writeEntries([...entries, entry]);
+  writeEntries(/** @type {any[]} */ ([...entries, entry]));
   console.log(`Added ${entry.name} using <${component} />.`);
   console.log(`Screenshot: ${path.relative(ROOT, destination)} (1200×750 WebP)`);
   console.log('Run npm run build so the showcase chunk and generated pages include it.');

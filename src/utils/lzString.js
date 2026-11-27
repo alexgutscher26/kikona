@@ -231,4 +231,3 @@ function compress(uncompressed, bitsPerChar, getCharFromInt) {
 
   return data.join('');
 }
-

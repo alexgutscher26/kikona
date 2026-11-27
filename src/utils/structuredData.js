@@ -117,4 +117,5 @@ export const buildCategoryStructuredData = ({ heading, description, path }) => (
 
 export const serializeJsonLd = value => JSON.stringify(value).replace(/</g, '\\u003c');
 
-export const getLatestComponentDate = meta => latestDate([meta?.added, ...(meta?.updates ?? []).map(update => update.date)]);
+export const getLatestComponentDate = meta =>
+  latestDate([meta?.added, ...(meta?.updates ?? []).map(update => update.date)]);

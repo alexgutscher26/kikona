@@ -1,6 +1,6 @@
-import fs from 'node:fs';
 import process from 'node:process';
 import { fileURLToPath } from 'node:url';
+import { writeGenerated } from './dryRun.js';
 import { SITE_URL } from '../src/utils/seo.js';
 import { getSeoRoutes } from './seoRoutes.js';
 import { escapeHtml } from './prerenderContent.js';
@@ -31,7 +31,7 @@ ${pages
   })
   .join('\n')}
 </urlset>\n`;
-  fs.writeFileSync(fileURLToPath(new URL('../public/sitemap.xml', import.meta.url)), xml);
+  writeGenerated(fileURLToPath(new URL('../public/sitemap.xml', import.meta.url)), xml);
   console.log(`Sitemap: ${pages.length} canonical public pages; lastmod uses recorded component release/update dates.`);
 };
 

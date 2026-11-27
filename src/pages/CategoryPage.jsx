@@ -50,7 +50,10 @@ const CategoryPage = () => {
 
   const path = `/${category}/${subcategory}`;
   const componentSEO = useMemo(() => getComponentSEOByPath(path), [path]);
-  const structuredData = useMemo(() => (componentSEO ? buildComponentStructuredData(componentSEO) : null), [componentSEO]);
+  const structuredData = useMemo(
+    () => (componentSEO ? buildComponentStructuredData(componentSEO) : null),
+    [componentSEO]
+  );
   usePageSEO(
     isIndexPage
       ? INDEX_SEO

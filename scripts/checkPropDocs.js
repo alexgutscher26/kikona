@@ -32,7 +32,8 @@ function scalar(node, declarations, seen = new Set()) {
 
 function parse(file) {
   const ast = ts.createSourceFile(file, fs.readFileSync(file, 'utf8'), ts.ScriptTarget.Latest, true);
-  if (ast.parseDiagnostics.length) throw new Error(`Cannot parse ${file}: ${ast.parseDiagnostics[0].messageText}`);
+  const diagnostics = /** @type {any} */ (ast).parseDiagnostics;
+  if (diagnostics.length) throw new Error(`Cannot parse ${file}: ${diagnostics[0].messageText}`);
   const declarations = new Map();
   for (const statement of ast.statements) {
     if (ts.isVariableStatement(statement)) {
@@ -94,13 +95,15 @@ export function readSourceDefaults(file, name) {
 
 function readPropArray(file) {
   const { ast, declarations } = parse(file);
+  /** @type {any} */
   let initializer;
   walk(ast, node => {
     if (ts.isVariableDeclaration(node) && node.name.getText(ast) === 'propData') initializer = node.initializer;
   });
   if (!initializer) return null;
   if (ts.isCallExpression(initializer) && initializer.expression.getText(ast) === 'useMemo') {
-    initializer = initializer.arguments[0]?.body;
+    const callback = /** @type {any} */ (initializer).arguments[0];
+    initializer = callback?.body;
     if (initializer && ts.isBlock(initializer)) {
       initializer = initializer.statements.find(ts.isReturnStatement)?.expression;
     }

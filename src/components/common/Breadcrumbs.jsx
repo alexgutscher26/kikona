@@ -12,11 +12,7 @@ const Breadcrumbs = ({ items = [] }) => {
           const last = index === crumbs.length - 1;
           return (
             <li key={`${item.path}-${index}`}>
-              {last ? (
-                <span aria-current="page">{item.name}</span>
-              ) : (
-                <Link to={item.path}>{item.name}</Link>
-              )}
+              {last ? <span aria-current="page">{item.name}</span> : <Link to={item.path}>{item.name}</Link>}
             </li>
           );
         })}

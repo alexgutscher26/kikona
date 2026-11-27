@@ -6,6 +6,10 @@ export const POSTER_VARIANTS = [
   { suffix: '-480.avif', width: 480, format: 'avif', options: { quality: 52, effort: 4 } }
 ];
 
+/**
+ * @param {string} poster
+ * @param {{ sharp?: any, force?: boolean }} [options]
+ */
 export async function writePosterVariants(poster, { sharp, force = false } = {}) {
   if (!sharp) throw new Error('writePosterVariants needs a sharp instance');
   const base = poster.replace(/\.webp$/i, '');

@@ -15,7 +15,8 @@ const COLOR_POOL = ['#a855f7', '#22d3ee', '#f472b6', '#f59e0b', '#34d399', '#60a
 
 const isPrimitive = value => typeof value === 'string' || typeof value === 'number' || typeof value === 'boolean';
 
-export const isHexColor = value => typeof value === 'string' && /^#(?:[0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(value);
+export const isHexColor = value =>
+  typeof value === 'string' && /^#(?:[0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(value);
 
 const toBase64Url = value => {
   const bytes = new TextEncoder().encode(value);

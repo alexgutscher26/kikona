@@ -76,6 +76,7 @@ const CHROME_CANDIDATES = [
 const parseArgs = argv => {
   const options = {
     force: false,
+    dryRun: false,
     only: null,
     out: OUT_DIR,
     site: null,
@@ -87,6 +88,7 @@ const parseArgs = argv => {
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     if (arg === '--force') options.force = true;
+    else if (arg === '--dry-run') options.dryRun = true;
     else if (arg === '--only') options.only = new Set(argv[++i].split(',').map(value => value.trim()));
     else if (arg === '--out') options.out = path.resolve(argv[++i]);
     else if (arg === '--site') options.site = argv[++i];
@@ -453,7 +455,11 @@ const main = async () => {
         videoFirst: hasVideo && VIDEO_FIRST.has(entry.slug),
         output,
         live: `${entry.categorySlug}--${entry.slug}.png`,
-        stale: isStale(output, inputs)
+        stale: isStale(output, inputs),
+        fit: null,
+        captured: false,
+        source: null,
+        captureError: null
       };
     });
 
@@ -475,6 +481,15 @@ const main = async () => {
     if (options.pruneOnly) return;
   }
   const jobs = all.filter(job => options.force || job.stale);
+
+  if (options.dryRun) {
+    console.log(
+      `[dry-run] OG images: ${all.length} component card(s), ${jobs.length} would be rendered${
+        options.prune || options.pruneOnly ? `, prune ${options.pruneOnly ? 'only' : 'then'}` : ''
+      }.`
+    );
+    return;
+  }
 
   if (!jobs.length) {
     console.log(`OG images: all ${all.length} up to date.`);

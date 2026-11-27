@@ -673,7 +673,14 @@ const Lightning = ({
     dpr
   ]);
 
-  return <canvas ref={canvasRef} className={`relative block h-full w-full ${className}`.trim()} style={style} aria-hidden="true" />;
+  return (
+    <canvas
+      ref={canvasRef}
+      className={`relative block h-full w-full ${className}`.trim()}
+      style={style}
+      aria-hidden="true"
+    />
+  );
 };
 
 export default Lightning;

@@ -1,7 +1,7 @@
-import fs from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
 import { fileURLToPath } from 'node:url';
+import { isDryRun, writeGenerated } from './dryRun.js';
 import { CATEGORIES } from '../src/constants/Categories.js';
 import { componentMetadata } from '../src/constants/Information.js';
 
@@ -104,10 +104,11 @@ export const badgeModule = (manifest, now = Date.now()) => {
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const manifest = buildManifest();
-  fs.writeFileSync(MODULE_OUTPUT, manifestModule(manifest));
-  fs.writeFileSync(BADGE_OUTPUT, badgeModule(manifest));
-  const hidden = manifest.filter(item => item.hidden).length;
+  const dryRun = isDryRun();
+  writeGenerated(MODULE_OUTPUT, manifestModule(manifest), dryRun);
+  writeGenerated(BADGE_OUTPUT, badgeModule(manifest), dryRun);
+  const hidden = manifest.filter(item => 'hidden' in item && item.hidden).length;
   console.log(
-    `Manifest: ${manifest.length} components written to src/constants/componentManifest.js (${hidden} hidden, unlisted); badges written to src/constants/BadgeData.js.`
+    `${dryRun ? '[dry-run] would write' : 'Manifest:'} ${manifest.length} components to src/constants/componentManifest.js (${hidden} hidden, unlisted); badges to src/constants/BadgeData.js.`
   );
 }

@@ -1045,7 +1045,12 @@ export default function MetallicPaint({
 
   return (
     <div ref={containerRef} className={`metallic-paint ${className}`.trim()} style={style}>
-      <canvas ref={canvasRef} className="metallic-paint-canvas" role="img" aria-label="Metallic paint surface rendered on canvas" />
+      <canvas
+        ref={canvasRef}
+        className="metallic-paint-canvas"
+        role="img"
+        aria-label="Metallic paint surface rendered on canvas"
+      />
     </div>
   );
 }

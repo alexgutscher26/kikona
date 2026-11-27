@@ -70,9 +70,7 @@ const WhatsNewPage = () => {
     const map = new Map();
     for (const entry of recent) {
       const date = day(entry.meta.added);
-      const label = date
-        ? date.toLocaleDateString('en', { month: 'long', year: 'numeric' })
-        : 'Undated';
+      const label = date ? date.toLocaleDateString('en', { month: 'long', year: 'numeric' }) : 'Undated';
       if (!map.has(label)) map.set(label, []);
       map.get(label).push(entry);
     }
@@ -82,7 +80,12 @@ const WhatsNewPage = () => {
   return (
     <>
       <header className="whatsnew-header page-transition-fade">
-        <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: "What's new", path: '/whats-new' }]} />
+        <Breadcrumbs
+          items={[
+            { name: 'Home', path: '/' },
+            { name: "What's new", path: '/whats-new' }
+          ]}
+        />
         <h1 className="whatsnew-title">What&apos;s new</h1>
         <p className="whatsnew-intro">
           Everything that landed in the last {RECENT_DAYS} days: {recent.length} new{' '}
@@ -101,14 +104,10 @@ const WhatsNewPage = () => {
               <h3 className="whatsnew-month">{month}</h3>
               <div className="whatsnew-grid">
                 {entries.map(entry => {
-                  const base = entry.meta.videoUrl
-                    ? mediaUrl(entry.meta.videoUrl.replace(/\.(webm|mp4)$/i, ''))
-                    : '';
+                  const base = entry.meta.videoUrl ? mediaUrl(entry.meta.videoUrl.replace(/\.(webm|mp4)$/i, '')) : '';
                   return (
                     <Link key={entry.key} to={entry.path} className="whatsnew-card">
-                      <span className="whatsnew-card-media">
-                        {base ? <ResponsivePoster base={base} /> : null}
-                      </span>
+                      <span className="whatsnew-card-media">{base ? <ResponsivePoster base={base} /> : null}</span>
                       <span className="whatsnew-card-body">
                         <span className="whatsnew-card-category">{fromPascal(entry.meta.category)}</span>
                         <span className="whatsnew-card-title">{entry.label}</span>

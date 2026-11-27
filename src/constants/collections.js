@@ -2,7 +2,8 @@ export const collections = [
   {
     slug: 'starter-pack',
     title: 'Starter pack',
-    description: 'Eight pieces that cover the first screen of most sites: a headline, a card, a tooltip and a background.',
+    description:
+      'Eight pieces that cover the first screen of most sites: a headline, a card, a tooltip and a background.',
     keys: [
       'TextAnimations/BlurText',
       'TextAnimations/ShinyText',
@@ -32,7 +33,8 @@ export const collections = [
   {
     slug: 'micro-interactions',
     title: 'Micro-interactions',
-    description: 'Small state changes that make an interface feel considered: copies, toggles, sliders and confirmations.',
+    description:
+      'Small state changes that make an interface feel considered: copies, toggles, sliders and confirmations.',
     keys: [
       'Micro/CopyButton',
       'Micro/SwipeRow',

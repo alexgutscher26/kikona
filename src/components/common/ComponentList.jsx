@@ -48,9 +48,7 @@ const SORT_SLUGS = {
   [SORT_MOST_COPIED]: 'copied',
   [SORT_SMALLEST]: 'smallest'
 };
-const SORT_FROM_SLUG = Object.fromEntries(
-  Object.entries(SORT_SLUGS).map(([label, value]) => [value, label])
-);
+const SORT_FROM_SLUG = Object.fromEntries(Object.entries(SORT_SLUGS).map(([label, value]) => [value, label]));
 const EMPTY_SET = new Set();
 
 const FAV_BTN_STYLE = {
@@ -246,9 +244,7 @@ const ComponentList = ({
           a.title.localeCompare(b.title)
       );
     } else if (sortMode === SORT_SMALLEST) {
-      arr = arr.sort(
-        (a, b) => (a.bundleKb ?? Infinity) - (b.bundleKb ?? Infinity) || a.title.localeCompare(b.title)
-      );
+      arr = arr.sort((a, b) => (a.bundleKb ?? Infinity) - (b.bundleKb ?? Infinity) || a.title.localeCompare(b.title));
     } else if (sortMode === SORT_NAME) {
       arr = arr.sort((a, b) => {
         if (a.isNewSinceLastVisit !== b.isNewSinceLastVisit) return a.isNewSinceLastVisit ? -1 : 1;
@@ -348,7 +344,8 @@ const ComponentList = ({
   }, [search]);
 
   const showClear =
-    !controlsDisabled && (hasCategoryFilter || newOnly || Boolean(tagFilter) || (debouncedSearch?.trim()?.length ?? 0) > 0);
+    !controlsDisabled &&
+    (hasCategoryFilter || newOnly || Boolean(tagFilter) || (debouncedSearch?.trim()?.length ?? 0) > 0);
 
   useGSAP(() => {
     const slot = clearSlotRef.current;
@@ -378,9 +375,7 @@ const ComponentList = ({
 
   const availableTags = useMemo(() => {
     const tags = collectTags(items);
-    const active = tagFilter
-      ? tags.find(entry => entry.tag === tagFilter) ?? { tag: tagFilter, count: 0 }
-      : null;
+    const active = tagFilter ? (tags.find(entry => entry.tag === tagFilter) ?? { tag: tagFilter, count: 0 }) : null;
     const rest = active ? tags.filter(entry => entry.tag !== active.tag) : tags;
     return [...(active ? [active] : []), ...rest].slice(0, 15);
   }, [items, tagFilter]);

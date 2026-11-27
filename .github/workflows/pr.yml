@@ -1,0 +1,51 @@
+name: Pull request checks
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: pr-checks-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      - name: Registry cache
+        uses: actions/cache@v4
+        with:
+          path: .cache
+          key: registry-${{ hashFiles('package-lock.json') }}-${{ github.run_id }}
+          restore-keys: registry-
+
+      - name: Formatting
+        run: npm run format:check
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Tooling types
+        run: npm run typecheck:scripts
+
+      - name: Node tests
+        run: npm test
+
+      - name: Build
+        run: npm run build
+
+      - name: Verify SEO
+        run: npm run verify:seo

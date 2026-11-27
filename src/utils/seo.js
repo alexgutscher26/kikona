@@ -106,8 +106,12 @@ const tokens = value =>
       ?.filter(word => word.length > 2 && !stopWords.has(word)) ?? []
   );
 
+/** @type {[string, string[]][]} */
 const EFFECT_FAMILIES = [
-  ['cursor', ['cursor', 'pointer', 'trail', 'follow', 'magnet', 'splash', 'swarm', 'ghost', 'glow', 'target', 'crosshair']],
+  [
+    'cursor',
+    ['cursor', 'pointer', 'trail', 'follow', 'magnet', 'splash', 'swarm', 'ghost', 'glow', 'target', 'crosshair']
+  ],
   ['scroll', ['scroll', 'parallax', 'sticky', 'viewport', 'reveal']],
   ['text', ['text', 'letter', 'character', 'word', 'typewriter', 'scramble', 'decrypt', 'marquee']],
   ['gallery', ['gallery', 'carousel', 'wheel', 'dome', 'spiral', 'masonry', 'wall', 'stack']],
@@ -123,7 +127,9 @@ const EFFECT_FAMILIES = [
 
 const familiesFor = item => {
   const text = `${item.name} ${item.meta.description} ${(item.meta.tags ?? []).join(' ')}`.toLowerCase();
-  return new Set(EFFECT_FAMILIES.filter(([, words]) => words.some(word => text.includes(word))).map(([family]) => family));
+  return new Set(
+    EFFECT_FAMILIES.filter(([, words]) => words.some(word => text.includes(word))).map(([family]) => family)
+  );
 };
 
 const relatedComponents = item => {
@@ -148,7 +154,10 @@ const relatedComponents = item => {
 export const getComponentSEO = item => {
   const category = CATEGORY_SEO[item.categorySlug];
   const type = componentTypes[item.categorySlug] ?? 'React Component';
-  const dateModified = (item.meta.updates ?? []).map(update => update.date).sort().at(-1);
+  const dateModified = (item.meta.updates ?? [])
+    .map(update => update.date)
+    .sort()
+    .at(-1);
   return {
     title: `${item.name} — ${type} | Kinora`,
     description: `${item.meta.description} Explore the ${item.name} React demo and source code.`,

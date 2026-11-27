@@ -129,12 +129,13 @@ const main = async () => {
   const script = index.match(/<script\b[^>]*src="(\/assets\/[^"?]+\.js)"/)?.[1];
   const stylesheet = index.match(/<link\b[^>]*href="(\/assets\/[^"?]+\.css)"/)?.[1];
   assert.ok(script && stylesheet, 'Built document must reference JavaScript and CSS assets');
-  for (const [pathname, type] of [
+  const assets = /** @type {[string, RegExp][]} */ ([
     ['/r/SplitText-TS-TW.json', /^application\/json\b/],
     ['/og/text-animations/split-text.jpg', /^image\/jpeg\b/],
-    [script, /^(?:application|text)\/javascript\b/],
-    [stylesheet, /^text\/css\b/]
-  ]) {
+    [script ?? '', /^(?:application|text)\/javascript\b/],
+    [stylesheet ?? '', /^text\/css\b/]
+  ]);
+  for (const [pathname, type] of assets) {
     const response = await request(new URL(pathname, base));
     assert.equal(response.status, 200, `${pathname}: asset status`);
     assert.match(response.headers.get('content-type') || '', type, `${pathname}: asset content type`);

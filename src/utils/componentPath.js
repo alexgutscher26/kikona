@@ -15,8 +15,7 @@ export const componentPath = (key, basePath = '') => {
   return `${basePath}/${slugify(fromPascal(category))}/${slugify(fromPascal(component))}`;
 };
 
-export const visibleComponentKeys = () =>
-  Object.keys(componentMetadata).filter(key => !componentMetadata[key].hidden);
+export const visibleComponentKeys = () => Object.keys(componentMetadata).filter(key => !componentMetadata[key].hidden);
 
 export const pickRandomComponent = (random = Math.random) => {
   const keys = visibleComponentKeys();
