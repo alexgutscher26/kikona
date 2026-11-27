@@ -1,9 +1,17 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
+import Breadcrumbs from './Breadcrumbs';
 import '../../css/docs-overview.css';
 
 export const DocsOverview = ({ seo }) => (
   <header className="docs-overview">
+    <Breadcrumbs
+      items={[
+        { name: 'Home', path: '/' },
+        { name: seo.category.name, path: seo.category.path },
+        { name: seo.heading, path: seo.path }
+      ]}
+    />
     <h1 className="sub-category">{seo.heading}</h1>
     <p className="docs-overview-description" title={seo.intro}>
       {seo.intro}

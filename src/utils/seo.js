@@ -106,16 +106,39 @@ const tokens = value =>
       ?.filter(word => word.length > 2 && !stopWords.has(word)) ?? []
   );
 
+const EFFECT_FAMILIES = [
+  ['cursor', ['cursor', 'pointer', 'trail', 'follow', 'magnet', 'splash', 'swarm', 'ghost', 'glow', 'target', 'crosshair']],
+  ['scroll', ['scroll', 'parallax', 'sticky', 'viewport', 'reveal']],
+  ['text', ['text', 'letter', 'character', 'word', 'typewriter', 'scramble', 'decrypt', 'marquee']],
+  ['gallery', ['gallery', 'carousel', 'wheel', 'dome', 'spiral', 'masonry', 'wall', 'stack']],
+  ['navigation', ['nav', 'menu', 'dock', 'sidebar', 'tabs', 'stepper', 'pager']],
+  ['controls', ['button', 'switch', 'toggle', 'slider', 'radio', 'checkbox', 'input', 'rating']],
+  ['feedback', ['toast', 'notification', 'status', 'alert', 'chip', 'badge']],
+  ['physics', ['physics', 'spring', 'bounce', 'elastic', 'jelly', 'squish', 'drag', 'throw']],
+  ['cards', ['card', 'tilt', 'spotlight', 'profile', 'bento', 'glass']],
+  ['background', ['background', 'shader', 'webgl', 'particle', 'grid', 'wave', 'aurora', 'gradient', 'light']],
+  ['3d', ['3d', 'three', 'globe', 'cube', 'model', 'depth', 'orbit']],
+  ['social', ['github', 'instagram', 'facebook', 'twitter', 'linkedin', 'avatar', 'profile']]
+];
+
+const familiesFor = item => {
+  const text = `${item.name} ${item.meta.description} ${(item.meta.tags ?? []).join(' ')}`.toLowerCase();
+  return new Set(EFFECT_FAMILIES.filter(([, words]) => words.some(word => text.includes(word))).map(([family]) => family));
+};
+
 const relatedComponents = item => {
   const keywords = tokens(`${item.name} ${item.meta.description} ${(item.meta.tags ?? []).join(' ')}`);
+  const families = familiesFor(item);
   return catalog
     .filter(candidate => candidate.path !== item.path && candidate.categorySlug === item.categorySlug)
     .map(candidate => {
       const candidateKeywords = tokens(
         `${candidate.name} ${candidate.meta.description} ${(candidate.meta.tags ?? []).join(' ')}`
       );
-      const score = [...keywords].filter(word => candidateKeywords.has(word)).length;
-      return { candidate, score };
+      const candidateFamilies = familiesFor(candidate);
+      const familyScore = [...families].filter(family => candidateFamilies.has(family)).length;
+      const keywordScore = [...keywords].filter(word => candidateKeywords.has(word)).length;
+      return { candidate, score: familyScore * 100 + keywordScore };
     })
     .sort((a, b) => b.score - a.score || a.candidate.name.localeCompare(b.candidate.name))
     .slice(0, 3)
@@ -125,15 +148,19 @@ const relatedComponents = item => {
 export const getComponentSEO = item => {
   const category = CATEGORY_SEO[item.categorySlug];
   const type = componentTypes[item.categorySlug] ?? 'React Component';
+  const dateModified = (item.meta.updates ?? []).map(update => update.date).sort().at(-1);
   return {
     title: `${item.name} — ${type} | Kinora`,
     description: `${item.meta.description} Explore the ${item.name} React demo and source code.`,
     heading: item.name,
+    name: item.name,
     path: item.path,
     intro: item.meta.description,
     image: `/og/${item.categorySlug}/${item.slug}.jpg`,
     imageAlt: `${item.name}, a Kinora component`,
     category: { name: category?.label ?? item.category, path: category?.path ?? INDEX_SEO.path },
+    datePublished: item.meta.added,
+    dateModified,
     related: relatedComponents(item)
   };
 };

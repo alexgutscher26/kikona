@@ -1,0 +1,354 @@
+[
+  {
+    "package": "@modelcontextprotocol/server",
+    "advisory": "https://github.com/advisories/GHSA-jm63-cq47-j5jp",
+    "severity": "high",
+    "title": "MCP  TypeScript server SDK: Shared transport or server instances delivered one HTTP client's messages to another",
+    "expires": "2027-02-25",
+    "reason": "Pre-existing advisory reviewed when the audit gate was introduced"
+  },
+  {
+    "package": "@modelcontextprotocol/server",
+    "advisory": "https://github.com/advisories/GHSA-46jr-4wx8-v453",
+    "severity": "high",
+    "title": "MCP TypeScript SDK: One HTTP request within the default size limit could exhaust server memory during validation",
+    "expires": "2027-02-25",
+    "reason": "Pre-existing advisory reviewed when the audit gate was introduced"
+  },
+  {
+    "package": "@modelcontextprotocol/server",
+    "advisory": "https://github.com/advisories/GHSA-f897-62hf-6gxq",
+    "severity": "high",
+    "title": "MCP TypeScript SDK: HTTP server transports and handlers did not limit request body size or JSON-RPC batch length",
+    "expires": "2027-02-25",
+    "reason": "Pre-existing advisory reviewed when the audit gate was introduced"
+  },
+  {
+    "package": "@remix-run/router",
+    "advisory": "https://github.com/advisories/GHSA-2w69-qvjg-hvjx",
+    "severity": "high",
+    "title": "React Router vulnerable to XSS via Open Redirects",
+    "expires": "2027-02-25",
+    "reason": "Pre-existing advisory reviewed when the audit gate was introduced"
+  },
+  {
+    "package": "nanoid",
+    "advisory": "https://github.com/advisories/GHSA-28wg-ghj8-5hjv",
+    "severity": "high",
+    "title": "nanoid: non-secure generators can loop indefinitely with negative size",
+    "expires": "2027-02-25",
+    "reason": "Pre-existing advisory reviewed when the audit gate was introduced"
+  },
+  {
+    "package": "nanoid",
+    "advisory": "https://github.com/advisories/GHSA-2v37-7h3g-55p8",
+    "severity": "high",
+    "title": "nanoid: custom generators can loop indefinitely when size is zero",
+    "expires": "2027-02-25",
+    "reason": "Pre-existing advisory reviewed when the audit gate was introduced"
+  },
+  {
+    "package": "nanoid",
+    "advisory": "https://github.com/advisories/GHSA-xwg4-73v4-xw9w",
+    "severity": "high",
+    "title": "nanoid: Integer Overflow or Wraparound",
+    "expires": "2027-02-25",
+    "reason": "Pre-existing advisory reviewed when the audit gate was introduced"
+  },
+  {
+    "package": "next",
+    "advisory": "https://github.com/advisories/GHSA-q4gf-8mx6-v5v3",
+    "severity": "high",
+    "title": "Next.js has a Denial of Service with Server Components",
+    "expires": "2027-02-25",
+    "reason": "Pre-existing advisory reviewed when the audit gate was introduced"
+  },
+  {
+    "package": "next",
+    "advisory": "https://github.com/advisories/GHSA-8h8q-6873-q5fj",
+    "severity": "high",
+    "title": "Next.js Vulnerable to Denial of Service with Server Components",
+    "expires": "2027-02-25",
+    "reason": "Pre-existing advisory reviewed when the audit gate was introduced"
+  },
+  {
+    "package": "next",
+    "advisory": "https://github.com/advisories/GHSA-mg66-mrh9-m8jx",
+    "severity": "high",
+    "title": "Next.js vulnerable to Denial of Service via connection exhaustion in applications using Cache Components",
+    "expires": "2027-02-25",
+    "reason": "Pre-existing advisory reviewed when the audit gate was introduced"
+  },
+  {
+    "package": "next",
+    "advisory": "https://github.com/advisories/GHSA-c4j6-fc7j-m34r",
+    "severity": "high",
+    "title": "Next.js vulnerable to server-side request forgery in applications using WebSocket upgrades",
+    "expires": "2027-02-25",
+    "reason": "Pre-existing advisory reviewed when the audit gate was introduced"
+  },
+  {
+    "package": "next",
+    "advisory": "https://github.com/advisories/GHSA-492v-c6pp-mqqv",
+    "severity": "high",
+    "title": "Next.js has a Middleware / Proxy bypass through dynamic route parameter injection",
+    "expires": "2027-02-25",
+    "reason": "Pre-existing advisory reviewed when the audit gate was introduced"
+  },
+  {
+    "package": "next",
+    "advisory": "https://github.com/advisories/GHSA-267c-6grr-h53f",
+    "severity": "high",
+    "title": "Next.js has a Middleware / Proxy bypass in App Router applications via segment-prefetch routes",
+    "expires": "2027-02-25",
+    "reason": "Pre-existing advisory reviewed when the audit gate was introduced"
+  },
+  {
+    "package": "next",
+    "advisory": "https://github.com/advisories/GHSA-36qx-fr4f-26g5",
+    "severity": "high",
+    "title": "Next.js has a Middleware / Proxy bypass in Pages Router applications using i18n",
+    "expires": "2027-02-25",
+    "reason": "Pre-existing advisory reviewed when the audit gate was introduced"
+  },
+  {
+    "package": "next",
+    "advisory": "https://github.com/advisories/GHSA-6gpp-xcg3-4w24",
+    "severity": "high",
+    "title": "Next.js: Middleware / Proxy bypass in App Router applications using Turbopack and single locale",
+    "expires": "2027-02-25",
+    "reason": "Pre-existing advisory reviewed when the audit gate was introduced"
+  },
+  {
+    "package": "next",
+    "advisory": "https://github.com/advisories/GHSA-m99w-x7hq-7vfj",
+    "severity": "high",
+    "title": "Next.js: Denial of Service in App Router using Server Actions",
+    "expires": "2027-02-25",
+    "reason": "Pre-existing advisory reviewed when the audit gate was introduced"
+  },
+  {
+    "package": "next",
+    "advisory": "https://github.com/advisories/GHSA-89xv-2m56-2m9x",
+    "severity": "high",
+    "title": "Next.js: Server-Side Request Forgery in Server Actions on custom servers",
+    "expires": "2027-02-25",
+    "reason": "Pre-existing advisory reviewed when the audit gate was introduced"
+  },
+  {
+    "package": "next",
+    "advisory": "https://github.com/advisories/GHSA-p9j2-gv94-2wf4",
+    "severity": "high",
+    "title": "Next.js: Server-Side Request Forgery in rewrites via attacker-controlled destination hostname",
+    "expires": "2027-02-25",
+    "reason": "Pre-existing advisory reviewed when the audit gate was introduced"
+  },
+  {
+    "package": "next",
+    "advisory": "https://github.com/advisories/GHSA-p293-qw3h-jr36",
+    "severity": "critical",
+    "title": "Next.js: Unauthenticated Remote Code Execution on windows-hosted servers",
+    "expires": "2027-02-25",
+    "reason": "Pre-existing advisory reviewed when the audit gate was introduced"
+  },
+  {
+    "package": "next",
+    "advisory": "https://github.com/advisories/GHSA-2xp9-vwfh-vxw4",
+    "severity": "critical",
+    "title": "Next.js: Unauthenticated Remote Code Execution in Image Optimization API when AVIF files are used",
+    "expires": "2027-02-25",
+    "reason": "Pre-existing advisory reviewed when the audit gate was introduced"
+  },
+  {
+    "package": "next",
+    "advisory": "https://github.com/advisories/GHSA-vcvr-r3jv-pc5j",
+    "severity": "critical",
+    "title": "Next.js: Remote Code Execution in next/og ImageResponse",
+    "expires": "2027-02-25",
+    "reason": "Pre-existing advisory reviewed when the audit gate was introduced"
+  },
+  {
+    "package": "next",
+    "advisory": "https://github.com/advisories/GHSA-cjq9-62q9-8jv4",
+    "severity": "high",
+    "title": "Next.js has Server-Side Request Forgery in Image Optimization",
+    "expires": "2027-02-25",
+    "reason": "Pre-existing advisory reviewed when the audit gate was introduced"
+  },
+  {
+    "package": "next",
+    "advisory": "https://github.com/advisories/GHSA-2464-fhr4-w9xw",
+    "severity": "critical",
+    "title": "Next.js: Unauthenticated Remote Code Execution in Image Optimization API when SVG files are used",
+    "expires": "2027-02-25",
+    "reason": "Pre-existing advisory reviewed when the audit gate was introduced"
+  },
+  {
+    "package": "next",
+    "advisory": "https://github.com/advisories/GHSA-p3m5-59mp-jv5r",
+    "severity": "high",
+    "title": "Next.js: Denial of Service in App Router using Server Actions",
+    "expires": "2027-02-25",
+    "reason": "Pre-existing advisory reviewed when the audit gate was introduced"
+  },
+  {
+    "package": "next",
+    "advisory": "https://github.com/advisories/GHSA-673q-mjm6-r5xr",
+    "severity": "critical",
+    "title": "Next.js: Unauthenticated Remote Code Execution in `use cache` functions returning typed arrays",
+    "expires": "2027-02-25",
+    "reason": "Pre-existing advisory reviewed when the audit gate was introduced"
+  },
+  {
+    "package": "next",
+    "advisory": "https://github.com/advisories/GHSA-26hh-7cqf-hhc6",
+    "severity": "high",
+    "title": "Next.js has a Middleware / Proxy bypass in App Router applications via segment-prefetch routes - Incomplete Fix Follow-Up",
+    "expires": "2027-02-25",
+    "reason": "Pre-existing advisory reviewed when the audit gate was introduced"
+  },
+  {
+    "package": "node-fetch",
+    "advisory": "https://github.com/advisories/GHSA-r683-j2x4-v87g",
+    "severity": "high",
+    "title": "node-fetch forwards secure headers to untrusted sites",
+    "expires": "2027-02-25",
+    "reason": "Pre-existing advisory reviewed when the audit gate was introduced"
+  },
+  {
+    "package": "postcss",
+    "advisory": "https://github.com/advisories/GHSA-6g55-p6wh-862q",
+    "severity": "high",
+    "title": "PostCSS: Arbitrary file read and information disclosure via attacker-controlled sourceMappingURL in CSS comments",
+    "expires": "2027-02-25",
+    "reason": "Pre-existing advisory reviewed when the audit gate was introduced"
+  },
+  {
+    "package": "postcss",
+    "advisory": "https://github.com/advisories/GHSA-r28c-9q8g-f849",
+    "severity": "high",
+    "title": "PostCSS: Path Traversal in Previous Source Map Auto-Loading (sourceMappingURL) leads to Arbitrary .map File Disclosure",
+    "expires": "2027-02-25",
+    "reason": "Pre-existing advisory reviewed when the audit gate was introduced"
+  },
+  {
+    "package": "rollup",
+    "advisory": "https://github.com/advisories/GHSA-mw96-cpmx-2vgc",
+    "severity": "high",
+    "title": "Rollup 4 has Arbitrary File Write via Path Traversal",
+    "expires": "2027-02-25",
+    "reason": "Pre-existing advisory reviewed when the audit gate was introduced"
+  },
+  {
+    "package": "sharp",
+    "advisory": "https://github.com/advisories/GHSA-f88m-g3jw-g9cj",
+    "severity": "high",
+    "title": "sharp inherited vulnerabilities in libvips: CVE-2026-33327, CVE-2026-33328, CVE-2026-35590, CVE-2026-35591",
+    "expires": "2027-02-25",
+    "reason": "Pre-existing advisory reviewed when the audit gate was introduced"
+  },
+  {
+    "package": "sharp",
+    "advisory": "https://github.com/advisories/GHSA-rgj7-g3m4-5g8c",
+    "severity": "high",
+    "title": "sharp: Vulnerabilities in libheif: GHSA-g89c-p67h-r497 and GHSA-2jg2-4ch7-h545",
+    "expires": "2027-02-25",
+    "reason": "Pre-existing advisory reviewed when the audit gate was introduced"
+  },
+  {
+    "package": "sharp",
+    "advisory": "https://github.com/advisories/GHSA-wq5f-xc86-pv6w",
+    "severity": "high",
+    "title": "sharp : Vulnerability in librsvg dependency CVE-2026-96889",
+    "expires": "2027-02-25",
+    "reason": "Pre-existing advisory reviewed when the audit gate was introduced"
+  },
+  {
+    "package": "source-map-js",
+    "advisory": "https://github.com/advisories/GHSA-68fv-2mgg-jv7q",
+    "severity": "high",
+    "title": "source-map-js allows event-loop denial of service through indexed source-map section offsets",
+    "expires": "2027-02-25",
+    "reason": "Pre-existing advisory reviewed when the audit gate was introduced"
+  },
+  {
+    "package": "tar",
+    "advisory": "https://github.com/advisories/GHSA-34x7-hfp2-rc4v",
+    "severity": "high",
+    "title": "node-tar Vulnerable to Arbitrary File Creation/Overwrite via Hardlink Path Traversal",
+    "expires": "2027-02-25",
+    "reason": "Pre-existing advisory reviewed when the audit gate was introduced"
+  },
+  {
+    "package": "tar",
+    "advisory": "https://github.com/advisories/GHSA-8qq5-rm4j-mr97",
+    "severity": "high",
+    "title": "node-tar is Vulnerable to Arbitrary File Overwrite and Symlink Poisoning via Insufficient Path Sanitization",
+    "expires": "2027-02-25",
+    "reason": "Pre-existing advisory reviewed when the audit gate was introduced"
+  },
+  {
+    "package": "tar",
+    "advisory": "https://github.com/advisories/GHSA-83g3-92jg-28cx",
+    "severity": "high",
+    "title": "Arbitrary File Read/Write via Hardlink Target Escape Through Symlink Chain in node-tar Extraction",
+    "expires": "2027-02-25",
+    "reason": "Pre-existing advisory reviewed when the audit gate was introduced"
+  },
+  {
+    "package": "tar",
+    "advisory": "https://github.com/advisories/GHSA-qffp-2rhf-9h96",
+    "severity": "high",
+    "title": "tar has Hardlink Path Traversal via Drive-Relative Linkpath",
+    "expires": "2027-02-25",
+    "reason": "Pre-existing advisory reviewed when the audit gate was introduced"
+  },
+  {
+    "package": "tar",
+    "advisory": "https://github.com/advisories/GHSA-9ppj-qmqm-q256",
+    "severity": "high",
+    "title": "node-tar Symlink Path Traversal via Drive-Relative Linkpath",
+    "expires": "2027-02-25",
+    "reason": "Pre-existing advisory reviewed when the audit gate was introduced"
+  },
+  {
+    "package": "tar",
+    "advisory": "https://github.com/advisories/GHSA-r6q2-hw4h-h46w",
+    "severity": "high",
+    "title": "Race Condition in node-tar Path Reservations via Unicode Ligature Collisions on macOS APFS",
+    "expires": "2027-02-25",
+    "reason": "Pre-existing advisory reviewed when the audit gate was introduced"
+  },
+  {
+    "package": "tar",
+    "advisory": "https://github.com/advisories/GHSA-23hp-3jrh-7fpw",
+    "severity": "critical",
+    "title": "node-tar: Decompression/parse DoS via unlimited input",
+    "expires": "2027-02-25",
+    "reason": "Pre-existing advisory reviewed when the audit gate was introduced"
+  },
+  {
+    "package": "tar",
+    "advisory": "https://github.com/advisories/GHSA-8x88-c5mf-7j5w",
+    "severity": "high",
+    "title": "node-tar: Negative tar entry size causes infinite loop in archive replace",
+    "expires": "2027-02-25",
+    "reason": "Pre-existing advisory reviewed when the audit gate was introduced"
+  },
+  {
+    "package": "tar",
+    "advisory": "https://github.com/advisories/GHSA-r292-9mhp-454m",
+    "severity": "high",
+    "title": "node-tar: Uncontrolled recursion in mapHas/filesFilter allows uncatchable stack-overflow DoS via crafted long-path tar with member selection",
+    "expires": "2027-02-25",
+    "reason": "Pre-existing advisory reviewed when the audit gate was introduced"
+  },
+  {
+    "package": "vite",
+    "advisory": "https://github.com/advisories/GHSA-587h-7wmj-h5pm",
+    "severity": "high",
+    "title": "launch-editor: `fs.existsSync()` existence check can be bypassed on Windows",
+    "expires": "2027-02-25",
+    "reason": "Pre-existing advisory reviewed when the audit gate was introduced"
+  }
+]

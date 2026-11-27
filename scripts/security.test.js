@@ -1,0 +1,139 @@
+import assert from 'node:assert/strict';
+import crypto from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
+import test from 'node:test';
+import { fileURLToPath } from 'node:url';
+
+import { SECURITY_HEADERS, CONTENT_SECURITY_POLICY, PERMISSIONS_POLICY, withSecurityHeaders } from '../worker/securityHeaders.js';
+import { findAdvisories, evaluateAudit } from './auditGate.js';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const read = relative => fs.readFileSync(path.join(ROOT, relative), 'utf8');
+
+const inlineScriptHashes = html =>
+  [...html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)].map(
+    match => `sha256-${crypto.createHash('sha256').update(match[1], 'utf8').digest('base64')}`
+  );
+
+test('script-src pins every inline script in index.html and nothing else', () => {
+  const hashes = inlineScriptHashes(read('index.html'));
+  assert.ok(hashes.length >= 2, 'expected the boot script and the JSON-LD block');
+  for (const hash of hashes) {
+    assert.match(CONTENT_SECURITY_POLICY, new RegExp(`'${hash.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}'`), `missing ${hash} in CSP`);
+  }
+  const quoted = [...CONTENT_SECURITY_POLICY.matchAll(/'(sha256-[^']+)'/g)].map(match => match[1]);
+  assert.deepEqual(quoted.sort(), hashes.sort(), 'CSP lists a hash that index.html no longer has');
+});
+
+test('the same inline scripts are pinned after the production build', () => {
+  const built = path.join(ROOT, 'dist', 'index.html');
+  if (!fs.existsSync(built)) return; // build output is optional for this test
+  assert.deepEqual(inlineScriptHashes(fs.readFileSync(built, 'utf8')).sort(), inlineScriptHashes(read('index.html')).sort());
+});
+
+test('public/_headers mirrors the Worker policy for static assets', () => {
+  const contents = read('public/_headers');
+  assert.match(contents, /^\/\*$/m);
+  for (const [name, value] of Object.entries(SECURITY_HEADERS)) {
+    assert.ok(contents.includes(`  ${name}: ${value}`), `public/_headers is missing ${name}`);
+  }
+});
+
+test('script-src has no unsafe-inline and index.html has no inline event handlers', () => {
+  assert.doesNotMatch(CONTENT_SECURITY_POLICY, /script-src[^;]*unsafe-inline/);
+  assert.doesNotMatch(read('index.html'), /\son[a-z]+\s*=\s*"/i, 'an inline handler would be blocked by the CSP');
+});
+
+test('the policy keeps the origins the site actually loads', () => {
+  for (const origin of [
+    'https://fonts.googleapis.com',
+    'https://fonts.gstatic.com',
+    'https://images.unsplash.com',
+    'https://picsum.photos',
+    'https://api.github.com',
+    'https://cdn.jsdelivr.net'
+  ]) {
+    assert.ok(CONTENT_SECURITY_POLICY.includes(origin), `CSP is missing ${origin}`);
+  }
+  assert.match(PERMISSIONS_POLICY, /camera=\(self\)/);
+  assert.match(PERMISSIONS_POLICY, /microphone=\(self\)/);
+  assert.match(PERMISSIONS_POLICY, /geolocation=\(\)/);
+});
+
+test('withSecurityHeaders applies both headers without dropping existing ones', () => {
+  const response = new Response('ok', { headers: { 'Cache-Control': 'no-store' } });
+  const secured = withSecurityHeaders(response);
+  assert.equal(secured.headers.get('Cache-Control'), 'no-store');
+  assert.equal(secured.headers.get('Content-Security-Policy'), SECURITY_HEADERS['Content-Security-Policy']);
+  assert.equal(secured.headers.get('Permissions-Policy'), SECURITY_HEADERS['Permissions-Policy']);
+});
+
+test('security.txt is publishable: contact, canonical and a future expiry', () => {
+  const contents = read('public/.well-known/security.txt');
+  assert.match(contents, /^Contact: https:\/\//m);
+  assert.match(contents, /^Canonical: https:\/\/kinora\.dev\/\.well-known\/security\.txt$/m);
+  const expires = contents.match(/^Expires: (.+)$/m)?.[1];
+  assert.ok(expires, 'security.txt needs an Expires field');
+  assert.ok(new Date(expires) > new Date(), 'security.txt Expires must be in the future');
+});
+
+test('.gitignore covers environment files and the Freebuff workspace', () => {
+  const ignore = read('.gitignore');
+  assert.match(ignore, /^\.env(\.\*)?$/m);
+  assert.match(ignore, /^\.freebuff\/$/m);
+});
+
+test('nothing in src evaluates code at runtime', () => {
+  const walk = dir =>
+    fs.readdirSync(dir, { withFileTypes: true }).flatMap(entry =>
+      entry.isDirectory() ? walk(path.join(dir, entry.name)) : [path.join(dir, entry.name)]
+    );
+  const offenders = walk(path.join(ROOT, 'src'))
+    .filter(file => /\.(js|jsx|ts|tsx)$/.test(file))
+    .filter(file => /\bnew Function\s*\(|\beval\s*\(/.test(fs.readFileSync(file, 'utf8')));
+  assert.deepEqual(offenders, [], 'user code must run in a sandboxed iframe, never eval in the app origin');
+});
+
+test('DomeGallery defaults are local files, not third-party hotlinks', () => {
+  const variants = [
+    'src/content/Components/DomeGallery/DomeGallery.jsx',
+    'src/tailwind/Components/DomeGallery/DomeGallery.jsx',
+    'src/ts-default/Components/DomeGallery/DomeGallery.tsx',
+    'src/ts-tailwind/Components/DomeGallery/DomeGallery.tsx'
+  ];
+  for (const variant of variants) {
+    const source = read(variant);
+    assert.doesNotMatch(source, /images\.unsplash\.com/, `${variant} still hotlinks Unsplash`);
+    assert.match(source, /\/assets\/images\/dome-gallery\/01-abstract\.webp/, `${variant} should use the mirrored images`);
+  }
+});
+
+test('the audit gate blocks new advisories and expired baselines', () => {
+  const report = {
+    vulnerabilities: {
+      example: {
+        severity: 'high',
+        range: '<2.0.0',
+        via: [
+          { source: 1, severity: 'high', url: 'https://github.com/advisories/GHSA-test', title: 'Example', range: '<2.0.0' }
+        ]
+      },
+      chained: { severity: 'high', range: '1', via: ['example'] }
+    }
+  };
+  const advisories = findAdvisories(report);
+  assert.equal(advisories.length, 1, 'transitive string entries are not separate advisories');
+
+  const now = new Date('2027-01-01T00:00:00.000Z');
+  assert.equal(evaluateAudit({ advisories, baseline: [], now }).blocking.length, 1);
+
+  const future = [{ package: 'example', advisory: 'https://github.com/advisories/GHSA-test', expires: '2027-06-01' }];
+  assert.equal(evaluateAudit({ advisories, baseline: future, now }).allowed.length, 1);
+
+  const past = [{ ...future[0], expires: '2026-12-01' }];
+  assert.equal(evaluateAudit({ advisories, baseline: past, now }).expired.length, 1);
+
+  const stale = evaluateAudit({ advisories: [], baseline: future, now });
+  assert.equal(stale.stale.length, 1);
+});

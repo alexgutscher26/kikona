@@ -21,12 +21,12 @@ snapshot and **Start here** are refreshed on every pass.
 | Generated manifest | 201 entries in `src/constants/componentManifest.js`; `getComponentCatalog()` filters the 2 hidden                                                          |
 | Public assets      | `public/assets` 2,565 files / 157 MB · `public/og` 199 / 8.7 MB · `public/r` 805 / 18.9 MB                                                                 |
 | Sitemap URLs       | 217                                                                                                                                                        |
-| Tests              | 9 files / 61 tests — all pass                                                                                                                              |
+| Tests              | 10 files / 70 tests — all pass                                                                                                                             |
 | Build              | green 2026-11-27 (manifest → registry → llms/sitemap/rss → Vite → `og:routes` → `verify:seo`; 436 route documents)                                         |
 | `npm run lint`     | green                                                                                                                                                      |
 | CI                 | nightly (`.github/workflows/nightly.yml`: build, coverage, route/demo/a11y/visual Playwright) + PR Lighthouse budgets (`.github/workflows/lighthouse.yml`) |
 | Unreferenced media | none — latest audit (2,764 files scanned, 2026-11-27) allowlists 106 studio thumbnails (see §14)                                                           |
-| Open work          | 0 P0 · 14 P1 · 39 P2 · 21 P3 (plus the first-commit reminder in §0)                                                                                        |
+| Open work          | 0 P0 · 11 P1 · 36 P2 · 20 P3 (plus the first-commit reminder in §0)                                                                                        |
 
 **Start here** — open work that unblocks the most:
 
@@ -235,7 +235,7 @@ chunk. Vendor and worker chunks are exempt from the 500 KB route budget; the lar
 - [ ] **P1 / M** Add a PR workflow: install → lint → test → build → `verify:seo` (the nightly job already runs build, coverage and Playwright); preview deploy per PR
 - [ ] **P1 / S** `npm run new:component` improvements: prompt for category, generate all 4 variants + demo + preset + code module + Information stub + Categories entry
 - [ ] **P2 / M** Convert `scripts/*.js` tooling to TypeScript (or add JSDoc `checkJs`) — 27 scripts, zero type coverage
-- [ ] **P2 / S** Add a `/playground` route listing every component with its demo, for internal QA (not linked publicly)
+- [ ] **P2 / S** Add a `/playground` route listing every component with its demo, for internal QA (not linked publicly). It must not execute user code; a runner would need a sandboxed iframe (`sandbox="allow-scripts"`, no `allow-same-origin`), never `eval` in the app origin
 - [ ] **P2 / M** A `--dry-run` mode for every generator script (`registry`, `og`, `sitemap`, `rss`, `llms`)
 - [ ] **P2 / S** Cache `registry:build` input hashing so CI doesn't rebuild unchanged components
 - [ ] **P2 / S** `.editorconfig` for cross-editor consistency
@@ -264,7 +264,7 @@ chunk. Vendor and worker chunks are exempt from the 500 KB route budget; the lar
 - [ ] **P2 / M** "Open in StackBlitz / CodeSandbox" per demo
 - [ ] **P2 / S** Diff view: JS ↔ TS and CSS ↔ Tailwind side-by-side
 - [ ] **P2 / M** Per-component "copy prompt" (component + props + constraints) for AI assistants
-- [ ] **P2 / M** Live editing sandbox (Sandpack) with the current props pre-filled
+- [ ] **P2 / M** Live editing sandbox (Sandpack) with the current props pre-filled — must run in a sandboxed iframe (`sandbox="allow-scripts"`, no `allow-same-origin`), never `eval` in the app origin
 - [ ] **P2 / S** Remember last-used props per component (localStorage)
 - [ ] **P2 / S** Reset-all / randomize-props buttons in the playground
 - [ ] **P3 / M** Record a GIF/WebM of the current preset in-browser (`gifenc`, `mediabunny` already in `dependencies`)
@@ -313,13 +313,13 @@ chunk. Vendor and worker chunks are exempt from the 500 KB route budget; the lar
 
 ## 11. Security & compliance (P2)
 
-- [ ] **P1 / S** Content-Security-Policy (self + `freebuff`-free, no inline scripts) and `Permissions-Policy`
-- [ ] **P1 / S** Dependabot/Renovate + `npm audit` gate in CI
-- [ ] **P1 / S** Remove/flip the remaining external hotlinks. The `pbs.twimg.com` image is gone (DomeGallery now mirrors it locally), but its six Unsplash default images still depend on a third party
-- [ ] **P2 / M** If a playground executes user code: sandbox in an iframe (`sandbox="allow-scripts"`, no same-origin) and never `eval` in the app origin
-- [ ] **P2 / S** Secret scanning. `.gitignore` already covers `dist/`, `node_modules`, `public/default|tailwind|ts`, but **not** `.env*` or `.freebuff/` — add both before the first commit (the folder still isn't a git repo)
-- [ ] **P2 / M** License audit of snippet dependencies and of component code provenance
-- [ ] **P3 / S** `security.txt` + vulnerability disclosure policy
+- [x] **P1 / S** Content-Security-Policy and `Permissions-Policy` are set by `worker/securityHeaders.js` on every page, asset and redirect — no `unsafe-inline` for scripts (the boot script and WebSite JSON-LD are pinned by SHA-256), `frame-ancestors 'none'`, `object-src 'none'`, a documented demo-origin allowlist (Google Fonts, Unsplash/Picsum, GitHub API, jsDelivr) and camera/microphone limited to `self`. The Google Fonts `onload` swap became a plain stylesheet so the policy needs no inline handler; `scripts/security.test.js` fails when the hashes drift or a new inline handler appears
+- [x] **P1 / S** Dependabot (`.github/dependabot.yml`: weekly npm with grouped minor/patch, monthly Actions) plus `.github/workflows/security.yml` running `scripts/auditGate.js` — `npm audit --omit=dev` filtered against a 90-day baseline of the 44 known high/critical transitive advisories (`security/audit-baseline.json`), so a new advisory or an expired review fails CI
+- [x] **P1 / S** DomeGallery's six Unsplash defaults are mirrored to `public/assets/images/dome-gallery/` as 774px WebP (640 KB) and referenced by all four variants, so the registry and Code tab pick them up; `scripts/security.test.js` fails if a hotlink returns. Other demos still hotlink Unsplash/Picsum/DeviantArt, recorded in `LICENSE-AUDIT.md`
+- [x] **P2 / M** No playground executes user code today — there is no `/playground` route and `scripts/security.test.js` fails on `eval(`/`new Function(` anywhere in `src/`. The rule is written into the §8 playground item and the §9 live-editing item: a future runner must be a sandboxed iframe (`sandbox="allow-scripts"`, no `allow-same-origin`), never the app origin
+- [x] **P2 / S** `.gitignore` now covers `.env`, `.env.*` (with `!.env.example`) and `.freebuff/` alongside the existing `dist/`, `node_modules` and generated `public/*` entries; the security test asserts both lines so a bad merge cannot drop them
+- [x] **P2 / M** `LICENSE-AUDIT.md` + `scripts/licenseAudit.js` (`npm run audit:licenses`, `--strict`): 926 installed packages, 904 permissive. Flags GSAP and `@gsap/react` (GreenSock standard licence, the only non-OSI dependency a snippet consumer inherits), a stray unused `sentry` package, the LGPL sharp platform binary (build-only), two packages with no licence field, and the unresolved CodePen provenance of `TextPressure`
+- [x] **P3 / S** `public/.well-known/security.txt` (RFC 9116: Contact, Expires, Canonical, Policy) and `SECURITY.md` with scope, response targets, safe harbour and the hardening summary
 
 ---
 

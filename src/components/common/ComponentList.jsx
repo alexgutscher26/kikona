@@ -27,6 +27,7 @@ import usePreviewMediaAllowed from '../../hooks/usePreviewMediaAllowed';
 import { useColorMode } from '../setup/color-mode';
 import { FluidSelectContent } from './FluidMenuContent';
 import ResponsivePoster from './ResponsivePoster';
+import Breadcrumbs from './Breadcrumbs';
 import '../../css/docs-overview.css';
 
 const CARD_RADIUS = 16;
@@ -138,7 +139,8 @@ const ComponentList = ({
   basePath = '',
   showCategoryFilter = true,
   showSortControl = false,
-  showDirectory = false
+  showDirectory = false,
+  breadcrumbs = []
 }) => {
   const scrollRef = useRef(null);
   const GAP_PX = 16;
@@ -332,6 +334,7 @@ const ComponentList = ({
   return (
     <Box className="category-page docs-catalog" ref={scrollRef}>
       <header className="docs-catalog-header page-transition-fade">
+        <Breadcrumbs items={breadcrumbs} />
         {title ? (
           <div className="docs-catalog-heading">
             <h1 className="docs-catalog-title">{title}</h1>

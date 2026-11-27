@@ -1,0 +1,66 @@
+.breadcrumbs {
+  margin: 0 0 14px;
+}
+
+.breadcrumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.breadcrumbs li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.breadcrumbs li:not(:last-child)::after {
+  content: '/';
+  color: var(--text-dimmed);
+}
+
+.breadcrumbs a {
+  color: var(--text-muted);
+  text-decoration: none;
+  text-underline-offset: 3px;
+}
+
+.breadcrumbs a:hover {
+  color: var(--text-primary);
+  text-decoration: underline;
+}
+
+.breadcrumbs a:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.breadcrumbs [aria-current='page'] {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.docs-catalog-header > .breadcrumbs {
+  grid-column: 1 / -1;
+  margin-bottom: 0;
+}
+
+@media (max-width: 480px) {
+  .breadcrumbs ol {
+    gap: 5px;
+    font-size: 11px;
+  }
+
+  .breadcrumbs li,
+  .breadcrumbs li:not(:last-child)::after {
+    gap: 5px;
+  }
+}

@@ -1,4 +1,5 @@
 import { findComponentBySlug } from '../src/utils/routeMatch.js';
+import { withSecurityHeaders } from './securityHeaders.js';
 
 const RESERVED_PREFIXES = new Set(['tools', 'guides', 'c', 'r', 'assets', 'og']);
 const IMMUTABLE_PREFIXES = ['/assets/video/', '/assets/fonts/'];
@@ -28,11 +29,11 @@ export default {
         const destination = `${segments[0] === 'c' && segments.length === 3 ? '/c' : ''}${match.path}`;
         if (url.pathname !== destination) {
           url.pathname = destination;
-          return Response.redirect(url.toString(), 301);
+          return withSecurityHeaders(Response.redirect(url.toString(), 301));
         }
       }
     }
     const response = await env.ASSETS.fetch(request);
-    return withImmutableCache(response, url.pathname);
+    return withSecurityHeaders(withImmutableCache(response, url.pathname));
   }
 };
