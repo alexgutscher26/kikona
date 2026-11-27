@@ -31,7 +31,9 @@ const CACHE_RULES = [
   ['/assets/*.js', ['! Cache-Control', 'Cache-Control: public, max-age=31536000, immutable']],
   ['/assets/*.css', ['! Cache-Control', 'Cache-Control: public, max-age=31536000, immutable']],
   // Registry JSON is consumed by the shadcn/jsrepo CLIs; a short TTL keeps fixes quick to reach.
-  ['/r/*', ['! Cache-Control', 'Cache-Control: public, max-age=300']]
+  ['/r/*', ['! Cache-Control', 'Cache-Control: public, max-age=300']],
+  // The MCP catalogue and its previews change only on deploy; clients may cache them briefly.
+  ['/mcp/*', ['! Cache-Control', 'Cache-Control: public, max-age=300']]
 ];
 
 const main = () => {

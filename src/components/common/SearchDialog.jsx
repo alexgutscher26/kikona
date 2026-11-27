@@ -14,6 +14,7 @@ import { useNavigate } from 'react-router-dom';
 import { docsIndex } from '../../constants/docsIndex';
 import { searchIndex } from '../../constants/searchIndex';
 import { getComponentMatchLabel, rankComponentSearch } from '../../utils/componentSearch';
+import { isNaturalLanguageQuery, rankNaturalLanguage } from '../../utils/naturalLanguageSearch';
 import './SearchDialog.css';
 
 const SEARCH_ENTRIES = [
@@ -48,6 +49,41 @@ function searchComponents(query) {
       });
     }
   });
+
+  // Requests like "find me a dark glowing background" do not match every token, so add a forgiving
+  // ranking over the same descriptions and tags when the query reads like a sentence.
+  if (isNaturalLanguageQuery(query)) {
+    const seen = new Set(results.map(result => result.path));
+    const natural = rankNaturalLanguage(SEARCH_ENTRIES, query, 10).filter(({ item }) => !seen.has(item.path));
+    for (const { item, score, reasons } of natural) {
+      results.push({
+        title: item.title,
+        path: item.path,
+        categoryLabel: item.categoryLabel,
+        isDoc: Boolean(item.isDoc),
+        matchLabel: `${item.categoryLabel} · ${reasons.join(' · ')}`,
+        score: Math.min(score, 60)
+      });
+    }
+  }
+
+  // Requests like "find me a dark glowing background" do not match every token, so add a forgiving
+  // ranking over the same descriptions and tags when the query reads like a sentence.
+  if (isNaturalLanguageQuery(query)) {
+    const seen = new Set(results.map(result => result.path));
+    const natural = rankNaturalLanguage(SEARCH_ENTRIES, query, 10).filter(({ item }) => !seen.has(item.path));
+    for (const { item, score, reasons } of natural) {
+      results.push({
+        title: item.title,
+        path: item.path,
+        categoryLabel: item.categoryLabel,
+        isDoc: Boolean(item.isDoc),
+        matchLabel: `${item.categoryLabel} · ${reasons.join(' · ')}`,
+        score: Math.min(score, 60)
+      });
+    }
+  }
+
   return results.sort((a, b) => b.score - a.score || a.title.localeCompare(b.title)).slice(0, 8);
 }
 

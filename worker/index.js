@@ -1,5 +1,7 @@
 import { findComponentBySlug } from '../src/utils/routeMatch.js';
 import { REMOVED_ROUTES } from '../src/constants/removedRoutes.js';
+import { handleMcp } from './mcp.js';
+import { handleExample } from './example.js';
 import { withSecurityHeaders } from './securityHeaders.js';
 
 const RESERVED_PREFIXES = new Set(['tools', 'guides', 'c', 'r', 'assets', 'og']);
@@ -43,6 +45,14 @@ export default {
     const url = new URL(request.url);
     if (url.pathname === '/health') {
       return withSecurityHeaders(health());
+    }
+
+    if (url.pathname === '/mcp' || url.pathname === '/mcp/') {
+      return withSecurityHeaders(await handleMcp(request, env, url));
+    }
+
+    if (url.pathname === '/api/example') {
+      return withSecurityHeaders(await handleExample(request, env));
     }
 
     const removed = REMOVED_ROUTES[url.pathname];

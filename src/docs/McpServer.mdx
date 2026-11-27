@@ -77,9 +77,9 @@ args = ["shadcn@latest", "mcp"]`,
 ];
 
 export const EXAMPLE_PROMPTS = [
-  'Show me all the available backgrounds from the Kinora registry',
-  'Add the Dither background from Kinora to the page, make it purple',
-  'Add a new section which fades in on scroll using FadeContent from Kinora'
+  'Find a dark glowing background from Kinora and add it to my hero section',
+  'Add FadeContent from Kinora to the features section and fade in on scroll',
+  'Show me text animations for a typewriter headline, then install one'
 ];
 
 export const REGISTRY_CONFIG = `{
@@ -88,20 +88,84 @@ export const REGISTRY_CONFIG = `{
   }
 }`;
 
+export const KINORA_MCP_CONFIG = `{
+  "mcpServers": {
+    "kinora": {
+      "type": "http",
+      "url": "https://kinora.dev/mcp"
+    }
+  }
+}`;
+
+export const CLAUDE_MCP_COMMAND = 'claude mcp add --transport http kinora https://kinora.dev/mcp';
+
 <DocPage title="MCP Server" source="src/docs/McpServer.mdx">
   <p className="docs-lead">
-    Let your AI assistant browse, search and install Kinora components for you, straight from a prompt.
+    Let your AI assistant search Kinora, read every prop and install components for you, straight from a prompt.
   </p>
 
-  <p className="docs-paragraph dim">
-    It works through the shadcn MCP server.{' '}
-    <a className="docs-inline-link" href="https://modelcontextprotocol.io/" target="_blank" rel="noreferrer">
-      Model Context Protocol
-    </a>{' '}
-    is an open standard that lets AI assistants connect to tools and data.
-  </p>
+<p className="docs-paragraph dim">
+  Two MCP servers work together: the{' '}
+  <a className="docs-inline-link" href="#kinora-server">
+    Kinora server
+  </a>{' '}
+  answers catalogue questions with real prop schemas, and the shadcn MCP server writes the files into your project. Both
+  speak the{' '}
+  <a className="docs-inline-link" href="https://modelcontextprotocol.io/" target="_blank" rel="noreferrer">
+    Model Context Protocol
+  </a>
+  .
+</p>
 
-  <h2 className="docs-section-title">Setup</h2>
+<h2 className="docs-section-title" id="kinora-server">
+  Kinora server
+</h2>
+
+<p className="docs-paragraph dim">
+  A read-only remote server at <code>https://kinora.dev/mcp</code>. It has three tools: <code>search_components</code>{' '}
+  for natural-language search across descriptions and tags, <code>get_component</code> for the full documented prop
+  schema and dependencies, and <code>get_install_command</code> for the exact shadcn or jsrepo command in each variant.
+</p>
+
+<CodeBlock language="json" showLineNumbers>
+  {KINORA_MCP_CONFIG}
+</CodeBlock>
+
+<p className="docs-paragraph dim">
+  Claude Code can add it directly. Other clients take the JSON above in their MCP settings.
+</p>
+
+<CodeBlock language="bash" showLineNumbers>
+  {CLAUDE_MCP_COMMAND}
+</CodeBlock>
+
+<h2 className="docs-section-title">What the tools return</h2>
+
+<ul className="docs-cmds">
+  <li className="docs-prompt">
+    <span className="docs-prompt-text">
+      <code>search_components</code> — ranked matches with category, tags, description and a path, optionally filtered
+      by category.
+    </span>
+  </li>
+  <li className="docs-prompt">
+    <span className="docs-prompt-text">
+      <code>get_component</code> — description, tags, dependencies, all four install variants and every documented prop
+      with its type, default and description.
+    </span>
+  </li>
+  <li className="docs-prompt">
+    <span className="docs-prompt-text">
+      <code>get_install_command</code> — the command, package list and docs URL for one component and variant.
+    </span>
+  </li>
+</ul>
+
+<h2 className="docs-section-title">Install components</h2>
+
+<p className="docs-paragraph dim">
+  The Kinora server does not write files. Pair it with the shadcn MCP server, or run the command it returns.
+</p>
 
   <ol className="docs-steps">
     <DocsStep index={1} title="Add the Kinora registry">
@@ -113,13 +177,16 @@ export const REGISTRY_CONFIG = `{
       </CodeBlock>
     </DocsStep>
 
-    <DocsStep index={2} title="Connect your AI client">
-      <p className="docs-step-text">Set up the shadcn MCP server for your client:</p>
+    <DocsStep index={2} title="Connect the shadcn MCP server">
+      <p className="docs-step-text">Set it up for your client:</p>
       <CommandList items={CLIENTS} />
     </DocsStep>
 
     <DocsStep index={3} title="Ask for components">
-      <p className="docs-step-text">Describe what you want in plain language. Try one of these:</p>
+      <p className="docs-step-text">
+        Describe what you want in plain language. The assistant can search Kinora, read the props and install the
+        matching variant. Try one of these:
+      </p>
       <ul className="docs-cmds">
         {EXAMPLE_PROMPTS.map(prompt => (
           <li className="docs-prompt" key={prompt}>
@@ -129,17 +196,18 @@ export const REGISTRY_CONFIG = `{
         ))}
       </ul>
     </DocsStep>
+
   </ol>
 
-  <h2 className="docs-section-title">Learn more</h2>
+<h2 className="docs-section-title">Learn more</h2>
 
-  <a className="docs-link-tile" href="https://ui.shadcn.com/docs/mcp" target="_blank" rel="noreferrer">
-    <span className="docs-link-tile-text">
-      <span className="docs-link-tile-title">shadcn MCP documentation</span>
-      <span className="docs-link-tile-desc">Manual setup for other clients, and more ways to use the server.</span>
-    </span>
-    <LuArrowUpRight aria-hidden="true" />
-  </a>
+<a className="docs-link-tile" href="https://ui.shadcn.com/docs/mcp" target="_blank" rel="noreferrer">
+  <span className="docs-link-tile-text">
+    <span className="docs-link-tile-title">shadcn MCP documentation</span>
+    <span className="docs-link-tile-desc">Manual setup for other clients, and more ways to use the server.</span>
+  </span>
+  <LuArrowUpRight aria-hidden="true" />
+</a>
 
   <DocsButtonBar
     next={{ label: 'Browse Components', route: '/get-started/index' }}

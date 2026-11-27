@@ -1,4 +1,7 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
+import { HugeiconsIcon } from '@hugeicons/react';
+import { SparklesIcon } from '@hugeicons/core-free-icons';
+import { toast } from 'sonner';
 import { getLanguage } from '../../utils/utils';
 import { useComponentPropsContext } from '../../hooks/useComponentPropsContext';
 import { injectPropsIntoCode } from '../../utils/codeGeneration';
@@ -8,10 +11,13 @@ import CodeOptions, { CSS, Tailwind, TSCSS, TSTailwind } from './CodeOptions';
 import CodeSection from './CodeSection';
 
 const SKIP_KEYS = new Set(['tailwind', 'css', 'tsTailwind', 'tsCode', 'dependencies']);
+const AI_EXAMPLES_ENABLED = import.meta.env.VITE_AI_EXAMPLES === '1';
 
 const CodeExample = ({ codeObject, componentName }) => {
   const { tailwind, css, tsTailwind, tsCode, code, usage, dependencies } = codeObject;
-  const { props, hasChanges, demoOnlyProps, computedProps } = useComponentPropsContext();
+  const { props, defaultProps, hasChanges, demoOnlyProps, computedProps } = useComponentPropsContext();
+  const [aiExample, setAiExample] = useState('');
+  const [aiLoading, setAiLoading] = useState(false);
 
   const dynamicUsage = useMemo(() => {
     if (!usage || !componentName || !props || Object.keys(props).length === 0) return usage;
@@ -19,6 +25,33 @@ const CodeExample = ({ codeObject, componentName }) => {
     const mergedProps = { ...props, ...computedProps };
     return injectPropsIntoCode(usage, mergedProps, {}, componentName, demoOnlyProps);
   }, [usage, props, computedProps, componentName, demoOnlyProps]);
+
+  const generateExample = async () => {
+    const mergedProps = { ...props, ...computedProps };
+    const changedProps = Object.fromEntries(
+      Object.entries(mergedProps).filter(([key, value]) => {
+        if (demoOnlyProps?.includes(key) || typeof value === 'function') return false;
+        return JSON.stringify(value) !== JSON.stringify(defaultProps?.[key]);
+      })
+    );
+
+    setAiLoading(true);
+    try {
+      const response = await fetch('/api/example', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ component: componentName, props: changedProps })
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.error || 'Could not generate an example');
+      setAiExample(data.example);
+      toast.success('Example generated from your settings');
+    } catch (error) {
+      toast.error(error.message);
+    } finally {
+      setAiLoading(false);
+    }
+  };
 
   const renderCssSection = () =>
     css && (
@@ -35,9 +68,29 @@ const CodeExample = ({ codeObject, componentName }) => {
         <CodeSection
           title="Usage"
           note={hasChanges ? 'With your settings' : null}
-          actions={<CodeCopyButton codeString={dynamicUsage} />}
+          actions={
+            <>
+              {AI_EXAMPLES_ENABLED && componentName && (
+                <button type="button" className="docs-tool" onClick={generateExample} disabled={aiLoading}>
+                  <HugeiconsIcon icon={SparklesIcon} size={14} strokeWidth={1.6} aria-hidden="true" />
+                  {aiLoading ? 'Generating…' : 'Generate with AI'}
+                </button>
+              )}
+              <CodeCopyButton codeString={dynamicUsage} />
+            </>
+          }
         >
           <CodeHighlighter snippetId="usage" language="jsx" codeString={dynamicUsage} showCopyButton={false} />
+        </CodeSection>
+      )}
+
+      {aiExample && (
+        <CodeSection
+          title="AI example"
+          note="Generated from your settings"
+          actions={<CodeCopyButton codeString={aiExample} />}
+        >
+          <CodeHighlighter snippetId="ai-example" language="jsx" codeString={aiExample} showCopyButton={false} />
         </CodeSection>
       )}
 

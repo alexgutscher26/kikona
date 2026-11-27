@@ -43,8 +43,9 @@ export const PAGE_METADATA = {
     title: 'React Component Registry MCP Setup | Kinora',
     heading: 'MCP Server',
     description:
-      'Connect your coding agent to the Kinora registry through the shadcn MCP server to discover and install components.',
-    intro: 'Connect your coding agent to the Kinora registry through the shadcn MCP server.'
+      'Connect your coding agent to the Kinora MCP server for catalogue search, prop schemas and install commands, with the shadcn MCP server writing the files.',
+    intro:
+      'Connect your coding agent to the Kinora MCP server for catalogue search, prop schemas and install commands, then let shadcn write the files.'
   },
   '/get-started/changelog': {
     title: 'Kinora Changelog | New Components and Updates',

@@ -8,7 +8,5 @@
     "html_handling": "drop-trailing-slash",
     "not_found_handling": "404-page"
   },
-  // Required by `wrangler preview` (the per-PR Previews workflow); empty because this Worker has no
-  // preview-specific vars or bindings.
   "previews": {}
 }

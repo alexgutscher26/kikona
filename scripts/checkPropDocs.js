@@ -92,7 +92,7 @@ export function readSourceDefaults(file, name) {
   return defaults;
 }
 
-export function readPropTable(file) {
+function readPropArray(file) {
   const { ast, declarations } = parse(file);
   let initializer;
   walk(ast, node => {
@@ -107,15 +107,46 @@ export function readPropTable(file) {
   }
   if (initializer && ts.isParenthesizedExpression(initializer)) initializer = initializer.expression;
   if (!initializer || !ts.isArrayLiteralExpression(initializer)) throw new Error(`Cannot read propData in ${file}`);
-  return initializer.elements.flatMap(row => {
-    if (!ts.isObjectLiteralExpression(row)) return [];
-    const fields = new Map(
-      row.properties.filter(ts.isPropertyAssignment).map(prop => [prop.name.getText(), prop.initializer])
-    );
+  return { ast, declarations, elements: initializer.elements };
+}
+
+const fieldsOf = row =>
+  ts.isObjectLiteralExpression(row)
+    ? new Map(row.properties.filter(ts.isPropertyAssignment).map(prop => [prop.name.getText(), prop.initializer]))
+    : null;
+
+export function readPropTable(file) {
+  const data = readPropArray(file);
+  if (!data) return null;
+  const { ast, declarations, elements } = data;
+  return elements.flatMap(row => {
+    const fields = fieldsOf(row);
+    if (!fields) return [];
     const name = scalar(fields.get('name'), declarations);
     const node = fields.get('default');
     const value = scalar(node, declarations);
     return typeof name === 'string' && value !== undefined ? [{ name, value, node, ast }] : [];
+  });
+}
+
+/** Full documented prop schema (including rows without a literal default), for agents and examples. */
+export function readPropSchema(file) {
+  const data = readPropArray(file);
+  if (!data) return [];
+  const { declarations, elements } = data;
+  return elements.flatMap(row => {
+    const fields = fieldsOf(row);
+    if (!fields) return [];
+    const name = scalar(fields.get('name'), declarations);
+    if (typeof name !== 'string') return [];
+    return [
+      {
+        name,
+        type: scalar(fields.get('type'), declarations) ?? '',
+        default: scalar(fields.get('default'), declarations) ?? null,
+        description: scalar(fields.get('description'), declarations) ?? ''
+      }
+    ];
   });
 }
 

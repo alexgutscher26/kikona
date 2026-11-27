@@ -19,13 +19,25 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const FILES = [
   'src/constants/componentManifest.js',
   'src/constants/searchIndex.js',
+  'src/constants/kitDependencies.js',
+  'public/mcp/catalogue.json',
   'public/llms.txt',
   'public/sitemap.xml',
   'public/rss.xml',
   'public/_headers'
 ];
 const DIRS = ['public/r'];
-const GENERATORS = ['registry:build', 'manifest', 'search:index', 'llms:text', 'sitemap', 'rss', 'headers'];
+const GENERATORS = [
+  'registry:build',
+  'mcp:catalogue',
+  'kit:data',
+  'manifest',
+  'search:index',
+  'llms:text',
+  'sitemap',
+  'rss',
+  'headers'
+];
 
 const walk = dir =>
   fs

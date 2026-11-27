@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "concurrently -n \"registry,docs\" -c \"blue,green\" \"npm run registry:dev\" \"vite\"",
-    "build": "npm run check:prop-docs && npm run registry:build && npm run manifest && npm run search:index && npm run llms:text && npm run sitemap && npm run rss && npm run headers && vite build && npm run og:routes && npm run verify:seo",
+    "build": "npm run check:prop-docs && npm run registry:build && npm run mcp:catalogue && npm run kit:data && npm run manifest && npm run search:index && npm run llms:text && npm run sitemap && npm run rss && npm run headers && vite build && npm run og:routes && npm run verify:seo",
     "new:component": "node scripts/generateComponent.js",
     "remove:component": "node ./scripts/removeComponent.js",
     "audit:assets": "node ./scripts/auditAssets.js",
@@ -18,6 +18,8 @@
     "changelog": "node ./scripts/generateChangelog.js",
     "manifest": "node ./scripts/generateManifest.js",
     "search:index": "node ./scripts/generateSearchIndex.js",
+    "mcp:catalogue": "node ./scripts/generateMcpCatalogue.js",
+    "kit:data": "node ./scripts/generateKitData.js",
     "llms:text": "node ./scripts/generateLlmsText.js",
     "headers": "node ./scripts/generateHeaders.js",
     "sitemap": "node ./scripts/generateSitemap.js",

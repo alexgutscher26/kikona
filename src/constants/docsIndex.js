@@ -50,8 +50,9 @@ export const docsIndex = [
     title: 'MCP Server',
     path: '/get-started/mcp',
     category: 'Get Started',
-    description: 'Connect your coding agent to the Kinora registry through the shadcn MCP server.',
-    tags: ['mcp', 'agent', 'shadcn', 'ai'],
+    description:
+      'Connect your agent to the Kinora MCP server for catalogue search, prop schemas and install commands, plus the shadcn server that writes files.',
+    tags: ['mcp', 'agent', 'shadcn', 'ai', 'search', 'props'],
     props: []
   },
   {
