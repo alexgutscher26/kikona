@@ -833,10 +833,16 @@
     <loc>https://kinora.dev/get-started/upgrading</loc>
   </url>
   <url>
+    <loc>https://kinora.dev/get-started/registry</loc>
+  </url>
+  <url>
     <loc>https://kinora.dev/get-started/mcp</loc>
   </url>
   <url>
     <loc>https://kinora.dev/get-started/changelog</loc>
+  </url>
+  <url>
+    <loc>https://kinora.dev/get-started/faq</loc>
   </url>
   <url>
     <loc>https://kinora.dev/pages/ai-visibility</loc>

@@ -41,6 +41,14 @@ export const PAGE_METADATA = {
     intro:
       'There is no package to bump: components are files you own. Upgrading means re-adding the current source and merging it into yours.'
   },
+  '/get-started/registry': {
+    title: 'Component Registry JSON Schema | Kinora',
+    heading: 'Registry',
+    description:
+      'Kinora publishes every component as shadcn registry-item JSON: the item and index shapes, every field, and how to install components without shadcn or jsrepo.',
+    intro:
+      'Every component is published as JSON under /r/. The format is the shadcn registry-item schema, so the CLIs read it directly, and so can your own scripts.'
+  },
   '/get-started/mcp': {
     title: 'React Component Registry MCP Setup | Kinora',
     heading: 'MCP Server',
@@ -54,6 +62,14 @@ export const PAGE_METADATA = {
     heading: 'Changelog',
     description: 'Keep up with the newest additions to Kinora.',
     intro: 'Keep up with the newest additions to Kinora.'
+  },
+  '/get-started/faq': {
+    title: 'Kinora FAQ | Variants, SSR, Licensing and Updates',
+    heading: 'FAQ',
+    description:
+      'Answers to the questions that come up most: which variant to install, Tailwind and SSR caveats, licensing, updates and reading the catalogue as data.',
+    intro:
+      'Short answers to the questions that come up before and after installing. Each one points at the page that goes deeper.'
   },
   '/pages/ai-visibility': {
     title: 'AI Visibility Landing Page Template | Kinora',

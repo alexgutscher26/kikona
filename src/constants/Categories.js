@@ -2,7 +2,17 @@
 export const CATEGORIES = [
   {
     name: 'Get Started',
-    subcategories: ['Introduction', 'Installation', 'Frameworks', 'Recipes', 'Upgrading', 'MCP', 'Changelog']
+    subcategories: [
+      'Introduction',
+      'Installation',
+      'Frameworks',
+      'Recipes',
+      'Upgrading',
+      'Registry',
+      'MCP',
+      'Changelog',
+      'FAQ'
+    ]
   },
   {
     name: 'Text Animations',

@@ -1,0 +1,114 @@
+import DocPage from '../components/docs/DocPage';
+import DocsButtonBar from './DocsButtonBar';
+
+<DocPage title="FAQ" source="src/docs/Faq.mdx">
+  <p className="docs-lead">
+    Short answers to the questions that come up before and after installing. Each one points at the page that goes
+    deeper.
+  </p>
+
+## Choosing a component
+
+### Is Kinora an npm package?
+
+No. Every component is source you copy into your project, so there is nothing to import from a package and nothing to
+upgrade as a dependency. Install one with the shadcn or jsrepo CLI, or copy the files from its Code tab. See
+[Installation](/get-started/installation).
+
+### Which of the four variants should I pick?
+
+JavaScript or TypeScript, styled with plain CSS or Tailwind: `JS-CSS`, `JS-TW`, `TS-CSS`, `TS-TW`. All four expose the
+same props and render the same thing, so pick the one that matches your project and stay with it — mixing variants of the
+same component in one app is how you end up with two different stylesheets. The site's Preferences menu keeps every code
+tab and install command on your choice.
+
+### Do I need Tailwind?
+
+No. The CSS variants ship their own stylesheet and work in any React project. The Tailwind variants target Tailwind v4
+and use utilities v3 does not have (`not-*`, `in-data-[…]`, `@container`), so upgrade before installing one. See
+[Frameworks](/get-started/frameworks).
+
+### Can I copy the source by hand?
+
+Yes. The repository keeps all four flavours side by side: `src/content` (JavaScript + CSS), `src/tailwind` (JavaScript +
+Tailwind), `src/ts-default` (TypeScript + CSS) and `src/ts-tailwind` (TypeScript + Tailwind). Keep the CSS import and the
+`'use client';` first line when you move a file.
+
+### How much does a component pull in?
+
+Only its own source plus the packages it lists. There is no shared runtime to add. The Code tab lists the dependencies
+for the variant you have selected, and each component's demo bundle size is on its card and on the
+[compare page](/compare).
+
+## Using a component
+
+### Nothing renders — the area is blank.
+
+Almost always the parent has no height. Canvas components size themselves to their container, and an element with
+`height: auto` and no content is zero pixels tall. Give the wrapper a height or make it fill a positioned parent
+(`position: absolute; inset: 0`). [Frameworks](/get-started/frameworks) covers this and the other usual causes.
+
+### Does a component work in a Next.js Server Component?
+
+Yes. Every file starts with `'use client';`, so importing it from a Server Component is fine — keep that line. What does
+not work is `dynamic(..., { ssr: false })` in a Server Component: that option only applies inside a client component.
+
+### My styles changed after installing a component.
+
+Two usual causes. A Tailwind variant installed into a v3 project: the utilities exist but resolve to nothing. Or a CSS
+variant whose stylesheet import was dropped in the move. Both are covered in [Installation](/get-started/installation).
+
+### How do I tune a component without editing the code?
+
+Most of what you would change is a prop. The Customize panel on each demo edits them live and the code tab follows, and
+a preset can be shared as a `?preset=` link. For anything beyond props, edit the source — it is yours.
+
+### Does it respect reduced motion and the keyboard?
+
+Every canvas and WebGL source has a `prefers-reduced-motion` guard and there is a global CSS fallback for transitions.
+Controls are native inputs where possible, with visible focus rings, and each component page has an Accessibility tab
+that describes its motion, keyboard behaviour and screen-reader treatment. That covers the component, not your page:
+check the composition you build.
+
+## Project
+
+### Can I use the components in commercial or client work?
+
+Yes. Kinora is free for personal and commercial projects, client work included, under the MIT + Commons Clause license.
+What you cannot do is sell, sublicense or redistribute the components themselves — on their own, in a bundle or as a
+port. The full text is on the [introduction page](/get-started/introduction).
+
+### How do I update a component I already copied?
+
+There are no release tags, so there is no version to bump: re-add the current source and diff it into yours. Each
+component page lists its recorded updates with dates, and [Upgrading](/get-started/upgrading) walks through the workflow.
+
+### Where are my favourites kept?
+
+In this browser, in `localStorage`. Nothing leaves your machine unless you turn on the optional GitHub sync, which is
+only built into the site when `VITE_FAVORITES_SYNC=1`. You can export and import them as JSON from the
+[favorites page](/favorites).
+
+### Can a script or an agent read the catalogue?
+
+Yes, four ways: the registry JSON under `/r/` (see [Registry](/get-started/registry)), the public API at
+`/api/components.json` and `/api/search?q=`, the MCP server at `/mcp` (see [MCP](/get-started/mcp)), and `llms.txt` plus
+`llms-full.txt` for a plain-text map with prop tables.
+
+### A component I used is gone from the site.
+
+Removed components stop being built, registered and published; their old URLs answer `410` and link back to the
+catalogue. The copy you installed keeps working, because you own it. The [changelog](/get-started/changelog) records
+what was added and updated.
+
+### Are there Vue or Svelte versions?
+
+No. These are React components — hooks, refs and canvas effects — and no official ports are published.
+
+### Where do I report a bug or ask for a component?
+
+Open an issue at [github.com/kinora-ui/kinora](https://github.com/kinora-ui/kinora/issues). Component pages link to their
+source, which is the quickest place to check whether the behaviour is a bug or a prop.
+
+  <DocsButtonBar previous={{ label: 'Changelog', route: '/get-started/changelog' }} />
+</DocPage>

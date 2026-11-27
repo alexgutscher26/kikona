@@ -1,0 +1,227 @@
+import DocPage from '../components/docs/DocPage';
+import DocsButtonBar from './DocsButtonBar';
+import CodeBlock from './CodeBlock';
+
+export const ITEM_EXAMPLE = `{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "Lightning-JS-CSS",
+  "title": "Lightning",
+  "description": "Crackling, branching lightning that bends toward the cursor and strikes wherever you click.",
+  "type": "registry:component",
+  "files": [
+    {
+      "type": "registry:file",
+      "path": "Lightning.css",
+      "target": "@components/Lightning.css",
+      "content": ".lightning { ... }"
+    },
+    {
+      "type": "registry:component",
+      "path": "Lightning.jsx",
+      "content": "'use client';\\n\\nimport { useEffect, useRef } from 'react';\\n…"
+    }
+  ],
+  "registryDependencies": [],
+  "dependencies": []
+}`;
+
+export const CONSUMER = `import { mkdir, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+
+// node fetch-item.mjs Lightning-JS-CSS src/components
+const [name, targetRoot = 'src/components'] = process.argv.slice(2);
+const item = await (await fetch(\`https://kinora.dev/r/\${name}.json\`)).json();
+
+for (const file of item.files) {
+const relative = (file.target ?? file.path).replace(/^@components\\//, '');
+const out = path.join(targetRoot, relative);
+await mkdir(path.dirname(out), { recursive: true });
+await writeFile(out, file.content, 'utf8');
+}
+
+if (item.dependencies.length) console.log(\`npm i \${item.dependencies.join(' ')}\`);`;
+
+export const INDEX_EXAMPLE = `{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "@kinora",
+  "homepage": "https://kinora.dev",
+  "items": [
+    {
+      "name": "Lightning-JS-CSS",
+      "title": "Lightning",
+      "description": "Crackling, branching lightning that bends toward the cursor and strikes wherever you click.",
+      "type": "registry:component",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        { "type": "registry:file", "path": "Lightning.css", "target": "@components/Lightning.css" },
+        { "type": "registry:component", "path": "Lightning.jsx" }
+      ]
+    }
+  ]
+}`;
+
+<DocPage title="Registry" source="src/docs/Registry.mdx">
+  <p className="docs-lead">
+    Every component is also published as JSON. The format is the shadcn registry-item schema, so the shadcn and jsrepo
+    CLIs read it directly — and so can a script, a build step or an agent that knows nothing about either.
+  </p>
+
+<h2 className="docs-section-title">Two addresses, two shapes</h2>
+
+<p className="docs-paragraph">
+  There are {`201 × 4 = 804`} item files plus one index, all plain static files under <code>/r/</code>:
+</p>
+
+<ul className="docs-list">
+  <li className="docs-list-item">
+    <code>/r/Silk-TS-TW.json</code> — one item, with the full text of every file it ships. This is what the CLIs fetch.
+  </li>
+  <li className="docs-list-item">
+    <code>/r/registry.json</code> — the index: all 804 items with their metadata and file paths, but no file contents.
+    Use it to discover what exists without downloading 18 MB.
+  </li>
+</ul>
+
+<p className="docs-paragraph">
+  The file name is the item name. A name is the component plus two suffixes: <code>Silk</code> + <code>-TS-</code> for
+  TypeScript or <code>-JS-</code> for JavaScript, then <code>-TW</code> for Tailwind or <code>-CSS</code> for plain CSS.
+  So <code>Silk-TS-TW</code> is the TypeScript + Tailwind build of <code>Silk</code>. The four variants of a component
+  expose the same props and render the same thing; only the source differs.
+</p>
+
+<h2 className="docs-section-title">The item shape</h2>
+
+<p className="docs-paragraph">
+  One item, with both file kinds of a CSS variant. The <code>content</code> strings are trimmed here — the served file
+  carries the whole file, which is the point of this endpoint.
+</p>
+
+<CodeBlock language="json" showLineNumbers>
+  {ITEM_EXAMPLE}
+</CodeBlock>
+
+<h2 className="docs-section-title">Fields</h2>
+
+<ul className="docs-list">
+  <li className="docs-list-item">
+    <code>$schema</code> — <code>https://ui.shadcn.com/schema/registry-item.json</code>, so editors validate the file
+    and the shadcn CLI recognises the shape.
+  </li>
+  <li className="docs-list-item">
+    <code>name</code> — the stable key, unique across the registry, and the file name under <code>/r/</code>. Treat it
+    as an identifier: it does not change when the component does.
+  </li>
+  <li className="docs-list-item">
+    <code>title</code> and <code>description</code> — the display name and the one-sentence summary used on the
+    component page.
+  </li>
+  <li className="docs-list-item">
+    <code>type</code> — always <code>registry:component</code> today: the item is a component, not a hook, page or style
+    pack.
+  </li>
+  <li className="docs-list-item">
+    <code>files[]</code> — one entry, or two for a CSS variant that also ships a stylesheet. Each has <code>type</code>{' '}
+    (<code>registry:component</code> for source, <code>registry:file</code> for the stylesheet), <code>path</code>, an
+    optional <code>target</code> and <code>content</code>.
+  </li>
+  <li className="docs-list-item">
+    <code>files[].path</code> — where the file sits inside the item, e.g. <code>Lightning.jsx</code> or{' '}
+    <code>Silk/Silk.tsx</code>. It is the path the CLI resolves into your components directory.
+  </li>
+  <li className="docs-list-item">
+    <code>files[].target</code> — where to write the file, when it is not simply the path. Only stylesheets set it, as{' '}
+    <code>@components/Lightning.css</code>: <code>@components</code> is the alias the consumer maps to its own
+    components directory.
+  </li>
+  <li className="docs-list-item">
+    <code>files[].content</code> — the complete file as a string, including the <code>&apos;use client&apos;;</code>{' '}
+    directive and the sibling CSS import. Nothing is fetched or resolved later.
+  </li>
+  <li className="docs-list-item">
+    <code>dependencies</code> — npm packages the component imports, with the range it was built against:{' '}
+    <code>gsap@^3.13.0</code>, <code>@gsap/react@^2.1.2</code>. Install them before rendering the component; 360 of the
+    804 items declare at least one.
+  </li>
+  <li className="docs-list-item">
+    <code>registryDependencies</code> — other registry items this one needs. Empty for every item today: components in
+    this library do not import each other.
+  </li>
+</ul>
+
+<h2 className="docs-section-title">Consuming it without shadcn or jsrepo</h2>
+
+<p className="docs-paragraph">
+  The only thing a consumer has to do is write <code>files[].content</code> to disk and install{' '}
+  <code>dependencies</code>. This script does exactly that, with no CLI involved:
+</p>
+
+<CodeBlock language="js" showLineNumbers>
+  {CONSUMER}
+</CodeBlock>
+
+<ul className="docs-list">
+  <li className="docs-list-item">
+    Run it as <code>node fetch-item.mjs Lightning-JS-CSS src/components</code>. The stylesheet has a <code>target</code>
+    , so it lands at <code>src/components/Lightning.css</code> next to the component.
+  </li>
+  <li className="docs-list-item">
+    Keep the first line of the source (<code>&apos;use client&apos;;</code>) and the CSS import. They are what make the
+    file work in Next.js and what loads the stylesheet in a bundler.
+  </li>
+  <li className="docs-list-item">
+    Write the files with the same extension: <code>.jsx</code> for the JS variants, <code>.tsx</code> for the TS ones. A
+    TypeScript variant in a <code>.jsx</code> file will not typecheck.
+  </li>
+  <li className="docs-list-item">
+    There is no <code>Access-Control-Allow-Origin</code> header on <code>/r/</code>, so fetch it from a server, a build
+    step or a terminal — not from a cross-origin browser tab.
+  </li>
+</ul>
+
+<h2 className="docs-section-title">The index</h2>
+
+<p className="docs-paragraph">
+  <code>/r/registry.json</code> is the shadcn registry schema: the same item metadata, with file paths instead of
+  contents. It is the cheap way to build a picker or check that a name exists.
+</p>
+
+<CodeBlock language="json" showLineNumbers>
+  {INDEX_EXAMPLE}
+</CodeBlock>
+
+<h2 className="docs-section-title">What the registry does not contain</h2>
+
+<ul className="docs-list">
+  <li className="docs-list-item">
+    <strong>Props.</strong> The registry is about files, so it carries no prop schema. Prop names, types and defaults
+    live in the MCP catalogue (see{' '}
+    <a className="docs-inline-link" href="/get-started/mcp">
+      MCP
+    </a>
+    ) and in <code>llms-full.txt</code>.
+  </li>
+  <li className="docs-list-item">
+    <strong>Previews.</strong> Posters and videos are separate media under <code>/assets/</code>. The public API at{' '}
+    <code>/api/components.json</code> is the summary view, with a poster path and variant install commands.
+  </li>
+  <li className="docs-list-item">
+    <strong>Versions.</strong> There is no <code>version</code> field and no tag to pin. See below.
+  </li>
+</ul>
+
+<h2 className="docs-section-title">Stability</h2>
+
+<p className="docs-paragraph">
+  The registry is rebuilt from the four source folders for every release, so <code>name</code> is the part you can rely
+  on and <code>content</code> is the part that moves. A component that is removed from the catalogue stops being
+  published and its old URL answers <code>410</code> with a link back to the catalogue; the copy in your project is
+  unaffected. Dependency ranges can move between releases, which is why the shadcn CLI and the script above report them
+  instead of silently installing whatever is current.
+</p>
+
+  <DocsButtonBar
+    next={{ label: 'MCP Server', route: '/get-started/mcp' }}
+    previous={{ label: 'Upgrading', route: '/get-started/upgrading' }}
+  />
+</DocPage>

@@ -106,9 +106,19 @@ const DOC_LINKS = [
     note: 'How to merge component updates into your copy, with the recorded change history.'
   },
   {
+    label: 'Registry',
+    url: `${SITE}/get-started/registry`,
+    note: 'The /r/ JSON: item and index shapes, every field, and consuming it without shadcn or jsrepo.'
+  },
+  {
     label: 'MCP Setup',
     url: `${SITE}/get-started/mcp`,
     note: 'Set up a MCP server to help you with development.'
+  },
+  {
+    label: 'FAQ',
+    url: `${SITE}/get-started/faq`,
+    note: 'Variants, Tailwind, SSR, blank canvases, licensing, updates and reading the catalogue as data.'
   },
   {
     label: 'Full component reference',

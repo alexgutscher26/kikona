@@ -1,6 +1,7 @@
 import DocPage from '../components/docs/DocPage';
 import ChangelogFeed from './ChangelogFeed';
 import ChangelogSubscribe from '../components/docs/ChangelogSubscribe';
+import DocsButtonBar from './DocsButtonBar';
 import { CHANGELOG_DESCRIPTION } from '../utils/changelog';
 
 <DocPage title="Changelog" source="src/docs/Changelog.mdx" className="changelog">
@@ -9,4 +10,9 @@ import { CHANGELOG_DESCRIPTION } from '../utils/changelog';
 <ChangelogSubscribe />
 
   <ChangelogFeed />
+
+  <DocsButtonBar
+    next={{ label: 'FAQ', route: '/get-started/faq' }}
+    previous={{ label: 'MCP Server', route: '/get-started/mcp' }}
+  />
 </DocPage>

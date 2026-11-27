@@ -47,6 +47,15 @@ export const docsIndex = [
     props: []
   },
   {
+    title: 'Registry',
+    path: '/get-started/registry',
+    category: 'Get Started',
+    description:
+      'The JSON published under /r/: the item and index shapes, every field in the shadcn schema, and how to consume it without shadcn or jsrepo.',
+    tags: ['registry', 'json', 'schema', 'shadcn', 'jsrepo', 'automation', 'api'],
+    props: []
+  },
+  {
     title: 'MCP Server',
     path: '/get-started/mcp',
     category: 'Get Started',
@@ -61,6 +70,15 @@ export const docsIndex = [
     category: 'Get Started',
     description: 'Every new component and update, grouped by month, with an RSS feed.',
     tags: ['changelog', 'new', 'updates', 'rss'],
+    props: []
+  },
+  {
+    title: 'FAQ',
+    path: '/get-started/faq',
+    category: 'Get Started',
+    description:
+      'Short answers on variants, Tailwind, SSR, blank canvases, licensing, updates and reading the catalogue as data.',
+    tags: ['faq', 'help', 'questions', 'license', 'ssr', 'tailwind', 'variants'],
     props: []
   }
 ];

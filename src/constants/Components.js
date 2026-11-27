@@ -4,8 +4,10 @@ const getStarted = {
   frameworks: () => import('../docs/Frameworks.mdx'),
   recipes: () => import('../docs/Recipes.mdx'),
   upgrading: () => import('../docs/Upgrading.mdx'),
+  registry: () => import('../docs/Registry.mdx'),
   mcp: () => import('../docs/McpServer.mdx'),
-  changelog: () => import('../docs/Changelog.mdx')
+  changelog: () => import('../docs/Changelog.mdx'),
+  faq: () => import('../docs/Faq.mdx')
 };
 
 const animations = {
