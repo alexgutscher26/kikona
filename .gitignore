@@ -19,6 +19,7 @@ node_modules
 dist
 dist-ssr
 *.local
+.cache
 components.json
 public/default
 public/tailwind

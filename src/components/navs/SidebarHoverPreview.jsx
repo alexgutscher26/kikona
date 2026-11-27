@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { useColorMode } from '../setup/color-mode';
 import ResponsivePoster from '../common/ResponsivePoster';
+import { mediaUrl } from '../../utils/media';
 
 const SidebarHoverPreview = ({ preview, x, y }) => {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -32,6 +33,7 @@ const SidebarHoverPreview = ({ preview, x, y }) => {
   }, [previewKey, activeIndex]);
 
   const activeItem = items[activeIndex];
+  const activeVideoBase = mediaUrl(activeItem?.videoBase);
 
   return (
     <AnimatePresence>
@@ -57,23 +59,23 @@ const SidebarHoverPreview = ({ preview, x, y }) => {
               >
                 {activeItem.type === 'video' ? (
                   <video src={activeItem.src} autoPlay loop muted playsInline preload="metadata" />
-                ) : activeItem.videoBase ? (
+                ) : activeVideoBase ? (
                   <video
-                    key={`${activeItem.videoBase}${videoSuffix}`}
+                    key={`${activeVideoBase}${videoSuffix}`}
                     autoPlay
                     loop
                     muted
                     playsInline
                     preload="metadata"
-                    poster={`${activeItem.videoBase}${videoSuffix}.webp`}
+                    poster={`${activeVideoBase}${videoSuffix}.webp`}
                     onPlaying={() => setVideoStarted(true)}
                   >
-                    <source src={`${activeItem.videoBase}${videoSuffix}.webm`} type="video/webm" />
-                    <source src={`${activeItem.videoBase}${videoSuffix}.mp4`} type="video/mp4" />
+                    <source src={`${activeVideoBase}${videoSuffix}.webm`} type="video/webm" />
+                    <source src={`${activeVideoBase}${videoSuffix}.mp4`} type="video/mp4" />
                   </video>
                 ) : null}
                 {activeItem.videoBase && !videoStarted ? (
-                  <ResponsivePoster base={`${activeItem.videoBase}${videoSuffix}`} eager />
+                  <ResponsivePoster base={`${activeVideoBase}${videoSuffix}`} eager />
                 ) : null}
                 {!activeItem.videoBase && activeItem.type !== 'video' ? (
                   <img

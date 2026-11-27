@@ -11,6 +11,7 @@ import { toast } from 'sonner';
 import { announce } from '../../utils/announce';
 import { componentMetadata } from '../../constants/Information';
 import { rankComponentSearch } from '../../utils/componentSearch';
+import { mediaUrl } from '../../utils/media';
 import {
   getSavedComponents,
   isComponentSaved,
@@ -714,7 +715,8 @@ const LazyCardMedia = ({ videoUrl, playing, title }) => {
   const { colorMode } = useColorMode();
   const base = useMemo(() => {
     const plain = videoUrl ? videoUrl.replace(/\.(webm|mp4)$/i, '') : '';
-    return plain && colorMode === 'light' ? `${plain}-light` : plain;
+    const themed = plain && colorMode === 'light' ? `${plain}-light` : plain;
+    return mediaUrl(themed);
   }, [videoUrl, colorMode]);
   const webm = base ? `${base}.webm` : '';
   const mp4 = base ? `${base}.mp4` : '';

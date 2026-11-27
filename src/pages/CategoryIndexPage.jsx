@@ -7,6 +7,7 @@ import { componentMetadata } from '../constants/Information';
 import useNewSinceLastVisit from '../hooks/useNewSinceLastVisit';
 import usePageSEO from '../hooks/usePageSEO';
 import { CATEGORY_SEO } from '../utils/seo';
+import { buildCategoryStructuredData } from '../utils/structuredData';
 
 const CATEGORY_KEYS = {
   components: 'Components',
@@ -25,8 +26,13 @@ const CategoryIndexPage = () => {
     [key]
   );
   const newSinceLastVisit = useNewSinceLastVisit(Object.keys(list));
+  const pageSEO = seo ?? { title: 'Category not found | Kinora', robots: 'noindex, follow' };
+  const structuredData = useMemo(
+    () => (seo ? buildCategoryStructuredData({ heading: seo.heading, description: seo.description, path: seo.path }) : null),
+    [seo]
+  );
 
-  usePageSEO(seo ?? { title: 'Category not found | Kinora', robots: 'noindex, follow' });
+  usePageSEO(pageSEO, { structuredData, rss: seo ? `/rss/${category}.xml` : null });
 
   if (!key) {
     return (
@@ -45,6 +51,10 @@ const CategoryIndexPage = () => {
     <Box>
       <ComponentList
         title={seo.heading}
+        breadcrumbs={[
+          { name: 'Home', path: '/' },
+          { name: seo.heading, path: seo.path }
+        ]}
         list={list}
         hasFavoriteButton
         sorting="alphabetical"

@@ -23,11 +23,11 @@ export const CONTENT_SECURITY_POLICY = [
   `script-src 'self' ${INLINE_SCRIPT_HASHES.map(hash => `'${hash}'`).join(' ')} https://cdn.jsdelivr.net`,
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "style-src-attr 'unsafe-inline'",
-  "img-src 'self' data: blob: https://images.unsplash.com https://picsum.photos https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com https://github.com https://avatars.githubusercontent.com https://pbs.twimg.com",
+  "img-src 'self' data: blob: https://images.unsplash.com https://picsum.photos https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com https://github.com https://avatars.githubusercontent.com https://pbs.twimg.com https://media.kinora.dev",
   "font-src 'self' data: https://fonts.gstatic.com",
-  "media-src 'self' blob: mediastream:",
+  "media-src 'self' blob: mediastream: https://media.kinora.dev",
   "worker-src 'self' blob:",
-  "connect-src 'self' https://kinora.dev https://api.github.com https://github-contributions-api.jogruber.de https://api.fxtwitter.com https://cdn.jsdelivr.net https://raw.githubusercontent.com"
+  "connect-src 'self' https://kinora.dev https://api.github.com https://github-contributions-api.jogruber.de https://api.fxtwitter.com https://cdn.jsdelivr.net https://raw.githubusercontent.com https://*.ingest.sentry.io https://*.ingest.us.sentry.io"
 ].join('; ');
 
 // Camera and microphone stay available to same-origin demos (ReflectiveCard, GridScan, VoicePill).

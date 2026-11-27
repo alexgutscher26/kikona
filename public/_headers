@@ -1,0 +1,24 @@
+/*
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; frame-src 'none'; form-action 'self'; manifest-src 'self'; script-src 'self' 'sha256-b5Rb7WCBcdak6VkqF/94kOgLZgwbcj2N7zNPf6z3kY0=' 'sha256-3Ij2fm/VwayYnUZJJFSSSckj9WF6CxI8KXRJeXG2/7c=' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; style-src-attr 'unsafe-inline'; img-src 'self' data: blob: https://images.unsplash.com https://picsum.photos https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com https://github.com https://avatars.githubusercontent.com https://pbs.twimg.com https://media.kinora.dev; font-src 'self' data: https://fonts.gstatic.com; media-src 'self' blob: mediastream: https://media.kinora.dev; worker-src 'self' blob:; connect-src 'self' https://kinora.dev https://api.github.com https://github-contributions-api.jogruber.de https://api.fxtwitter.com https://cdn.jsdelivr.net https://raw.githubusercontent.com https://*.ingest.sentry.io https://*.ingest.us.sentry.io
+  Permissions-Policy: accelerometer=(), bluetooth=(), browsing-topics=(), camera=(self), display-capture=(), fullscreen=(self), geolocation=(), gyroscope=(), magnetometer=(), microphone=(self), payment=(), serial=(), usb=()
+  Cache-Control: no-cache
+
+/assets/*
+  ! Cache-Control
+  Cache-Control: public, max-age=86400
+
+/assets/video/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/*.js
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/*.css
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+/r/*
+  ! Cache-Control
+  Cache-Control: public, max-age=300

@@ -1,0 +1,55 @@
+name: Catalogues
+
+on:
+  push:
+    branches:
+      - main
+  schedule:
+    - cron: '0 5 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  regenerate:
+    name: Regenerate and verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      - uses: actions/cache@v4
+        with:
+          path: .cache
+          key: catalogue-stats-${{ github.run_id }}
+          restore-keys: catalogue-stats-
+
+      - name: Catalogues are deterministic
+        run: npm run verify:catalogues
+
+      - name: Asset and media budgets
+        run: |
+          npm run audit:assets
+          npm run media:budget
+
+      - name: Back up generated catalogues
+        uses: actions/upload-artifact@v4
+        with:
+          name: catalogue-backup-${{ github.run_id }}
+          path: |
+            public/r
+            public/og
+            public/llms.txt
+            public/sitemap.xml
+            public/rss.xml
+            public/_headers
+            media.config.json
+          retention-days: 90

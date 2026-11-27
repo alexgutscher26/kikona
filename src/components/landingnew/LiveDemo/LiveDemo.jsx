@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { useColorMode } from '../../setup/color-mode';
 import useNearOnce from '../../../hooks/useNearOnce';
+import { mediaUrl } from '../../../utils/media';
 import logo from '../../../assets/logos/kinora-logo-small.svg';
 import './LiveDemo.css';
 
@@ -119,7 +120,7 @@ const LiveDemo = () => {
                 {lite ? (
                   <img
                     className="ln-demo-poster"
-                    src={`/assets/video/${card.poster}${light ? '-light' : ''}.webp`}
+                    src={mediaUrl(`/assets/video/${card.poster}${light ? '-light' : ''}.webp`)}
                     alt=""
                     loading="lazy"
                     decoding="async"

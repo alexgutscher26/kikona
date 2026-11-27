@@ -76,8 +76,10 @@ export default defineConfig({
         '**/public/r/**',
         '**/public/og/**',
         '**/public/llms.txt',
+        '**/public/llms-full.txt',
         '**/public/sitemap.xml',
         '**/public/rss.xml',
+        '**/public/rss/**',
         '**/tests/.report/**',
         '**/tests/.results/**'
       ]

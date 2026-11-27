@@ -1,0 +1,976 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
+  <channel>
+    <title>Kinora backgrounds changelog</title>
+    <link>https://kinora.dev/c/backgrounds</link>
+    <description>New and updated Kinora backgrounds.</description>
+    <language>en-us</language>
+    <lastBuildDate>Sat, 14 Nov 2026 12:00:00 GMT</lastBuildDate>
+    <atom:link href="https://kinora.dev/rss/backgrounds.xml" rel="self" type="application/rss+xml" />
+    <image>
+      <url>https://kinora.dev/og.jpg</url>
+      <title>Kinora backgrounds changelog</title>
+      <link>https://kinora.dev/c/backgrounds</link>
+    </image>
+    <item>
+      <title>Updated: Dark Veil</title>
+      <link>https://kinora.dev/backgrounds/dark-veil</link>
+      <guid isPermaLink="false">kinora:Backgrounds/DarkVeil@2026-11-14</guid>
+      <pubDate>Sat, 14 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>No longer shows a blank canvas under React StrictMode, such as in Next.js or Vite during development.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/dark-veil.jpg" length="35597" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/dark-veil.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Faulty Terminal</title>
+      <link>https://kinora.dev/backgrounds/faulty-terminal</link>
+      <guid isPermaLink="false">kinora:Backgrounds/FaultyTerminal@2026-11-14</guid>
+      <pubDate>Sat, 14 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>No longer shows a blank canvas under React StrictMode, such as in Next.js or Vite during development.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/faulty-terminal.jpg" length="73001" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/faulty-terminal.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Ferrofluid</title>
+      <link>https://kinora.dev/backgrounds/ferrofluid</link>
+      <guid isPermaLink="false">kinora:Backgrounds/Ferrofluid@2026-11-14</guid>
+      <pubDate>Sat, 14 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>No longer shows a blank canvas under React StrictMode, such as in Next.js or Vite during development.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/ferrofluid.jpg" length="32466" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/ferrofluid.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Flux Lines</title>
+      <link>https://kinora.dev/backgrounds/flux-lines</link>
+      <guid isPermaLink="false">kinora:Backgrounds/FluxLines@2026-11-14</guid>
+      <pubDate>Sat, 14 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>No longer shows a blank canvas under React StrictMode, such as in Next.js or Vite during development.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/flux-lines.jpg" length="42778" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/flux-lines.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Galaxy</title>
+      <link>https://kinora.dev/backgrounds/galaxy</link>
+      <guid isPermaLink="false">kinora:Backgrounds/Galaxy@2026-11-14</guid>
+      <pubDate>Sat, 14 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>No longer shows a blank canvas under React StrictMode, such as in Next.js or Vite during development.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/galaxy.jpg" length="35219" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/galaxy.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Grainient</title>
+      <link>https://kinora.dev/backgrounds/grainient</link>
+      <guid isPermaLink="false">kinora:Backgrounds/Grainient@2026-11-14</guid>
+      <pubDate>Sat, 14 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>No longer shows a blank canvas under React StrictMode, such as in Next.js or Vite during development.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/grainient.jpg" length="36901" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/grainient.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Grid Scan</title>
+      <link>https://kinora.dev/backgrounds/grid-scan</link>
+      <guid isPermaLink="false">kinora:Backgrounds/GridScan@2026-11-14</guid>
+      <pubDate>Sat, 14 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>No longer shows a blank canvas under React StrictMode, such as in Next.js or Vite during development.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/grid-scan.jpg" length="52498" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/grid-scan.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Letter Glitch</title>
+      <link>https://kinora.dev/backgrounds/letter-glitch</link>
+      <guid isPermaLink="false">kinora:Backgrounds/LetterGlitch@2026-11-14</guid>
+      <pubDate>Sat, 14 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>No longer shows a blank canvas under React StrictMode, such as in Next.js or Vite during development.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/letter-glitch.jpg" length="48792" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/letter-glitch.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Light Tunnel</title>
+      <link>https://kinora.dev/backgrounds/light-tunnel</link>
+      <guid isPermaLink="false">kinora:Backgrounds/LightTunnel@2026-11-14</guid>
+      <pubDate>Sat, 14 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>No longer shows a blank canvas under React StrictMode, such as in Next.js or Vite during development.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/light-tunnel.jpg" length="42706" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/light-tunnel.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Lightfall</title>
+      <link>https://kinora.dev/backgrounds/lightfall</link>
+      <guid isPermaLink="false">kinora:Backgrounds/Lightfall@2026-11-14</guid>
+      <pubDate>Sat, 14 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>No longer shows a blank canvas under React StrictMode, such as in Next.js or Vite during development.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/lightfall.jpg" length="48118" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/lightfall.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Orb</title>
+      <link>https://kinora.dev/backgrounds/orb</link>
+      <guid isPermaLink="false">kinora:Backgrounds/Orb@2026-11-14</guid>
+      <pubDate>Sat, 14 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>No longer shows a blank canvas under React StrictMode, such as in Next.js or Vite during development.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/orb.jpg" length="38173" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/orb.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Particles</title>
+      <link>https://kinora.dev/backgrounds/particles</link>
+      <guid isPermaLink="false">kinora:Backgrounds/Particles@2026-11-14</guid>
+      <pubDate>Sat, 14 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>No longer shows a blank canvas under React StrictMode, such as in Next.js or Vite during development.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/particles.jpg" length="31809" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/particles.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Pixel Blast</title>
+      <link>https://kinora.dev/backgrounds/pixel-blast</link>
+      <guid isPermaLink="false">kinora:Backgrounds/PixelBlast@2026-11-14</guid>
+      <pubDate>Sat, 14 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>No longer shows a blank canvas under React StrictMode, such as in Next.js or Vite during development.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/pixel-blast.jpg" length="123224" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/pixel-blast.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Pixel Snow</title>
+      <link>https://kinora.dev/backgrounds/pixel-snow</link>
+      <guid isPermaLink="false">kinora:Backgrounds/PixelSnow@2026-11-14</guid>
+      <pubDate>Sat, 14 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>No longer shows a blank canvas under React StrictMode, such as in Next.js or Vite during development.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/pixel-snow.jpg" length="39125" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/pixel-snow.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Prismatic Burst</title>
+      <link>https://kinora.dev/backgrounds/prismatic-burst</link>
+      <guid isPermaLink="false">kinora:Backgrounds/PrismaticBurst@2026-11-14</guid>
+      <pubDate>Sat, 14 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>No longer shows a blank canvas under React StrictMode, such as in Next.js or Vite during development.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/prismatic-burst.jpg" length="63148" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/prismatic-burst.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Ripple Grid</title>
+      <link>https://kinora.dev/backgrounds/ripple-grid</link>
+      <guid isPermaLink="false">kinora:Backgrounds/RippleGrid@2026-11-14</guid>
+      <pubDate>Sat, 14 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>No longer shows a blank canvas under React StrictMode, such as in Next.js or Vite during development.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/ripple-grid.jpg" length="45077" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/ripple-grid.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Silk</title>
+      <link>https://kinora.dev/backgrounds/silk</link>
+      <guid isPermaLink="false">kinora:Backgrounds/Silk@2026-11-14</guid>
+      <pubDate>Sat, 14 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>No longer shows a blank canvas under React StrictMode, such as in Next.js or Vite during development.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/silk.jpg" length="38472" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/silk.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Waves</title>
+      <link>https://kinora.dev/backgrounds/waves</link>
+      <guid isPermaLink="false">kinora:Backgrounds/Waves@2026-11-14</guid>
+      <pubDate>Sat, 14 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>No longer shows a blank canvas under React StrictMode, such as in Next.js or Vite during development.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/waves.jpg" length="63647" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/waves.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Scanner</title>
+      <link>https://kinora.dev/backgrounds/scanner</link>
+      <guid isPermaLink="false">kinora:Backgrounds/Scanner@2026-11-13</guid>
+      <pubDate>Fri, 13 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>Fixed a blank canvas (lost WebGL context) when rendered under React StrictMode, e.g. Next.js dev mode.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/scanner.jpg" length="44915" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/scanner.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Aero Shards</title>
+      <link>https://kinora.dev/backgrounds/aero-shards</link>
+      <guid isPermaLink="false">kinora:Backgrounds/AeroShards@2026-11-10</guid>
+      <pubDate>Tue, 10 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>Starts up several times faster without blocking the page.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/aero-shards.jpg" length="35772" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/aero-shards.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Antigravity</title>
+      <link>https://kinora.dev/backgrounds/antigravity</link>
+      <guid isPermaLink="false">kinora:Backgrounds/Antigravity@2026-11-10</guid>
+      <pubDate>Tue, 10 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>Loads without freezing the page while its effect starts up, and frees graphics memory when removed.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/antigravity.jpg" length="65784" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/antigravity.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Ballpit</title>
+      <link>https://kinora.dev/backgrounds/ballpit</link>
+      <guid isPermaLink="false">kinora:Backgrounds/Ballpit@2026-11-10</guid>
+      <pubDate>Tue, 10 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>Physics runs about 20% faster, and it now renders in Strict Mode.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/ballpit.jpg" length="72395" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/ballpit.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Floating Lines</title>
+      <link>https://kinora.dev/backgrounds/floating-lines</link>
+      <guid isPermaLink="false">kinora:Backgrounds/FloatingLines@2026-11-10</guid>
+      <pubDate>Tue, 10 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>Loads without freezing the page, renders in Strict Mode and frees graphics memory when removed.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/floating-lines.jpg" length="39122" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/floating-lines.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Gradient ASCII</title>
+      <link>https://kinora.dev/backgrounds/gradient-ascii</link>
+      <guid isPermaLink="false">kinora:Backgrounds/GradientASCII@2026-11-10</guid>
+      <pubDate>Tue, 10 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>Loads without freezing the page while its effect starts up, and now renders in Strict Mode.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/gradient-ascii.jpg" length="43071" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/gradient-ascii.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Magic Rings</title>
+      <link>https://kinora.dev/backgrounds/magic-rings</link>
+      <guid isPermaLink="false">kinora:Backgrounds/MagicRings@2026-11-10</guid>
+      <pubDate>Tue, 10 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>Loads without freezing the page, switches looks without stalling and frees graphics memory when removed.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/magic-rings.jpg" length="42779" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/magic-rings.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Magnet Lines</title>
+      <link>https://kinora.dev/backgrounds/magnet-lines</link>
+      <guid isPermaLink="false">kinora:Backgrounds/MagnetLines@2026-11-10</guid>
+      <pubDate>Tue, 10 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>Loads without freezing the page, rebuilds its grid up to four times faster and frees graphics memory when removed.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/magnet-lines.jpg" length="64295" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/magnet-lines.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Prism</title>
+      <link>https://kinora.dev/backgrounds/prism</link>
+      <guid isPermaLink="false">kinora:Backgrounds/Prism@2026-11-10</guid>
+      <pubDate>Tue, 10 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>Now renders in Strict Mode, where it used to stay blank.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/prism.jpg" length="35365" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/prism.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Topography</title>
+      <link>https://kinora.dev/backgrounds/topography</link>
+      <guid isPermaLink="false">kinora:Backgrounds/Topography@2026-11-10</guid>
+      <pubDate>Tue, 10 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>Loads without freezing the page, now renders in Strict Mode and recovers after a graphics reset.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/topography.jpg" length="59804" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/topography.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Antigravity</title>
+      <link>https://kinora.dev/backgrounds/antigravity</link>
+      <guid isPermaLink="false">kinora:Backgrounds/Antigravity@2026-11-08</guid>
+      <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>Prevents canvas flicker while resizing the container.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/antigravity.jpg" length="65784" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/antigravity.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Dark Veil</title>
+      <link>https://kinora.dev/backgrounds/dark-veil</link>
+      <guid isPermaLink="false">kinora:Backgrounds/DarkVeil@2026-11-08</guid>
+      <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>Prevents canvas flicker while resizing the container.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/dark-veil.jpg" length="35597" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/dark-veil.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Dot Field</title>
+      <link>https://kinora.dev/backgrounds/dot-field</link>
+      <guid isPermaLink="false">kinora:Backgrounds/DotField@2026-11-08</guid>
+      <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>Prevents canvas flicker while resizing the container.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/dot-field.jpg" length="73318" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/dot-field.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Gradient Waves</title>
+      <link>https://kinora.dev/backgrounds/gradient-waves</link>
+      <guid isPermaLink="false">kinora:Backgrounds/GradientWaves@2026-11-08</guid>
+      <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>Prevents canvas flicker while resizing the container.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/gradient-waves.jpg" length="38342" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/gradient-waves.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Hyperspeed</title>
+      <link>https://kinora.dev/backgrounds/hyperspeed</link>
+      <guid isPermaLink="false">kinora:Backgrounds/Hyperspeed@2026-11-08</guid>
+      <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>Prevents canvas flicker while resizing the container. TypeScript installs now include Three.js type definitions.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/hyperspeed.jpg" length="58719" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/hyperspeed.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Letter Glitch</title>
+      <link>https://kinora.dev/backgrounds/letter-glitch</link>
+      <guid isPermaLink="false">kinora:Backgrounds/LetterGlitch@2026-11-08</guid>
+      <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>Prevents canvas flicker while resizing the container.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/letter-glitch.jpg" length="48792" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/letter-glitch.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Light Rays</title>
+      <link>https://kinora.dev/backgrounds/light-rays</link>
+      <guid isPermaLink="false">kinora:Backgrounds/LightRays@2026-11-08</guid>
+      <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>Prevents canvas flicker while resizing the container.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/light-rays.jpg" length="36949" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/light-rays.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Lightfall</title>
+      <link>https://kinora.dev/backgrounds/lightfall</link>
+      <guid isPermaLink="false">kinora:Backgrounds/Lightfall@2026-11-08</guid>
+      <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>Prevents canvas flicker while resizing the container.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/lightfall.jpg" length="48118" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/lightfall.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Line Waves</title>
+      <link>https://kinora.dev/backgrounds/line-waves</link>
+      <guid isPermaLink="false">kinora:Backgrounds/LineWaves@2026-11-08</guid>
+      <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>Prevents canvas flicker while resizing the container.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/line-waves.jpg" length="84983" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/line-waves.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Liquid Ether</title>
+      <link>https://kinora.dev/backgrounds/liquid-ether</link>
+      <guid isPermaLink="false">kinora:Backgrounds/LiquidEther@2026-11-08</guid>
+      <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>Prevents canvas flicker while resizing the container.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/liquid-ether.jpg" length="43469" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/liquid-ether.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Magic Rings</title>
+      <link>https://kinora.dev/backgrounds/magic-rings</link>
+      <guid isPermaLink="false">kinora:Backgrounds/MagicRings@2026-11-08</guid>
+      <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>Prevents canvas flicker while resizing the container.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/magic-rings.jpg" length="42779" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/magic-rings.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Micro Slats</title>
+      <link>https://kinora.dev/backgrounds/micro-slats</link>
+      <guid isPermaLink="false">kinora:Backgrounds/MicroSlats@2026-11-08</guid>
+      <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>Prevents canvas flicker while resizing the container.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/micro-slats.jpg" length="108499" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/micro-slats.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Pattern Waves</title>
+      <link>https://kinora.dev/backgrounds/pattern-waves</link>
+      <guid isPermaLink="false">kinora:Backgrounds/PatternWaves@2026-11-08</guid>
+      <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>Prevents canvas flicker while resizing the container.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/pattern-waves.jpg" length="75698" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/pattern-waves.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Pixel Snow</title>
+      <link>https://kinora.dev/backgrounds/pixel-snow</link>
+      <guid isPermaLink="false">kinora:Backgrounds/PixelSnow@2026-11-08</guid>
+      <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>Prevents canvas flicker while resizing the container.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/pixel-snow.jpg" length="39125" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/pixel-snow.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Prismatic Burst</title>
+      <link>https://kinora.dev/backgrounds/prismatic-burst</link>
+      <guid isPermaLink="false">kinora:Backgrounds/PrismaticBurst@2026-11-08</guid>
+      <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>Prevents canvas flicker while resizing the container.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/prismatic-burst.jpg" length="63148" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/prismatic-burst.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Ripple Grid</title>
+      <link>https://kinora.dev/backgrounds/ripple-grid</link>
+      <guid isPermaLink="false">kinora:Backgrounds/RippleGrid@2026-11-08</guid>
+      <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>Prevents canvas flicker while resizing the container.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/ripple-grid.jpg" length="45077" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/ripple-grid.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Side Rays</title>
+      <link>https://kinora.dev/backgrounds/side-rays</link>
+      <guid isPermaLink="false">kinora:Backgrounds/SideRays@2026-11-08</guid>
+      <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>Prevents canvas flicker while resizing the container.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/side-rays.jpg" length="35555" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/side-rays.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Silk</title>
+      <link>https://kinora.dev/backgrounds/silk</link>
+      <guid isPermaLink="false">kinora:Backgrounds/Silk@2026-11-08</guid>
+      <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>Prevents canvas flicker while resizing the container.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/silk.jpg" length="38472" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/silk.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Soft Aurora</title>
+      <link>https://kinora.dev/backgrounds/soft-aurora</link>
+      <guid isPermaLink="false">kinora:Backgrounds/SoftAurora@2026-11-08</guid>
+      <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>Prevents canvas flicker while resizing the container.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/soft-aurora.jpg" length="37408" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/soft-aurora.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Web Threads</title>
+      <link>https://kinora.dev/backgrounds/web-threads</link>
+      <guid isPermaLink="false">kinora:Backgrounds/WebThreads@2026-11-08</guid>
+      <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>Prevents canvas flicker while resizing the container.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/web-threads.jpg" length="38409" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/web-threads.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>New: Gradient ASCII</title>
+      <link>https://kinora.dev/backgrounds/gradient-ascii</link>
+      <guid isPermaLink="false">kinora:Backgrounds/GradientASCII@added</guid>
+      <pubDate>Thu, 15 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>Soft gradient glows drawn in ASCII characters that scramble under the cursor.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/gradient-ascii.jpg" length="43071" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/gradient-ascii.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Acid Squares</title>
+      <link>https://kinora.dev/backgrounds/acid-squares</link>
+      <guid isPermaLink="false">kinora:Backgrounds/AcidSquares@2026-10-14</guid>
+      <pubDate>Wed, 14 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>Rebuilt as a rolling field of glossy squares under two drifting colored lights, with square ripples, film grain and an intro that switches the squares on from the center.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/acid-squares.jpg" length="94745" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/acid-squares.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Ghost Fibers</title>
+      <link>https://kinora.dev/backgrounds/ghost-fibers</link>
+      <guid isPermaLink="false">kinora:Backgrounds/GhostFibers@2026-10-14</guid>
+      <pubDate>Wed, 14 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>Rebuilt as layered ribbons of fine glowing fibers with soft depth of field, bright folds and new looks to pick from.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/ghost-fibers.jpg" length="54332" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/ghost-fibers.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Aero Shards</title>
+      <link>https://kinora.dev/backgrounds/aero-shards</link>
+      <guid isPermaLink="false">kinora:Backgrounds/AeroShards@2026-10-13</guid>
+      <pubDate>Tue, 13 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>Rebuilt as silk ribbons of thick glass shards that stream smoothly on layered depths, light up along their edges and soften into the distance. Adds a chrome finish, survey markers, a cursor that parts the shards, a light wave on click, presets and an edge fade.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/aero-shards.jpg" length="35772" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/aero-shards.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Gradient Waves</title>
+      <link>https://kinora.dev/backgrounds/gradient-waves</link>
+      <guid isPermaLink="false">kinora:Backgrounds/GradientWaves@2026-10-13</guid>
+      <pubDate>Tue, 13 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>Waves are now lit with soft light and shadow, rise from calm water on load, catch a light that follows the cursor and roll a swell in on click. Adds light direction, presets, a light mode and no dependencies.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/gradient-waves.jpg" length="38342" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/gradient-waves.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Web Threads</title>
+      <link>https://kinora.dev/backgrounds/web-threads</link>
+      <guid isPermaLink="false">kinora:Backgrounds/WebThreads@2026-10-13</guid>
+      <pubDate>Tue, 13 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>Threads now draw in one after another, the strand under the cursor lights up while the rest recede, and clicks send light into the pinch. Adds braids, a 3D twist, traveling pulses, rotation, soft ends, more threads and colors, and a cleaner light mode.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/web-threads.jpg" length="38409" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/web-threads.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Antigravity</title>
+      <link>https://kinora.dev/backgrounds/antigravity</link>
+      <guid isPermaLink="false">kinora:Backgrounds/Antigravity@2026-10-12</guid>
+      <pubDate>Mon, 12 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>Rebuilt with crisp, colorful particles that swirl into a ring with springy motion and streak when they move fast. Hold to charge and release to burst, plus presets, a liftoff intro and a light mode.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/antigravity.jpg" length="65784" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/antigravity.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Ballpit</title>
+      <link>https://kinora.dev/backgrounds/ballpit</link>
+      <guid isPermaLink="false">kinora:Backgrounds/Ballpit@2026-10-12</guid>
+      <pubDate>Mon, 12 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>Rebuilt for smooth physics that handles thousands of balls, with soft modern finishes, and you can now grab, throw and blast them apart.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/ballpit.jpg" length="72395" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/ballpit.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Dot Field</title>
+      <link>https://kinora.dev/backgrounds/dot-field</link>
+      <guid isPermaLink="false">kinora:Backgrounds/DotField@2026-10-12</guid>
+      <pubDate>Mon, 12 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>Rebuilt around a smooth magnifying lens that stays under the cursor and zooms closer while you hold. New dot layouts, swirl and pinch lenses, and an intro that pulls into focus.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/dot-field.jpg" length="73318" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/dot-field.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Faulty Terminal</title>
+      <link>https://kinora.dev/backgrounds/faulty-terminal</link>
+      <guid isPermaLink="false">kinora:Backgrounds/FaultyTerminal@2026-10-12</guid>
+      <pubDate>Mon, 12 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>Same terminal, now with phosphor glow, trails under the cursor, glitches on click, a cleaner light mode and new dot and character glyphs. Around 4x faster.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/faulty-terminal.jpg" length="73001" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/faulty-terminal.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Grainient</title>
+      <link>https://kinora.dev/backgrounds/grainient</link>
+      <guid isPermaLink="false">kinora:Backgrounds/Grainient@2026-10-12</guid>
+      <pubDate>Mon, 12 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>Rebuilt with richer colors, flowing waves and no extra dependencies. Drag the colors around or click to swirl them, and try stripes, rings, crisp poster edges or a satin sheen.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/grainient.jpg" length="36901" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/grainient.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Grid Scan</title>
+      <link>https://kinora.dev/backgrounds/grid-scan</link>
+      <guid isPermaLink="false">kinora:Backgrounds/GridScan@2026-10-12</guid>
+      <pubDate>Mon, 12 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>Rebuilt as a lit 3D room with crisp lines, a glossy floor and sparkling scan points, with no extra dependencies. The view shifts like a window as you move, and clicks send a ping across the walls.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/grid-scan.jpg" length="52498" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/grid-scan.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Letter Glitch</title>
+      <link>https://kinora.dev/backgrounds/letter-glitch</link>
+      <guid isPermaLink="false">kinora:Backgrounds/LetterGlitch@2026-10-12</guid>
+      <pubDate>Mon, 12 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>Redesigned as a crisp, calm field of letters that glitch in color, now much lighter to run. The cursor scrambles nearby letters, a click tears through the rows, and fonts, spacing and character sets are all adjustable.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/letter-glitch.jpg" length="48792" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/letter-glitch.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Light Rays</title>
+      <link>https://kinora.dev/backgrounds/light-rays</link>
+      <guid isPermaLink="false">kinora:Backgrounds/LightRays@2026-10-12</guid>
+      <pubDate>Mon, 12 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>Rebuilt on the same rays with a glowing source, drifting haze and crisper shafts, at a fraction of the cost. The cursor now casts a soft shadow and clicks send a wave of light down the beam.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/light-rays.jpg" length="36949" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/light-rays.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Line Waves</title>
+      <link>https://kinora.dev/backgrounds/line-waves</link>
+      <guid isPermaLink="false">kinora:Backgrounds/LineWaves@2026-10-12</guid>
+      <pubDate>Mon, 12 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>Rebuilt with crisp, smoothly flowing lines and a soft band of light that drifts through them. Adds presets, a cursor spotlight, click ripples and a light mode.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/line-waves.jpg" length="84983" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/line-waves.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Liquid Ether</title>
+      <link>https://kinora.dev/backgrounds/liquid-ether</link>
+      <guid isPermaLink="false">kinora:Backgrounds/LiquidEther@2026-10-12</guid>
+      <pubDate>Mon, 12 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>Rebuilt with smoother, glowing swirls, a sweeping intro and puffs on click. Runs several times faster and adds presets and a light mode.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/liquid-ether.jpg" length="43469" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/liquid-ether.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Magic Rings</title>
+      <link>https://kinora.dev/backgrounds/magic-rings</link>
+      <guid isPermaLink="false">kinora:Backgrounds/MagicRings@2026-10-12</guid>
+      <pubDate>Mon, 12 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>Rebuilt from scratch and moved to Backgrounds, lighter and about three times faster, with crisper lines and glow. Rings can now ripple, breathe, spin or lean in 3D, react to hover and clicks, split into prism fringes, and work in light mode.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/magic-rings.jpg" length="42779" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/magic-rings.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Magnet Lines</title>
+      <link>https://kinora.dev/backgrounds/magnet-lines</link>
+      <guid isPermaLink="false">kinora:Backgrounds/MagnetLines@2026-10-12</guid>
+      <pubDate>Mon, 12 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>Now a background that fills its container, with the square still available. Lines swing on springs, ripple out from the cursor and spin with each click, with new field modes, arrow and compass shapes, and a 3D tilt.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/magnet-lines.jpg" length="64295" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/magnet-lines.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Pixel Blast</title>
+      <link>https://kinora.dev/backgrounds/pixel-blast</link>
+      <guid isPermaLink="false">kinora:Backgrounds/PixelBlast@2026-10-12</guid>
+      <pubDate>Mon, 12 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>Same pixel clouds, now smoother and softer, with drift, shimmer, glow, an accent color, a blast intro and a cursor that lights pixels up. New shapes and a perspective floor, much faster, no dependencies.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/pixel-blast.jpg" length="123224" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/pixel-blast.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Prism</title>
+      <link>https://kinora.dev/backgrounds/prism</link>
+      <guid isPermaLink="false">kinora:Backgrounds/Prism@2026-10-12</guid>
+      <pubDate>Mon, 12 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>Same glowing prism, now several times faster with no extra dependencies. It tilts toward the cursor, fades in, takes custom colors, and has a cleaner light mode and a working 3D rotation.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/prism.jpg" length="35365" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/prism.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Scanner</title>
+      <link>https://kinora.dev/backgrounds/scanner</link>
+      <guid isPermaLink="false">kinora:Backgrounds/Scanner@2026-10-12</guid>
+      <pubDate>Mon, 12 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>Crisper glowing lines and a scan head with an afterglow trail, plus lines that part around the cursor, click pings, a power-on intro and a light mode.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/scanner.jpg" length="44915" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/scanner.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Side Rays</title>
+      <link>https://kinora.dev/backgrounds/side-rays</link>
+      <guid isPermaLink="false">kinora:Backgrounds/SideRays@2026-10-12</guid>
+      <pubDate>Mon, 12 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>Rebuilt with soft, shimmering light shafts that grow in from the corner and lean toward the cursor. Adds presets, side origins, drifting dust and a light mode.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/side-rays.jpg" length="35555" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/side-rays.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Soft Aurora</title>
+      <link>https://kinora.dev/backgrounds/soft-aurora</link>
+      <guid isPermaLink="false">kinora:Backgrounds/SoftAurora@2026-10-12</guid>
+      <pubDate>Mon, 12 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>The band now reaches toward a nearby cursor, clicks send a pulse of light along it, and it blooms in from a thin line. New presets, a tilt and a cleaner light mode, with no extra dependencies.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/soft-aurora.jpg" length="37408" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/soft-aurora.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Topography</title>
+      <link>https://kinora.dev/backgrounds/topography</link>
+      <guid isPermaLink="false">kinora:Backgrounds/Topography@2026-10-12</guid>
+      <pubDate>Mon, 12 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>Rebuilt as a 3D landscape of glowing contour lines that rises from a flat map, with land that lifts under the cursor, click pulses, optional survey markers and glitches, and a light mode.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/topography.jpg" length="59804" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/topography.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>New: Flux Lines</title>
+      <link>https://kinora.dev/backgrounds/flux-lines</link>
+      <guid isPermaLink="false">kinora:Backgrounds/FluxLines@added</guid>
+      <pubDate>Sun, 11 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>Glowing flux lines tracing a churning magnetic fluid.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/flux-lines.jpg" length="42778" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/flux-lines.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Ferrofluid</title>
+      <link>https://kinora.dev/backgrounds/ferrofluid</link>
+      <guid isPermaLink="false">kinora:Backgrounds/Ferrofluid@2026-10-11</guid>
+      <pubDate>Sun, 11 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>Rebuilt as a glossy ferrofluid sea with no extra dependencies. Swells of spikes roll across it, the cursor raises a crown and clicks send out a ring of spikes.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/ferrofluid.jpg" length="32466" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/ferrofluid.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Floating Lines</title>
+      <link>https://kinora.dev/backgrounds/floating-lines</link>
+      <guid isPermaLink="false">kinora:Backgrounds/FloatingLines@2026-10-11</guid>
+      <pubDate>Sun, 11 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>Redrawn with crisp, finely glowing lines and no extra dependencies. The lines part smoothly around the cursor, curl when clicked, and come in dotted and dashed styles with a clean ink light mode.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/floating-lines.jpg" length="39122" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/floating-lines.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Galaxy</title>
+      <link>https://kinora.dev/backgrounds/galaxy</link>
+      <guid isPermaLink="false">kinora:Backgrounds/Galaxy@2026-10-11</guid>
+      <pubDate>Sun, 11 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>Rebuilt with no extra dependencies. Stars now glide away from the cursor, a click jumps to warp speed and it arrives from hyperspace. New star colors, flares, depth and a cleaner light mode.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/galaxy.jpg" length="35219" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/galaxy.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Light Tunnel</title>
+      <link>https://kinora.dev/backgrounds/light-tunnel</link>
+      <guid isPermaLink="false">kinora:Backgrounds/LightTunnel@2026-10-11</guid>
+      <pubDate>Sun, 11 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>Redesigned with fine glowing fibres and comet-like pulses, and no extra dependencies. The cursor steers the tunnel, a click sends a ring of light down it, and light mode draws it in ink.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/light-tunnel.jpg" length="42706" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/light-tunnel.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Lightfall</title>
+      <link>https://kinora.dev/backgrounds/lightfall</link>
+      <guid isPermaLink="false">kinora:Backgrounds/Lightfall@2026-10-11</guid>
+      <pubDate>Sun, 11 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>Rebuilt with crisp, steady streaks and round glowing heads. The light now warps in on load, bends around the cursor and stretches into warp trails while you hold.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/lightfall.jpg" length="48118" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/lightfall.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Orb</title>
+      <link>https://kinora.dev/backgrounds/orb</link>
+      <guid isPermaLink="false">kinora:Backgrounds/Orb@2026-10-11</guid>
+      <pubDate>Sun, 11 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>Rebuilt with a crisper, more luminous ring that reaches toward the cursor and lights up where you hover. It pulses on click, powers on with an intro, and can tilt in 3D with custom colors, size and glow.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/orb.jpg" length="38173" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/orb.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Particles</title>
+      <link>https://kinora.dev/backgrounds/particles</link>
+      <guid isPermaLink="false">kinora:Backgrounds/Particles@2026-10-11</guid>
+      <pubDate>Sun, 11 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>Rebuilt with the same floating motion, now crisp and far faster with thousands of particles. New shapes, glow, twinkle, bokeh, constellation lines, drifting and cursor effects.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/particles.jpg" length="31809" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/particles.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Prismatic Burst</title>
+      <link>https://kinora.dev/backgrounds/prismatic-burst</link>
+      <guid isPermaLink="false">kinora:Backgrounds/PrismaticBurst@2026-10-11</guid>
+      <pubDate>Sun, 11 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>Runs up to four times faster with the same look, and adds spirals, flowing color and finer control over the rays. The burst now ignites on load, leans toward the cursor and sends a wave of light outward on click.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/prismatic-burst.jpg" length="63148" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/prismatic-burst.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Shape Grid</title>
+      <link>https://kinora.dev/backgrounds/shape-grid</link>
+      <guid isPermaLink="false">kinora:Backgrounds/ShapeGrid@2026-10-11</guid>
+      <pubDate>Sun, 11 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>Rebuilt with eight cell shapes, a glowing cursor trail and click ripples. The grid can now tilt into perspective and light up in rainbow colors.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/shape-grid.jpg" length="41990" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/shape-grid.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Silk</title>
+      <link>https://kinora.dev/backgrounds/silk</link>
+      <guid isPermaLink="false">kinora:Backgrounds/Silk@2026-10-11</guid>
+      <pubDate>Sun, 11 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>Rebuilt on the same folds with deeper shading, glossy satin highlights and a soft glow. The light follows the cursor, clicks ripple through the fabric, and the folds rise in on load.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/silk.jpg" length="38472" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/silk.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Waves</title>
+      <link>https://kinora.dev/backgrounds/waves</link>
+      <guid isPermaLink="false">kinora:Backgrounds/Waves@2026-10-11</guid>
+      <pubDate>Sun, 11 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>Rebuilt with perfectly smooth, crisp lines. They bend around the cursor and spring back, part in a soft ripple on click, and now come dashed, rotated or in light mode, with an intro.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/waves.jpg" length="63647" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/waves.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Dark Veil</title>
+      <link>https://kinora.dev/backgrounds/dark-veil</link>
+      <guid isPermaLink="false">kinora:Backgrounds/DarkVeil@2026-10-10</guid>
+      <pubDate>Sat, 10 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>Now reacts to the cursor, with a soft glow, any color and new shapes. Faster, and refined in light mode.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/dark-veil.jpg" length="35597" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/dark-veil.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Dot Grid</title>
+      <link>https://kinora.dev/backgrounds/dot-grid</link>
+      <guid isPermaLink="false">kinora:Backgrounds/DotGrid@2026-10-10</guid>
+      <pubDate>Sat, 10 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>Rebuilt with springy physics, so the dots wobble back, streak as they move and pass ripples to their neighbours.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/dot-grid.jpg" length="47929" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/dot-grid.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Lightning</title>
+      <link>https://kinora.dev/backgrounds/lightning</link>
+      <guid isPermaLink="false">kinora:Backgrounds/Lightning@2026-10-10</guid>
+      <pubDate>Sat, 10 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>Rebuilt with cleaner bolts that loop seamlessly, more options, a light mode, and strikes that land where you click.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/lightning.jpg" length="36343" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/lightning.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Pixel Snow</title>
+      <link>https://kinora.dev/backgrounds/pixel-snow</link>
+      <guid isPermaLink="false">kinora:Backgrounds/PixelSnow@2026-10-10</guid>
+      <pubDate>Sat, 10 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>Rebuilt with crisp pixel-art flakes in layers of depth, a soft glow, wind and cursor play, snow that can pile up, and a light mode.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/pixel-snow.jpg" length="39125" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/pixel-snow.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Ripple Grid</title>
+      <link>https://kinora.dev/backgrounds/ripple-grid</link>
+      <guid isPermaLink="false">kinora:Backgrounds/RippleGrid@2026-10-10</guid>
+      <pubDate>Sat, 10 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>Rebuilt with crisp lines, real traveling waves from the cursor and clicks, dot and cross styles, and a perspective floor.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/ripple-grid.jpg" length="45077" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/ripple-grid.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Acid Squares</title>
+      <link>https://kinora.dev/backgrounds/acid-squares</link>
+      <guid isPermaLink="false">kinora:Backgrounds/AcidSquares@2026-10-09</guid>
+      <pubDate>Fri, 09 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>Crisp glass edges, travelling rings of light and twinkling squares, plus a clean light mode.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/acid-squares.jpg" length="94745" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/acid-squares.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Ghost Fibers</title>
+      <link>https://kinora.dev/backgrounds/ghost-fibers</link>
+      <guid isPermaLink="false">kinora:Backgrounds/GhostFibers@2026-10-09</guid>
+      <pubDate>Fri, 09 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>Sharper fibers with crisp cores and a cleaner glow, plus a light mode that matches the dark one.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/ghost-fibers.jpg" length="54332" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/ghost-fibers.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Hyperspeed</title>
+      <link>https://kinora.dev/backgrounds/hyperspeed</link>
+      <guid isPermaLink="false">kinora:Backgrounds/Hyperspeed@2026-10-08</guid>
+      <pubDate>Thu, 08 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>Rebuilt with a real glow and a transparent background. Every part of the road and lights is now customizable.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/hyperspeed.jpg" length="58719" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/hyperspeed.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Shape Waves</title>
+      <link>https://kinora.dev/backgrounds/shape-waves</link>
+      <guid isPermaLink="false">kinora:Backgrounds/ShapeWaves@2026-10-06</guid>
+      <pubDate>Tue, 06 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>Centered text cutouts using actual glyph bounds.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/shape-waves.jpg" length="101248" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/shape-waves.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>New: Pattern Waves</title>
+      <link>https://kinora.dev/backgrounds/pattern-waves</link>
+      <guid isPermaLink="false">kinora:Backgrounds/PatternWaves@added</guid>
+      <pubDate>Wed, 30 Sep 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>A lit halftone surface of dots, lines or glyphs that moves like draped silk.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/pattern-waves.jpg" length="75698" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/pattern-waves.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>New: Micro Slats</title>
+      <link>https://kinora.dev/backgrounds/micro-slats</link>
+      <guid isPermaLink="false">kinora:Backgrounds/MicroSlats@added</guid>
+      <pubDate>Sun, 27 Sep 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>A wall of tiny slats that becomes a rolling sea in perspective, with glinting crests.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/micro-slats.jpg" length="108499" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/micro-slats.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>New: Shape Waves</title>
+      <link>https://kinora.dev/backgrounds/shape-waves</link>
+      <guid isPermaLink="false">kinora:Backgrounds/ShapeWaves@added</guid>
+      <pubDate>Tue, 15 Sep 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>A field of triangles, circles and squares that brighten and grow along rolling waves.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/shape-waves.jpg" length="101248" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/shape-waves.jpg" medium="image" type="image/jpeg" />
+    </item>
+  </channel>
+</rss>

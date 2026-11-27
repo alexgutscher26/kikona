@@ -128,7 +128,9 @@ const main = () => {
   if (flagged.length) {
     console.log(`\nNeeds review (${flagged.length}):`);
     for (const pkg of flagged) {
-      console.log(`  ${classify(pkg).toUpperCase().padEnd(10)} ${pkg.name}@${pkg.version} — ${pkg.license.trim() || '(none)'}`);
+      console.log(
+        `  ${classify(pkg).toUpperCase().padEnd(10)} ${pkg.name}@${pkg.version} — ${pkg.license.trim() || '(none)'}`
+      );
     }
   } else {
     console.log('\nNo licenses need review.');

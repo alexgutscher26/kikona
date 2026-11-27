@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
+  <channel>
+    <title>Kinora micro changelog</title>
+    <link>https://kinora.dev/c/micro</link>
+    <description>New and updated Kinora micro.</description>
+    <language>en-us</language>
+    <lastBuildDate>Thu, 26 Nov 2026 12:00:00 GMT</lastBuildDate>
+    <atom:link href="https://kinora.dev/rss/micro.xml" rel="self" type="application/rss+xml" />
+    <image>
+      <url>https://kinora.dev/og.jpg</url>
+      <title>Kinora micro changelog</title>
+      <link>https://kinora.dev/c/micro</link>
+    </image>
+    <item>
+      <title>New: Copy Button</title>
+      <link>https://kinora.dev/micro/copy-button</link>
+      <guid isPermaLink="false">kinora:Micro/CopyButton@added</guid>
+      <pubDate>Thu, 26 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Micro</category>
+      <description>Copy button that writes to the clipboard, draws a tick into place and sends a green ripple out as the label flips.</description>
+      <enclosure url="https://kinora.dev/og/micro/copy-button.jpg" length="35055" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/micro/copy-button.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>New: Quote Switch</title>
+      <link>https://kinora.dev/micro/quote-switch</link>
+      <guid isPermaLink="false">kinora:Micro/QuoteSwitch@added</guid>
+      <pubDate>Thu, 26 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Micro</category>
+      <description>Italic serif quote with a sliding language rail that swaps quote and attribution across EN, HI, JA and ES.</description>
+      <enclosure url="https://kinora.dev/og/micro/quote-switch.jpg" length="38439" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/micro/quote-switch.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Folder Float</title>
+      <link>https://kinora.dev/micro/folder-float</link>
+      <guid isPermaLink="false">kinora:Micro/FolderFloat@2026-11-08</guid>
+      <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Micro</category>
+      <description>TypeScript installs now include Matter.js type definitions.</description>
+      <enclosure url="https://kinora.dev/og/micro/folder-float.jpg" length="43439" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/micro/folder-float.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Paper Crumple</title>
+      <link>https://kinora.dev/micro/paper-crumple</link>
+      <guid isPermaLink="false">kinora:Micro/PaperCrumple@2026-11-08</guid>
+      <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Micro</category>
+      <description>Prevents canvas flicker while resizing the container. TypeScript installs now include Three.js type definitions.</description>
+      <enclosure url="https://kinora.dev/og/micro/paper-crumple.jpg" length="37432" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/micro/paper-crumple.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Prompt Bar</title>
+      <link>https://kinora.dev/micro/prompt-bar</link>
+      <guid isPermaLink="false">kinora:Micro/PromptBar@2026-11-08</guid>
+      <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Micro</category>
+      <description>Prevents canvas flicker while resizing the container.</description>
+      <enclosure url="https://kinora.dev/og/micro/prompt-bar.jpg" length="34428" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/micro/prompt-bar.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>New: Shredder</title>
+      <link>https://kinora.dev/micro/shredder</link>
+      <guid isPermaLink="false">kinora:Micro/Shredder@added</guid>
+      <pubDate>Tue, 22 Sep 2026 12:00:00 GMT</pubDate>
+      <category>Micro</category>
+      <description>A list with a paper shredder at the bottom that cuts dragged rows into curling strips.</description>
+      <enclosure url="https://kinora.dev/og/micro/shredder.jpg" length="39596" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/micro/shredder.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>New: Paper Crumple</title>
+      <link>https://kinora.dev/micro/paper-crumple</link>
+      <guid isPermaLink="false">kinora:Micro/PaperCrumple@added</guid>
+      <pubDate>Sun, 20 Sep 2026 12:00:00 GMT</pubDate>
+      <category>Micro</category>
+      <description>An image that crumples into a textured 3D sheet while you hold and drag it.</description>
+      <enclosure url="https://kinora.dev/og/micro/paper-crumple.jpg" length="37432" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/micro/paper-crumple.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>New: Tear Ticket</title>
+      <link>https://kinora.dev/micro/tear-ticket</link>
+      <guid isPermaLink="false">kinora:Micro/TearTicket@added</guid>
+      <pubDate>Sat, 19 Sep 2026 12:00:00 GMT</pubDate>
+      <category>Micro</category>
+      <description>Ticket whose perforated stub tears off by hand, fibre by fibre, and drops away.</description>
+      <enclosure url="https://kinora.dev/og/micro/tear-ticket.jpg" length="45800" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/micro/tear-ticket.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>New category: Micro</title>
+      <link>https://kinora.dev/c/micro</link>
+      <guid isPermaLink="false">kinora:Micro@launch</guid>
+      <pubDate>Fri, 18 Sep 2026 12:00:00 GMT</pubDate>
+      <category>Micro</category>
+      <description>A new category of small, satisfying interactions: switches, buttons, sliders, toasts, menus, loaders and more. Launched with 28 components: Bell Toggle, Branched Menu, Call Chip, Code Slots, Comet Dial, Folder Float, Fuse Button, Hold Button, Jelly Radio, Lattice Loader, Peek Rating, Prompt Bar, Pulse Heart, Refine Frame, Rubber Segment, Scrub Field, Slide Commit, Sling Button, Slosh Gauge, Spring Check, Squish Switch, Status Mark, Swipe Row, Swipe Toast, Thought Line, Voice Pill, Wake Slider, Warm Tooltip.</description>
+      <enclosure url="https://kinora.dev/og.jpg" length="28267" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og.jpg" medium="image" type="image/jpeg" />
+    </item>
+  </channel>
+</rss>

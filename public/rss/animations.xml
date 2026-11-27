@@ -1,0 +1,566 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
+  <channel>
+    <title>Kinora animations changelog</title>
+    <link>https://kinora.dev/c/animations</link>
+    <description>New and updated Kinora animations.</description>
+    <language>en-us</language>
+    <lastBuildDate>Thu, 26 Nov 2026 12:00:00 GMT</lastBuildDate>
+    <atom:link href="https://kinora.dev/rss/animations.xml" rel="self" type="application/rss+xml" />
+    <image>
+      <url>https://kinora.dev/og.jpg</url>
+      <title>Kinora animations changelog</title>
+      <link>https://kinora.dev/c/animations</link>
+    </image>
+    <item>
+      <title>New: Orbit Trail</title>
+      <link>https://kinora.dev/animations/orbit-trail</link>
+      <guid isPermaLink="false">kinora:Animations/OrbitTrail@added</guid>
+      <pubDate>Thu, 26 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Animations</category>
+      <description>Rings of comet dots lap a glowing core at different speeds, each leaving a fading trail behind it.</description>
+      <enclosure url="https://kinora.dev/og/animations/orbit-trail.jpg" length="32133" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/animations/orbit-trail.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Cursor Grid</title>
+      <link>https://kinora.dev/animations/cursor-grid</link>
+      <guid isPermaLink="false">kinora:Animations/CursorGrid@2026-11-14</guid>
+      <pubDate>Sat, 14 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Animations</category>
+      <description>No longer shows a blank canvas under React StrictMode, such as in Next.js or Vite during development.</description>
+      <enclosure url="https://kinora.dev/og/animations/cursor-grid.jpg" length="38224" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/animations/cursor-grid.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Sticker Peel</title>
+      <link>https://kinora.dev/animations/sticker-peel</link>
+      <guid isPermaLink="false">kinora:Animations/StickerPeel@2026-11-14</guid>
+      <pubDate>Sat, 14 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Animations</category>
+      <description>No longer shows a blank canvas under React StrictMode, such as in Next.js or Vite during development.</description>
+      <enclosure url="https://kinora.dev/og/animations/sticker-peel.jpg" length="40461" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/animations/sticker-peel.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Swarm Cursor</title>
+      <link>https://kinora.dev/animations/swarm-cursor</link>
+      <guid isPermaLink="false">kinora:Animations/SwarmCursor@2026-11-14</guid>
+      <pubDate>Sat, 14 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Animations</category>
+      <description>No longer shows a blank canvas under React StrictMode, such as in Next.js or Vite during development.</description>
+      <enclosure url="https://kinora.dev/og/animations/swarm-cursor.jpg" length="51121" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/animations/swarm-cursor.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Ghost Cursor</title>
+      <link>https://kinora.dev/animations/ghost-cursor</link>
+      <guid isPermaLink="false">kinora:Animations/GhostCursor@2026-11-10</guid>
+      <pubDate>Tue, 10 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Animations</category>
+      <description>Loads without freezing the page while its effect starts up, and frees graphics memory when removed.</description>
+      <enclosure url="https://kinora.dev/og/animations/ghost-cursor.jpg" length="33662" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/animations/ghost-cursor.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Laser Flow</title>
+      <link>https://kinora.dev/animations/laser-flow</link>
+      <guid isPermaLink="false">kinora:Animations/LaserFlow@2026-11-10</guid>
+      <pubDate>Tue, 10 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Animations</category>
+      <description>Loads without freezing the page while its effect starts up, and frees graphics memory when removed.</description>
+      <enclosure url="https://kinora.dev/og/animations/laser-flow.jpg" length="40966" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/animations/laser-flow.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Metallic Paint</title>
+      <link>https://kinora.dev/animations/metallic-paint</link>
+      <guid isPermaLink="false">kinora:Animations/MetallicPaint@2026-11-10</guid>
+      <pubDate>Tue, 10 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Animations</category>
+      <description>Loads without freezing the page while its effect starts up.</description>
+      <enclosure url="https://kinora.dev/og/animations/metallic-paint.jpg" length="45052" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/animations/metallic-paint.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Ribbons</title>
+      <link>https://kinora.dev/animations/ribbons</link>
+      <guid isPermaLink="false">kinora:Animations/Ribbons@2026-11-10</guid>
+      <pubDate>Tue, 10 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Animations</category>
+      <description>Loads without freezing the page, applies setting changes without an extra redraw and frees graphics memory when removed.</description>
+      <enclosure url="https://kinora.dev/og/animations/ribbons.jpg" length="34369" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/animations/ribbons.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Splash Cursor</title>
+      <link>https://kinora.dev/animations/splash-cursor</link>
+      <guid isPermaLink="false">kinora:Animations/SplashCursor@2026-11-10</guid>
+      <pubDate>Tue, 10 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Animations</category>
+      <description>Loads without freezing the page while its effect starts up, and frees graphics memory when removed.</description>
+      <enclosure url="https://kinora.dev/og/animations/splash-cursor.jpg" length="38071" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/animations/splash-cursor.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Blob Cursor</title>
+      <link>https://kinora.dev/animations/blob-cursor</link>
+      <guid isPermaLink="false">kinora:Animations/BlobCursor@2026-11-08</guid>
+      <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Animations</category>
+      <description>Prevents canvas flicker while resizing the container. TypeScript installs now include Three.js type definitions.</description>
+      <enclosure url="https://kinora.dev/og/animations/blob-cursor.jpg" length="37044" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/animations/blob-cursor.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Crosshair</title>
+      <link>https://kinora.dev/animations/crosshair</link>
+      <guid isPermaLink="false">kinora:Animations/Crosshair@2026-11-08</guid>
+      <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Animations</category>
+      <description>Prevents canvas flicker while resizing the container.</description>
+      <enclosure url="https://kinora.dev/og/animations/crosshair.jpg" length="40819" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/animations/crosshair.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Crystalized Ball</title>
+      <link>https://kinora.dev/animations/crystalized-ball</link>
+      <guid isPermaLink="false">kinora:Animations/CrystalizedBall@2026-11-08</guid>
+      <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Animations</category>
+      <description>Prevents canvas flicker while resizing the container.</description>
+      <enclosure url="https://kinora.dev/og/animations/crystalized-ball.jpg" length="45154" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/animations/crystalized-ball.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Cubes</title>
+      <link>https://kinora.dev/animations/cubes</link>
+      <guid isPermaLink="false">kinora:Animations/Cubes@2026-11-08</guid>
+      <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Animations</category>
+      <description>Prevents canvas flicker while resizing the container.</description>
+      <enclosure url="https://kinora.dev/og/animations/cubes.jpg" length="50042" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/animations/cubes.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Dither Veil</title>
+      <link>https://kinora.dev/animations/dither-veil</link>
+      <guid isPermaLink="false">kinora:Animations/DitherVeil@2026-11-08</guid>
+      <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Animations</category>
+      <description>Preserves reveal trails and prevents flicker while resizing.</description>
+      <enclosure url="https://kinora.dev/og/animations/dither-veil.jpg" length="61490" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/animations/dither-veil.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Elastic Mesh</title>
+      <link>https://kinora.dev/animations/elastic-mesh</link>
+      <guid isPermaLink="false">kinora:Animations/ElasticMesh@2026-11-08</guid>
+      <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Animations</category>
+      <description>Prevents canvas flicker while resizing the container.</description>
+      <enclosure url="https://kinora.dev/og/animations/elastic-mesh.jpg" length="52851" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/animations/elastic-mesh.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Electric Border</title>
+      <link>https://kinora.dev/animations/electric-border</link>
+      <guid isPermaLink="false">kinora:Animations/ElectricBorder@2026-11-08</guid>
+      <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Animations</category>
+      <description>Prevents canvas flicker while resizing the container.</description>
+      <enclosure url="https://kinora.dev/og/animations/electric-border.jpg" length="43342" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/animations/electric-border.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Electric Logo</title>
+      <link>https://kinora.dev/animations/electric-logo</link>
+      <guid isPermaLink="false">kinora:Animations/ElectricLogo@2026-11-08</guid>
+      <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Animations</category>
+      <description>Prevents canvas flicker while resizing the container.</description>
+      <enclosure url="https://kinora.dev/og/animations/electric-logo.jpg" length="52080" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/animations/electric-logo.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Glow Cursor</title>
+      <link>https://kinora.dev/animations/glow-cursor</link>
+      <guid isPermaLink="false">kinora:Animations/GlowCursor@2026-11-08</guid>
+      <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Animations</category>
+      <description>Prevents canvas flicker while resizing the container.</description>
+      <enclosure url="https://kinora.dev/og/animations/glow-cursor.jpg" length="33856" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/animations/glow-cursor.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Halftone Reveal</title>
+      <link>https://kinora.dev/animations/halftone-reveal</link>
+      <guid isPermaLink="false">kinora:Animations/HalftoneReveal@2026-11-08</guid>
+      <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Animations</category>
+      <description>Preserves reveal trails and prevents flicker while resizing.</description>
+      <enclosure url="https://kinora.dev/og/animations/halftone-reveal.jpg" length="67595" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/animations/halftone-reveal.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Meta Balls</title>
+      <link>https://kinora.dev/animations/meta-balls</link>
+      <guid isPermaLink="false">kinora:Animations/MetaBalls@2026-11-08</guid>
+      <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Animations</category>
+      <description>Prevents canvas flicker while resizing the container.</description>
+      <enclosure url="https://kinora.dev/og/animations/meta-balls.jpg" length="32300" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/animations/meta-balls.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Star Border</title>
+      <link>https://kinora.dev/animations/star-border</link>
+      <guid isPermaLink="false">kinora:Animations/StarBorder@2026-11-08</guid>
+      <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Animations</category>
+      <description>Prevents canvas flicker while resizing the container.</description>
+      <enclosure url="https://kinora.dev/og/animations/star-border.jpg" length="35024" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/animations/star-border.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Sticker Peel</title>
+      <link>https://kinora.dev/animations/sticker-peel</link>
+      <guid isPermaLink="false">kinora:Animations/StickerPeel@2026-11-08</guid>
+      <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Animations</category>
+      <description>Prevents canvas flicker while resizing the container.</description>
+      <enclosure url="https://kinora.dev/og/animations/sticker-peel.jpg" length="40461" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/animations/sticker-peel.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Image Trail</title>
+      <link>https://kinora.dev/animations/image-trail</link>
+      <guid isPermaLink="false">kinora:Animations/ImageTrail@2026-10-13</guid>
+      <pubDate>Tue, 13 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Animations</category>
+      <description>The eight fixed variants are now one trail you can tune: size, timing, zoom, flash, drift, tilt, rotation and a stacking pile. Four presets recreate the favourite looks.</description>
+      <enclosure url="https://kinora.dev/og/animations/image-trail.jpg" length="47253" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/animations/image-trail.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Logo Loop</title>
+      <link>https://kinora.dev/animations/logo-loop</link>
+      <guid isPermaLink="false">kinora:Animations/LogoLoop@2026-10-13</guid>
+      <pubDate>Tue, 13 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Animations</category>
+      <description>Now draggable with a soft fade that works on any background and an intro. Adds wave, arc and 3D orbit paths, a center lens, dock-style magnify, stepping, labels and perspective tilt.</description>
+      <enclosure url="https://kinora.dev/og/animations/logo-loop.jpg" length="33348" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/animations/logo-loop.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Pixel Swap</title>
+      <link>https://kinora.dev/animations/pixel-swap</link>
+      <guid isPermaLink="false">kinora:Animations/PixelSwap@2026-10-13</guid>
+      <pubDate>Tue, 13 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Animations</category>
+      <description>Rebuilt to be fast and seamless, with pixels that spring in from wherever the cursor enters and retreat the moment it leaves. New dot and spin styles and a pixel intro.</description>
+      <enclosure url="https://kinora.dev/og/animations/pixel-swap.jpg" length="58530" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/animations/pixel-swap.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Splash Cursor</title>
+      <link>https://kinora.dev/animations/splash-cursor</link>
+      <guid isPermaLink="false">kinora:Animations/SplashCursor@2026-10-13</guid>
+      <pubDate>Tue, 13 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Animations</category>
+      <description>Strokes now flow unbroken with smoothly shifting colors, clicks burst into a real splash, and it rests when idle. New ink, smoke, lava and silk looks, a soft glow and a light theme.</description>
+      <enclosure url="https://kinora.dev/og/animations/splash-cursor.jpg" length="38071" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/animations/splash-cursor.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Animated Content</title>
+      <link>https://kinora.dev/animations/animated-content</link>
+      <guid isPermaLink="false">kinora:Animations/AnimatedContent@2026-10-12</guid>
+      <pubDate>Mon, 12 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Animations</category>
+      <description>Now with blur-in, rotate, 3D tilt and soft wipe reveals, staggered children for lists and grids, scroll-linked progress, replay on scroll and a mount trigger.</description>
+      <enclosure url="https://kinora.dev/og/animations/animated-content.jpg" length="48883" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/animations/animated-content.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Click Spark</title>
+      <link>https://kinora.dev/animations/click-spark</link>
+      <guid isPermaLink="false">kinora:Animations/ClickSpark@2026-10-12</guid>
+      <pubDate>Mon, 12 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Animations</category>
+      <description>Sharper sparks with new shapes, colors, gravity and glow. Bursts can now spill past small buttons, appear behind your content, and fire from code.</description>
+      <enclosure url="https://kinora.dev/og/animations/click-spark.jpg" length="35515" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/animations/click-spark.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Cursor Grid</title>
+      <link>https://kinora.dev/animations/cursor-grid</link>
+      <guid isPermaLink="false">kinora:Animations/CursorGrid@2026-10-12</guid>
+      <pubDate>Mon, 12 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Animations</category>
+      <description>Rebuilt as a crisp, minimal grid with a soft spotlight, single cell or area highlights, tiles, dashed, dot and mark styles, clean click rings, an intro and a light mode.</description>
+      <enclosure url="https://kinora.dev/og/animations/cursor-grid.jpg" length="38224" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/animations/cursor-grid.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Electric Border</title>
+      <link>https://kinora.dev/animations/electric-border</link>
+      <guid isPermaLink="false">kinora:Animations/ElectricBorder@2026-10-12</guid>
+      <pubDate>Mon, 12 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Animations</category>
+      <description>Rebuilt with layered lightning strands, sparks and a soft glow. The current races around the edge as it powers on, surges near the cursor and jolts around on click, and now works in light mode.</description>
+      <enclosure url="https://kinora.dev/og/animations/electric-border.jpg" length="43342" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/animations/electric-border.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Fade Content</title>
+      <link>https://kinora.dev/animations/fade-content</link>
+      <guid isPermaLink="false">kinora:Animations/FadeContent@2026-10-12</guid>
+      <pubDate>Mon, 12 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Animations</category>
+      <description>Now fades in out of focus, from washed-out gray, or through grain, mist and pixel blocks, with staggered children and scroll-linked fades in and out.</description>
+      <enclosure url="https://kinora.dev/og/animations/fade-content.jpg" length="49315" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/animations/fade-content.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Ghost Cursor</title>
+      <link>https://kinora.dev/animations/ghost-cursor</link>
+      <guid isPermaLink="false">kinora:Animations/GhostCursor@2026-10-12</guid>
+      <pubDate>Mon, 12 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Animations</category>
+      <description>Rebuilt as real drifting smoke that stays sharp on any screen, many times faster and with no extra dependencies. Clicks release a puff, and it works on light pages too.</description>
+      <enclosure url="https://kinora.dev/og/animations/ghost-cursor.jpg" length="33662" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/animations/ghost-cursor.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Gradual Blur</title>
+      <link>https://kinora.dev/animations/gradual-blur</link>
+      <guid isPermaLink="false">kinora:Animations/GradualBlur@2026-10-12</guid>
+      <pubDate>Mon, 12 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Animations</category>
+      <description>Smoother blur with no visible steps, plus a fade to any color, a color boost, hover to clear, and a blur that hides itself at the ends of a scroll.</description>
+      <enclosure url="https://kinora.dev/og/animations/gradual-blur.jpg" length="68953" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/animations/gradual-blur.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Magnet</title>
+      <link>https://kinora.dev/animations/magnet</link>
+      <guid isPermaLink="false">kinora:Animations/Magnet@2026-10-12</guid>
+      <pubDate>Mon, 12 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Animations</category>
+      <description>Now moves on a real spring with a smooth pull at the edge of its range, and only the nearest magnet reacts when several overlap. Adds tilt, scale, axis locking and a movement cap.</description>
+      <enclosure url="https://kinora.dev/og/animations/magnet.jpg" length="34734" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/animations/magnet.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Sticker Peel</title>
+      <link>https://kinora.dev/animations/sticker-peel</link>
+      <guid isPermaLink="false">kinora:Animations/StickerPeel@2026-10-12</guid>
+      <pubDate>Mon, 12 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Animations</category>
+      <description>Rebuilt with a real curl, soft shadows and no extra dependencies. The edge nearest the cursor lifts, thrown stickers swing, slide and bounce, and there are gloss, matte and holographic finishes.</description>
+      <enclosure url="https://kinora.dev/og/animations/sticker-peel.jpg" length="40461" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/animations/sticker-peel.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Swarm Cursor</title>
+      <link>https://kinora.dev/animations/swarm-cursor</link>
+      <guid isPermaLink="false">kinora:Animations/SwarmCursor@2026-10-12</guid>
+      <pubDate>Mon, 12 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Animations</category>
+      <description>Rebuilt as a liquid swarm that flows after the cursor, curls into eddies when you stop, pours around hovered buttons and splashes on click. No extra dependencies.</description>
+      <enclosure url="https://kinora.dev/og/animations/swarm-cursor.jpg" length="51121" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/animations/swarm-cursor.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Cubes</title>
+      <link>https://kinora.dev/animations/cubes</link>
+      <guid isPermaLink="false">kinora:Animations/Cubes@2026-10-10</guid>
+      <pubDate>Sat, 10 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Animations</category>
+      <description>Rebuilt with springy cubes that face the cursor, spin when you sweep past and ripple on click, plus new edge styles, shading and depth.</description>
+      <enclosure url="https://kinora.dev/og/animations/cubes.jpg" length="50042" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/animations/cubes.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Glare Hover</title>
+      <link>https://kinora.dev/animations/glare-hover</link>
+      <guid isPermaLink="false">kinora:Animations/GlareHover@2026-10-10</guid>
+      <pubDate>Sat, 10 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Animations</category>
+      <description>Rebuilt with a more realistic glare that follows the cursor direction, a glinting edge and new shapes and modes.</description>
+      <enclosure url="https://kinora.dev/og/animations/glare-hover.jpg" length="50607" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/animations/glare-hover.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Meta Balls</title>
+      <link>https://kinora.dev/animations/meta-balls</link>
+      <guid isPermaLink="false">kinora:Animations/MetaBalls@2026-10-10</guid>
+      <pubDate>Sat, 10 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Animations</category>
+      <description>Rebuilt without dependencies. Blobs now cling, stretch and wobble as they merge, the cursor pushes through them, clicks splash them apart, and there are new outline, contour and lava lamp styles.</description>
+      <enclosure url="https://kinora.dev/og/animations/meta-balls.jpg" length="32300" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/animations/meta-balls.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Metallic Paint</title>
+      <link>https://kinora.dev/animations/metallic-paint</link>
+      <guid isPermaLink="false">kinora:Animations/MetallicPaint@2026-10-10</guid>
+      <pubDate>Sat, 10 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Animations</category>
+      <description>Rebuilt as liquid metal with reflections that bend around the edges. It now paints text as well as logos, tilts with the cursor and pours in on load.</description>
+      <enclosure url="https://kinora.dev/og/animations/metallic-paint.jpg" length="45052" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/animations/metallic-paint.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Ribbons</title>
+      <link>https://kinora.dev/animations/ribbons</link>
+      <guid isPermaLink="false">kinora:Animations/Ribbons@2026-10-10</guid>
+      <pubDate>Sat, 10 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Animations</category>
+      <description>Smoother, crisper ribbons that move the same at any frame rate. New shapes, a rolling wave, soft edges and more control over how they follow the cursor.</description>
+      <enclosure url="https://kinora.dev/og/animations/ribbons.jpg" length="34369" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/animations/ribbons.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Target Cursor</title>
+      <link>https://kinora.dev/animations/target-cursor</link>
+      <guid isPermaLink="false">kinora:Animations/TargetCursor@2026-10-10</guid>
+      <pubDate>Sat, 10 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Animations</category>
+      <description>Rebuilt without dependencies. The brackets now follow rounded corners, react to clicks, show labels and can stay inside one area.</description>
+      <enclosure url="https://kinora.dev/og/animations/target-cursor.jpg" length="46233" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/animations/target-cursor.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Elastic Mesh</title>
+      <link>https://kinora.dev/animations/elastic-mesh</link>
+      <guid isPermaLink="false">kinora:Animations/ElasticMesh@2026-10-09</guid>
+      <pubDate>Fri, 09 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Animations</category>
+      <description>Rebuilt as inflated, squishy type and logos that dent, stretch and snap back with a jiggle.</description>
+      <enclosure url="https://kinora.dev/og/animations/elastic-mesh.jpg" length="52851" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/animations/elastic-mesh.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Glow Cursor</title>
+      <link>https://kinora.dev/animations/glow-cursor</link>
+      <guid isPermaLink="false">kinora:Animations/GlowCursor@2026-10-09</guid>
+      <pubDate>Fri, 09 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Animations</category>
+      <description>Rebuilt as light that pours from the cursor and drifts softly as it fades, with a burst on click and a light mode.</description>
+      <enclosure url="https://kinora.dev/og/animations/glow-cursor.jpg" length="33856" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/animations/glow-cursor.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Halftone Reveal</title>
+      <link>https://kinora.dev/animations/halftone-reveal</link>
+      <guid isPermaLink="false">kinora:Animations/HalftoneReveal@2026-10-09</guid>
+      <pubDate>Fri, 09 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Animations</category>
+      <description>Rebuilt as a print on the page in mono, duotone or full color, with dots that swell into the photo.</description>
+      <enclosure url="https://kinora.dev/og/animations/halftone-reveal.jpg" length="67595" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/animations/halftone-reveal.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Laser Flow</title>
+      <link>https://kinora.dev/animations/laser-flow</link>
+      <guid isPermaLink="false">kinora:Animations/LaserFlow@2026-10-09</guid>
+      <pubDate>Fri, 09 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Animations</category>
+      <description>Rebuilt as a waterfall of light that lands on your content, pours over its corners and can reveal your UI around the cursor.</description>
+      <enclosure url="https://kinora.dev/og/animations/laser-flow.jpg" length="40966" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/animations/laser-flow.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Shape Blur</title>
+      <link>https://kinora.dev/animations/shape-blur</link>
+      <guid isPermaLink="false">kinora:Animations/ShapeBlur@2026-10-09</guid>
+      <pubDate>Fri, 09 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Animations</category>
+      <description>Rebuilt as a real lens blur that follows the cursor. Use any SVG or PNG as the shape, or switch to focus mode.</description>
+      <enclosure url="https://kinora.dev/og/animations/shape-blur.jpg" length="38388" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/animations/shape-blur.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Blob Cursor</title>
+      <link>https://kinora.dev/animations/blob-cursor</link>
+      <guid isPermaLink="false">kinora:Animations/BlobCursor@2026-10-08</guid>
+      <pubDate>Thu, 08 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Animations</category>
+      <description>Rebuilt as a smooth 3D liquid that stretches as it moves, with new looks, drips and a splashy click burst.</description>
+      <enclosure url="https://kinora.dev/og/animations/blob-cursor.jpg" length="37044" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/animations/blob-cursor.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Crosshair</title>
+      <link>https://kinora.dev/animations/crosshair</link>
+      <guid isPermaLink="false">kinora:Animations/Crosshair@2026-10-08</guid>
+      <pubDate>Thu, 08 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Animations</category>
+      <description>Rebuilt from scratch. It frames what you hover with measuring brackets, with new line styles and a click pulse.</description>
+      <enclosure url="https://kinora.dev/og/animations/crosshair.jpg" length="40819" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/animations/crosshair.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Pixel Transition</title>
+      <link>https://kinora.dev/animations/pixel-transition</link>
+      <guid isPermaLink="false">kinora:Animations/PixelTransition@2026-10-08</guid>
+      <pubDate>Thu, 08 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Animations</category>
+      <description>Rebuilt to stay smooth on quick hovers, with new reveal patterns, pixel shapes and a choppy retro mode.</description>
+      <enclosure url="https://kinora.dev/og/animations/pixel-transition.jpg" length="59980" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/animations/pixel-transition.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Star Border</title>
+      <link>https://kinora.dev/animations/star-border</link>
+      <guid isPermaLink="false">kinora:Animations/StarBorder@2026-10-08</guid>
+      <pubDate>Thu, 08 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Animations</category>
+      <description>Rebuilt from scratch. The star glides evenly around any shape with a soft trail, hover laps and a click pulse.</description>
+      <enclosure url="https://kinora.dev/og/animations/star-border.jpg" length="35024" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/animations/star-border.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>New: Crystalized Ball</title>
+      <link>https://kinora.dev/animations/crystalized-ball</link>
+      <guid isPermaLink="false">kinora:Animations/CrystalizedBall@added</guid>
+      <pubDate>Tue, 06 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Animations</category>
+      <description>A glass ball with a crackling electric rim and glowing dust that swirls with the cursor.</description>
+      <enclosure url="https://kinora.dev/og/animations/crystalized-ball.jpg" length="45154" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/animations/crystalized-ball.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Electric Logo</title>
+      <link>https://kinora.dev/animations/electric-logo</link>
+      <guid isPermaLink="false">kinora:Animations/ElectricLogo@2026-09-28</guid>
+      <pubDate>Mon, 28 Sep 2026 12:00:00 GMT</pubDate>
+      <category>Animations</category>
+      <description>Added an onRender callback for capturing live frames and reflection effects.</description>
+      <enclosure url="https://kinora.dev/og/animations/electric-logo.jpg" length="52080" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/animations/electric-logo.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>New: Electric Logo</title>
+      <link>https://kinora.dev/animations/electric-logo</link>
+      <guid isPermaLink="false">kinora:Animations/ElectricLogo@added</guid>
+      <pubDate>Fri, 25 Sep 2026 12:00:00 GMT</pubDate>
+      <category>Animations</category>
+      <description>Turns any logo into a living lightning outline, with arcs that leap off its edges.</description>
+      <enclosure url="https://kinora.dev/og/animations/electric-logo.jpg" length="52080" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/animations/electric-logo.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>New: Dither Veil</title>
+      <link>https://kinora.dev/animations/dither-veil</link>
+      <guid isPermaLink="false">kinora:Animations/DitherVeil@added</guid>
+      <pubDate>Wed, 23 Sep 2026 12:00:00 GMT</pubDate>
+      <category>Animations</category>
+      <description>A 1-bit dithered photo the cursor burns through to full colour, knitting back cell by cell.</description>
+      <enclosure url="https://kinora.dev/og/animations/dither-veil.jpg" length="61490" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/animations/dither-veil.jpg" medium="image" type="image/jpeg" />
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,606 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
+  <channel>
+    <title>Kinora components changelog</title>
+    <link>https://kinora.dev/c/components</link>
+    <description>New and updated Kinora components.</description>
+    <language>en-us</language>
+    <lastBuildDate>Thu, 26 Nov 2026 12:00:00 GMT</lastBuildDate>
+    <atom:link href="https://kinora.dev/rss/components.xml" rel="self" type="application/rss+xml" />
+    <image>
+      <url>https://kinora.dev/og.jpg</url>
+      <title>Kinora components changelog</title>
+      <link>https://kinora.dev/c/components</link>
+    </image>
+    <item>
+      <title>New: Animated Tooltip</title>
+      <link>https://kinora.dev/components/animated-tooltip</link>
+      <guid isPermaLink="false">kinora:Components/AnimatedTooltip@added</guid>
+      <pubDate>Thu, 26 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Components</category>
+      <description>Overlapping avatar row whose tooltip follows the cursor on a spring, tilts with its position and works from the keyboard.</description>
+      <enclosure url="https://kinora.dev/og/components/animated-tooltip.jpg" length="48491" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/animated-tooltip.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>New: Avatar Stack</title>
+      <link>https://kinora.dev/components/avatar-stack</link>
+      <guid isPermaLink="false">kinora:Components/AvatarStack@added</guid>
+      <pubDate>Thu, 26 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Components</category>
+      <description>Overlapping avatar group that springs open on hover, with photo or gradient-initial faces and a +N overflow chip.</description>
+      <enclosure url="https://kinora.dev/og/components/avatar-stack.jpg" length="39681" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/avatar-stack.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>New: Deploy Pipeline</title>
+      <link>https://kinora.dev/components/deploy-pipeline</link>
+      <guid isPermaLink="false">kinora:Components/DeployPipeline@added</guid>
+      <pubDate>Thu, 26 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Components</category>
+      <description>Deploy pipeline card whose stages run in order, with a scripted failure, inline logs and a retry button.</description>
+      <enclosure url="https://kinora.dev/og/components/deploy-pipeline.jpg" length="49510" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/deploy-pipeline.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>New: Facebook Card</title>
+      <link>https://kinora.dev/components/facebook-card</link>
+      <guid isPermaLink="false">kinora:Components/FacebookCard@added</guid>
+      <pubDate>Thu, 26 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Components</category>
+      <description>Facebook follow link that opens a profile card with a cover, overlapping avatar, friends line and 3D tilt.</description>
+      <enclosure url="https://kinora.dev/og/components/facebook-card.jpg" length="42636" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/facebook-card.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>New: Github Card</title>
+      <link>https://kinora.dev/components/github-card</link>
+      <guid isPermaLink="false">kinora:Components/GithubCard@added</guid>
+      <pubDate>Thu, 26 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Components</category>
+      <description>Follow link that unfolds a 3D-tilted GitHub profile card with a live contributions heatmap and cell tooltips.</description>
+      <enclosure url="https://kinora.dev/og/components/github-card.jpg" length="33464" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/github-card.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>New: Globe 3D</title>
+      <link>https://kinora.dev/components/globe-3d</link>
+      <guid isPermaLink="false">kinora:Components/Globe3D@added</guid>
+      <pubDate>Thu, 26 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Components</category>
+      <description>Dotted 3D globe you can drag to spin, with avatar pins on real cities, hover tooltips and a soft atmosphere glow.</description>
+      <enclosure url="https://kinora.dev/og/components/globe-3d.jpg" length="48933" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/globe-3d.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>New: Icon Dock</title>
+      <link>https://kinora.dev/components/icon-dock</link>
+      <guid isPermaLink="false">kinora:Components/IconDock@added</guid>
+      <pubDate>Thu, 26 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Components</category>
+      <description>Dock of tool icons whose liquid highlight pours between items, with an optional labelled pill layout.</description>
+      <enclosure url="https://kinora.dev/og/components/icon-dock.jpg" length="38070" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/icon-dock.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>New: Image Compare</title>
+      <link>https://kinora.dev/components/image-compare</link>
+      <guid isPermaLink="false">kinora:Components/ImageCompare@added</guid>
+      <pubDate>Thu, 26 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Components</category>
+      <description>Before and after image slider that follows the pointer or a drag, with labelled edges, autoplay and arrow key control.</description>
+      <enclosure url="https://kinora.dev/og/components/image-compare.jpg" length="67792" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/image-compare.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>New: Instagram Card</title>
+      <link>https://kinora.dev/components/instagram-card</link>
+      <guid isPermaLink="false">kinora:Components/InstagramCard@added</guid>
+      <pubDate>Thu, 26 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Components</category>
+      <description>Instagram follow link that opens a gradient-ringed profile card with posts, followers and a magnetic 3D tilt.</description>
+      <enclosure url="https://kinora.dev/og/components/instagram-card.jpg" length="35883" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/instagram-card.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>New: LinkedIn Card</title>
+      <link>https://kinora.dev/components/linkedin-card</link>
+      <guid isPermaLink="false">kinora:Components/LinkedInCard@added</guid>
+      <pubDate>Thu, 26 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Components</category>
+      <description>LinkedIn connect link that opens a profile card with a banner, overlapping avatar, headline, location and connections.</description>
+      <enclosure url="https://kinora.dev/og/components/linkedin-card.jpg" length="34146" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/linkedin-card.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>New: Mention Input</title>
+      <link>https://kinora.dev/components/mention-input</link>
+      <guid isPermaLink="false">kinora:Components/MentionInput@added</guid>
+      <pubDate>Thu, 26 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Components</category>
+      <description>A textarea with @people and #channel mentions that act as single tokens, with suggestions at the caret.</description>
+      <enclosure url="https://kinora.dev/og/components/mention-input.jpg" length="43808" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/mention-input.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>New: Reactions</title>
+      <link>https://kinora.dev/components/reactions</link>
+      <guid isPermaLink="false">kinora:Components/Reactions@added</guid>
+      <pubDate>Thu, 26 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Components</category>
+      <description>Reaction pills with rolling counts and a picker tray for one-tap acknowledgement.</description>
+      <enclosure url="https://kinora.dev/og/components/reactions.jpg" length="44193" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/reactions.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>New: Twitter Card</title>
+      <link>https://kinora.dev/components/twitter-card</link>
+      <guid isPermaLink="false">kinora:Components/TwitterCard@added</guid>
+      <pubDate>Thu, 26 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Components</category>
+      <description>X follow link that opens a profile card with cover, bio, location, join date, follower counts and a static mode.</description>
+      <enclosure url="https://kinora.dev/og/components/twitter-card.jpg" length="40165" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/twitter-card.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Circular Gallery</title>
+      <link>https://kinora.dev/components/circular-gallery</link>
+      <guid isPermaLink="false">kinora:Components/CircularGallery@2026-11-14</guid>
+      <pubDate>Sat, 14 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Components</category>
+      <description>No longer shows a blank canvas under React StrictMode, such as in Next.js or Vite during development.</description>
+      <enclosure url="https://kinora.dev/og/components/circular-gallery.jpg" length="65912" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/circular-gallery.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Specular Button</title>
+      <link>https://kinora.dev/components/specular-button</link>
+      <guid isPermaLink="false">kinora:Components/SpecularButton@2026-11-14</guid>
+      <pubDate>Sat, 14 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Components</category>
+      <description>No longer shows a blank canvas under React StrictMode, such as in Next.js or Vite during development.</description>
+      <enclosure url="https://kinora.dev/og/components/specular-button.jpg" length="39939" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/specular-button.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Border Glow</title>
+      <link>https://kinora.dev/components/border-glow</link>
+      <guid isPermaLink="false">kinora:Components/BorderGlow@2026-11-08</guid>
+      <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Components</category>
+      <description>Stops the intro sweep when disabled or unmounted and prevents overlapping sweeps when restarted.</description>
+      <enclosure url="https://kinora.dev/og/components/border-glow.jpg" length="42237" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/border-glow.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Card Nav</title>
+      <link>https://kinora.dev/components/card-nav</link>
+      <guid isPermaLink="false">kinora:Components/CardNav@2026-11-08</guid>
+      <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Components</category>
+      <description>Fixes TypeScript errors when rendering navigation links with custom components.</description>
+      <enclosure url="https://kinora.dev/og/components/card-nav.jpg" length="33765" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/card-nav.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Circular Gallery</title>
+      <link>https://kinora.dev/components/circular-gallery</link>
+      <guid isPermaLink="false">kinora:Components/CircularGallery@2026-11-08</guid>
+      <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Components</category>
+      <description>Prevents canvas flicker while resizing the container.</description>
+      <enclosure url="https://kinora.dev/og/components/circular-gallery.jpg" length="65912" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/circular-gallery.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Flex Carousel</title>
+      <link>https://kinora.dev/components/flex-carousel</link>
+      <guid isPermaLink="false">kinora:Components/FlexCarousel@2026-11-08</guid>
+      <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Components</category>
+      <description>Prevents canvas flicker while resizing the container.</description>
+      <enclosure url="https://kinora.dev/og/components/flex-carousel.jpg" length="45725" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/flex-carousel.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Fluid Glass</title>
+      <link>https://kinora.dev/components/fluid-glass</link>
+      <guid isPermaLink="false">kinora:Components/FluidGlass@2026-11-08</guid>
+      <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Components</category>
+      <description>Prevents resize flicker and ignores font or image loads that finish after unmounting.</description>
+      <enclosure url="https://kinora.dev/og/components/fluid-glass.jpg" length="45541" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/fluid-glass.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Infinite Menu</title>
+      <link>https://kinora.dev/components/infinite-menu</link>
+      <guid isPermaLink="false">kinora:Components/InfiniteMenu@2026-11-08</guid>
+      <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Components</category>
+      <description>Prevents canvas flicker while resizing the container.</description>
+      <enclosure url="https://kinora.dev/og/components/infinite-menu.jpg" length="54201" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/infinite-menu.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Lanyard</title>
+      <link>https://kinora.dev/components/lanyard</link>
+      <guid isPermaLink="false">kinora:Components/Lanyard@2026-11-08</guid>
+      <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Components</category>
+      <description>TypeScript installs now include Three.js type definitions.</description>
+      <enclosure url="https://kinora.dev/og/components/lanyard.jpg" length="38064" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/lanyard.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Model Viewer</title>
+      <link>https://kinora.dev/components/model-viewer</link>
+      <guid isPermaLink="false">kinora:Components/ModelViewer@2026-11-08</guid>
+      <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Components</category>
+      <description>TypeScript installs now include Three.js type definitions.</description>
+      <enclosure url="https://kinora.dev/og/components/model-viewer.jpg" length="43178" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/model-viewer.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Pill Nav</title>
+      <link>https://kinora.dev/components/pill-nav</link>
+      <guid isPermaLink="false">kinora:Components/PillNav@2026-11-08</guid>
+      <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Components</category>
+      <description>Fixes TypeScript errors when rendering navigation links with custom components.</description>
+      <enclosure url="https://kinora.dev/og/components/pill-nav.jpg" length="33779" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/pill-nav.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Reflective Card</title>
+      <link>https://kinora.dev/components/reflective-card</link>
+      <guid isPermaLink="false">kinora:Components/ReflectiveCard@2026-11-08</guid>
+      <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Components</category>
+      <description>Prevents canvas flicker while resizing the container.</description>
+      <enclosure url="https://kinora.dev/og/components/reflective-card.jpg" length="41280" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/reflective-card.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Tilted Card</title>
+      <link>https://kinora.dev/components/tilted-card</link>
+      <guid isPermaLink="false">kinora:Components/TiltedCard@2026-11-08</guid>
+      <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Components</category>
+      <description>Holding Enter or Space now activates the card only once per key press.</description>
+      <enclosure url="https://kinora.dev/og/components/tilted-card.jpg" length="44860" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/tilted-card.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Fluid Glass</title>
+      <link>https://kinora.dev/components/fluid-glass</link>
+      <guid isPermaLink="false">kinora:Components/FluidGlass@2026-10-15</guid>
+      <pubDate>Thu, 15 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Components</category>
+      <description>Same look with less than half the GPU work. On high refresh rate screens it also draws fewer frames while the glass is at rest.</description>
+      <enclosure url="https://kinora.dev/og/components/fluid-glass.jpg" length="45541" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/fluid-glass.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Card Nav</title>
+      <link>https://kinora.dev/components/card-nav</link>
+      <guid isPermaLink="false">kinora:Components/CardNav@2026-10-13</guid>
+      <pubDate>Tue, 13 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Components</category>
+      <description>Rebuilt with a springy open, cards that rise, unfold or fade in, sliding link arrows, open on hover, a stacked layout for small screens and a light mode.</description>
+      <enclosure url="https://kinora.dev/og/components/card-nav.jpg" length="33765" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/card-nav.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Counter</title>
+      <link>https://kinora.dev/components/counter</link>
+      <guid isPermaLink="false">kinora:Components/Counter@2026-10-13</guid>
+      <pubDate>Tue, 13 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Components</category>
+      <description>Rebuilt with springy rolling digits, motion blur and a spin-in intro. Formats currency, percentages, separators and locales, and digits slide in and out as the number grows or shrinks.</description>
+      <enclosure url="https://kinora.dev/og/components/counter.jpg" length="38304" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/counter.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Elastic Slider</title>
+      <link>https://kinora.dev/components/elastic-slider</link>
+      <guid isPermaLink="false">kinora:Components/ElasticSlider@2026-10-13</guid>
+      <pubDate>Tue, 13 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Components</category>
+      <description>Rebuilt with smoother springs and a rubber-band pull at both ends. Adds vertical and pill styles, icons and values inside the track, ticks, a handle, centered fills, and keyboard and scroll control.</description>
+      <enclosure url="https://kinora.dev/og/components/elastic-slider.jpg" length="45835" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/elastic-slider.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Masonry</title>
+      <link>https://kinora.dev/components/masonry</link>
+      <guid isPermaLink="false">kinora:Components/Masonry@2026-10-13</guid>
+      <pubDate>Tue, 13 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Components</category>
+      <description>Rebuilt with springy reflow, tiles that appear as you scroll, hover zoom, lift and tilt, captions, a lightbox and drag to reorder. Columns now follow the container and tiles keep each image's shape.</description>
+      <enclosure url="https://kinora.dev/og/components/masonry.jpg" length="67306" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/masonry.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Pill Nav</title>
+      <link>https://kinora.dev/components/pill-nav</link>
+      <guid isPermaLink="false">kinora:Components/PillNav@2026-10-13</guid>
+      <pubDate>Tue, 13 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Components</category>
+      <description>Rebuilt with a smoother rising fill and rolling labels, a sliding active dot, a gliding pill option, a menu that folds in on small screens, and a light mode.</description>
+      <enclosure url="https://kinora.dev/og/components/pill-nav.jpg" length="33779" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/pill-nav.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Circular Gallery</title>
+      <link>https://kinora.dev/components/circular-gallery</link>
+      <guid isPermaLink="false">kinora:Components/CircularGallery@2026-10-12</guid>
+      <pubDate>Mon, 12 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Components</category>
+      <description>Rebuilt with crisp, smooth edges and no extra dependencies. Cards now open to the full image, respond to hover and the keyboard, and the gallery can drift, snap, fade and change shape.</description>
+      <enclosure url="https://kinora.dev/og/components/circular-gallery.jpg" length="65912" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/circular-gallery.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Fluid Glass</title>
+      <link>https://kinora.dev/components/fluid-glass</link>
+      <guid isPermaLink="false">kinora:Components/FluidGlass@2026-10-12</guid>
+      <pubDate>Mon, 12 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Components</category>
+      <description>Rebuilt as a real glass object that bends your own text, image or video, with no 3D models or extra dependencies. Seven shapes that melt into each other on click, plus frost, tint, dispersion and shadows.</description>
+      <enclosure url="https://kinora.dev/og/components/fluid-glass.jpg" length="45541" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/fluid-glass.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Magic Bento</title>
+      <link>https://kinora.dev/components/magic-bento</link>
+      <guid isPermaLink="false">kinora:Components/MagicBento@2026-10-12</guid>
+      <pubDate>Mon, 12 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Components</category>
+      <description>Redesigned with animated artwork in every card, smoother cursor light and a click wave across the grid. Cards now take your own content, photos and links, with dark and light themes.</description>
+      <enclosure url="https://kinora.dev/og/components/magic-bento.jpg" length="46698" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/magic-bento.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Reflective Card</title>
+      <link>https://kinora.dev/components/reflective-card</link>
+      <guid isPermaLink="false">kinora:Components/ReflectiveCard@2026-10-12</guid>
+      <pubDate>Mon, 12 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Components</category>
+      <description>Rebuilt as a satin metal card that reflects a looping video until you turn the camera on. It tilts toward the cursor, catches a sweeping light and comes in dark and light themes.</description>
+      <enclosure url="https://kinora.dev/og/components/reflective-card.jpg" length="41280" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/reflective-card.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Tilted Card</title>
+      <link>https://kinora.dev/components/tilted-card</link>
+      <guid isPermaLink="false">kinora:Components/TiltedCard@2026-10-12</guid>
+      <pubDate>Mon, 12 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Components</category>
+      <description>Rebuilt with springy motion, glare, a soft shadow and floating depth layers, and no extra dependencies. Cards now flip to a back side, work with touch and phone tilt, and come with album, gallery and ticket demos.</description>
+      <enclosure url="https://kinora.dev/og/components/tilted-card.jpg" length="44860" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/tilted-card.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Pixel Card</title>
+      <link>https://kinora.dev/components/pixel-card</link>
+      <guid isPermaLink="false">kinora:Components/PixelCard@2026-10-11</guid>
+      <pubDate>Sun, 11 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Components</category>
+      <description>Rebuilt with crisp pixels and a glowing reveal wave that can start from the cursor. It can run on hover, click or always on, with an edge fade that keeps card content readable.</description>
+      <enclosure url="https://kinora.dev/og/components/pixel-card.jpg" length="56881" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/pixel-card.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Animated List</title>
+      <link>https://kinora.dev/components/animated-list</link>
+      <guid isPermaLink="false">kinora:Components/AnimatedList@2026-10-10</guid>
+      <pubDate>Sat, 10 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Components</category>
+      <description>Rebuilt so rows spring in from the edge they scroll in from and the selection glides between them. Rows can now show icons, images and labels, in both themes.</description>
+      <enclosure url="https://kinora.dev/og/components/animated-list.jpg" length="45658" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/animated-list.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Card Swap</title>
+      <link>https://kinora.dev/components/card-swap</link>
+      <guid isPermaLink="false">kinora:Components/CardSwap@2026-10-10</guid>
+      <pubDate>Sat, 10 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Components</category>
+      <description>Rebuilt with springy swaps you can drag or fling, depth that follows the cursor, cleaner cards in both themes and a layout that fits any container.</description>
+      <enclosure url="https://kinora.dev/og/components/card-swap.jpg" length="59119" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/card-swap.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Chroma Grid</title>
+      <link>https://kinora.dev/components/chroma-grid</link>
+      <guid isPermaLink="false">kinora:Components/ChromaGrid@2026-10-10</guid>
+      <pubDate>Sat, 10 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Components</category>
+      <description>Redesigned with responsive cards in both themes, a smoother color spotlight and borders that light up near the cursor.</description>
+      <enclosure url="https://kinora.dev/og/components/chroma-grid.jpg" length="63005" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/chroma-grid.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Folder</title>
+      <link>https://kinora.dev/components/folder</link>
+      <guid isPermaLink="false">kinora:Components/Folder@2026-10-10</guid>
+      <pubDate>Sat, 10 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Components</category>
+      <description>Rebuilt from scratch. It can now also lie flat and open like a book, in solid, glass or matte, and its pages rise under the cursor.</description>
+      <enclosure url="https://kinora.dev/og/components/folder.jpg" length="36324" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/folder.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Gooey Nav</title>
+      <link>https://kinora.dev/components/gooey-nav</link>
+      <guid isPermaLink="false">kinora:Components/GooeyNav@2026-10-10</guid>
+      <pubDate>Sat, 10 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Components</category>
+      <description>Rebuilt so the active pill melts into droplets that flow to the new item, with a light theme, icons and sizes.</description>
+      <enclosure url="https://kinora.dev/og/components/gooey-nav.jpg" length="36218" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/gooey-nav.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Model Viewer</title>
+      <link>https://kinora.dev/components/model-viewer</link>
+      <guid isPermaLink="false">kinora:Components/ModelViewer@2026-10-10</guid>
+      <pubDate>Sat, 10 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Components</category>
+      <description>Rebuilt with automatic framing, studio lighting, momentum dragging, intros and many new options. New demo models.</description>
+      <enclosure url="https://kinora.dev/og/components/model-viewer.jpg" length="43178" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/model-viewer.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Profile Card</title>
+      <link>https://kinora.dev/components/profile-card</link>
+      <guid isPermaLink="false">kinora:Components/ProfileCard@2026-10-10</guid>
+      <pubDate>Sat, 10 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Components</category>
+      <description>Redesigned in the Carousel style, with smoother tilt, a light theme and holo that shows only through the pattern.</description>
+      <enclosure url="https://kinora.dev/og/components/profile-card.jpg" length="44581" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/profile-card.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Scroll Stack</title>
+      <link>https://kinora.dev/components/scroll-stack</link>
+      <guid isPermaLink="false">kinora:Components/ScrollStack@2026-10-10</guid>
+      <pubDate>Sat, 10 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Components</category>
+      <description>Rebuilt with native pinning that never jitters, its own smooth scrolling, snapping and new depth styles. The demo is now a minimal photo deck with presets.</description>
+      <enclosure url="https://kinora.dev/og/components/scroll-stack.jpg" length="61160" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/scroll-stack.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Specular Button</title>
+      <link>https://kinora.dev/components/specular-button</link>
+      <guid isPermaLink="false">kinora:Components/SpecularButton@2026-10-10</guid>
+      <pubDate>Sat, 10 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Components</category>
+      <description>Rebuilt with a crisp glass edge whose light glides around the rim toward the cursor, rests softly when idle and flashes on press.</description>
+      <enclosure url="https://kinora.dev/og/components/specular-button.jpg" length="39939" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/specular-button.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Stepper</title>
+      <link>https://kinora.dev/components/stepper</link>
+      <guid isPermaLink="false">kinora:Components/Stepper@2026-10-10</guid>
+      <pubDate>Sat, 10 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Components</category>
+      <description>Redesigned with a frosted panel in both themes and smoother transitions. Steps can now show titles, descriptions and icons, with dot, bar and vertical layouts.</description>
+      <enclosure url="https://kinora.dev/og/components/stepper.jpg" length="40737" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/stepper.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Carousel</title>
+      <link>https://kinora.dev/components/carousel</link>
+      <guid isPermaLink="false">kinora:Components/Carousel@2026-10-09</guid>
+      <pubDate>Fri, 09 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Components</category>
+      <description>Rebuilt with momentum swiping, five transitions, photo cards, an autoplay timer and a cleaner frame in both themes.</description>
+      <enclosure url="https://kinora.dev/og/components/carousel.jpg" length="38850" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/carousel.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Glass Icons</title>
+      <link>https://kinora.dev/components/glass-icons</link>
+      <guid isPermaLink="false">kinora:Components/GlassIcons@2026-10-09</guid>
+      <pubDate>Fri, 09 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Components</category>
+      <description>Rebuilt with real liquid glass that bends light at its edges, a smooth entrance, new card styles and presets.</description>
+      <enclosure url="https://kinora.dev/og/components/glass-icons.jpg" length="49548" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/glass-icons.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Infinite Menu</title>
+      <link>https://kinora.dev/components/infinite-menu</link>
+      <guid isPermaLink="false">kinora:Components/InfiniteMenu@2026-10-09</guid>
+      <pubDate>Fri, 09 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Components</category>
+      <description>Rebuilt to be lighter, with more ways to shape the tiles, autoplay, keyboard support and click to select.</description>
+      <enclosure url="https://kinora.dev/og/components/infinite-menu.jpg" length="54201" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/infinite-menu.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Bounce Cards</title>
+      <link>https://kinora.dev/components/bounce-cards</link>
+      <guid isPermaLink="false">kinora:Components/BounceCards@2026-10-08</guid>
+      <pubDate>Thu, 08 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Components</category>
+      <description>Rebuilt on springs, so hovering no longer flickers. The fan is easier to shape and cards can now be clicked.</description>
+      <enclosure url="https://kinora.dev/og/components/bounce-cards.jpg" length="53099" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/bounce-cards.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Decay Card</title>
+      <link>https://kinora.dev/components/decay-card</link>
+      <guid isPermaLink="false">kinora:Components/DecayCard@2026-10-08</guid>
+      <pubDate>Thu, 08 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Components</category>
+      <description>Rebuilt to run smoother. The decay now shows at normal speeds, spreads evenly and frays gently when idle.</description>
+      <enclosure url="https://kinora.dev/og/components/decay-card.jpg" length="47770" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/decay-card.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Dock</title>
+      <link>https://kinora.dev/components/dock</link>
+      <guid isPermaLink="false">kinora:Components/Dock@2026-10-08</guid>
+      <pubDate>Thu, 08 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Components</category>
+      <description>Rebuilt with smoother magnification, a right-click menu, badges, auto hide and placement on any edge.</description>
+      <enclosure url="https://kinora.dev/og/components/dock.jpg" length="34364" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/dock.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Lanyard</title>
+      <link>https://kinora.dev/components/lanyard</link>
+      <guid isPermaLink="false">kinora:Components/Lanyard@2026-10-08</guid>
+      <pubDate>Thu, 08 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Components</category>
+      <description>Rebuilt with no setup needed. Pass any image and the card swings with real momentum and flips on click.</description>
+      <enclosure url="https://kinora.dev/og/components/lanyard.jpg" length="38064" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/lanyard.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Spotlight Card</title>
+      <link>https://kinora.dev/components/spotlight-card</link>
+      <guid isPermaLink="false">kinora:Components/SpotlightCard@2026-10-08</guid>
+      <pubDate>Thu, 08 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Components</category>
+      <description>Rebuilt with a smoother light that follows the cursor, glows along the edge and can be shared across a grid.</description>
+      <enclosure url="https://kinora.dev/og/components/spotlight-card.jpg" length="43710" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/spotlight-card.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Stack</title>
+      <link>https://kinora.dev/components/stack</link>
+      <guid isPermaLink="false">kinora:Components/Stack@2026-10-08</guid>
+      <pubDate>Thu, 08 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Components</category>
+      <description>Rebuilt so cards never jump mid-drag. Throws carry momentum, with four new layouts and keyboard support.</description>
+      <enclosure url="https://kinora.dev/og/components/stack.jpg" length="50061" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/stack.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>New: Circular Carousel</title>
+      <link>https://kinora.dev/components/circular-carousel</link>
+      <guid isPermaLink="false">kinora:Components/CircularCarousel@added</guid>
+      <pubDate>Tue, 29 Sep 2026 12:00:00 GMT</pubDate>
+      <category>Components</category>
+      <description>A 3D ring of images with bendable cards, momentum drag, snapping and click to focus.</description>
+      <enclosure url="https://kinora.dev/og/components/circular-carousel.jpg" length="51487" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/circular-carousel.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>New: Flex Carousel</title>
+      <link>https://kinora.dev/components/flex-carousel</link>
+      <guid isPermaLink="false">kinora:Components/FlexCarousel@added</guid>
+      <pubDate>Sat, 26 Sep 2026 12:00:00 GMT</pubDate>
+      <category>Components</category>
+      <description>An infinite image row that flows through invisible liquid glass at its edges.</description>
+      <enclosure url="https://kinora.dev/og/components/flex-carousel.jpg" length="45725" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/flex-carousel.jpg" medium="image" type="image/jpeg" />
+    </item>
+  </channel>
+</rss>

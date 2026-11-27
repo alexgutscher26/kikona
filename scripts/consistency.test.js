@@ -7,6 +7,7 @@ import { CATEGORIES } from '../src/constants/Categories.js';
 import { componentManifest } from '../src/constants/componentManifest.js';
 import { CATEGORY_PREVIEW_PICKS, MARQUEE_PICKS } from '../src/constants/LandingPicks.js';
 import { componentMetadata } from '../src/constants/Information.js';
+import { REMOVED_ROUTES } from '../src/constants/removedRoutes.js';
 import { getComponentCatalog } from '../src/utils/catalog.js';
 import { buildManifest } from './generateManifest.js';
 import { getSeoRoutes } from './seoRoutes.js';
@@ -16,6 +17,19 @@ const DOC_LOADERS = new Set(['introduction', 'installation', 'frameworks', 'reci
 const VARIANTS = ['JS-CSS', 'JS-TW', 'TS-CSS', 'TS-TW'];
 
 const metadataEntries = () => Object.entries(componentMetadata);
+
+test('removed component URLs are not live routes', () => {
+  const live = new Set(getSeoRoutes().map(page => page.path));
+  const catalog = getComponentCatalog();
+  for (const path of Object.keys(REMOVED_ROUTES)) {
+    assert.equal(live.has(path), false, `${path} is marked removed but is still a route`);
+    assert.equal(
+      catalog.some(item => item.path === path),
+      false,
+      `${path} is marked removed but is still in the catalog`
+    );
+  }
+});
 const visibleEntries = () => metadataEntries().filter(([, meta]) => !meta.hidden);
 const slugOf = meta => new URL(meta.docsUrl).pathname.split('/').pop();
 

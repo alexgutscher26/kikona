@@ -120,7 +120,9 @@ const main = () => {
 
   if (update) {
     const entries = writeBaseline(advisories);
-    console.log(`Audit baseline written: ${entries.length} high/critical production advisories in security/audit-baseline.json`);
+    console.log(
+      `Audit baseline written: ${entries.length} high/critical production advisories in security/audit-baseline.json`
+    );
     return;
   }
 
@@ -146,7 +148,9 @@ const main = () => {
   }
 
   if (blocking.length || expired.length) {
-    console.error('\nAudit gate failed. Upgrade the dependency, or re-review and re-baseline with: node scripts/auditGate.js --update');
+    console.error(
+      '\nAudit gate failed. Upgrade the dependency, or re-review and re-baseline with: node scripts/auditGate.js --update'
+    );
     process.exit(1);
   }
 

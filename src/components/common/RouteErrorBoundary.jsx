@@ -1,5 +1,6 @@
 import { Component } from 'react';
 import RouteErrorFallback from './RouteErrorFallback';
+import { captureRouteError } from '../../utils/monitoring';
 
 export default class RouteErrorBoundary extends Component {
   state = { error: null };
@@ -10,6 +11,7 @@ export default class RouteErrorBoundary extends Component {
 
   componentDidCatch(error, info) {
     console.error('[RouteErrorBoundary] route render failed', error, info.componentStack);
+    captureRouteError(error, info);
   }
 
   handleRetry = () => this.setState({ error: null });

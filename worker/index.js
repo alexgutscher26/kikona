@@ -1,4 +1,5 @@
 import { findComponentBySlug } from '../src/utils/routeMatch.js';
+import { REMOVED_ROUTES } from '../src/constants/removedRoutes.js';
 import { withSecurityHeaders } from './securityHeaders.js';
 
 const RESERVED_PREFIXES = new Set(['tools', 'guides', 'c', 'r', 'assets', 'og']);
@@ -15,9 +16,42 @@ const withImmutableCache = (response, pathname) => {
   });
 };
 
+const health = () =>
+  Response.json(
+    { status: 'ok', service: 'kinora', time: new Date().toISOString() },
+    { headers: { 'Cache-Control': 'no-store' } }
+  );
+
+const escapeHtml = value =>
+  String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+const gone = path =>
+  new Response(
+    `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Component removed</title></head><body><main><h1>This component was removed</h1><p><code>${escapeHtml(path)}</code> is not part of Kinora any more.</p><p><a href="/get-started/index">Browse the current components</a> or <a href="/">start from the homepage</a>.</p></main></body></html>`,
+    {
+      status: 410,
+      headers: {
+        'Content-Type': 'text/html; charset=utf-8',
+        'Cache-Control': 'no-store',
+        'X-Robots-Tag': 'noindex'
+      }
+    }
+  );
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === '/health') {
+      return withSecurityHeaders(health());
+    }
+
+    const removed = REMOVED_ROUTES[url.pathname];
+    if (removed !== undefined) {
+      return withSecurityHeaders(
+        removed ? Response.redirect(new URL(removed, url).toString(), 301) : gone(url.pathname)
+      );
+    }
+
     if (request.method === 'GET' || request.method === 'HEAD') {
       const segments = url.pathname.split('/').filter(Boolean);
       const isAlias =

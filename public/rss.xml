@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
   <channel>
     <title>Kinora changelog</title>
     <link>https://kinora.dev/get-started/changelog</link>
@@ -7,6 +7,11 @@
     <language>en-us</language>
     <lastBuildDate>Thu, 26 Nov 2026 12:00:00 GMT</lastBuildDate>
     <atom:link href="https://kinora.dev/rss.xml" rel="self" type="application/rss+xml" />
+    <image>
+      <url>https://kinora.dev/og.jpg</url>
+      <title>Kinora changelog</title>
+      <link>https://kinora.dev/get-started/changelog</link>
+    </image>
     <item>
       <title>New: Animated Tooltip</title>
       <link>https://kinora.dev/components/animated-tooltip</link>
@@ -14,6 +19,8 @@
       <pubDate>Thu, 26 Nov 2026 12:00:00 GMT</pubDate>
       <category>Components</category>
       <description>Overlapping avatar row whose tooltip follows the cursor on a spring, tilts with its position and works from the keyboard.</description>
+      <enclosure url="https://kinora.dev/og/components/animated-tooltip.jpg" length="48491" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/animated-tooltip.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>New: Avatar Stack</title>
@@ -22,6 +29,8 @@
       <pubDate>Thu, 26 Nov 2026 12:00:00 GMT</pubDate>
       <category>Components</category>
       <description>Overlapping avatar group that springs open on hover, with photo or gradient-initial faces and a +N overflow chip.</description>
+      <enclosure url="https://kinora.dev/og/components/avatar-stack.jpg" length="39681" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/avatar-stack.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>New: Copy Button</title>
@@ -30,6 +39,8 @@
       <pubDate>Thu, 26 Nov 2026 12:00:00 GMT</pubDate>
       <category>Micro</category>
       <description>Copy button that writes to the clipboard, draws a tick into place and sends a green ripple out as the label flips.</description>
+      <enclosure url="https://kinora.dev/og/micro/copy-button.jpg" length="35055" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/micro/copy-button.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>New: Deploy Pipeline</title>
@@ -38,6 +49,8 @@
       <pubDate>Thu, 26 Nov 2026 12:00:00 GMT</pubDate>
       <category>Components</category>
       <description>Deploy pipeline card whose stages run in order, with a scripted failure, inline logs and a retry button.</description>
+      <enclosure url="https://kinora.dev/og/components/deploy-pipeline.jpg" length="49510" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/deploy-pipeline.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>New: Facebook Card</title>
@@ -46,6 +59,8 @@
       <pubDate>Thu, 26 Nov 2026 12:00:00 GMT</pubDate>
       <category>Components</category>
       <description>Facebook follow link that opens a profile card with a cover, overlapping avatar, friends line and 3D tilt.</description>
+      <enclosure url="https://kinora.dev/og/components/facebook-card.jpg" length="42636" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/facebook-card.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>New: Github Card</title>
@@ -54,6 +69,8 @@
       <pubDate>Thu, 26 Nov 2026 12:00:00 GMT</pubDate>
       <category>Components</category>
       <description>Follow link that unfolds a 3D-tilted GitHub profile card with a live contributions heatmap and cell tooltips.</description>
+      <enclosure url="https://kinora.dev/og/components/github-card.jpg" length="33464" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/github-card.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>New: Globe 3D</title>
@@ -62,6 +79,8 @@
       <pubDate>Thu, 26 Nov 2026 12:00:00 GMT</pubDate>
       <category>Components</category>
       <description>Dotted 3D globe you can drag to spin, with avatar pins on real cities, hover tooltips and a soft atmosphere glow.</description>
+      <enclosure url="https://kinora.dev/og/components/globe-3d.jpg" length="48933" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/globe-3d.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>New: Icon Dock</title>
@@ -70,6 +89,8 @@
       <pubDate>Thu, 26 Nov 2026 12:00:00 GMT</pubDate>
       <category>Components</category>
       <description>Dock of tool icons whose liquid highlight pours between items, with an optional labelled pill layout.</description>
+      <enclosure url="https://kinora.dev/og/components/icon-dock.jpg" length="38070" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/icon-dock.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>New: Image Compare</title>
@@ -78,6 +99,8 @@
       <pubDate>Thu, 26 Nov 2026 12:00:00 GMT</pubDate>
       <category>Components</category>
       <description>Before and after image slider that follows the pointer or a drag, with labelled edges, autoplay and arrow key control.</description>
+      <enclosure url="https://kinora.dev/og/components/image-compare.jpg" length="67792" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/image-compare.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>New: Instagram Card</title>
@@ -86,6 +109,8 @@
       <pubDate>Thu, 26 Nov 2026 12:00:00 GMT</pubDate>
       <category>Components</category>
       <description>Instagram follow link that opens a gradient-ringed profile card with posts, followers and a magnetic 3D tilt.</description>
+      <enclosure url="https://kinora.dev/og/components/instagram-card.jpg" length="35883" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/instagram-card.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>New: LinkedIn Card</title>
@@ -94,6 +119,8 @@
       <pubDate>Thu, 26 Nov 2026 12:00:00 GMT</pubDate>
       <category>Components</category>
       <description>LinkedIn connect link that opens a profile card with a banner, overlapping avatar, headline, location and connections.</description>
+      <enclosure url="https://kinora.dev/og/components/linkedin-card.jpg" length="34146" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/linkedin-card.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>New: Mention Input</title>
@@ -102,6 +129,8 @@
       <pubDate>Thu, 26 Nov 2026 12:00:00 GMT</pubDate>
       <category>Components</category>
       <description>A textarea with @people and #channel mentions that act as single tokens, with suggestions at the caret.</description>
+      <enclosure url="https://kinora.dev/og/components/mention-input.jpg" length="43808" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/mention-input.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>New: Orbit Trail</title>
@@ -110,6 +139,8 @@
       <pubDate>Thu, 26 Nov 2026 12:00:00 GMT</pubDate>
       <category>Animations</category>
       <description>Rings of comet dots lap a glowing core at different speeds, each leaving a fading trail behind it.</description>
+      <enclosure url="https://kinora.dev/og/animations/orbit-trail.jpg" length="32133" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/animations/orbit-trail.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>New: Quote Switch</title>
@@ -118,6 +149,8 @@
       <pubDate>Thu, 26 Nov 2026 12:00:00 GMT</pubDate>
       <category>Micro</category>
       <description>Italic serif quote with a sliding language rail that swaps quote and attribution across EN, HI, JA and ES.</description>
+      <enclosure url="https://kinora.dev/og/micro/quote-switch.jpg" length="38439" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/micro/quote-switch.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>New: Reactions</title>
@@ -126,6 +159,8 @@
       <pubDate>Thu, 26 Nov 2026 12:00:00 GMT</pubDate>
       <category>Components</category>
       <description>Reaction pills with rolling counts and a picker tray for one-tap acknowledgement.</description>
+      <enclosure url="https://kinora.dev/og/components/reactions.jpg" length="44193" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/reactions.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>New: Twitter Card</title>
@@ -134,6 +169,8 @@
       <pubDate>Thu, 26 Nov 2026 12:00:00 GMT</pubDate>
       <category>Components</category>
       <description>X follow link that opens a profile card with cover, bio, location, join date, follower counts and a static mode.</description>
+      <enclosure url="https://kinora.dev/og/components/twitter-card.jpg" length="40165" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/twitter-card.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Circular Gallery</title>
@@ -142,6 +179,8 @@
       <pubDate>Sat, 14 Nov 2026 12:00:00 GMT</pubDate>
       <category>Components</category>
       <description>No longer shows a blank canvas under React StrictMode, such as in Next.js or Vite during development.</description>
+      <enclosure url="https://kinora.dev/og/components/circular-gallery.jpg" length="65912" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/circular-gallery.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Cursor Grid</title>
@@ -150,6 +189,8 @@
       <pubDate>Sat, 14 Nov 2026 12:00:00 GMT</pubDate>
       <category>Animations</category>
       <description>No longer shows a blank canvas under React StrictMode, such as in Next.js or Vite during development.</description>
+      <enclosure url="https://kinora.dev/og/animations/cursor-grid.jpg" length="38224" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/animations/cursor-grid.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Dark Veil</title>
@@ -158,6 +199,8 @@
       <pubDate>Sat, 14 Nov 2026 12:00:00 GMT</pubDate>
       <category>Backgrounds</category>
       <description>No longer shows a blank canvas under React StrictMode, such as in Next.js or Vite during development.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/dark-veil.jpg" length="35597" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/dark-veil.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Faulty Terminal</title>
@@ -166,6 +209,8 @@
       <pubDate>Sat, 14 Nov 2026 12:00:00 GMT</pubDate>
       <category>Backgrounds</category>
       <description>No longer shows a blank canvas under React StrictMode, such as in Next.js or Vite during development.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/faulty-terminal.jpg" length="73001" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/faulty-terminal.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Ferrofluid</title>
@@ -174,6 +219,8 @@
       <pubDate>Sat, 14 Nov 2026 12:00:00 GMT</pubDate>
       <category>Backgrounds</category>
       <description>No longer shows a blank canvas under React StrictMode, such as in Next.js or Vite during development.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/ferrofluid.jpg" length="32466" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/ferrofluid.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Flux Lines</title>
@@ -182,6 +229,8 @@
       <pubDate>Sat, 14 Nov 2026 12:00:00 GMT</pubDate>
       <category>Backgrounds</category>
       <description>No longer shows a blank canvas under React StrictMode, such as in Next.js or Vite during development.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/flux-lines.jpg" length="42778" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/flux-lines.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Galaxy</title>
@@ -190,6 +239,8 @@
       <pubDate>Sat, 14 Nov 2026 12:00:00 GMT</pubDate>
       <category>Backgrounds</category>
       <description>No longer shows a blank canvas under React StrictMode, such as in Next.js or Vite during development.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/galaxy.jpg" length="35219" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/galaxy.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Grainient</title>
@@ -198,6 +249,8 @@
       <pubDate>Sat, 14 Nov 2026 12:00:00 GMT</pubDate>
       <category>Backgrounds</category>
       <description>No longer shows a blank canvas under React StrictMode, such as in Next.js or Vite during development.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/grainient.jpg" length="36901" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/grainient.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Grid Scan</title>
@@ -206,6 +259,8 @@
       <pubDate>Sat, 14 Nov 2026 12:00:00 GMT</pubDate>
       <category>Backgrounds</category>
       <description>No longer shows a blank canvas under React StrictMode, such as in Next.js or Vite during development.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/grid-scan.jpg" length="52498" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/grid-scan.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Letter Glitch</title>
@@ -214,6 +269,8 @@
       <pubDate>Sat, 14 Nov 2026 12:00:00 GMT</pubDate>
       <category>Backgrounds</category>
       <description>No longer shows a blank canvas under React StrictMode, such as in Next.js or Vite during development.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/letter-glitch.jpg" length="48792" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/letter-glitch.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Light Tunnel</title>
@@ -222,6 +279,8 @@
       <pubDate>Sat, 14 Nov 2026 12:00:00 GMT</pubDate>
       <category>Backgrounds</category>
       <description>No longer shows a blank canvas under React StrictMode, such as in Next.js or Vite during development.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/light-tunnel.jpg" length="42706" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/light-tunnel.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Lightfall</title>
@@ -230,6 +289,8 @@
       <pubDate>Sat, 14 Nov 2026 12:00:00 GMT</pubDate>
       <category>Backgrounds</category>
       <description>No longer shows a blank canvas under React StrictMode, such as in Next.js or Vite during development.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/lightfall.jpg" length="48118" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/lightfall.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Orb</title>
@@ -238,6 +299,8 @@
       <pubDate>Sat, 14 Nov 2026 12:00:00 GMT</pubDate>
       <category>Backgrounds</category>
       <description>No longer shows a blank canvas under React StrictMode, such as in Next.js or Vite during development.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/orb.jpg" length="38173" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/orb.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Particles</title>
@@ -246,6 +309,8 @@
       <pubDate>Sat, 14 Nov 2026 12:00:00 GMT</pubDate>
       <category>Backgrounds</category>
       <description>No longer shows a blank canvas under React StrictMode, such as in Next.js or Vite during development.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/particles.jpg" length="31809" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/particles.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Pixel Blast</title>
@@ -254,6 +319,8 @@
       <pubDate>Sat, 14 Nov 2026 12:00:00 GMT</pubDate>
       <category>Backgrounds</category>
       <description>No longer shows a blank canvas under React StrictMode, such as in Next.js or Vite during development.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/pixel-blast.jpg" length="123224" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/pixel-blast.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Pixel Snow</title>
@@ -262,6 +329,8 @@
       <pubDate>Sat, 14 Nov 2026 12:00:00 GMT</pubDate>
       <category>Backgrounds</category>
       <description>No longer shows a blank canvas under React StrictMode, such as in Next.js or Vite during development.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/pixel-snow.jpg" length="39125" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/pixel-snow.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Prismatic Burst</title>
@@ -270,6 +339,8 @@
       <pubDate>Sat, 14 Nov 2026 12:00:00 GMT</pubDate>
       <category>Backgrounds</category>
       <description>No longer shows a blank canvas under React StrictMode, such as in Next.js or Vite during development.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/prismatic-burst.jpg" length="63148" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/prismatic-burst.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Ripple Grid</title>
@@ -278,6 +349,8 @@
       <pubDate>Sat, 14 Nov 2026 12:00:00 GMT</pubDate>
       <category>Backgrounds</category>
       <description>No longer shows a blank canvas under React StrictMode, such as in Next.js or Vite during development.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/ripple-grid.jpg" length="45077" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/ripple-grid.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Silk</title>
@@ -286,6 +359,8 @@
       <pubDate>Sat, 14 Nov 2026 12:00:00 GMT</pubDate>
       <category>Backgrounds</category>
       <description>No longer shows a blank canvas under React StrictMode, such as in Next.js or Vite during development.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/silk.jpg" length="38472" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/silk.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Specular Button</title>
@@ -294,6 +369,8 @@
       <pubDate>Sat, 14 Nov 2026 12:00:00 GMT</pubDate>
       <category>Components</category>
       <description>No longer shows a blank canvas under React StrictMode, such as in Next.js or Vite during development.</description>
+      <enclosure url="https://kinora.dev/og/components/specular-button.jpg" length="39939" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/specular-button.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Sticker Peel</title>
@@ -302,6 +379,8 @@
       <pubDate>Sat, 14 Nov 2026 12:00:00 GMT</pubDate>
       <category>Animations</category>
       <description>No longer shows a blank canvas under React StrictMode, such as in Next.js or Vite during development.</description>
+      <enclosure url="https://kinora.dev/og/animations/sticker-peel.jpg" length="40461" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/animations/sticker-peel.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Swarm Cursor</title>
@@ -310,6 +389,8 @@
       <pubDate>Sat, 14 Nov 2026 12:00:00 GMT</pubDate>
       <category>Animations</category>
       <description>No longer shows a blank canvas under React StrictMode, such as in Next.js or Vite during development.</description>
+      <enclosure url="https://kinora.dev/og/animations/swarm-cursor.jpg" length="51121" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/animations/swarm-cursor.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Waves</title>
@@ -318,6 +399,8 @@
       <pubDate>Sat, 14 Nov 2026 12:00:00 GMT</pubDate>
       <category>Backgrounds</category>
       <description>No longer shows a blank canvas under React StrictMode, such as in Next.js or Vite during development.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/waves.jpg" length="63647" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/waves.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Scanner</title>
@@ -326,6 +409,8 @@
       <pubDate>Fri, 13 Nov 2026 12:00:00 GMT</pubDate>
       <category>Backgrounds</category>
       <description>Fixed a blank canvas (lost WebGL context) when rendered under React StrictMode, e.g. Next.js dev mode.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/scanner.jpg" length="44915" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/scanner.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Aero Shards</title>
@@ -334,6 +419,8 @@
       <pubDate>Tue, 10 Nov 2026 12:00:00 GMT</pubDate>
       <category>Backgrounds</category>
       <description>Starts up several times faster without blocking the page.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/aero-shards.jpg" length="35772" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/aero-shards.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Antigravity</title>
@@ -342,6 +429,8 @@
       <pubDate>Tue, 10 Nov 2026 12:00:00 GMT</pubDate>
       <category>Backgrounds</category>
       <description>Loads without freezing the page while its effect starts up, and frees graphics memory when removed.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/antigravity.jpg" length="65784" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/antigravity.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Ballpit</title>
@@ -350,6 +439,8 @@
       <pubDate>Tue, 10 Nov 2026 12:00:00 GMT</pubDate>
       <category>Backgrounds</category>
       <description>Physics runs about 20% faster, and it now renders in Strict Mode.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/ballpit.jpg" length="72395" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/ballpit.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Floating Lines</title>
@@ -358,6 +449,8 @@
       <pubDate>Tue, 10 Nov 2026 12:00:00 GMT</pubDate>
       <category>Backgrounds</category>
       <description>Loads without freezing the page, renders in Strict Mode and frees graphics memory when removed.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/floating-lines.jpg" length="39122" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/floating-lines.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Ghost Cursor</title>
@@ -366,6 +459,8 @@
       <pubDate>Tue, 10 Nov 2026 12:00:00 GMT</pubDate>
       <category>Animations</category>
       <description>Loads without freezing the page while its effect starts up, and frees graphics memory when removed.</description>
+      <enclosure url="https://kinora.dev/og/animations/ghost-cursor.jpg" length="33662" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/animations/ghost-cursor.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Gradient ASCII</title>
@@ -374,6 +469,8 @@
       <pubDate>Tue, 10 Nov 2026 12:00:00 GMT</pubDate>
       <category>Backgrounds</category>
       <description>Loads without freezing the page while its effect starts up, and now renders in Strict Mode.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/gradient-ascii.jpg" length="43071" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/gradient-ascii.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Laser Flow</title>
@@ -382,6 +479,8 @@
       <pubDate>Tue, 10 Nov 2026 12:00:00 GMT</pubDate>
       <category>Animations</category>
       <description>Loads without freezing the page while its effect starts up, and frees graphics memory when removed.</description>
+      <enclosure url="https://kinora.dev/og/animations/laser-flow.jpg" length="40966" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/animations/laser-flow.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Magic Rings</title>
@@ -390,6 +489,8 @@
       <pubDate>Tue, 10 Nov 2026 12:00:00 GMT</pubDate>
       <category>Backgrounds</category>
       <description>Loads without freezing the page, switches looks without stalling and frees graphics memory when removed.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/magic-rings.jpg" length="42779" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/magic-rings.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Magnet Lines</title>
@@ -398,6 +499,8 @@
       <pubDate>Tue, 10 Nov 2026 12:00:00 GMT</pubDate>
       <category>Backgrounds</category>
       <description>Loads without freezing the page, rebuilds its grid up to four times faster and frees graphics memory when removed.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/magnet-lines.jpg" length="64295" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/magnet-lines.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Metallic Paint</title>
@@ -406,6 +509,8 @@
       <pubDate>Tue, 10 Nov 2026 12:00:00 GMT</pubDate>
       <category>Animations</category>
       <description>Loads without freezing the page while its effect starts up.</description>
+      <enclosure url="https://kinora.dev/og/animations/metallic-paint.jpg" length="45052" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/animations/metallic-paint.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Prism</title>
@@ -414,6 +519,8 @@
       <pubDate>Tue, 10 Nov 2026 12:00:00 GMT</pubDate>
       <category>Backgrounds</category>
       <description>Now renders in Strict Mode, where it used to stay blank.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/prism.jpg" length="35365" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/prism.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Ribbons</title>
@@ -422,6 +529,8 @@
       <pubDate>Tue, 10 Nov 2026 12:00:00 GMT</pubDate>
       <category>Animations</category>
       <description>Loads without freezing the page, applies setting changes without an extra redraw and frees graphics memory when removed.</description>
+      <enclosure url="https://kinora.dev/og/animations/ribbons.jpg" length="34369" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/animations/ribbons.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Splash Cursor</title>
@@ -430,6 +539,8 @@
       <pubDate>Tue, 10 Nov 2026 12:00:00 GMT</pubDate>
       <category>Animations</category>
       <description>Loads without freezing the page while its effect starts up, and frees graphics memory when removed.</description>
+      <enclosure url="https://kinora.dev/og/animations/splash-cursor.jpg" length="38071" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/animations/splash-cursor.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Tech Text</title>
@@ -438,6 +549,8 @@
       <pubDate>Tue, 10 Nov 2026 12:00:00 GMT</pubDate>
       <category>Text Animations</category>
       <description>Keeps letters visible after the browser resets the canvas, such as after a graphics driver reset.</description>
+      <enclosure url="https://kinora.dev/og/text-animations/tech-text.jpg" length="38893" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/text-animations/tech-text.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Topography</title>
@@ -446,6 +559,8 @@
       <pubDate>Tue, 10 Nov 2026 12:00:00 GMT</pubDate>
       <category>Backgrounds</category>
       <description>Loads without freezing the page, now renders in Strict Mode and recovers after a graphics reset.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/topography.jpg" length="59804" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/topography.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Antigravity</title>
@@ -454,6 +569,8 @@
       <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
       <category>Backgrounds</category>
       <description>Prevents canvas flicker while resizing the container.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/antigravity.jpg" length="65784" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/antigravity.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Blob Cursor</title>
@@ -462,6 +579,8 @@
       <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
       <category>Animations</category>
       <description>Prevents canvas flicker while resizing the container. TypeScript installs now include Three.js type definitions.</description>
+      <enclosure url="https://kinora.dev/og/animations/blob-cursor.jpg" length="37044" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/animations/blob-cursor.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Border Glow</title>
@@ -470,6 +589,8 @@
       <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
       <category>Components</category>
       <description>Stops the intro sweep when disabled or unmounted and prevents overlapping sweeps when restarted.</description>
+      <enclosure url="https://kinora.dev/og/components/border-glow.jpg" length="42237" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/border-glow.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Card Nav</title>
@@ -478,6 +599,8 @@
       <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
       <category>Components</category>
       <description>Fixes TypeScript errors when rendering navigation links with custom components.</description>
+      <enclosure url="https://kinora.dev/og/components/card-nav.jpg" length="33765" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/card-nav.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Circular Gallery</title>
@@ -486,6 +609,8 @@
       <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
       <category>Components</category>
       <description>Prevents canvas flicker while resizing the container.</description>
+      <enclosure url="https://kinora.dev/og/components/circular-gallery.jpg" length="65912" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/circular-gallery.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Crosshair</title>
@@ -494,6 +619,8 @@
       <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
       <category>Animations</category>
       <description>Prevents canvas flicker while resizing the container.</description>
+      <enclosure url="https://kinora.dev/og/animations/crosshair.jpg" length="40819" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/animations/crosshair.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Crystalized Ball</title>
@@ -502,6 +629,8 @@
       <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
       <category>Animations</category>
       <description>Prevents canvas flicker while resizing the container.</description>
+      <enclosure url="https://kinora.dev/og/animations/crystalized-ball.jpg" length="45154" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/animations/crystalized-ball.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Cubes</title>
@@ -510,6 +639,8 @@
       <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
       <category>Animations</category>
       <description>Prevents canvas flicker while resizing the container.</description>
+      <enclosure url="https://kinora.dev/og/animations/cubes.jpg" length="50042" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/animations/cubes.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Dark Veil</title>
@@ -518,6 +649,8 @@
       <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
       <category>Backgrounds</category>
       <description>Prevents canvas flicker while resizing the container.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/dark-veil.jpg" length="35597" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/dark-veil.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Dither Veil</title>
@@ -526,6 +659,8 @@
       <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
       <category>Animations</category>
       <description>Preserves reveal trails and prevents flicker while resizing.</description>
+      <enclosure url="https://kinora.dev/og/animations/dither-veil.jpg" length="61490" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/animations/dither-veil.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Dot Field</title>
@@ -534,6 +669,8 @@
       <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
       <category>Backgrounds</category>
       <description>Prevents canvas flicker while resizing the container.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/dot-field.jpg" length="73318" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/dot-field.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Elastic Mesh</title>
@@ -542,6 +679,8 @@
       <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
       <category>Animations</category>
       <description>Prevents canvas flicker while resizing the container.</description>
+      <enclosure url="https://kinora.dev/og/animations/elastic-mesh.jpg" length="52851" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/animations/elastic-mesh.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Electric Border</title>
@@ -550,6 +689,8 @@
       <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
       <category>Animations</category>
       <description>Prevents canvas flicker while resizing the container.</description>
+      <enclosure url="https://kinora.dev/og/animations/electric-border.jpg" length="43342" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/animations/electric-border.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Electric Logo</title>
@@ -558,6 +699,8 @@
       <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
       <category>Animations</category>
       <description>Prevents canvas flicker while resizing the container.</description>
+      <enclosure url="https://kinora.dev/og/animations/electric-logo.jpg" length="52080" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/animations/electric-logo.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Falling Text</title>
@@ -566,6 +709,8 @@
       <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
       <category>Text Animations</category>
       <description>TypeScript installs now include Matter.js type definitions.</description>
+      <enclosure url="https://kinora.dev/og/text-animations/falling-text.jpg" length="40832" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/text-animations/falling-text.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Flex Carousel</title>
@@ -574,6 +719,8 @@
       <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
       <category>Components</category>
       <description>Prevents canvas flicker while resizing the container.</description>
+      <enclosure url="https://kinora.dev/og/components/flex-carousel.jpg" length="45725" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/flex-carousel.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Fluid Glass</title>
@@ -582,6 +729,8 @@
       <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
       <category>Components</category>
       <description>Prevents resize flicker and ignores font or image loads that finish after unmounting.</description>
+      <enclosure url="https://kinora.dev/og/components/fluid-glass.jpg" length="45541" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/fluid-glass.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Folder Float</title>
@@ -590,6 +739,8 @@
       <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
       <category>Micro</category>
       <description>TypeScript installs now include Matter.js type definitions.</description>
+      <enclosure url="https://kinora.dev/og/micro/folder-float.jpg" length="43439" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/micro/folder-float.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Glow Cursor</title>
@@ -598,6 +749,8 @@
       <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
       <category>Animations</category>
       <description>Prevents canvas flicker while resizing the container.</description>
+      <enclosure url="https://kinora.dev/og/animations/glow-cursor.jpg" length="33856" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/animations/glow-cursor.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Gradient Waves</title>
@@ -606,6 +759,8 @@
       <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
       <category>Backgrounds</category>
       <description>Prevents canvas flicker while resizing the container.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/gradient-waves.jpg" length="38342" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/gradient-waves.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Halftone Reveal</title>
@@ -614,6 +769,8 @@
       <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
       <category>Animations</category>
       <description>Preserves reveal trails and prevents flicker while resizing.</description>
+      <enclosure url="https://kinora.dev/og/animations/halftone-reveal.jpg" length="67595" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/animations/halftone-reveal.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Hyperspeed</title>
@@ -622,6 +779,8 @@
       <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
       <category>Backgrounds</category>
       <description>Prevents canvas flicker while resizing the container. TypeScript installs now include Three.js type definitions.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/hyperspeed.jpg" length="58719" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/hyperspeed.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Infinite Menu</title>
@@ -630,6 +789,8 @@
       <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
       <category>Components</category>
       <description>Prevents canvas flicker while resizing the container.</description>
+      <enclosure url="https://kinora.dev/og/components/infinite-menu.jpg" length="54201" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/infinite-menu.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Lanyard</title>
@@ -638,6 +799,8 @@
       <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
       <category>Components</category>
       <description>TypeScript installs now include Three.js type definitions.</description>
+      <enclosure url="https://kinora.dev/og/components/lanyard.jpg" length="38064" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/lanyard.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Letter Glitch</title>
@@ -646,6 +809,8 @@
       <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
       <category>Backgrounds</category>
       <description>Prevents canvas flicker while resizing the container.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/letter-glitch.jpg" length="48792" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/letter-glitch.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Light Rays</title>
@@ -654,6 +819,8 @@
       <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
       <category>Backgrounds</category>
       <description>Prevents canvas flicker while resizing the container.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/light-rays.jpg" length="36949" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/light-rays.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Lightfall</title>
@@ -662,6 +829,8 @@
       <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
       <category>Backgrounds</category>
       <description>Prevents canvas flicker while resizing the container.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/lightfall.jpg" length="48118" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/lightfall.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Line Waves</title>
@@ -670,6 +839,8 @@
       <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
       <category>Backgrounds</category>
       <description>Prevents canvas flicker while resizing the container.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/line-waves.jpg" length="84983" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/line-waves.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Liquid Ether</title>
@@ -678,6 +849,8 @@
       <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
       <category>Backgrounds</category>
       <description>Prevents canvas flicker while resizing the container.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/liquid-ether.jpg" length="43469" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/liquid-ether.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Magic Rings</title>
@@ -686,6 +859,8 @@
       <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
       <category>Backgrounds</category>
       <description>Prevents canvas flicker while resizing the container.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/magic-rings.jpg" length="42779" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/magic-rings.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Masked Heading</title>
@@ -694,6 +869,8 @@
       <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
       <category>Text Animations</category>
       <description>Fixes resize observer loops and TypeScript errors with custom heading tags.</description>
+      <enclosure url="https://kinora.dev/og/text-animations/masked-heading.jpg" length="50386" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/text-animations/masked-heading.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Meta Balls</title>
@@ -702,6 +879,8 @@
       <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
       <category>Animations</category>
       <description>Prevents canvas flicker while resizing the container.</description>
+      <enclosure url="https://kinora.dev/og/animations/meta-balls.jpg" length="32300" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/animations/meta-balls.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Micro Slats</title>
@@ -710,6 +889,8 @@
       <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
       <category>Backgrounds</category>
       <description>Prevents canvas flicker while resizing the container.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/micro-slats.jpg" length="108499" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/micro-slats.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Model Viewer</title>
@@ -718,6 +899,8 @@
       <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
       <category>Components</category>
       <description>TypeScript installs now include Three.js type definitions.</description>
+      <enclosure url="https://kinora.dev/og/components/model-viewer.jpg" length="43178" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/model-viewer.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Paper Crumple</title>
@@ -726,6 +909,8 @@
       <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
       <category>Micro</category>
       <description>Prevents canvas flicker while resizing the container. TypeScript installs now include Three.js type definitions.</description>
+      <enclosure url="https://kinora.dev/og/micro/paper-crumple.jpg" length="37432" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/micro/paper-crumple.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Pattern Waves</title>
@@ -734,6 +919,8 @@
       <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
       <category>Backgrounds</category>
       <description>Prevents canvas flicker while resizing the container.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/pattern-waves.jpg" length="75698" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/pattern-waves.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Pill Nav</title>
@@ -742,6 +929,8 @@
       <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
       <category>Components</category>
       <description>Fixes TypeScript errors when rendering navigation links with custom components.</description>
+      <enclosure url="https://kinora.dev/og/components/pill-nav.jpg" length="33779" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/pill-nav.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Pixel Snow</title>
@@ -750,6 +939,8 @@
       <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
       <category>Backgrounds</category>
       <description>Prevents canvas flicker while resizing the container.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/pixel-snow.jpg" length="39125" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/pixel-snow.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Prismatic Burst</title>
@@ -758,6 +949,8 @@
       <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
       <category>Backgrounds</category>
       <description>Prevents canvas flicker while resizing the container.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/prismatic-burst.jpg" length="63148" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/prismatic-burst.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Prompt Bar</title>
@@ -766,6 +959,8 @@
       <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
       <category>Micro</category>
       <description>Prevents canvas flicker while resizing the container.</description>
+      <enclosure url="https://kinora.dev/og/micro/prompt-bar.jpg" length="34428" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/micro/prompt-bar.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Reflective Card</title>
@@ -774,6 +969,8 @@
       <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
       <category>Components</category>
       <description>Prevents canvas flicker while resizing the container.</description>
+      <enclosure url="https://kinora.dev/og/components/reflective-card.jpg" length="41280" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/reflective-card.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Ripple Grid</title>
@@ -782,6 +979,8 @@
       <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
       <category>Backgrounds</category>
       <description>Prevents canvas flicker while resizing the container.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/ripple-grid.jpg" length="45077" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/ripple-grid.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Side Rays</title>
@@ -790,6 +989,8 @@
       <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
       <category>Backgrounds</category>
       <description>Prevents canvas flicker while resizing the container.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/side-rays.jpg" length="35555" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/side-rays.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Silk</title>
@@ -798,6 +999,8 @@
       <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
       <category>Backgrounds</category>
       <description>Prevents canvas flicker while resizing the container.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/silk.jpg" length="38472" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/silk.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Soft Aurora</title>
@@ -806,6 +1009,8 @@
       <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
       <category>Backgrounds</category>
       <description>Prevents canvas flicker while resizing the container.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/soft-aurora.jpg" length="37408" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/soft-aurora.jpg" medium="image" type="image/jpeg" />
     </item>
   </channel>
 </rss>

@@ -3,6 +3,12 @@ import path from 'node:path';
 import process from 'node:process';
 import { fileURLToPath } from 'node:url';
 import { SITE_URL } from '../src/utils/seo.js';
+import {
+  buildCategoryStructuredData,
+  buildComponentStructuredData,
+  getLatestComponentDate,
+  serializeJsonLd
+} from '../src/utils/structuredData.js';
 import { getSeoRoutes, getSeoAliases, getSeoRedirects, getRouteFile } from './seoRoutes.js';
 import { escapeHtml, renderContent } from './prerenderContent.js';
 
@@ -22,6 +28,30 @@ const renderPage = (template, page, style) => {
   const image = `${SITE_URL}${hasImage ? page.image : DEFAULT_IMAGE}`;
   const imageAlt = page.imageAlt || 'Kinora: free animated React components for creative websites.';
   const contentPage = { ...page, previewImage: hasImage ? page.image : null };
+  const structuredData =
+    page.kind === 'component'
+      ? buildComponentStructuredData({
+          name: page.heading,
+          title: page.title,
+          description: page.description,
+          path: page.canonicalPath,
+          image: hasImage ? page.image : DEFAULT_IMAGE,
+          imageAlt,
+          category: page.category,
+          datePublished: page.item?.meta?.added,
+          dateModified: getLatestComponentDate(page.item?.meta)
+        })
+      : page.kind === 'catalog' && page.canonicalPath.startsWith('/c/')
+        ? buildCategoryStructuredData({
+            heading: page.heading,
+            description: page.description,
+            path: page.canonicalPath
+          })
+        : null;
+  const categoryFeed =
+    page.kind === 'catalog' && page.canonicalPath.startsWith('/c/')
+      ? `<link rel="alternate" type="application/rss+xml" data-route-rss title="Kinora ${escapeHtml(page.heading)} feed" href="${SITE_URL}/rss/${page.canonicalPath.slice(3)}.xml" />`
+      : '';
   if (page.item) {
     const registryName = `${page.item.key.split('/')[1]}-TS-TW`;
     if (fs.existsSync(path.join(DIST, 'r', `${registryName}.json`))) {
@@ -37,6 +67,9 @@ const renderPage = (template, page, style) => {
     ['property', 'og:url', url],
     ['property', 'og:image', image],
     ['property', 'og:image:alt', imageAlt],
+    ['property', 'og:image:width', '1200'],
+    ['property', 'og:image:height', '630'],
+    ['name', 'twitter:card', 'summary_large_image'],
     ['name', 'twitter:title', page.title],
     ['name', 'twitter:description', page.description],
     ['name', 'twitter:image', image],
@@ -47,7 +80,7 @@ const renderPage = (template, page, style) => {
   html = html.replace(/<style id="rb-static-style">[\s\S]*?<\/style>/g, '');
   html = html.replace(
     '</head>',
-    `<link rel="canonical" href="${escapeHtml(url)}" /><style id="rb-static-style">${style}</style></head>`
+    `<link rel="canonical" href="${escapeHtml(url)}" />${categoryFeed}${structuredData ? `<script type="application/ld+json" id="route-jsonld">${serializeJsonLd(structuredData)}</script>` : ''}<style id="rb-static-style">${style}</style></head>`
   );
   const marker = /<!--rb-app-start-->[\s\S]*?<!--rb-app-end-->/;
   if (!marker.test(html)) throw new Error('Missing app HTML markers in dist/index.html');

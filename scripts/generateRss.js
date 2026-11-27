@@ -3,12 +3,23 @@ import path from 'path';
 import process from 'process';
 import { fileURLToPath } from 'url';
 import { componentMetadata } from '../src/constants/Information.js';
+import { getComponentCatalog } from '../src/utils/catalog.js';
 import { CHANGELOG_DESCRIPTION, getChangelogEntries } from '../src/utils/changelog.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const SITE = 'https://kinora.dev';
-const OUTPUT = path.join(__dirname, '../public/rss.xml');
+const PUBLIC_DIR = path.join(__dirname, '../public');
+const OUTPUT = path.join(PUBLIC_DIR, 'rss.xml');
+const FEED_DIR = path.join(PUBLIC_DIR, 'rss');
 const LIMIT = 100;
+
+const CATEGORY_LABELS = {
+  animations: 'Animations',
+  components: 'Components',
+  backgrounds: 'Backgrounds',
+  'text-animations': 'Text Animations',
+  micro: 'Micro'
+};
 
 const escapeXml = value =>
   String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -21,7 +32,9 @@ if (undated.length) {
   console.warn(`[rss] Add an "added" date (YYYY-MM-DD) in Information.js for: ${undated.join(', ')}`);
 }
 
-const entries = getChangelogEntries().slice(0, LIMIT);
+const allEntries = getChangelogEntries();
+const entries = allEntries.slice(0, LIMIT);
+const catalogByPath = new Map(getComponentCatalog().map(item => [item.path, item]));
 
 const TITLE_PREFIX = { launch: 'New category', added: 'New', updated: 'Updated' };
 
@@ -30,34 +43,84 @@ const describe = entry =>
     ? `${entry.note} Launched with ${entry.components.length} components: ${entry.components.map(component => component.name).join(', ')}.`
     : entry.note;
 
-const items = entries
-  .map(entry =>
-    [
-      '    <item>',
-      `      <title>${escapeXml(`${TITLE_PREFIX[entry.type]}: ${entry.name}`)}</title>`,
-      `      <link>${SITE}${entry.path}</link>`,
-      `      <guid isPermaLink="false">kinora:${escapeXml(entry.id)}</guid>`,
-      `      <pubDate>${toRfc822(entry.date)}</pubDate>`,
-      `      <category>${escapeXml(entry.category)}</category>`,
-      `      <description>${escapeXml(describe(entry))}</description>`,
-      '    </item>'
-    ].join('\n')
-  )
-  .join('\n');
+const imageFor = entry => {
+  const item = entry.type === 'launch' ? null : catalogByPath.get(entry.path);
+  const imagePath = item ? `/og/${item.categorySlug}/${item.slug}.jpg` : '/og.jpg';
+  const file = path.join(PUBLIC_DIR, imagePath.replace(/^\//, ''));
+  return {
+    path: fs.existsSync(file) ? imagePath : '/og.jpg',
+    length: fs.existsSync(file) ? fs.statSync(file).size : 0
+  };
+};
 
-const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+const renderItems = feedEntries =>
+  feedEntries
+    .map(entry => {
+      const image = imageFor(entry);
+      const imageUrl = `${SITE}${image.path}`;
+      return [
+        '    <item>',
+        `      <title>${escapeXml(`${TITLE_PREFIX[entry.type]}: ${entry.name}`)}</title>`,
+        `      <link>${SITE}${entry.path}</link>`,
+        `      <guid isPermaLink="false">kinora:${escapeXml(entry.id)}</guid>`,
+        `      <pubDate>${toRfc822(entry.date)}</pubDate>`,
+        `      <category>${escapeXml(entry.category)}</category>`,
+        `      <description>${escapeXml(describe(entry))}</description>`,
+        `      <enclosure url="${escapeXml(imageUrl)}" length="${image.length}" type="image/jpeg" />`,
+        `      <media:content url="${escapeXml(imageUrl)}" medium="image" type="image/jpeg" />`,
+        '    </item>'
+      ].join('\n');
+    })
+    .join('\n');
+
+const buildFeed = ({ title, link, description, self, feedEntries }) => {
+  const latest = feedEntries[0]?.date ?? new Date().toISOString().slice(0, 10);
+  const imageUrl = `${SITE}/og.jpg`;
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
   <channel>
-    <title>Kinora changelog</title>
-    <link>${SITE}/get-started/changelog</link>
-    <description>${escapeXml(CHANGELOG_DESCRIPTION)}</description>
+    <title>${escapeXml(title)}</title>
+    <link>${link}</link>
+    <description>${escapeXml(description)}</description>
     <language>en-us</language>
-    <lastBuildDate>${toRfc822(entries[0]?.date ?? new Date().toISOString().slice(0, 10))}</lastBuildDate>
-    <atom:link href="${SITE}/rss.xml" rel="self" type="application/rss+xml" />
-${items}
+    <lastBuildDate>${toRfc822(latest)}</lastBuildDate>
+    <atom:link href="${self}" rel="self" type="application/rss+xml" />
+    <image>
+      <url>${imageUrl}</url>
+      <title>${escapeXml(title)}</title>
+      <link>${link}</link>
+    </image>
+${renderItems(feedEntries)}
   </channel>
 </rss>
 `;
+};
 
-fs.writeFileSync(OUTPUT, xml);
+fs.mkdirSync(FEED_DIR, { recursive: true });
+fs.writeFileSync(
+  OUTPUT,
+  buildFeed({
+    title: 'Kinora changelog',
+    link: `${SITE}/get-started/changelog`,
+    description: CHANGELOG_DESCRIPTION,
+    self: `${SITE}/rss.xml`,
+    feedEntries: entries
+  })
+);
+
+for (const [slug, category] of Object.entries(CATEGORY_LABELS)) {
+  const categoryEntries = allEntries.filter(entry => entry.category === category).slice(0, LIMIT);
+  fs.writeFileSync(
+    path.join(FEED_DIR, `${slug}.xml`),
+    buildFeed({
+      title: `Kinora ${category.toLowerCase()} changelog`,
+      link: `${SITE}/c/${slug}`,
+      description: `New and updated Kinora ${category.toLowerCase()}.`,
+      self: `${SITE}/rss/${slug}.xml`,
+      feedEntries: categoryEntries
+    })
+  );
+}
+
 console.log(`RSS feed written with ${entries.length} entries to ${path.relative(process.cwd(), OUTPUT)}`);
+console.log(`Category RSS feeds written to ${path.relative(process.cwd(), FEED_DIR)}`);

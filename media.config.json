@@ -1,0 +1,5 @@
+{
+  "paths": ["public/assets/video", "public/assets/demo", "public/assets/images", "public/assets/advent"],
+  "warnBytes": 178257920,
+  "budgetBytes": 209715200
+}

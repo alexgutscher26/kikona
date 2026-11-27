@@ -16,6 +16,8 @@ const grid = entries =>
   `<ul class="rb-static-grid">${entries.map(item => `<li>${link(item.path, item.name)}${item.description ? paragraph(item.description) : ''}</li>`).join('')}</ul>`;
 const categories = () =>
   grid(Object.values(CATEGORY_SEO).map(page => ({ name: page.heading, path: page.path, description: page.intro })));
+const breadcrumb = (items, current) =>
+  `<nav aria-label="Breadcrumb">${items.map(item => link(item.path, item.name)).join(' / ')} / <span aria-current="page">${escapeHtml(current)}</span></nav>`;
 
 const pageBody = page => {
   if (page.kind === 'home')
@@ -23,10 +25,10 @@ const pageBody = page => {
     <h2>Install the source you need</h2>${paragraph('Choose JavaScript or TypeScript, with plain CSS or Tailwind. Copy the source or install a component with the CLI.')}
     ${link('/get-started/installation', 'Installation guide')}`;
   if (page.kind === 'catalog')
-    return grid(page.items.map(item => ({ name: item.name, path: item.path, description: item.meta.description })));
+    return `${page.path.startsWith('/c/') ? breadcrumb([{ name: 'Home', path: '/' }], page.heading) : ''}${grid(page.items.map(item => ({ name: item.name, path: item.path, description: item.meta.description })))}`;
   if (page.kind === 'component')
     return `
-    <nav aria-label="Component category">${link(page.category.path, page.category.name)}</nav>
+    ${breadcrumb([{ name: 'Home', path: '/' }, { name: page.category.name, path: page.category.path }], page.heading)}
     ${page.previewImage ? `<img src="${escapeHtml(page.previewImage)}" alt="${escapeHtml(page.imageAlt)}" width="1200" height="630" />` : ''}
     <h2>Use ${escapeHtml(page.heading)} in your project</h2>
     ${paragraph('Choose JavaScript or TypeScript and plain CSS or Tailwind. Enable JavaScript for the interactive preview, customization controls and source tabs.')}

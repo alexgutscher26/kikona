@@ -2,11 +2,14 @@
 import fs from 'fs';
 import path from 'path';
 import process from 'process';
-import { componentMetadata } from '../src/constants/Information.js';
+import ts from 'typescript';
+import { componentManifest } from '../src/constants/componentManifest.js';
 
-const OUTPUT_FILENAME = 'llms.txt';
-const OUTPUT_DIR = path.join(process.cwd(), 'public');
-const OUTPUT_PATH = path.join(OUTPUT_DIR, OUTPUT_FILENAME);
+const ROOT = process.cwd();
+const PUBLIC_DIR = path.join(ROOT, 'public');
+const OUTPUT_PATH = path.join(PUBLIC_DIR, 'llms.txt');
+const FULL_OUTPUT_PATH = path.join(PUBLIC_DIR, 'llms-full.txt');
+const SITE = 'https://kinora.dev';
 
 const CATEGORY_SLUGS = {
   Animations: 'animations',
@@ -17,19 +20,13 @@ const CATEGORY_SLUGS = {
 };
 
 const CATEGORY_ORDER = ['TextAnimations', 'Animations', 'Components', 'Micro', 'Backgrounds'];
+const FULL_CATEGORY_ORDER = ['Text Animations', 'Animations', 'Components', 'Micro', 'Backgrounds'];
 
 function pascalToTitle(name) {
   return name
     .replace(/([a-z0-9])([A-Z])/g, '$1 $2')
     .replace(/([A-Z]{2,})([A-Z][a-z])/g, '$1 $2')
     .trim();
-}
-
-function pascalToKebab(name) {
-  return name
-    .replace(/([a-z0-9])([A-Z])/g, '$1-$2')
-    .replace(/([A-Z]{2,})([A-Z][a-z])/g, '$1-$2')
-    .toLowerCase();
 }
 
 function collectComponents(componentMetadata) {
@@ -44,6 +41,8 @@ function collectComponents(componentMetadata) {
 
     categories[category][compName] = {
       name: compName,
+      title: metadata.title || pascalToTitle(compName),
+      path: metadata.path,
       description: metadata.description || ''
     };
   }
@@ -51,17 +50,15 @@ function collectComponents(componentMetadata) {
 }
 
 function buildComponentSection(category, comps) {
-  const slugBase = CATEGORY_SLUGS[category];
   const entries = Object.values(comps)
     .sort((a, b) => a.name.localeCompare(b.name))
     .map(c => {
-      const kebab = pascalToKebab(c.name);
-      const titleHuman = pascalToTitle(c.name);
+      const titleHuman = c.title;
       const description = c.description ? c.description.replace(/\s+/g, ' ').trim() : '';
       const descriptionSentence = description.endsWith('.') ? description : description + (description ? '.' : '');
-      return `- [${titleHuman}](https://www.kinora.dev/${slugBase}/${kebab}): ${descriptionSentence} CLI: \`${c.name}\`.`;
+      return `- [${titleHuman}](${SITE}${c.path}): ${descriptionSentence} CLI: \`${c.name}\`.`;
     });
-  return `## ${pascalToTitle(category)}\n\n${entries.join('\n')}\n`;
+  return `## ${pascalToTitle(category)} (${entries.length})\n\n${entries.join('\n')}\n`;
 }
 
 const INTRO_LINES = [
@@ -79,38 +76,43 @@ const AGENT_NOTES = [
 const DOC_LINKS = [
   {
     label: 'Homepage',
-    url: 'https://www.kinora.dev',
+    url: SITE,
     note: 'Landing page, quick presentation of the library, testimonials.'
   },
   {
     label: 'Introduction',
-    url: 'https://www.kinora.dev/get-started/introduction',
+    url: `${SITE}/get-started/introduction`,
     note: 'What Kinora is, its five categories, the four flavours (JS or TS, CSS or Tailwind), AI features and the license.'
   },
   {
     label: 'Installation',
-    url: 'https://www.kinora.dev/get-started/installation',
+    url: `${SITE}/get-started/installation`,
     note: 'Manual copy and CLI commands (jsrepo, shadcn).'
   },
   {
     label: 'Frameworks',
-    url: 'https://www.kinora.dev/get-started/frameworks',
+    url: `${SITE}/get-started/frameworks`,
     note: 'Next.js App Router, Vite, Remix/React Router and Astro islands, with the client directive, SSR and canvas caveats.'
   },
   {
     label: 'Recipes',
-    url: 'https://www.kinora.dev/get-started/recipes',
+    url: `${SITE}/get-started/recipes`,
     note: 'Hero with a background and text reveal, a dashboard shell, and a glass card with a hover state.'
   },
   {
     label: 'Upgrading',
-    url: 'https://www.kinora.dev/get-started/upgrading',
+    url: `${SITE}/get-started/upgrading`,
     note: 'How to merge component updates into your copy, with the recorded change history.'
   },
   {
     label: 'MCP Setup',
-    url: 'https://www.kinora.dev/get-started/mcp',
+    url: `${SITE}/get-started/mcp`,
     note: 'Set up a MCP server to help you with development.'
+  },
+  {
+    label: 'Full component reference',
+    url: `${SITE}/llms-full.txt`,
+    note: 'Every component with usage examples and complete prop tables.'
   }
 ];
 
@@ -160,7 +162,7 @@ const KEY_DEPENDENCIES = [
 const MCP_LINKS = [
   {
     label: 'MCP Setup',
-    url: 'https://www.kinora.dev/get-started/mcp',
+    url: `${SITE}/get-started/mcp`,
     note: 'How AI agents can browse/search Kinora.'
   },
   { label: 'Model Context Protocol', url: 'https://modelcontextprotocol.io/', note: 'Protocol reference.' }
@@ -254,12 +256,179 @@ function generateMarkdown(categories) {
   ].join('\n');
 }
 
+const walk = (node, visit) => {
+  visit(node);
+  ts.forEachChild(node, child => walk(child, visit));
+};
+
+const parseSourceFile = file =>
+  ts.createSourceFile(file, fs.readFileSync(file, 'utf8'), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+
+const clean = value => String(value || '').replace(/\s+/g, ' ').trim();
+
+const readString = node => {
+  if (!node) return '';
+  if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) return node.text;
+  if (ts.isTemplateExpression(node)) return node.getText();
+  if (ts.isBinaryExpression(node) && node.operatorToken.kind === ts.SyntaxKind.PlusToken) {
+    return `${readString(node.left)}${readString(node.right)}`;
+  }
+  if (ts.isParenthesizedExpression(node)) return readString(node.expression);
+  return node.getText();
+};
+
+const findPropData = ast => {
+  let initializer;
+  walk(ast, node => {
+    if (ts.isVariableDeclaration(node) && node.name.getText(ast) === 'propData') initializer = node.initializer;
+  });
+  if (!initializer) return null;
+  if (ts.isCallExpression(initializer) && initializer.expression.getText(ast) === 'useMemo') {
+    initializer = initializer.arguments[0]?.body;
+    if (initializer && ts.isBlock(initializer)) {
+      initializer = initializer.statements.find(ts.isReturnStatement)?.expression;
+    }
+  }
+  while (initializer && ts.isParenthesizedExpression(initializer)) initializer = initializer.expression;
+  return initializer && ts.isArrayLiteralExpression(initializer) ? initializer : null;
+};
+
+const readPropRows = file => {
+  if (!fs.existsSync(file)) return [];
+  const ast = parseSourceFile(file);
+  const rows = findPropData(ast);
+  if (!rows) return [];
+  return rows.elements.flatMap(row => {
+    if (!ts.isObjectLiteralExpression(row)) return [];
+    const fields = new Map(
+      row.properties.filter(ts.isPropertyAssignment).map(prop => [prop.name.getText(), prop.initializer])
+    );
+    const name = clean(readString(fields.get('name')));
+    if (!name) return [];
+    return [
+      {
+        name,
+        type: clean(readString(fields.get('type'))) || '—',
+        default: clean(readString(fields.get('default'))) || '—',
+        description: clean(readString(fields.get('description'))) || '—'
+      }
+    ];
+  });
+};
+
+const resolveModule = (fromFile, specifier) => {
+  const base = specifier.startsWith('@/')
+    ? path.resolve(ROOT, 'src', specifier.slice(2))
+    : path.resolve(path.dirname(fromFile), specifier);
+  const candidates = [base, `${base}.js`, `${base}.jsx`, `${base}.ts`, `${base}.tsx`, path.join(base, 'index.js')];
+  return candidates.find(candidate => fs.existsSync(candidate)) || null;
+};
+
+const readUsage = file => {
+  if (!file || !fs.existsSync(file)) return null;
+  const ast = parseSourceFile(file);
+  let usage = null;
+  walk(ast, node => {
+    if (!usage && ts.isPropertyAssignment(node) && node.name.getText(ast) === 'usage') {
+      usage = readString(node.initializer);
+    }
+  });
+  return usage ? usage.trim() : null;
+};
+
+const usageForDemo = demoFile => {
+  if (!fs.existsSync(demoFile)) return null;
+  const ast = parseSourceFile(demoFile);
+  const modules = [];
+  walk(ast, node => {
+    if (ts.isImportDeclaration(node) && node.moduleSpecifier && ts.isStringLiteral(node.moduleSpecifier)) {
+      const specifier = node.moduleSpecifier.text;
+      if (specifier.includes('/constants/code/') || /Code(?:\.js)?$/.test(specifier)) {
+        const resolved = resolveModule(demoFile, specifier);
+        if (resolved) modules.push(resolved);
+      }
+    }
+  });
+  for (const moduleFile of modules) {
+    const usage = readUsage(moduleFile);
+    if (usage) return usage;
+  }
+  return null;
+};
+
+const escapeCell = value => String(value).replace(/\|/g, '\\|').replace(/\r?\n/g, '<br>');
+
+const renderPropTable = rows => {
+  if (!rows.length) return '_No documented props._';
+  return [
+    '| Prop | Type | Default | Description |',
+    '| --- | --- | --- | --- |',
+    ...rows.map(row => `| ${escapeCell(row.name)} | ${escapeCell(row.type)} | ${escapeCell(row.default)} | ${escapeCell(row.description)} |`)
+  ].join('\n');
+};
+
+const renderFullComponent = item => {
+  const demoFile = path.join(ROOT, 'src/demo', item.meta.category, `${item.meta.name}Demo.jsx`);
+  const usage = usageForDemo(demoFile);
+  const props = readPropRows(demoFile);
+  const fence = usage?.includes('```') ? '````' : '```';
+  return [
+    `### ${item.name}`,
+    '',
+    `Canonical URL: ${SITE}${item.path}`,
+    '',
+    item.meta.description,
+    '',
+    usage ? `**Usage**\n\n${fence}jsx\n${usage}\n${fence}` : '_No usage example is published for this component._',
+    '',
+    '**Props**',
+    '',
+    renderPropTable(props),
+    ''
+  ].join('\n');
+};
+
+const generateFullMarkdown = () => {
+  const published = componentManifest.filter(item => !item.hidden);
+  const sections = FULL_CATEGORY_ORDER.map(category => {
+    const items = published
+      .filter(item => item.category === category)
+      .sort((a, b) => a.name.localeCompare(b.name));
+    if (!items.length) return '';
+    return [`## ${category} (${items.length})`, '', ...items.map(renderFullComponent)].join('\n');
+  }).filter(Boolean);
+
+  return [
+    '# Kinora full component reference',
+    '',
+    `> Complete usage examples and prop tables for every published Kinora component. The shorter index is at ${SITE}/llms.txt.`,
+    '',
+    'Each section lists the canonical page, the published usage example, and every prop documented in the live demo. Prop types and defaults are copied from the demo prop table; an em dash means the demo does not document one.',
+    '',
+    ...sections,
+    '## Source variants',
+    '',
+    '- JavaScript + CSS: src/content',
+    '- JavaScript + Tailwind: src/tailwind',
+    '- TypeScript + CSS: src/ts-default',
+    '- TypeScript + Tailwind: src/ts-tailwind',
+    ''
+  ].join('\n');
+};
+
 function main() {
-  const categories = collectComponents(componentMetadata);
+  const categories = collectComponents(
+    Object.fromEntries(
+      componentManifest
+        .filter(item => !item.hidden)
+        .map(item => [item.key, { ...item.meta, title: item.name, path: item.path }])
+    )
+  );
   const md = generateMarkdown(categories);
-  fs.mkdirSync(OUTPUT_DIR, { recursive: true });
+  fs.mkdirSync(PUBLIC_DIR, { recursive: true });
   fs.writeFileSync(OUTPUT_PATH, md, 'utf8');
-  const rootFile = path.join(process.cwd(), OUTPUT_FILENAME);
+  fs.writeFileSync(FULL_OUTPUT_PATH, generateFullMarkdown(), 'utf8');
+  const rootFile = path.join(ROOT, 'llms.txt');
   if (rootFile !== OUTPUT_PATH && fs.existsSync(rootFile)) {
     try {
       fs.unlinkSync(rootFile);
@@ -267,7 +436,8 @@ function main() {
       /* ignore */
     }
   }
-  console.log(`Generated ${path.relative(process.cwd(), OUTPUT_PATH)} with dynamic component index.`);
+  console.log(`Generated ${path.relative(ROOT, OUTPUT_PATH)} with dynamic component index.`);
+  console.log(`Generated ${path.relative(ROOT, FULL_OUTPUT_PATH)} with usage and prop tables.`);
 }
 
 main();

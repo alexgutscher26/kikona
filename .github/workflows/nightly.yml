@@ -19,6 +19,12 @@ jobs:
 
       - run: npm ci
 
+      - uses: actions/cache@v4
+        with:
+          path: .cache
+          key: registry-stats-${{ github.run_id }}
+          restore-keys: registry-stats-
+
       - name: Install browsers
         run: npx playwright install --with-deps chromium webkit
 

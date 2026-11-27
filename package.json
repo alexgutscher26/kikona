@@ -30,7 +30,10 @@
     "test:boot": "node --test scripts/boot.test.js",
     "verify:seo": "node scripts/verifySeo.js",
     "verify:seo:http": "node scripts/verifySeoHttp.js",
-    "registry:build": "jsrepo build",
+    "verify:catalogues": "node ./scripts/verifyCatalogues.js",
+    "media:budget": "node ./scripts/mediaBudget.js",
+    "media:sync": "node ./scripts/syncMedia.js",
+    "registry:build": "node ./scripts/registryBuild.js",
     "registry:dev": "node ./scripts/watchRegistry.js",
     "lint": "eslint . --ext js,jsx --report-unused-disable-directives --max-warnings 0",
     "format": "prettier --write .",
@@ -53,6 +56,7 @@
     "@hugeicons/react": "^1.1.10",
     "@react-three/drei": "^10.7.4",
     "@react-three/fiber": "^9.3.0",
+    "@sentry/react": "^10.78.0",
     "@tailwindcss/vite": "^4.0.3",
     "@use-gesture/react": "^10.2.27",
     "face-api.js": "^0.22.2",
@@ -89,6 +93,7 @@
     "@types/react-dom": "^19.0.0",
     "@types/three": "^0.180.0",
     "@vitejs/plugin-react": "^4.3.4",
+    "aws4fetch": "^1.0.20",
     "concurrently": "^9.1.2",
     "eslint": "^8.57.0",
     "eslint-plugin-react": "^7.34.3",
@@ -99,6 +104,7 @@
     "prettier": "^3.6.2",
     "sharp": "^0.34.5",
     "typescript": "^5.7.3",
-    "vite": "^5.3.4"
+    "vite": "^5.3.4",
+    "wrangler": "^4.168.0"
   }
 }

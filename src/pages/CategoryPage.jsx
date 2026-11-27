@@ -10,6 +10,7 @@ import BackToTopButton from '../components/common/BackToTopButton';
 import { SkeletonLoader, GetStartedLoader } from '../components/common/SkeletonLoader';
 const IndexPage = lazy(() => import('./IndexPage'));
 import { DEFAULT_DESCRIPTION, INDEX_SEO, getComponentSEOByPath } from '../utils/seo';
+import { buildComponentStructuredData } from '../utils/structuredData';
 import { DocsOverview } from '../components/common/DocsOverview';
 
 const lazyComponentCache = new Map();
@@ -49,6 +50,7 @@ const CategoryPage = () => {
 
   const path = `/${category}/${subcategory}`;
   const componentSEO = useMemo(() => getComponentSEOByPath(path), [path]);
+  const structuredData = useMemo(() => (componentSEO ? buildComponentStructuredData(componentSEO) : null), [componentSEO]);
   usePageSEO(
     isIndexPage
       ? INDEX_SEO
@@ -57,7 +59,8 @@ const CategoryPage = () => {
           description: DEFAULT_DESCRIPTION,
           ...PAGE_METADATA[path],
           path
-        })
+        }),
+    { structuredData }
   );
 
   return (
