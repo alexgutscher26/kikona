@@ -5,13 +5,33 @@
     <link>https://kinora.dev/c/backgrounds</link>
     <description>New and updated Kinora backgrounds.</description>
     <language>en-us</language>
-    <lastBuildDate>Sat, 14 Nov 2026 12:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 27 Nov 2026 12:00:00 GMT</lastBuildDate>
     <atom:link href="https://kinora.dev/rss/backgrounds.xml" rel="self" type="application/rss+xml" />
     <image>
       <url>https://kinora.dev/og.jpg</url>
       <title>Kinora backgrounds changelog</title>
       <link>https://kinora.dev/c/backgrounds</link>
     </image>
+    <item>
+      <title>New: Flickering Grid</title>
+      <link>https://kinora.dev/backgrounds/flickering-grid</link>
+      <guid isPermaLink="false">kinora:Backgrounds/FlickeringGrid@added</guid>
+      <pubDate>Fri, 27 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>A grid of squares that fade in and out on staggered timers, like a quiet dot matrix breathing.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/flickering-grid.jpg" length="84202" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/flickering-grid.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>New: Meteors</title>
+      <link>https://kinora.dev/backgrounds/meteors</link>
+      <guid isPermaLink="false">kinora:Backgrounds/Meteors@added</guid>
+      <pubDate>Fri, 27 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>Meteor streaks that fall across the frame and vanish, for dark hero and CTA sections.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/meteors.jpg" length="34395" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/meteors.jpg" medium="image" type="image/jpeg" />
+    </item>
     <item>
       <title>Updated: Dark Veil</title>
       <link>https://kinora.dev/backgrounds/dark-veil</link>

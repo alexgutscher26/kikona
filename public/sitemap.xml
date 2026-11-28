@@ -150,6 +150,10 @@
     <lastmod>2026-10-13</lastmod>
   </url>
   <url>
+    <loc>https://kinora.dev/animations/pointer-highlight</loc>
+    <lastmod>2026-11-27</lastmod>
+  </url>
+  <url>
     <loc>https://kinora.dev/animations/crystalized-ball</loc>
     <lastmod>2026-11-08</lastmod>
   </url>
@@ -284,6 +288,26 @@
   <url>
     <loc>https://kinora.dev/animations/orbit-trail</loc>
     <lastmod>2026-11-26</lastmod>
+  </url>
+  <url>
+    <loc>https://kinora.dev/components/badge</loc>
+    <lastmod>2026-11-28</lastmod>
+  </url>
+  <url>
+    <loc>https://kinora.dev/components/breadcrumbs</loc>
+    <lastmod>2026-11-28</lastmod>
+  </url>
+  <url>
+    <loc>https://kinora.dev/components/rich-text-editor</loc>
+    <lastmod>2026-11-28</lastmod>
+  </url>
+  <url>
+    <loc>https://kinora.dev/components/usage-meter</loc>
+    <lastmod>2026-11-28</lastmod>
+  </url>
+  <url>
+    <loc>https://kinora.dev/components/trusted-brands</loc>
+    <lastmod>2026-11-27</lastmod>
   </url>
   <url>
     <loc>https://kinora.dev/components/circular-carousel</loc>
@@ -636,6 +660,14 @@
   <url>
     <loc>https://kinora.dev/micro/squish-switch</loc>
     <lastmod>2026-09-18</lastmod>
+  </url>
+  <url>
+    <loc>https://kinora.dev/backgrounds/meteors</loc>
+    <lastmod>2026-11-27</lastmod>
+  </url>
+  <url>
+    <loc>https://kinora.dev/backgrounds/flickering-grid</loc>
+    <lastmod>2026-11-27</lastmod>
   </url>
   <url>
     <loc>https://kinora.dev/backgrounds/gradient-ascii</loc>

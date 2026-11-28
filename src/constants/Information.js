@@ -56,6 +56,16 @@ export const componentMetadata = {
 
   //! Animations -------------------------------------------------------------------------------------------------------------------------------
 
+  'Animations/PointerHighlight': {
+    videoUrl: '/assets/video/pointerhighlight.webm',
+    description: 'Outlines a phrase as it scrolls into view, then glides a pointer icon to its corner.',
+    category: 'Animations',
+    name: 'PointerHighlight',
+    docsUrl: 'https://kinora.dev/animations/pointer-highlight',
+    tags: [],
+    added: '2026-11-27'
+  },
+
   'Animations/AnimatedContent': {
     videoUrl: '/assets/video/animatedcontent.webm',
     description: 'Wrapper that reveals its content on scroll with slides, blur, 3D tilts, soft wipes and staggered children.',
@@ -1064,6 +1074,54 @@ export const componentMetadata = {
   },
 
   //! Components -------------------------------------------------------------------------------------------------------------------------------
+
+  'Components/Badge': {
+    videoUrl: '/assets/video/badge.webm',
+    description: 'A status pill with tinted, outline, solid and gradient fills, six tones and an optional pulsing dot.',
+    category: 'Components',
+    name: 'Badge',
+    docsUrl: 'https://kinora.dev/components/badge',
+    tags: [],
+    added: '2026-11-28'
+  },
+  'Components/Breadcrumbs': {
+    videoUrl: '/assets/video/breadcrumbs.webm',
+    description: 'A breadcrumb trail with chevron, slash, dot or arrow separators, plain or as chips.',
+    category: 'Components',
+    name: 'Breadcrumbs',
+    docsUrl: 'https://kinora.dev/components/breadcrumbs',
+    tags: [],
+    added: '2026-11-28'
+  },
+  'Components/RichTextEditor': {
+    videoUrl: '/assets/video/richtexteditor.webm',
+    description:
+      'A light rich text editor with markdown shortcuts, a floating selection toolbar, a slash block menu and clean HTML plus Markdown output.',
+    category: 'Components',
+    name: 'RichTextEditor',
+    docsUrl: 'https://kinora.dev/components/rich-text-editor',
+    tags: [],
+    added: '2026-11-28'
+  },
+  'Components/UsageMeter': {
+    videoUrl: '/assets/video/usagemeter.webm',
+    description:
+      'A segmented allowance bar that shows what fills a quota, the space still free, and a hatched overage once the limit is passed.',
+    category: 'Components',
+    name: 'UsageMeter',
+    docsUrl: 'https://kinora.dev/components/usage-meter',
+    tags: [],
+    added: '2026-11-28'
+  },
+  'Components/TrustedBrands': {
+    videoUrl: '/assets/video/trustedbrands.webm',
+    description: 'A logo cloud with a heading, as a scrolling marquee, a centred grid or an outlined table.',
+    category: 'Components',
+    name: 'TrustedBrands',
+    docsUrl: 'https://kinora.dev/components/trusted-brands',
+    tags: [],
+    added: '2026-11-27'
+  },
   'Components/AnimatedList': {
     videoUrl: '/assets/video/animatedlist.webm',
     description: 'A scrolling list whose rows spring into view, with a gliding selection and arrow keys.',
@@ -1787,6 +1845,26 @@ export const componentMetadata = {
   },
 
   //! Backgrounds -------------------------------------------------------------------------------------------------------------------------------
+
+  'Backgrounds/FlickeringGrid': {
+    videoUrl: '/assets/video/flickeringgrid.webm',
+    description: 'A grid of squares that fade in and out on staggered timers, like a quiet dot matrix breathing.',
+    category: 'Backgrounds',
+    name: 'FlickeringGrid',
+    docsUrl: 'https://kinora.dev/backgrounds/flickering-grid',
+    tags: [],
+    added: '2026-11-27'
+  },
+
+  'Backgrounds/Meteors': {
+    videoUrl: '/assets/video/meteors.webm',
+    description: 'Meteor streaks that fall across the frame and vanish, for dark hero and CTA sections.',
+    category: 'Backgrounds',
+    name: 'Meteors',
+    docsUrl: 'https://kinora.dev/backgrounds/meteors',
+    tags: [],
+    added: '2026-11-27'
+  },
   'Backgrounds/PatternWaves': {
     videoUrl: '/assets/video/patternwaves.webm',
     description: 'A lit halftone surface of dots, lines or glyphs that moves like draped silk.',

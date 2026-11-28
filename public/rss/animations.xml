@@ -5,13 +5,23 @@
     <link>https://kinora.dev/c/animations</link>
     <description>New and updated Kinora animations.</description>
     <language>en-us</language>
-    <lastBuildDate>Thu, 26 Nov 2026 12:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 27 Nov 2026 12:00:00 GMT</lastBuildDate>
     <atom:link href="https://kinora.dev/rss/animations.xml" rel="self" type="application/rss+xml" />
     <image>
       <url>https://kinora.dev/og.jpg</url>
       <title>Kinora animations changelog</title>
       <link>https://kinora.dev/c/animations</link>
     </image>
+    <item>
+      <title>New: Pointer Highlight</title>
+      <link>https://kinora.dev/animations/pointer-highlight</link>
+      <guid isPermaLink="false">kinora:Animations/PointerHighlight@added</guid>
+      <pubDate>Fri, 27 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Animations</category>
+      <description>Outlines a phrase as it scrolls into view, then glides a pointer icon to its corner.</description>
+      <enclosure url="https://kinora.dev/og/animations/pointer-highlight.jpg" length="48788" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/animations/pointer-highlight.jpg" medium="image" type="image/jpeg" />
+    </item>
     <item>
       <title>New: Orbit Trail</title>
       <link>https://kinora.dev/animations/orbit-trail</link>

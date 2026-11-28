@@ -829,6 +829,29 @@ export const searchIndex = [
     ]
   },
   {
+    "path": "/animations/pointer-highlight",
+    "name": "Pointer Highlight",
+    "category": "Animations",
+    "categorySlug": "animations",
+    "description": "Outlines a phrase as it scrolls into view, then glides a pointer icon to its corner.",
+    "tags": [],
+    "props": [
+      "children",
+      "className",
+      "color",
+      "duration",
+      "once",
+      "padding",
+      "pointerClassName",
+      "pointerColor",
+      "pointerSize",
+      "radius",
+      "rectangleClassName",
+      "strokeWidth",
+      "style"
+    ]
+  },
+  {
     "path": "/animations/ribbons",
     "name": "Ribbons",
     "category": "Animations",
@@ -1403,6 +1426,28 @@ export const searchIndex = [
       "transparent",
       "turbulence",
       "variation"
+    ]
+  },
+  {
+    "path": "/backgrounds/flickering-grid",
+    "name": "Flickering Grid",
+    "category": "Backgrounds",
+    "categorySlug": "backgrounds",
+    "description": "A grid of squares that fade in and out on staggered timers, like a quiet dot matrix breathing.",
+    "tags": [],
+    "props": [
+      "className",
+      "color",
+      "dpr",
+      "flickerChance",
+      "gap",
+      "interval",
+      "maxOpacity",
+      "opacity",
+      "paused",
+      "speed",
+      "squareSize",
+      "style"
     ]
   },
   {
@@ -2092,6 +2137,26 @@ export const searchIndex = [
       "style",
       "tiltX",
       "tiltY"
+    ]
+  },
+  {
+    "path": "/backgrounds/meteors",
+    "name": "Meteors",
+    "category": "Backgrounds",
+    "categorySlug": "backgrounds",
+    "description": "Meteor streaks that fall across the frame and vanish, for dark hero and CTA sections.",
+    "tags": [],
+    "props": [
+      "angle",
+      "className",
+      "color",
+      "duration",
+      "length",
+      "number",
+      "opacity",
+      "paused",
+      "size",
+      "style"
     ]
   },
   {
@@ -2888,6 +2953,26 @@ export const searchIndex = [
     ]
   },
   {
+    "path": "/components/badge",
+    "name": "Badge",
+    "category": "Components",
+    "categorySlug": "components",
+    "description": "A status pill with tinted, outline, solid and gradient fills, six tones and an optional pulsing dot.",
+    "tags": [],
+    "props": [
+      "children",
+      "className",
+      "dot",
+      "icon",
+      "pulse",
+      "shape",
+      "size",
+      "style",
+      "tone",
+      "variant"
+    ]
+  },
+  {
     "path": "/components/border-glow",
     "name": "Border Glow",
     "category": "Components",
@@ -2937,6 +3022,22 @@ export const searchIndex = [
       "spread",
       "style",
       "transformStyles"
+    ]
+  },
+  {
+    "path": "/components/breadcrumbs",
+    "name": "Breadcrumbs",
+    "category": "Components",
+    "categorySlug": "components",
+    "description": "A breadcrumb trail with chevron, slash, dot or arrow separators, plain or as chips.",
+    "tags": [],
+    "props": [
+      "className",
+      "items",
+      "separator",
+      "size",
+      "style",
+      "variant"
     ]
   },
   {
@@ -4323,6 +4424,31 @@ export const searchIndex = [
     ]
   },
   {
+    "path": "/components/rich-text-editor",
+    "name": "Rich Text Editor",
+    "category": "Components",
+    "categorySlug": "components",
+    "description": "A light rich text editor with markdown shortcuts, a floating selection toolbar, a slash block menu and clean HTML plus Markdown output.",
+    "tags": [],
+    "props": [
+      "aria-label",
+      "autoFocus",
+      "blockHint",
+      "className",
+      "defaultMarkdown",
+      "defaultValue",
+      "minHeight",
+      "onChange",
+      "onHistoryChange",
+      "placeholder",
+      "readOnly",
+      "style",
+      "theme",
+      "value",
+      "variant"
+    ]
+  },
+  {
     "path": "/components/scroll-stack",
     "name": "Scroll Stack",
     "category": "Components",
@@ -4552,6 +4678,29 @@ export const searchIndex = [
     ]
   },
   {
+    "path": "/components/trusted-brands",
+    "name": "Trusted Brands",
+    "category": "Components",
+    "categorySlug": "components",
+    "description": "A logo cloud with a heading, as a scrolling marquee, a centred grid or an outlined table.",
+    "tags": [],
+    "props": [
+      "className",
+      "columns",
+      "fade",
+      "gap",
+      "logoHeight",
+      "logos",
+      "pauseOnHover",
+      "reverse",
+      "speed",
+      "style",
+      "title",
+      "tone",
+      "variant"
+    ]
+  },
+  {
     "path": "/components/twitter-card",
     "name": "Twitter Card",
     "category": "Components",
@@ -4590,6 +4739,29 @@ export const searchIndex = [
       "text",
       "username",
       "year"
+    ]
+  },
+  {
+    "path": "/components/usage-meter",
+    "name": "Usage Meter",
+    "category": "Components",
+    "categorySlug": "components",
+    "description": "A segmented allowance bar that shows what fills a quota, the space still free, and a hatched overage once the limit is passed.",
+    "tags": [],
+    "props": [
+      "className",
+      "decimals",
+      "freeLabel",
+      "label",
+      "limit",
+      "overLabel",
+      "segments",
+      "showLegend",
+      "style",
+      "theme",
+      "unit",
+      "variant",
+      "warnAt"
     ]
   },
   {

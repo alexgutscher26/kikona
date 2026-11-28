@@ -1794,7 +1794,7 @@ import WarpText from './WarpText';
 | className | string | "" | Optional class name for the root element. |
 | style | React.CSSProperties | undefined | Optional inline styles for sizing or layout. |
 
-## Animations (34)
+## Animations (35)
 
 ### Animated Content
 
@@ -3223,6 +3223,43 @@ import PixelTransition from './PixelTransition';
 | className | string | '' | Extra class names for the card. |
 | style | CSSProperties | - | Inline styles for the card. |
 
+### Pointer Highlight
+
+Canonical URL: https://kinora.dev/animations/pointer-highlight
+
+Outlines a phrase as it scrolls into view, then glides a pointer icon to its corner.
+
+**Usage**
+
+```jsx
+import PointerHighlight from './PointerHighlight';
+
+<p>
+  Feedback that lands on the{' '}
+  <PointerHighlight color="#6366f1" pointerColor="#6366f1" radius={10} duration={900}>
+    exact pixel
+  </PointerHighlight>
+</p>
+```
+
+**Props**
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| children | ReactNode | — | The phrase the outline is drawn around. |
+| color | string | '#6366f1' | Stroke colour of the rectangle. |
+| strokeWidth | number | 2 | Thickness of the outline in pixels. |
+| radius | number | 10 | Corner radius of the rectangle in pixels. |
+| padding | number | 8 | Gap between the text and the outline in pixels. |
+| duration | number | 900 | Milliseconds the outline takes to draw itself. |
+| pointerColor | string | '#6366f1' | Fill of the pointer icon. |
+| pointerSize | number | 20 | Size of the pointer icon in pixels. |
+| once | boolean | true | Draw only the first time the phrase enters the viewport. |
+| className | string | '' | Extra classes for the wrapping span. |
+| rectangleClassName | string | '' | Extra classes for the drawn rectangle. |
+| pointerClassName | string | '' | Extra classes for the pointer icon. |
+| style | CSSProperties | - | Inline styles merged onto the wrapping span. |
+
 ### Ribbons
 
 Canonical URL: https://kinora.dev/animations/ribbons
@@ -3614,7 +3651,7 @@ export default function App() {
 | clickEffect | boolean | true | Squeezes the brackets and dot while the mouse button is held. |
 | container | RefObject \| HTMLElement | - | Limits the cursor to one element. By default it works across the whole page. |
 
-## Components (55)
+## Components (60)
 
 ### Accordion Gallery
 
@@ -3805,6 +3842,45 @@ import AvatarStack from './AvatarStack';
 | avatarClassName | string | "" | Extra classes for every avatar. |
 | countClassName | string | "" | Extra classes for the +N chip. |
 
+### Badge
+
+Canonical URL: https://kinora.dev/components/badge
+
+A status pill with tinted, outline, solid and gradient fills, six tones and an optional pulsing dot.
+
+**Usage**
+
+```jsx
+import Badge from './Badge';
+
+<Badge variant="soft" tone="success" dot>
+  Operational
+</Badge>
+
+<Badge variant="gradient" tone="brand" icon={<Sparkle />}>
+  New release
+</Badge>
+
+<Badge variant="outline" tone="danger" size="sm" shape="rounded">
+  Failed
+</Badge>
+```
+
+**Props**
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| children | ReactNode | 'Badge' | The text inside the badge. |
+| variant | 'soft' \| 'outline' \| 'solid' \| 'gradient' | 'soft' | Fill treatment: tinted, hairline outline, solid colour, or a two-colour gradient. |
+| tone | 'neutral' \| 'brand' \| 'success' \| 'warning' \| 'danger' \| 'info' | 'brand' | Colour family used by the variant and the status dot. |
+| size | 'sm' \| 'md' \| 'lg' | 'md' | Text size and padding. |
+| shape | 'pill' \| 'rounded' | 'pill' | Fully rounded, or a softly rounded rectangle. |
+| dot | boolean | false | Shows a status dot before the label. |
+| pulse | boolean | true | Animates a ring out of the status dot. Ignored without `dot`. |
+| icon | ReactNode | — | Glyph shown before the label, sized to the text. |
+| className | string | '' | Extra classes for the badge. |
+| style | CSSProperties | - | Inline styles for the badge. |
+
 ### Border Glow
 
 Canonical URL: https://kinora.dev/components/border-glow
@@ -3915,6 +3991,40 @@ const images = [
 | transformStyles | string[] | - | Optional custom positions such as "rotate(5deg) translate(-150px)". Overrides spread, rotation and arc. |
 | className | string | '' | Extra class names for the container. |
 | style | CSSProperties | - | Inline styles for the container. |
+
+### Breadcrumbs
+
+Canonical URL: https://kinora.dev/components/breadcrumbs
+
+A breadcrumb trail with chevron, slash, dot or arrow separators, plain or as chips.
+
+**Usage**
+
+```jsx
+import Breadcrumbs from './Breadcrumbs';
+
+<Breadcrumbs
+  items={[
+    { label: 'Home', href: '/' },
+    { label: 'Components', href: '/components' },
+    { label: 'Badge' }
+  ]}
+  separator="chevron"
+  variant="plain"
+  size="md"
+/>
+```
+
+**Props**
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| items | (string \| BreadcrumbItem)[] | [] | The trail, first to last. Each entry is a label, or { label, href, icon }. The last entry is marked as the current page. |
+| separator | 'chevron' \| 'slash' \| 'dot' \| 'arrow' | 'chevron' | Mark drawn between the entries. |
+| variant | 'plain' \| 'pill' | 'plain' | Bare text, or a chip behind each entry. |
+| size | 'sm' \| 'md' \| 'lg' | 'md' | Text size, spacing and chip padding. |
+| className | string | '' | Extra classes for the nav element. |
+| style | CSSProperties | - | Inline styles for the nav element. |
 
 ### Card Nav
 
@@ -6299,6 +6409,64 @@ import ReflectiveCard from './ReflectiveCard';
 | className | string | '' | Extra class names for the card. |
 | style | CSSProperties | - | Inline styles for the card. |
 
+### Rich Text Editor
+
+Canonical URL: https://kinora.dev/components/rich-text-editor
+
+A light rich text editor with markdown shortcuts, a floating selection toolbar, a slash block menu and clean HTML plus Markdown output.
+
+**Usage**
+
+```jsx
+import { useRef, useState } from 'react';
+import RichTextEditor from './RichTextEditor';
+
+function PostEditor() {
+  const editor = useRef(null);
+  const [doc, setDoc] = useState(null);
+
+  return (
+    <>
+      <RichTextEditor
+        ref={editor}
+        aria-label="Post body"
+        placeholder="Write your update"
+        defaultMarkdown={'# Release notes\n\n- Faster search\n- New **dark** theme'}
+        onChange={setDoc}
+      />
+
+      <button type="button" disabled={!doc || doc.empty} onClick={() => save(doc.markdown)}>
+        Publish
+      </button>
+
+      <button type="button" onClick={() => editor.current?.undo()}>
+        Undo
+      </button>
+    </>
+  );
+}
+```
+
+**Props**
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| value | string | — | Controlled HTML. The editor only rewrites its content when this differs from the last HTML it emitted. |
+| defaultValue | string | — | Initial HTML when uncontrolled. Cleaned on load so only supported tags and safe links survive. |
+| defaultMarkdown | string | — | Initial content as Markdown, used when no HTML value or defaultValue is given. |
+| onChange | (value: RichTextValue) => void | — | Called after every edit with { html, markdown, text, empty }, all clean. |
+| onHistoryChange | (state: RichTextHistory) => void | — | Reports whether undo and redo are available, for your own toolbar. |
+| placeholder | string | 'Start writing' | Hint shown while the editor is empty. |
+| blockHint | string | 'Type / for blocks' | Hint shown in the corner of an empty, focused editor. |
+| readOnly | boolean | false | Turns off editing, the floating toolbar, the slash menu and shortcuts. |
+| autoFocus | boolean | false | Focuses the editor on mount with the caret at the end. |
+| aria-label | string | 'Editor' | Accessible name of the editing surface. |
+| variant | 'framed' \| 'plain' | 'framed' | A bordered card, or bare text that sits on your own surface. |
+| minHeight | number | 220 | Smallest height of the editing surface, in pixels. |
+| theme | 'dark' \| 'light' | 'dark' | Palette for the text, toolbar, slash menu and code blocks. |
+| className | string | '' | Extra classes for the root. |
+| style | CSSProperties | - | Inline styles for the root. |
+
 ### Scroll Stack
 
 Canonical URL: https://kinora.dev/components/scroll-stack
@@ -6724,6 +6892,50 @@ import TiltedCard, { TiltedCardLayer } from './TiltedCard';
 | style | CSSProperties | - | Inline styles for the card. |
 | TiltedCardLayer | component | - | Wrap content in <TiltedCardLayer depth={30}> to float it above the card face. Higher depth floats further, negative depth sinks behind. |
 
+### Trusted Brands
+
+Canonical URL: https://kinora.dev/components/trusted-brands
+
+A logo cloud with a heading, as a scrolling marquee, a centred grid or an outlined table.
+
+**Usage**
+
+```jsx
+import TrustedBrands from './TrustedBrands';
+
+const brands = [
+  { name: 'Northwind', logo: <NorthwindMark /> },
+  { name: 'Prisma', logo: <PrismaMark /> }
+];
+
+<TrustedBrands
+  logos={brands}
+  title="Trusted by teams at"
+  variant="marquee"
+  tone="muted"
+  speed={28}
+  pauseOnHover
+/>
+```
+
+**Props**
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| logos | TrustedBrand[] | — | The brands to show. Each entry is a name, a node, or { name, logo, href } so logos can also be links. |
+| title | string | 'Trusted by teams at' | Line above the logos. Pass null to hide it. |
+| variant | 'marquee' \| 'grid' \| 'outlined' | 'marquee' | Scrolling row, centred grid, or a grid with hairline borders. |
+| columns | number | 5 | Columns in the grid layouts, clamped from 1 to 6. |
+| tone | string | 'muted' | “muted” greys the logos down; “full” shows them as they are. |
+| speed | number | 28 | Seconds the marquee takes to loop once. |
+| pauseOnHover | boolean | true | Stops the marquee while the cursor or keyboard focus is inside it. |
+| fade | boolean | true | Softens the marquee edges with a gradient mask. |
+| reverse | boolean | false | Scrolls the marquee the other way. |
+| gap | number | 56 | Space between logos, in px. |
+| logoHeight | number | 24 | Height reserved for each logo, in px. |
+| className | string | '' | Extra classes for the section. |
+| style | CSSProperties | - | Inline styles for the section. |
+
 ### Twitter Card
 
 Canonical URL: https://kinora.dev/components/twitter-card
@@ -6786,6 +6998,56 @@ import TwitterCard from './TwitterCard';
 | popoverClassName | string | "" | Extra classes for the card. |
 | linkClassName | string | "" | Extra classes for the anchor. |
 | labelClassName | string | "" | Extra classes for the label. |
+
+### Usage Meter
+
+Canonical URL: https://kinora.dev/components/usage-meter
+
+A segmented allowance bar that shows what fills a quota, the space still free, and a hatched overage once the limit is passed.
+
+**Usage**
+
+```jsx
+import UsageMeter from './UsageMeter';
+
+<UsageMeter
+  label="Workspace storage"
+  unit="GB"
+  limit={50}
+  segments={[
+    { id: 'files', label: 'Files', value: 21.4 },
+    { id: 'media', label: 'Media', value: 14.2 },
+    { id: 'backups', label: 'Backups', value: 6.8 }
+  ]}
+/>
+
+<UsageMeter
+  label="API requests"
+  unit="requests"
+  limit={250000}
+  decimals={0}
+  warnAt={0.8}
+  segments={[{ id: 'read', label: 'Reads', value: 184000 }, { id: 'write', label: 'Writes', value: 92000 }]}
+/>
+```
+
+**Props**
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| label | string | 'Workspace storage' | What the meter measures. Used as the accessible name of the group. |
+| segments | { id: string; label: string; value: number; color?: string }[] | [] | Used amounts in display order. Keep ids stable so the bar re-flows instead of rebuilding. |
+| limit | number | 50 | The allowance, in the same unit as the segments. Going past it draws the hatched overage. |
+| unit | string | 'GB' | Unit printed after every number, such as GB or requests. |
+| decimals | number | 1 | Digits after the decimal point. Trailing zeros are dropped. |
+| freeLabel | string | 'Free' | Legend label for the space that is still available. |
+| overLabel | string | 'Over limit' | Legend label and status wording for the amount past the limit. |
+| warnAt | number | 0.9 | Share of the limit at which the status switches to Almost full. |
+| variant | 'segmented' \| 'gradient' | 'segmented' | Each segment in its own colour, or one gradient pouring across the bar. |
+| showLegend | boolean | true | Shows the interactive category legend under the bar. |
+| theme | 'dark' \| 'light' | 'dark' | Palette for the card, track, legend and status pill. |
+| className | string | '' | Extra classes for the root. |
+| style | CSSProperties | - | Inline styles for the root. |
 
 ## Micro (33)
 
@@ -8843,7 +9105,7 @@ import WarmTooltip, { WarmTooltipGroup } from './WarmTooltip';
 | className | string | "" | Extra classes for the trigger wrapper. |
 | WarmTooltipGroup | component | - | Wraps a toolbar so its tooltips share one label. Props: delay (400), warmWindow (300), travel (320, how long the label takes to glide to the next trigger; 0 hops), lean (0, degrees of tilt while gliding), onWarmChange. Its ref exposes reset(). |
 
-## Backgrounds (45)
+## Backgrounds (47)
 
 ### Acid Squares
 
@@ -9367,6 +9629,39 @@ import Ferrofluid from './Ferrofluid';
 | opacity | number | 1 | Opacity of the whole effect. |
 | paused | boolean | false | Freezes the fluid. |
 | mixBlendMode | string | - | CSS mix-blend-mode applied to the container. |
+| dpr | number | auto | Maximum device pixel ratio, capped at 2. |
+| className | string | '' | Extra class names for the container. |
+| style | CSSProperties | - | Inline styles for the container. |
+
+### Flickering Grid
+
+Canonical URL: https://kinora.dev/backgrounds/flickering-grid
+
+A grid of squares that fade in and out on staggered timers, like a quiet dot matrix breathing.
+
+**Usage**
+
+```jsx
+import FlickeringGrid from './FlickeringGrid';
+
+<div style={{ position: 'relative', height: 400, overflow: 'hidden' }}>
+  <FlickeringGrid squareSize={4} gap={6} flickerChance={0.3} maxOpacity={0.5} />
+</div>
+```
+
+**Props**
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| squareSize | number | 4 | Size of each square, in px. |
+| gap | number | 6 | Space between squares, in px. |
+| color | string | 'currentColor' | Colour of the squares. Follows the inherited text colour by default. |
+| flickerChance | number | 0.3 | Share of the grid that picks a new brightness each interval, from 0 to 1. |
+| interval | number | 260 | Milliseconds between flicker steps. |
+| speed | number | 1 | How quickly squares fade toward their new brightness. |
+| maxOpacity | number | 0.5 | Brightest a square can flicker to. |
+| opacity | number | 1 | Overall opacity of the grid. |
+| paused | boolean | false | Freezes the flicker. |
 | dpr | number | auto | Maximum device pixel ratio, capped at 2. |
 | className | string | '' | Extra class names for the container. |
 | style | CSSProperties | - | Inline styles for the container. |
@@ -10429,6 +10724,37 @@ import MagnetLines from './MagnetLines';
 | tiltX | number | 0 | Tilts the field back in 3D around the horizontal axis, in degrees. A full-size field stretches to the horizon. |
 | tiltY | number | 0 | Tilts the field in 3D around the vertical axis, in degrees. |
 | maxDevicePixelRatio | number | 2 | Highest pixel ratio the canvas renders at. |
+| className | string | '' | Extra class names for the container. |
+| style | CSSProperties | - | Inline styles for the container. |
+
+### Meteors
+
+Canonical URL: https://kinora.dev/backgrounds/meteors
+
+Meteor streaks that fall across the frame and vanish, for dark hero and CTA sections.
+
+**Usage**
+
+```jsx
+import Meteors from './Meteors';
+
+<div style={{ position: 'relative', height: 400, overflow: 'hidden', background: '#0b0b12' }}>
+  <Meteors number={16} color="#ffffff" angle={215} length={140} duration={6} />
+</div>
+```
+
+**Props**
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| number | number | 12 | How many meteor streaks fall across the frame. |
+| color | string | '#ffffff' | Colour of the streak and its glowing head. |
+| angle | number | 215 | Direction the meteors travel, in degrees. 180 falls straight down, 215 down and to the left. |
+| length | number | 120 | Length of the tail, in px. |
+| size | number | 1 | Thickness of the streak, in px. |
+| duration | number | 6 | Roughly how long a meteor takes to cross the frame, in seconds. |
+| opacity | number | 1 | Overall opacity of the streaks. |
+| paused | boolean | false | Freezes the animation. |
 | className | string | '' | Extra class names for the container. |
 | style | CSSProperties | - | Inline styles for the container. |
 

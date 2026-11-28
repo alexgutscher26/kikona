@@ -101,6 +101,12 @@ export const kitDependencies = {
       "motion@^12.23.12"
     ]
   },
+  "Badge": {
+    "JS-CSS": [],
+    "JS-TW": [],
+    "TS-CSS": [],
+    "TS-TW": []
+  },
   "Ballpit": {
     "JS-CSS": [],
     "JS-TW": [],
@@ -186,6 +192,12 @@ export const kitDependencies = {
       "@hugeicons/core-free-icons@^4.3.3",
       "@hugeicons/react@^1.1.10"
     ]
+  },
+  "Breadcrumbs": {
+    "JS-CSS": [],
+    "JS-TW": [],
+    "TS-CSS": [],
+    "TS-TW": []
   },
   "CallChip": {
     "JS-CSS": [
@@ -640,6 +652,12 @@ export const kitDependencies = {
     "TS-TW": [
       "ogl@^1.0.11"
     ]
+  },
+  "FlickeringGrid": {
+    "JS-CSS": [],
+    "JS-TW": [],
+    "TS-CSS": [],
+    "TS-TW": []
   },
   "FloatingLines": {
     "JS-CSS": [],
@@ -1121,6 +1139,12 @@ export const kitDependencies = {
     "TS-CSS": [],
     "TS-TW": []
   },
+  "Meteors": {
+    "JS-CSS": [],
+    "JS-TW": [],
+    "TS-CSS": [],
+    "TS-TW": []
+  },
   "MicroSlats": {
     "JS-CSS": [
       "ogl@^1.0.11"
@@ -1269,6 +1293,12 @@ export const kitDependencies = {
     "TS-CSS": [],
     "TS-TW": []
   },
+  "PointerHighlight": {
+    "JS-CSS": [],
+    "JS-TW": [],
+    "TS-CSS": [],
+    "TS-TW": []
+  },
   "Prism": {
     "JS-CSS": [],
     "JS-TW": [],
@@ -1384,6 +1414,12 @@ export const kitDependencies = {
     ]
   },
   "Ribbons": {
+    "JS-CSS": [],
+    "JS-TW": [],
+    "TS-CSS": [],
+    "TS-TW": []
+  },
+  "RichTextEditor": {
     "JS-CSS": [],
     "JS-TW": [],
     "TS-CSS": [],
@@ -1975,6 +2011,12 @@ export const kitDependencies = {
       "motion@^12.23.12"
     ]
   },
+  "TrustedBrands": {
+    "JS-CSS": [],
+    "JS-TW": [],
+    "TS-CSS": [],
+    "TS-TW": []
+  },
   "TwitterCard": {
     "JS-CSS": [
       "motion@^12.23.12"
@@ -1988,6 +2030,12 @@ export const kitDependencies = {
     "TS-TW": [
       "motion@^12.23.12"
     ]
+  },
+  "UsageMeter": {
+    "JS-CSS": [],
+    "JS-TW": [],
+    "TS-CSS": [],
+    "TS-TW": []
   },
   "VariableProximity": {
     "JS-CSS": [],

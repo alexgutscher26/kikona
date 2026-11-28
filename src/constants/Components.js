@@ -44,7 +44,8 @@ const animations = {
   'dither-veil': () => import('../demo/Animations/DitherVeilDemo'),
   'electric-logo': () => import('../demo/Animations/ElectricLogoDemo'),
   'crystalized-ball': () => import('../demo/Animations/CrystalizedBallDemo'),
-  'orbit-trail': () => import('../demo/Animations/OrbitTrailDemo')
+  'orbit-trail': () => import('../demo/Animations/OrbitTrailDemo'),
+  'pointer-highlight': () => import('../demo/Animations/PointerHighlightDemo')
 };
 
 const textAnimations = {
@@ -135,7 +136,12 @@ const components = {
   'avatar-stack': () => import('../demo/Components/AvatarStackDemo'),
   'globe-3d': () => import('../demo/Components/Globe3DDemo'),
   'image-compare': () => import('../demo/Components/ImageCompareDemo'),
-  'animated-tooltip': () => import('../demo/Components/AnimatedTooltipDemo')
+  'animated-tooltip': () => import('../demo/Components/AnimatedTooltipDemo'),
+  'trusted-brands': () => import('../demo/Components/TrustedBrandsDemo'),
+  'badge': () => import('../demo/Components/BadgeDemo'),
+  'breadcrumbs': () => import('../demo/Components/BreadcrumbsDemo'),
+  'rich-text-editor': () => import('../demo/Components/RichTextEditorDemo'),
+  'usage-meter': () => import('../demo/Components/UsageMeterDemo')
 };
 
 const micro = {
@@ -223,7 +229,9 @@ const backgrounds = {
   'light-tunnel': () => import('../demo/Backgrounds/LightTunnelDemo.jsx'),
   'acid-squares': () => import('../demo/Backgrounds/AcidSquaresDemo.jsx'),
   'scanner': () => import('../demo/Backgrounds/ScannerDemo.jsx'),
-  'gradient-ascii': () => import('../demo/Backgrounds/GradientASCIIDemo.jsx')
+  'gradient-ascii': () => import('../demo/Backgrounds/GradientASCIIDemo.jsx'),
+  meteors: () => import('../demo/Backgrounds/MeteorsDemo'),
+  'flickering-grid': () => import('../demo/Backgrounds/FlickeringGridDemo')
 };
 
 export const componentMap = {

@@ -746,8 +746,9 @@ const cropFor = (frame, content) => {
 
 const cropFilter = (crop, width, height) => {
   const fit = Math.min(height, width / ASPECT) / crop.zoom;
-  const h = Math.round(fit / 2) * 2;
-  const w = Math.min(width, Math.round((fit * ASPECT) / 2) * 2);
+  const even = value => Math.max(2, Math.min(value, Math.floor(value / 2) * 2));
+  const h = even(fit);
+  const w = even(Math.min(width, fit * ASPECT));
   const x = Math.round(Math.min(width - w, Math.max(0, crop.cx * width - w / 2)));
   const y = Math.round(Math.min(height - h, Math.max(0, crop.cy * height - h / 2)));
   return `crop=${w}:${h}:${x}:${y}`;
@@ -836,7 +837,11 @@ const run = (args, label) =>
     child.stderr.on('data', chunk => {
       errors += chunk;
     });
-    child.on('exit', code => (code === 0 ? resolve() : reject(new Error(`${label}: ${errors.slice(-400)}`))));
+    child.on('exit', code =>
+      code === 0
+        ? resolve()
+        : reject(new Error(`${label}: ${errors.slice(0, 900)}${errors.length > 900 ? ` … ${errors.slice(-300)}` : ''}`))
+    );
   });
 
 const encodeMaster = async (job, seqDir, crop, frameSize, master) => {

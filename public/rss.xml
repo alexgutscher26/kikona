@@ -5,13 +5,93 @@
     <link>https://kinora.dev/get-started/changelog</link>
     <description>Keep up with the newest additions to Kinora.</description>
     <language>en-us</language>
-    <lastBuildDate>Thu, 26 Nov 2026 12:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 28 Nov 2026 12:00:00 GMT</lastBuildDate>
     <atom:link href="https://kinora.dev/rss.xml" rel="self" type="application/rss+xml" />
     <image>
       <url>https://kinora.dev/og.jpg</url>
       <title>Kinora changelog</title>
       <link>https://kinora.dev/get-started/changelog</link>
     </image>
+    <item>
+      <title>New: Badge</title>
+      <link>https://kinora.dev/components/badge</link>
+      <guid isPermaLink="false">kinora:Components/Badge@added</guid>
+      <pubDate>Sat, 28 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Components</category>
+      <description>A status pill with tinted, outline, solid and gradient fills, six tones and an optional pulsing dot.</description>
+      <enclosure url="https://kinora.dev/og/components/badge.jpg" length="36576" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/badge.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>New: Breadcrumbs</title>
+      <link>https://kinora.dev/components/breadcrumbs</link>
+      <guid isPermaLink="false">kinora:Components/Breadcrumbs@added</guid>
+      <pubDate>Sat, 28 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Components</category>
+      <description>A breadcrumb trail with chevron, slash, dot or arrow separators, plain or as chips.</description>
+      <enclosure url="https://kinora.dev/og/components/breadcrumbs.jpg" length="36361" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/breadcrumbs.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>New: Rich Text Editor</title>
+      <link>https://kinora.dev/components/rich-text-editor</link>
+      <guid isPermaLink="false">kinora:Components/RichTextEditor@added</guid>
+      <pubDate>Sat, 28 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Components</category>
+      <description>A light rich text editor with markdown shortcuts, a floating selection toolbar, a slash block menu and clean HTML plus Markdown output.</description>
+      <enclosure url="https://kinora.dev/og/components/rich-text-editor.jpg" length="52815" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/rich-text-editor.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>New: Usage Meter</title>
+      <link>https://kinora.dev/components/usage-meter</link>
+      <guid isPermaLink="false">kinora:Components/UsageMeter@added</guid>
+      <pubDate>Sat, 28 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Components</category>
+      <description>A segmented allowance bar that shows what fills a quota, the space still free, and a hatched overage once the limit is passed.</description>
+      <enclosure url="https://kinora.dev/og/components/usage-meter.jpg" length="44256" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/usage-meter.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>New: Flickering Grid</title>
+      <link>https://kinora.dev/backgrounds/flickering-grid</link>
+      <guid isPermaLink="false">kinora:Backgrounds/FlickeringGrid@added</guid>
+      <pubDate>Fri, 27 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>A grid of squares that fade in and out on staggered timers, like a quiet dot matrix breathing.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/flickering-grid.jpg" length="84202" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/flickering-grid.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>New: Meteors</title>
+      <link>https://kinora.dev/backgrounds/meteors</link>
+      <guid isPermaLink="false">kinora:Backgrounds/Meteors@added</guid>
+      <pubDate>Fri, 27 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Backgrounds</category>
+      <description>Meteor streaks that fall across the frame and vanish, for dark hero and CTA sections.</description>
+      <enclosure url="https://kinora.dev/og/backgrounds/meteors.jpg" length="34395" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/backgrounds/meteors.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>New: Pointer Highlight</title>
+      <link>https://kinora.dev/animations/pointer-highlight</link>
+      <guid isPermaLink="false">kinora:Animations/PointerHighlight@added</guid>
+      <pubDate>Fri, 27 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Animations</category>
+      <description>Outlines a phrase as it scrolls into view, then glides a pointer icon to its corner.</description>
+      <enclosure url="https://kinora.dev/og/animations/pointer-highlight.jpg" length="48788" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/animations/pointer-highlight.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>New: Trusted Brands</title>
+      <link>https://kinora.dev/components/trusted-brands</link>
+      <guid isPermaLink="false">kinora:Components/TrustedBrands@added</guid>
+      <pubDate>Fri, 27 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Components</category>
+      <description>A logo cloud with a heading, as a scrolling marquee, a centred grid or an outlined table.</description>
+      <enclosure url="https://kinora.dev/og/components/trusted-brands.jpg" length="37577" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/trusted-brands.jpg" medium="image" type="image/jpeg" />
+    </item>
     <item>
       <title>New: Animated Tooltip</title>
       <link>https://kinora.dev/components/animated-tooltip</link>
@@ -931,86 +1011,6 @@
       <description>Fixes TypeScript errors when rendering navigation links with custom components.</description>
       <enclosure url="https://kinora.dev/og/components/pill-nav.jpg" length="33779" type="image/jpeg" />
       <media:content url="https://kinora.dev/og/components/pill-nav.jpg" medium="image" type="image/jpeg" />
-    </item>
-    <item>
-      <title>Updated: Pixel Snow</title>
-      <link>https://kinora.dev/backgrounds/pixel-snow</link>
-      <guid isPermaLink="false">kinora:Backgrounds/PixelSnow@2026-11-08</guid>
-      <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
-      <category>Backgrounds</category>
-      <description>Prevents canvas flicker while resizing the container.</description>
-      <enclosure url="https://kinora.dev/og/backgrounds/pixel-snow.jpg" length="39125" type="image/jpeg" />
-      <media:content url="https://kinora.dev/og/backgrounds/pixel-snow.jpg" medium="image" type="image/jpeg" />
-    </item>
-    <item>
-      <title>Updated: Prismatic Burst</title>
-      <link>https://kinora.dev/backgrounds/prismatic-burst</link>
-      <guid isPermaLink="false">kinora:Backgrounds/PrismaticBurst@2026-11-08</guid>
-      <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
-      <category>Backgrounds</category>
-      <description>Prevents canvas flicker while resizing the container.</description>
-      <enclosure url="https://kinora.dev/og/backgrounds/prismatic-burst.jpg" length="63148" type="image/jpeg" />
-      <media:content url="https://kinora.dev/og/backgrounds/prismatic-burst.jpg" medium="image" type="image/jpeg" />
-    </item>
-    <item>
-      <title>Updated: Prompt Bar</title>
-      <link>https://kinora.dev/micro/prompt-bar</link>
-      <guid isPermaLink="false">kinora:Micro/PromptBar@2026-11-08</guid>
-      <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
-      <category>Micro</category>
-      <description>Prevents canvas flicker while resizing the container.</description>
-      <enclosure url="https://kinora.dev/og/micro/prompt-bar.jpg" length="34428" type="image/jpeg" />
-      <media:content url="https://kinora.dev/og/micro/prompt-bar.jpg" medium="image" type="image/jpeg" />
-    </item>
-    <item>
-      <title>Updated: Reflective Card</title>
-      <link>https://kinora.dev/components/reflective-card</link>
-      <guid isPermaLink="false">kinora:Components/ReflectiveCard@2026-11-08</guid>
-      <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
-      <category>Components</category>
-      <description>Prevents canvas flicker while resizing the container.</description>
-      <enclosure url="https://kinora.dev/og/components/reflective-card.jpg" length="41280" type="image/jpeg" />
-      <media:content url="https://kinora.dev/og/components/reflective-card.jpg" medium="image" type="image/jpeg" />
-    </item>
-    <item>
-      <title>Updated: Ripple Grid</title>
-      <link>https://kinora.dev/backgrounds/ripple-grid</link>
-      <guid isPermaLink="false">kinora:Backgrounds/RippleGrid@2026-11-08</guid>
-      <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
-      <category>Backgrounds</category>
-      <description>Prevents canvas flicker while resizing the container.</description>
-      <enclosure url="https://kinora.dev/og/backgrounds/ripple-grid.jpg" length="45077" type="image/jpeg" />
-      <media:content url="https://kinora.dev/og/backgrounds/ripple-grid.jpg" medium="image" type="image/jpeg" />
-    </item>
-    <item>
-      <title>Updated: Side Rays</title>
-      <link>https://kinora.dev/backgrounds/side-rays</link>
-      <guid isPermaLink="false">kinora:Backgrounds/SideRays@2026-11-08</guid>
-      <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
-      <category>Backgrounds</category>
-      <description>Prevents canvas flicker while resizing the container.</description>
-      <enclosure url="https://kinora.dev/og/backgrounds/side-rays.jpg" length="35555" type="image/jpeg" />
-      <media:content url="https://kinora.dev/og/backgrounds/side-rays.jpg" medium="image" type="image/jpeg" />
-    </item>
-    <item>
-      <title>Updated: Silk</title>
-      <link>https://kinora.dev/backgrounds/silk</link>
-      <guid isPermaLink="false">kinora:Backgrounds/Silk@2026-11-08</guid>
-      <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
-      <category>Backgrounds</category>
-      <description>Prevents canvas flicker while resizing the container.</description>
-      <enclosure url="https://kinora.dev/og/backgrounds/silk.jpg" length="38472" type="image/jpeg" />
-      <media:content url="https://kinora.dev/og/backgrounds/silk.jpg" medium="image" type="image/jpeg" />
-    </item>
-    <item>
-      <title>Updated: Soft Aurora</title>
-      <link>https://kinora.dev/backgrounds/soft-aurora</link>
-      <guid isPermaLink="false">kinora:Backgrounds/SoftAurora@2026-11-08</guid>
-      <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
-      <category>Backgrounds</category>
-      <description>Prevents canvas flicker while resizing the container.</description>
-      <enclosure url="https://kinora.dev/og/backgrounds/soft-aurora.jpg" length="37408" type="image/jpeg" />
-      <media:content url="https://kinora.dev/og/backgrounds/soft-aurora.jpg" medium="image" type="image/jpeg" />
     </item>
   </channel>
 </rss>

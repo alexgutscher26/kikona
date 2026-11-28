@@ -76,7 +76,7 @@ Notes:
 - [Variable Proximity](https://kinora.dev/text-animations/variable-proximity): Letter styling changes continuously with pointer distance mapping. CLI: `VariableProximity`.
 - [Warp Text](https://kinora.dev/text-animations/warp-text): WebGL warp that bends and refracts the text around the pointer. CLI: `WarpText`.
 
-## Animations (34)
+## Animations (35)
 
 - [Animated Content](https://kinora.dev/animations/animated-content): Wrapper that reveals its content on scroll with slides, blur, 3D tilts, soft wipes and staggered children. CLI: `AnimatedContent`.
 - [Blob Cursor](https://kinora.dev/animations/blob-cursor): Liquid metal blob cursor that stretches, sloshes and bursts into droplets, in chrome, jelly, pearl or ink. CLI: `BlobCursor`.
@@ -104,6 +104,7 @@ Notes:
 - [Orbit Trail](https://kinora.dev/animations/orbit-trail): Rings of comet dots lap a glowing core at different speeds, each leaving a fading trail behind it. CLI: `OrbitTrail`.
 - [Pixel Swap](https://kinora.dev/animations/pixel-swap): New content builds in pixel by pixel in a springy wave that starts wherever the cursor enters. CLI: `PixelSwap`.
 - [Pixel Transition](https://kinora.dev/animations/pixel-transition): Retro pixel dissolve that covers a card in solid pixels, swaps the content underneath and clears again. CLI: `PixelTransition`.
+- [Pointer Highlight](https://kinora.dev/animations/pointer-highlight): Outlines a phrase as it scrolls into view, then glides a pointer icon to its corner. CLI: `PointerHighlight`.
 - [Ribbons](https://kinora.dev/animations/ribbons): Springy ribbons that trail the cursor, in lens, comet or even shapes with an optional wave. CLI: `Ribbons`.
 - [Scroll Expand](https://kinora.dev/animations/scroll-expand): A rounded media frame that grows to full bleed as it scrolls through the viewport. CLI: `ScrollExpand`.
 - [Shape Blur](https://kinora.dev/animations/shape-blur): A crisp logo or shape that drifts out of focus under the pointer like a camera lens. CLI: `ShapeBlur`.
@@ -113,14 +114,16 @@ Notes:
 - [Swarm Cursor](https://kinora.dev/animations/swarm-cursor): A liquid swarm of particles that flows after the cursor, curls into eddies and pours around hovered buttons. CLI: `SwarmCursor`.
 - [Target Cursor](https://kinora.dev/animations/target-cursor): A reticle cursor whose corner brackets snap around targets, matching their shape. CLI: `TargetCursor`.
 
-## Components (55)
+## Components (60)
 
 - [Accordion Gallery](https://kinora.dev/components/accordion-gallery): Panels expand on hover or focus, revealing parallax imagery and captions. CLI: `AccordionGallery`.
 - [Animated List](https://kinora.dev/components/animated-list): A scrolling list whose rows spring into view, with a gliding selection and arrow keys. CLI: `AnimatedList`.
 - [Animated Tooltip](https://kinora.dev/components/animated-tooltip): Overlapping avatar row whose tooltip follows the cursor on a spring, tilts with its position and works from the keyboard. CLI: `AnimatedTooltip`.
 - [Avatar Stack](https://kinora.dev/components/avatar-stack): Overlapping avatar group that springs open on hover, with photo or gradient-initial faces and a +N overflow chip. CLI: `AvatarStack`.
+- [Badge](https://kinora.dev/components/badge): A status pill with tinted, outline, solid and gradient fills, six tones and an optional pulsing dot. CLI: `Badge`.
 - [Border Glow](https://kinora.dev/components/border-glow): Glowing mesh-gradient border that follows cursor direction and intensifies near edges. CLI: `BorderGlow`.
 - [Bounce Cards](https://kinora.dev/components/bounce-cards): A fan of photo cards that bounce in, then spread apart and straighten the one you hover. CLI: `BounceCards`.
+- [Breadcrumbs](https://kinora.dev/components/breadcrumbs): A breadcrumb trail with chevron, slash, dot or arrow separators, plain or as chips. CLI: `Breadcrumbs`.
 - [Card Nav](https://kinora.dev/components/card-nav): A navigation bar that springs open into a row of cards, each with its own links. CLI: `CardNav`.
 - [Card Swap](https://kinora.dev/components/card-swap): A 3D stack of cards that sends the front card to the back on a timer, or when you fling it. CLI: `CardSwap`.
 - [Carousel](https://kinora.dev/components/carousel): Swipeable cards for feature tours, stories and galleries, with five transitions and an autoplay timer. CLI: `Carousel`.
@@ -162,6 +165,7 @@ Notes:
 - [Profile Card](https://kinora.dev/components/profile-card): A framed profile card that tilts toward the cursor, with holographic foil shining through a tiled pattern. CLI: `ProfileCard`.
 - [Reactions](https://kinora.dev/components/reactions): Reaction pills with rolling counts and a picker tray for one-tap acknowledgement. CLI: `Reactions`.
 - [Reflective Card](https://kinora.dev/components/reflective-card): A metal ID card that reflects your camera or a looping video and catches the light as it tilts. CLI: `ReflectiveCard`.
+- [Rich Text Editor](https://kinora.dev/components/rich-text-editor): A light rich text editor with markdown shortcuts, a floating selection toolbar, a slash block menu and clean HTML plus Markdown output. CLI: `RichTextEditor`.
 - [Scroll Stack](https://kinora.dev/components/scroll-stack): Cards pin and stack as you scroll, settling back into a dimmed deck with smooth, jitter-free motion. CLI: `ScrollStack`.
 - [Specular Button](https://kinora.dev/components/specular-button): Glass button whose edge catches the light, with a highlight that glides toward the cursor. CLI: `SpecularButton`.
 - [Spotlight Card](https://kinora.dev/components/spotlight-card): Card lit by a soft spotlight that follows the pointer, catches its edge and reaches nearby cards. CLI: `SpotlightCard`.
@@ -169,7 +173,9 @@ Notes:
 - [Staggered Menu](https://kinora.dev/components/staggered-menu): Menu with staggered item animations and smooth transitions on open/close. CLI: `StaggeredMenu`.
 - [Stepper](https://kinora.dev/components/stepper): A multi-step flow with a gliding step indicator, spring transitions and horizontal or vertical layouts. CLI: `Stepper`.
 - [Tilted Card](https://kinora.dev/components/tilted-card): A 3D card that tilts toward the cursor, with glare, a soft shadow, floating layers and a flip side. CLI: `TiltedCard`.
+- [Trusted Brands](https://kinora.dev/components/trusted-brands): A logo cloud with a heading, as a scrolling marquee, a centred grid or an outlined table. CLI: `TrustedBrands`.
 - [Twitter Card](https://kinora.dev/components/twitter-card): X follow link that opens a profile card with cover, bio, location, join date, follower counts and a static mode. CLI: `TwitterCard`.
+- [Usage Meter](https://kinora.dev/components/usage-meter): A segmented allowance bar that shows what fills a quota, the space still free, and a hatched overage once the limit is passed. CLI: `UsageMeter`.
 
 ## Micro (33)
 
@@ -207,7 +213,7 @@ Notes:
 - [Wake Slider](https://kinora.dev/micro/wake-slider): Thumbless range slider of thin bars where drag speed raises a wake behind the handle. CLI: `WakeSlider`.
 - [Warm Tooltip](https://kinora.dev/micro/warm-tooltip): Tooltip group where the first label waits, then its siblings open instantly while warm. CLI: `WarmTooltip`.
 
-## Backgrounds (45)
+## Backgrounds (47)
 
 - [Acid Squares](https://kinora.dev/backgrounds/acid-squares): A rolling field of glossy squares that ripples under two drifting colored lights. CLI: `AcidSquares`.
 - [Aero Shards](https://kinora.dev/backgrounds/aero-shards): Silk ribbons of thick glass shards streaming on layered depths among survey markers, catching light along their edges. CLI: `AeroShards`.
@@ -218,6 +224,7 @@ Notes:
 - [Dot Grid](https://kinora.dev/backgrounds/dot-grid): A springy dot grid that the cursor flicks and drags through like jelly, with click shockwaves. CLI: `DotGrid`.
 - [Faulty Terminal](https://kinora.dev/backgrounds/faulty-terminal): A flickering CRT terminal of glowing glyphs, with phosphor trails under the cursor and glitches on click. CLI: `FaultyTerminal`.
 - [Ferrofluid](https://kinora.dev/backgrounds/ferrofluid): A glossy sea of magnetic fluid where swells of spikes roll in and the cursor raises a crown. CLI: `Ferrofluid`.
+- [Flickering Grid](https://kinora.dev/backgrounds/flickering-grid): A grid of squares that fade in and out on staggered timers, like a quiet dot matrix breathing. CLI: `FlickeringGrid`.
 - [Floating Lines](https://kinora.dev/backgrounds/floating-lines): Ribbons of fine glowing lines that drift in waves, part around the cursor and curl when clicked. CLI: `FloatingLines`.
 - [Flux Lines](https://kinora.dev/backgrounds/flux-lines): Glowing flux lines tracing a churning magnetic fluid. The cursor magnet reveals and curls them. CLI: `FluxLines`.
 - [Galaxy](https://kinora.dev/backgrounds/galaxy): Endless flight through a twinkling starfield with warp jumps, cursor repulsion and star palettes. CLI: `Galaxy`.
@@ -236,6 +243,7 @@ Notes:
 - [Liquid Ether](https://kinora.dev/backgrounds/liquid-ether): A glowing liquid that swirls under the cursor, colored by how fast it flows. CLI: `LiquidEther`.
 - [Magic Rings](https://kinora.dev/backgrounds/magic-rings): Glowing rings that pulse outward in a wave, swell toward the cursor and flare on click. CLI: `MagicRings`.
 - [Magnet Lines](https://kinora.dev/backgrounds/magnet-lines): A field of magnetic lines that swing toward the cursor, ripple outward and spin with every click. CLI: `MagnetLines`.
+- [Meteors](https://kinora.dev/backgrounds/meteors): Meteor streaks that fall across the frame and vanish, for dark hero and CTA sections. CLI: `Meteors`.
 - [Micro Slats](https://kinora.dev/backgrounds/micro-slats): A wall of tiny slats that becomes a rolling sea in perspective, with glinting crests. CLI: `MicroSlats`.
 - [Orb](https://kinora.dev/backgrounds/orb): A glowing ring of swirling color that breathes, trails an orbiting light and reaches toward the cursor. CLI: `Orb`.
 - [Particles](https://kinora.dev/backgrounds/particles): A drifting 3D field of particles with glow, twinkle, constellation lines and cursor interaction. CLI: `Particles`.

@@ -1,0 +1,128 @@
+.crumb-trail {
+  --bc-gap: 7px;
+  --bc-font: 13px;
+  --bc-chip-y: 5px;
+  --bc-chip-x: 11px;
+
+  max-width: 100%;
+  color: inherit;
+  font-size: var(--bc-font);
+}
+
+.crumb-trail[data-size='sm'] {
+  --bc-gap: 6px;
+  --bc-font: 12px;
+  --bc-chip-y: 4px;
+  --bc-chip-x: 9px;
+}
+
+.crumb-trail[data-size='lg'] {
+  --bc-gap: 8px;
+  --bc-font: 14.5px;
+  --bc-chip-y: 6px;
+  --bc-chip-x: 13px;
+}
+
+.crumb-trail__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--bc-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.crumb-trail__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--bc-gap);
+  min-width: 0;
+}
+
+.crumb-trail__link,
+.crumb-trail__current {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  white-space: nowrap;
+  font: inherit;
+}
+
+.crumb-trail__link {
+  border-radius: 999px;
+  color: color-mix(in srgb, currentColor 62%, transparent);
+  text-decoration: none;
+  transition:
+    color 160ms ease,
+    background-color 160ms ease,
+    border-color 160ms ease;
+}
+
+.crumb-trail__link:hover,
+.crumb-trail__link:focus-visible {
+  color: currentColor;
+  outline: none;
+}
+
+.crumb-trail__current {
+  color: currentColor;
+  font-weight: 500;
+}
+
+.crumb-trail__icon {
+  display: inline-flex;
+  align-items: center;
+}
+
+.crumb-trail__icon svg {
+  display: block;
+  width: 1.05em;
+  height: 1.05em;
+}
+
+.crumb-trail__sep {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: color-mix(in srgb, currentColor 32%, transparent);
+  user-select: none;
+}
+
+.crumb-trail__glyph {
+  font-size: 0.95em;
+  line-height: 1;
+}
+
+.crumb-trail__sep > svg {
+  display: block;
+}
+
+.crumb-trail[data-variant='pill'] {
+  --bc-gap: 6px;
+}
+
+.crumb-trail[data-variant='pill'] .crumb-trail__link,
+.crumb-trail[data-variant='pill'] .crumb-trail__current {
+  padding: var(--bc-chip-y) var(--bc-chip-x);
+  border: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+  background: color-mix(in srgb, currentColor 8%, transparent);
+}
+
+.crumb-trail[data-variant='pill'] .crumb-trail__current {
+  border-color: color-mix(in srgb, currentColor 20%, transparent);
+  background: color-mix(in srgb, currentColor 16%, transparent);
+}
+
+.crumb-trail[data-variant='pill'] .crumb-trail__link:hover,
+.crumb-trail[data-variant='pill'] .crumb-trail__link:focus-visible {
+  border-color: color-mix(in srgb, currentColor 22%, transparent);
+  background: color-mix(in srgb, currentColor 14%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crumb-trail__link {
+    transition: none;
+  }
+}

@@ -54,6 +54,7 @@ export const CATEGORIES = [
   {
     name: 'Animations',
     subcategories: [
+      'Pointer Highlight',
       'Crystalized Ball',
       'Electric Logo',
       'Dither Veil',
@@ -93,6 +94,11 @@ export const CATEGORIES = [
   {
     name: 'Components',
     subcategories: [
+      'Badge',
+      'Breadcrumbs',
+      'Rich Text Editor',
+      'Usage Meter',
+      'Trusted Brands',
       'Circular Carousel',
       'Flex Carousel',
       'Infinite Spiral',
@@ -157,6 +163,8 @@ export const CATEGORIES = [
   {
     name: 'Backgrounds',
     subcategories: [
+      'Meteors',
+      'Flickering Grid',
       'Gradient ASCII',
       'Flux Lines',
       'Pattern Waves',

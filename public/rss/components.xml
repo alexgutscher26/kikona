@@ -5,13 +5,63 @@
     <link>https://kinora.dev/c/components</link>
     <description>New and updated Kinora components.</description>
     <language>en-us</language>
-    <lastBuildDate>Thu, 26 Nov 2026 12:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 28 Nov 2026 12:00:00 GMT</lastBuildDate>
     <atom:link href="https://kinora.dev/rss/components.xml" rel="self" type="application/rss+xml" />
     <image>
       <url>https://kinora.dev/og.jpg</url>
       <title>Kinora components changelog</title>
       <link>https://kinora.dev/c/components</link>
     </image>
+    <item>
+      <title>New: Badge</title>
+      <link>https://kinora.dev/components/badge</link>
+      <guid isPermaLink="false">kinora:Components/Badge@added</guid>
+      <pubDate>Sat, 28 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Components</category>
+      <description>A status pill with tinted, outline, solid and gradient fills, six tones and an optional pulsing dot.</description>
+      <enclosure url="https://kinora.dev/og/components/badge.jpg" length="36576" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/badge.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>New: Breadcrumbs</title>
+      <link>https://kinora.dev/components/breadcrumbs</link>
+      <guid isPermaLink="false">kinora:Components/Breadcrumbs@added</guid>
+      <pubDate>Sat, 28 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Components</category>
+      <description>A breadcrumb trail with chevron, slash, dot or arrow separators, plain or as chips.</description>
+      <enclosure url="https://kinora.dev/og/components/breadcrumbs.jpg" length="36361" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/breadcrumbs.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>New: Rich Text Editor</title>
+      <link>https://kinora.dev/components/rich-text-editor</link>
+      <guid isPermaLink="false">kinora:Components/RichTextEditor@added</guid>
+      <pubDate>Sat, 28 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Components</category>
+      <description>A light rich text editor with markdown shortcuts, a floating selection toolbar, a slash block menu and clean HTML plus Markdown output.</description>
+      <enclosure url="https://kinora.dev/og/components/rich-text-editor.jpg" length="52815" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/rich-text-editor.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>New: Usage Meter</title>
+      <link>https://kinora.dev/components/usage-meter</link>
+      <guid isPermaLink="false">kinora:Components/UsageMeter@added</guid>
+      <pubDate>Sat, 28 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Components</category>
+      <description>A segmented allowance bar that shows what fills a quota, the space still free, and a hatched overage once the limit is passed.</description>
+      <enclosure url="https://kinora.dev/og/components/usage-meter.jpg" length="44256" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/usage-meter.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>New: Trusted Brands</title>
+      <link>https://kinora.dev/components/trusted-brands</link>
+      <guid isPermaLink="false">kinora:Components/TrustedBrands@added</guid>
+      <pubDate>Fri, 27 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Components</category>
+      <description>A logo cloud with a heading, as a scrolling marquee, a centred grid or an outlined table.</description>
+      <enclosure url="https://kinora.dev/og/components/trusted-brands.jpg" length="37577" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/components/trusted-brands.jpg" medium="image" type="image/jpeg" />
+    </item>
     <item>
       <title>New: Animated Tooltip</title>
       <link>https://kinora.dev/components/animated-tooltip</link>

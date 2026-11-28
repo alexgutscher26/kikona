@@ -2216,6 +2216,72 @@
 			]
 		},
 		{
+			"name": "PointerHighlight-JS-CSS",
+			"title": "PointerHighlight",
+			"description": "Outlines a phrase as it scrolls into view, then glides a pointer icon to its corner.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "PointerHighlight.css",
+					"target": "@components/PointerHighlight.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "PointerHighlight.jsx"
+				}
+			]
+		},
+		{
+			"name": "PointerHighlight-JS-TW",
+			"title": "PointerHighlight",
+			"description": "Outlines a phrase as it scrolls into view, then glides a pointer icon to its corner.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "PointerHighlight/PointerHighlight.jsx"
+				}
+			]
+		},
+		{
+			"name": "PointerHighlight-TS-CSS",
+			"title": "PointerHighlight",
+			"description": "Outlines a phrase as it scrolls into view, then glides a pointer icon to its corner.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "PointerHighlight.css",
+					"target": "@components/PointerHighlight.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "PointerHighlight.tsx"
+				}
+			]
+		},
+		{
+			"name": "PointerHighlight-TS-TW",
+			"title": "PointerHighlight",
+			"description": "Outlines a phrase as it scrolls into view, then glides a pointer icon to its corner.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "PointerHighlight/PointerHighlight.tsx"
+				}
+			]
+		},
+		{
 			"name": "CrystalizedBall-JS-CSS",
 			"title": "CrystalizedBall",
 			"description": "A glass ball with a crackling electric rim and glowing dust that swirls with the cursor.",
@@ -4470,6 +4536,336 @@
 				{
 					"type": "registry:component",
 					"path": "OrbitTrail/OrbitTrail.tsx"
+				}
+			]
+		},
+		{
+			"name": "Badge-JS-CSS",
+			"title": "Badge",
+			"description": "A status pill with tinted, outline, solid and gradient fills, six tones and an optional pulsing dot.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "Badge.css",
+					"target": "@components/Badge.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "Badge.jsx"
+				}
+			]
+		},
+		{
+			"name": "Badge-JS-TW",
+			"title": "Badge",
+			"description": "A status pill with tinted, outline, solid and gradient fills, six tones and an optional pulsing dot.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "Badge/Badge.jsx"
+				}
+			]
+		},
+		{
+			"name": "Badge-TS-CSS",
+			"title": "Badge",
+			"description": "A status pill with tinted, outline, solid and gradient fills, six tones and an optional pulsing dot.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "Badge.css",
+					"target": "@components/Badge.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "Badge.tsx"
+				}
+			]
+		},
+		{
+			"name": "Badge-TS-TW",
+			"title": "Badge",
+			"description": "A status pill with tinted, outline, solid and gradient fills, six tones and an optional pulsing dot.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "Badge/Badge.tsx"
+				}
+			]
+		},
+		{
+			"name": "Breadcrumbs-JS-CSS",
+			"title": "Breadcrumbs",
+			"description": "A breadcrumb trail with chevron, slash, dot or arrow separators, plain or as chips.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "Breadcrumbs.css",
+					"target": "@components/Breadcrumbs.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "Breadcrumbs.jsx"
+				}
+			]
+		},
+		{
+			"name": "Breadcrumbs-JS-TW",
+			"title": "Breadcrumbs",
+			"description": "A breadcrumb trail with chevron, slash, dot or arrow separators, plain or as chips.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "Breadcrumbs/Breadcrumbs.jsx"
+				}
+			]
+		},
+		{
+			"name": "Breadcrumbs-TS-CSS",
+			"title": "Breadcrumbs",
+			"description": "A breadcrumb trail with chevron, slash, dot or arrow separators, plain or as chips.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "Breadcrumbs.css",
+					"target": "@components/Breadcrumbs.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "Breadcrumbs.tsx"
+				}
+			]
+		},
+		{
+			"name": "Breadcrumbs-TS-TW",
+			"title": "Breadcrumbs",
+			"description": "A breadcrumb trail with chevron, slash, dot or arrow separators, plain or as chips.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "Breadcrumbs/Breadcrumbs.tsx"
+				}
+			]
+		},
+		{
+			"name": "RichTextEditor-JS-CSS",
+			"title": "RichTextEditor",
+			"description": "A light rich text editor with markdown shortcuts, a floating selection toolbar, a slash block menu and clean HTML plus Markdown output.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "RichTextEditor.css",
+					"target": "@components/RichTextEditor.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "RichTextEditor.jsx"
+				}
+			]
+		},
+		{
+			"name": "RichTextEditor-JS-TW",
+			"title": "RichTextEditor",
+			"description": "A light rich text editor with markdown shortcuts, a floating selection toolbar, a slash block menu and clean HTML plus Markdown output.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "RichTextEditor/RichTextEditor.jsx"
+				}
+			]
+		},
+		{
+			"name": "RichTextEditor-TS-CSS",
+			"title": "RichTextEditor",
+			"description": "A light rich text editor with markdown shortcuts, a floating selection toolbar, a slash block menu and clean HTML plus Markdown output.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "RichTextEditor.css",
+					"target": "@components/RichTextEditor.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "RichTextEditor.tsx"
+				}
+			]
+		},
+		{
+			"name": "RichTextEditor-TS-TW",
+			"title": "RichTextEditor",
+			"description": "A light rich text editor with markdown shortcuts, a floating selection toolbar, a slash block menu and clean HTML plus Markdown output.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "RichTextEditor/RichTextEditor.tsx"
+				}
+			]
+		},
+		{
+			"name": "UsageMeter-JS-CSS",
+			"title": "UsageMeter",
+			"description": "A segmented allowance bar that shows what fills a quota, the space still free, and a hatched overage once the limit is passed.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "UsageMeter.css",
+					"target": "@components/UsageMeter.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "UsageMeter.jsx"
+				}
+			]
+		},
+		{
+			"name": "UsageMeter-JS-TW",
+			"title": "UsageMeter",
+			"description": "A segmented allowance bar that shows what fills a quota, the space still free, and a hatched overage once the limit is passed.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "UsageMeter/UsageMeter.jsx"
+				}
+			]
+		},
+		{
+			"name": "UsageMeter-TS-CSS",
+			"title": "UsageMeter",
+			"description": "A segmented allowance bar that shows what fills a quota, the space still free, and a hatched overage once the limit is passed.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "UsageMeter.css",
+					"target": "@components/UsageMeter.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "UsageMeter.tsx"
+				}
+			]
+		},
+		{
+			"name": "UsageMeter-TS-TW",
+			"title": "UsageMeter",
+			"description": "A segmented allowance bar that shows what fills a quota, the space still free, and a hatched overage once the limit is passed.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "UsageMeter/UsageMeter.tsx"
+				}
+			]
+		},
+		{
+			"name": "TrustedBrands-JS-CSS",
+			"title": "TrustedBrands",
+			"description": "A logo cloud with a heading, as a scrolling marquee, a centred grid or an outlined table.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "TrustedBrands.css",
+					"target": "@components/TrustedBrands.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "TrustedBrands.jsx"
+				}
+			]
+		},
+		{
+			"name": "TrustedBrands-JS-TW",
+			"title": "TrustedBrands",
+			"description": "A logo cloud with a heading, as a scrolling marquee, a centred grid or an outlined table.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "TrustedBrands/TrustedBrands.jsx"
+				}
+			]
+		},
+		{
+			"name": "TrustedBrands-TS-CSS",
+			"title": "TrustedBrands",
+			"description": "A logo cloud with a heading, as a scrolling marquee, a centred grid or an outlined table.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "TrustedBrands.css",
+					"target": "@components/TrustedBrands.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "TrustedBrands.tsx"
+				}
+			]
+		},
+		{
+			"name": "TrustedBrands-TS-TW",
+			"title": "TrustedBrands",
+			"description": "A logo cloud with a heading, as a scrolling marquee, a centred grid or an outlined table.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "TrustedBrands/TrustedBrands.tsx"
 				}
 			]
 		},
@@ -10880,6 +11276,138 @@
 				{
 					"type": "registry:component",
 					"path": "SquishSwitch/SquishSwitch.tsx"
+				}
+			]
+		},
+		{
+			"name": "Meteors-JS-CSS",
+			"title": "Meteors",
+			"description": "Meteor streaks that fall across the frame and vanish, for dark hero and CTA sections.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "Meteors.css",
+					"target": "@components/Meteors.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "Meteors.jsx"
+				}
+			]
+		},
+		{
+			"name": "Meteors-JS-TW",
+			"title": "Meteors",
+			"description": "Meteor streaks that fall across the frame and vanish, for dark hero and CTA sections.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "Meteors/Meteors.jsx"
+				}
+			]
+		},
+		{
+			"name": "Meteors-TS-CSS",
+			"title": "Meteors",
+			"description": "Meteor streaks that fall across the frame and vanish, for dark hero and CTA sections.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "Meteors.css",
+					"target": "@components/Meteors.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "Meteors.tsx"
+				}
+			]
+		},
+		{
+			"name": "Meteors-TS-TW",
+			"title": "Meteors",
+			"description": "Meteor streaks that fall across the frame and vanish, for dark hero and CTA sections.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "Meteors/Meteors.tsx"
+				}
+			]
+		},
+		{
+			"name": "FlickeringGrid-JS-CSS",
+			"title": "FlickeringGrid",
+			"description": "A grid of squares that fade in and out on staggered timers, like a quiet dot matrix breathing.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "FlickeringGrid.css",
+					"target": "@components/FlickeringGrid.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "FlickeringGrid.jsx"
+				}
+			]
+		},
+		{
+			"name": "FlickeringGrid-JS-TW",
+			"title": "FlickeringGrid",
+			"description": "A grid of squares that fade in and out on staggered timers, like a quiet dot matrix breathing.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "FlickeringGrid/FlickeringGrid.jsx"
+				}
+			]
+		},
+		{
+			"name": "FlickeringGrid-TS-CSS",
+			"title": "FlickeringGrid",
+			"description": "A grid of squares that fade in and out on staggered timers, like a quiet dot matrix breathing.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "FlickeringGrid.css",
+					"target": "@components/FlickeringGrid.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "FlickeringGrid.tsx"
+				}
+			]
+		},
+		{
+			"name": "FlickeringGrid-TS-TW",
+			"title": "FlickeringGrid",
+			"description": "A grid of squares that fade in and out on staggered timers, like a quiet dot matrix breathing.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "FlickeringGrid/FlickeringGrid.tsx"
 				}
 			]
 		},

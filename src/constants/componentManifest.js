@@ -757,6 +757,23 @@ export const componentManifest = [
     }
   },
   {
+    "key": "Animations/PointerHighlight",
+    "name": "Pointer Highlight",
+    "category": "Animations",
+    "categorySlug": "animations",
+    "slug": "pointer-highlight",
+    "path": "/animations/pointer-highlight",
+    "meta": {
+      "videoUrl": "/assets/video/pointerhighlight.webm",
+      "description": "Outlines a phrase as it scrolls into view, then glides a pointer icon to its corner.",
+      "category": "Animations",
+      "name": "PointerHighlight",
+      "docsUrl": "https://kinora.dev/animations/pointer-highlight",
+      "tags": [],
+      "added": "2026-11-27"
+    }
+  },
+  {
     "key": "Animations/CrystalizedBall",
     "name": "Crystalized Ball",
     "category": "Animations",
@@ -1617,6 +1634,91 @@ export const componentManifest = [
         "space"
       ],
       "added": "2026-11-26"
+    }
+  },
+  {
+    "key": "Components/Badge",
+    "name": "Badge",
+    "category": "Components",
+    "categorySlug": "components",
+    "slug": "badge",
+    "path": "/components/badge",
+    "meta": {
+      "videoUrl": "/assets/video/badge.webm",
+      "description": "A status pill with tinted, outline, solid and gradient fills, six tones and an optional pulsing dot.",
+      "category": "Components",
+      "name": "Badge",
+      "docsUrl": "https://kinora.dev/components/badge",
+      "tags": [],
+      "added": "2026-11-28"
+    }
+  },
+  {
+    "key": "Components/Breadcrumbs",
+    "name": "Breadcrumbs",
+    "category": "Components",
+    "categorySlug": "components",
+    "slug": "breadcrumbs",
+    "path": "/components/breadcrumbs",
+    "meta": {
+      "videoUrl": "/assets/video/breadcrumbs.webm",
+      "description": "A breadcrumb trail with chevron, slash, dot or arrow separators, plain or as chips.",
+      "category": "Components",
+      "name": "Breadcrumbs",
+      "docsUrl": "https://kinora.dev/components/breadcrumbs",
+      "tags": [],
+      "added": "2026-11-28"
+    }
+  },
+  {
+    "key": "Components/RichTextEditor",
+    "name": "Rich Text Editor",
+    "category": "Components",
+    "categorySlug": "components",
+    "slug": "rich-text-editor",
+    "path": "/components/rich-text-editor",
+    "meta": {
+      "videoUrl": "/assets/video/richtexteditor.webm",
+      "description": "A light rich text editor with markdown shortcuts, a floating selection toolbar, a slash block menu and clean HTML plus Markdown output.",
+      "category": "Components",
+      "name": "RichTextEditor",
+      "docsUrl": "https://kinora.dev/components/rich-text-editor",
+      "tags": [],
+      "added": "2026-11-28"
+    }
+  },
+  {
+    "key": "Components/UsageMeter",
+    "name": "Usage Meter",
+    "category": "Components",
+    "categorySlug": "components",
+    "slug": "usage-meter",
+    "path": "/components/usage-meter",
+    "meta": {
+      "videoUrl": "/assets/video/usagemeter.webm",
+      "description": "A segmented allowance bar that shows what fills a quota, the space still free, and a hatched overage once the limit is passed.",
+      "category": "Components",
+      "name": "UsageMeter",
+      "docsUrl": "https://kinora.dev/components/usage-meter",
+      "tags": [],
+      "added": "2026-11-28"
+    }
+  },
+  {
+    "key": "Components/TrustedBrands",
+    "name": "Trusted Brands",
+    "category": "Components",
+    "categorySlug": "components",
+    "slug": "trusted-brands",
+    "path": "/components/trusted-brands",
+    "meta": {
+      "videoUrl": "/assets/video/trustedbrands.webm",
+      "description": "A logo cloud with a heading, as a scrolling marquee, a centred grid or an outlined table.",
+      "category": "Components",
+      "name": "TrustedBrands",
+      "docsUrl": "https://kinora.dev/components/trusted-brands",
+      "tags": [],
+      "added": "2026-11-27"
     }
   },
   {
@@ -3728,6 +3830,40 @@ export const componentManifest = [
         "form"
       ],
       "added": "2026-09-18"
+    }
+  },
+  {
+    "key": "Backgrounds/Meteors",
+    "name": "Meteors",
+    "category": "Backgrounds",
+    "categorySlug": "backgrounds",
+    "slug": "meteors",
+    "path": "/backgrounds/meteors",
+    "meta": {
+      "videoUrl": "/assets/video/meteors.webm",
+      "description": "Meteor streaks that fall across the frame and vanish, for dark hero and CTA sections.",
+      "category": "Backgrounds",
+      "name": "Meteors",
+      "docsUrl": "https://kinora.dev/backgrounds/meteors",
+      "tags": [],
+      "added": "2026-11-27"
+    }
+  },
+  {
+    "key": "Backgrounds/FlickeringGrid",
+    "name": "Flickering Grid",
+    "category": "Backgrounds",
+    "categorySlug": "backgrounds",
+    "slug": "flickering-grid",
+    "path": "/backgrounds/flickering-grid",
+    "meta": {
+      "videoUrl": "/assets/video/flickeringgrid.webm",
+      "description": "A grid of squares that fade in and out on staggered timers, like a quiet dot matrix breathing.",
+      "category": "Backgrounds",
+      "name": "FlickeringGrid",
+      "docsUrl": "https://kinora.dev/backgrounds/flickering-grid",
+      "tags": [],
+      "added": "2026-11-27"
     }
   },
   {
