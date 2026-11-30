@@ -1595,6 +1595,12 @@ export const kitDependencies = {
       "motion@^12.23.12"
     ]
   },
+  "Shape": {
+    "JS-CSS": [],
+    "JS-TW": [],
+    "TS-CSS": [],
+    "TS-TW": []
+  },
   "ShapeBlur": {
     "JS-CSS": [],
     "JS-TW": [],

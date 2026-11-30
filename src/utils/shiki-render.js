@@ -3,6 +3,7 @@ import { createJavaScriptRegexEngine } from 'shiki/engine/javascript';
 import css from '@shikijs/langs/css';
 import json from '@shikijs/langs/json';
 import jsx from '@shikijs/langs/jsx';
+import markdown from '@shikijs/langs/markdown';
 import shellscript from '@shikijs/langs/shellscript';
 import tsx from '@shikijs/langs/tsx';
 import { reactBitsDarkTheme, reactBitsLightTheme } from './shiki-themes';
@@ -15,7 +16,8 @@ const LANGUAGE_ALIASES = {
   bash: 'shellscript',
   sh: 'shellscript',
   shell: 'shellscript',
-  zsh: 'shellscript'
+  zsh: 'shellscript',
+  md: 'markdown'
 };
 
 let highlighterPromise = null;
@@ -23,7 +25,7 @@ let highlighterPromise = null;
 export const renderCode = async (code, language = 'jsx') => {
   highlighterPromise ||= createHighlighterCore({
     themes: [reactBitsLightTheme, reactBitsDarkTheme],
-    langs: [jsx, tsx, css, shellscript, json],
+    langs: [jsx, tsx, css, shellscript, json, markdown],
     engine: createJavaScriptRegexEngine()
   });
   const highlighter = await highlighterPromise;

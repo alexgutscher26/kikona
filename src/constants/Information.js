@@ -1075,83 +1075,93 @@ export const componentMetadata = {
 
   //! Components -------------------------------------------------------------------------------------------------------------------------------
 
-  'Components/RealtimeVoice': {
+  'Components/Shape': {
+    videoUrl: '/assets/video/shape.webm',
+    description:
+      'Twelve vector contours with solid, outline and gradient fills and a slow breathing motion, for card accents, empty states and dividers.',
+    category: 'Components',
+    name: 'Shape',
+    docsUrl: 'https://kinora.dev/components/shape',
+    tags: ['svg', 'shape', 'blob', 'outline', 'gradient', 'decoration'],
+    added: '2026-11-30'
+  },
+  'Agents/RealtimeVoice': {
     videoUrl: '/assets/video/realtime-voice.webm',
     description:
       'A self-playing voice conversation: a morphing bloop orb, live transcription, Speaking/Listening turn-taking, preset scenarios and a session timer.',
-    category: 'Components',
+    category: 'Agents',
     name: 'RealtimeVoice',
-    docsUrl: 'https://kinora.dev/components/realtime-voice',
+    docsUrl: 'https://kinora.dev/agents/realtime-voice',
     tags: ['voice', 'ai', 'conversation', 'orb', 'transcript', 'waveform', 'agents'],
     added: '2026-11-30'
   },
-  'Components/PrioritySortLane': {
+  'Agents/PrioritySortLane': {
     videoUrl: '/assets/video/priority-sort-lane.webm',
     description:
       'A dynamic priority queue that resolves high-urgency agent goals on its own, with drag-to-prioritize reordering and live resolved, critical and total counters.',
-    category: 'Components',
+    category: 'Agents',
     name: 'PrioritySortLane',
-    docsUrl: 'https://kinora.dev/components/priority-sort-lane',
+    docsUrl: 'https://kinora.dev/agents/priority-sort-lane',
     tags: ['agents', 'priority', 'queue', 'reorder', 'drag', 'triage'],
     added: '2026-11-30'
   },
-  'Components/AgentUsageCard': {
+  'Agents/AgentUsageCard': {
     videoUrl: '/assets/video/agent-usage-card.webm',
     description:
       'An agent status and usage card with segmented hourly progress, live telemetry hours, a squish status avatar, and a collapsible hourly cost breakdown.',
-    category: 'Components',
+    category: 'Agents',
     name: 'AgentUsageCard',
-    docsUrl: 'https://kinora.dev/components/agent-usage-card',
+    docsUrl: 'https://kinora.dev/agents/agent-usage-card',
     tags: ['agents', 'usage', 'quota', 'progress', 'cost', 'dashboard'],
     added: '2026-11-30'
   },
-  'Components/CapabilityMatrix': {
+  'Agents/CapabilityMatrix': {
     videoUrl: '/assets/video/capability-matrix.webm',
     description:
       'A live capability registry: active and available agent tools with risk tiers, moved between lists as sandbox health checks and verification passes run.',
-    category: 'Components',
+    category: 'Agents',
     name: 'CapabilityMatrix',
-    docsUrl: 'https://kinora.dev/components/capability-matrix',
+    docsUrl: 'https://kinora.dev/agents/capability-matrix',
     tags: ['agents', 'capabilities', 'registry', 'risk', 'verification'],
     added: '2026-11-30'
   },
-  'Components/CognitivePulseMonitor': {
+  'Agents/CognitivePulseMonitor': {
     videoUrl: '/assets/video/cognitive-pulse-monitor.webm',
     description:
       'A neural-load monitor for one reasoning task at a time: ordered steps that check off as an epoch advances, a live phase pill and a liquid progress rail.',
-    category: 'Components',
+    category: 'Agents',
     name: 'CognitivePulseMonitor',
-    docsUrl: 'https://kinora.dev/components/cognitive-pulse-monitor',
+    docsUrl: 'https://kinora.dev/agents/cognitive-pulse-monitor',
     tags: ['agents', 'reasoning', 'progress', 'monitoring', 'steps'],
     added: '2026-11-30'
   },
-  'Components/AgentActivityFeed': {
+  'Agents/AgentActivityFeed': {
     videoUrl: '/assets/video/agent-activity-feed.webm',
     description:
       'A live agent telemetry feed grouped by recency, with running, failed and completed statuses and click-through status filters.',
-    category: 'Components',
+    category: 'Agents',
     name: 'AgentActivityFeed',
-    docsUrl: 'https://kinora.dev/components/agent-activity-feed',
+    docsUrl: 'https://kinora.dev/agents/agent-activity-feed',
     tags: ['agents', 'activity feed', 'telemetry', 'status', 'event stream'],
     added: '2026-11-30'
   },
-  'Components/AgentClearanceDeck': {
+  'Agents/AgentClearanceDeck': {
     videoUrl: '/assets/video/agent-clearance-deck.webm',
     description:
       'An autonomous credential-approval deck: one elevation request at a time, risk-scoped permissions, an approval countdown, operator approve/reject and a decision trail.',
-    category: 'Components',
+    category: 'Agents',
     name: 'AgentClearanceDeck',
-    docsUrl: 'https://kinora.dev/components/agent-clearance-deck',
+    docsUrl: 'https://kinora.dev/agents/agent-clearance-deck',
     tags: ['agents', 'approvals', 'permissions', 'countdown', 'audit trail'],
     added: '2026-11-30'
   },
-  'Components/AgentPipeline': {
+  'Agents/AgentPipeline': {
     videoUrl: '/assets/video/agent-pipeline.webm',
     description:
       'A living multi-agent run: task routing, specialist handoffs, an approval gate, a timestamped activity feed and playback controls.',
-    category: 'Components',
+    category: 'Agents',
     name: 'AgentPipeline',
-    docsUrl: 'https://kinora.dev/components/agent-pipeline',
+    docsUrl: 'https://kinora.dev/agents/agent-pipeline',
     tags: ['agents', 'pipeline', 'workflow', 'activity feed', 'approvals'],
     added: '2026-11-30'
   },
@@ -1164,12 +1174,12 @@ export const componentMetadata = {
     tags: [],
     added: '2026-11-28'
   },
-  'Components/Breadcrumbs': {
+  'Navigation/Breadcrumbs': {
     videoUrl: '/assets/video/breadcrumbs.webm',
     description: 'A breadcrumb trail with chevron, slash, dot or arrow separators, plain or as chips.',
-    category: 'Components',
+    category: 'Navigation',
     name: 'Breadcrumbs',
-    docsUrl: 'https://kinora.dev/components/breadcrumbs',
+    docsUrl: 'https://kinora.dev/navigation/breadcrumbs',
     tags: [],
     added: '2026-11-28'
   },
@@ -1232,12 +1242,12 @@ export const componentMetadata = {
       }
     ]
   },
-  'Components/CardNav': {
+  'Navigation/CardNav': {
     videoUrl: '/assets/video/cardnav.webm',
     description: 'A navigation bar that springs open into a row of cards, each with its own links.',
-    category: 'Components',
+    category: 'Navigation',
     name: 'CardNav',
-    docsUrl: 'https://kinora.dev/components/card-nav',
+    docsUrl: 'https://kinora.dev/navigation/card-nav',
     tags: [],
     added: '2025-08-16',
     updates: [
@@ -1266,12 +1276,12 @@ export const componentMetadata = {
       }
     ]
   },
-  'Components/Carousel': {
+  'Galleries/Carousel': {
     videoUrl: '/assets/video/carousel.webm',
     description: 'Swipeable cards for feature tours, stories and galleries, with five transitions and an autoplay timer.',
-    category: 'Components',
+    category: 'Galleries',
     name: 'Carousel',
-    docsUrl: 'https://kinora.dev/components/carousel',
+    docsUrl: 'https://kinora.dev/galleries/carousel',
     tags: [],
     added: '2025-02-13',
     updates: [
@@ -1281,12 +1291,12 @@ export const componentMetadata = {
       }
     ]
   },
-  'Components/ChromaGrid': {
+  'Galleries/ChromaGrid': {
     videoUrl: '/assets/video/chromagrid.webm',
     description: 'A grid of grayscale photo cards where a spotlight follows the cursor and brings back color.',
-    category: 'Components',
+    category: 'Galleries',
     name: 'ChromaGrid',
-    docsUrl: 'https://kinora.dev/components/chroma-grid',
+    docsUrl: 'https://kinora.dev/galleries/chroma-grid',
     tags: [],
     added: '2025-05-30',
     updates: [
@@ -1296,21 +1306,21 @@ export const componentMetadata = {
       }
     ]
   },
-  'Components/CircularCarousel': {
+  'Galleries/CircularCarousel': {
     videoUrl: '/assets/video/circularcarousel.webm',
     description: 'A 3D ring of images with bendable cards, momentum drag, snapping and click to focus.',
-    category: 'Components',
+    category: 'Galleries',
     name: 'CircularCarousel',
-    docsUrl: 'https://kinora.dev/components/circular-carousel',
+    docsUrl: 'https://kinora.dev/galleries/circular-carousel',
     tags: [],
     added: '2026-09-29'
   },
-  'Components/FlexCarousel': {
+  'Galleries/FlexCarousel': {
     videoUrl: '/assets/video/flexcarousel.webm',
     description: 'An infinite image row that flows through invisible liquid glass at its edges.',
-    category: 'Components',
+    category: 'Galleries',
     name: 'FlexCarousel',
-    docsUrl: 'https://kinora.dev/components/flex-carousel',
+    docsUrl: 'https://kinora.dev/galleries/flex-carousel',
     tags: [],
     added: '2026-09-26',
     updates: [
@@ -1320,39 +1330,39 @@ export const componentMetadata = {
       }
     ]
   },
-  'Components/DepthCarousel': {
+  'Galleries/DepthCarousel': {
     videoUrl: '/assets/video/depthcarousel.webm',
     description: 'Cards recede into depth on a 3D rail, with drag, keyboard and auto-advance.',
-    category: 'Components',
+    category: 'Galleries',
     name: 'DepthCarousel',
-    docsUrl: 'https://kinora.dev/components/depth-carousel',
+    docsUrl: 'https://kinora.dev/galleries/depth-carousel',
     tags: [],
     added: '2026-08-04'
   },
-  'Components/AccordionGallery': {
+  'Galleries/AccordionGallery': {
     videoUrl: '/assets/video/accordiongallery.webm',
     description: 'Panels expand on hover or focus, revealing parallax imagery and captions.',
-    category: 'Components',
+    category: 'Galleries',
     name: 'AccordionGallery',
-    docsUrl: 'https://kinora.dev/components/accordion-gallery',
+    docsUrl: 'https://kinora.dev/galleries/accordion-gallery',
     tags: [],
     added: '2026-08-04'
   },
-  'Components/DriftWall': {
+  'Galleries/DriftWall': {
     videoUrl: '/assets/video/driftwall.webm',
     description: 'An endless perspective wall of tiles drifting past, lifting on hover.',
-    category: 'Components',
+    category: 'Galleries',
     name: 'DriftWall',
-    docsUrl: 'https://kinora.dev/components/drift-wall',
+    docsUrl: 'https://kinora.dev/galleries/drift-wall',
     tags: [],
     added: '2026-08-04'
   },
-  'Components/CircularGallery': {
+  'Galleries/CircularGallery': {
     videoUrl: '/assets/video/circulargallery.webm',
     description: 'A curved image gallery you can drag, scroll or tab through, with cards that open to the full image.',
-    category: 'Components',
+    category: 'Galleries',
     name: 'CircularGallery',
-    docsUrl: 'https://kinora.dev/components/circular-gallery',
+    docsUrl: 'https://kinora.dev/galleries/circular-gallery',
     tags: [],
     added: '2025-02-03',
     updates: [
@@ -1400,12 +1410,12 @@ export const componentMetadata = {
       }
     ]
   },
-  'Components/Dock': {
+  'Navigation/Dock': {
     videoUrl: '/assets/video/dock.webm',
     description: 'macOS style dock with smooth magnification, launch bounce, badges and context menus.',
-    category: 'Components',
+    category: 'Navigation',
     name: 'Dock',
-    docsUrl: 'https://kinora.dev/components/dock',
+    docsUrl: 'https://kinora.dev/navigation/dock',
     tags: [],
     added: '2024-08-08',
     updates: [
@@ -1415,12 +1425,12 @@ export const componentMetadata = {
       }
     ]
   },
-  'Components/DomeGallery': {
+  'Galleries/DomeGallery': {
     videoUrl: '/assets/video/domegallery.webm',
     description: 'Immersive 3D dome gallery projecting images on a hemispheric surface.',
-    category: 'Components',
+    category: 'Galleries',
     name: 'DomeGallery',
-    docsUrl: 'https://kinora.dev/components/dome-gallery',
+    docsUrl: 'https://kinora.dev/galleries/dome-gallery',
     tags: [],
     added: '2025-08-29'
   },
@@ -1492,12 +1502,12 @@ export const componentMetadata = {
       }
     ]
   },
-  'Components/GooeyNav': {
+  'Navigation/GooeyNav': {
     videoUrl: '/assets/video/gooeynav.webm',
     description: 'A navigation bar whose active pill breaks into goo that flows over to the item you pick.',
-    category: 'Components',
+    category: 'Navigation',
     name: 'GooeyNav',
-    docsUrl: 'https://kinora.dev/components/gooey-nav',
+    docsUrl: 'https://kinora.dev/navigation/gooey-nav',
     tags: [],
     added: '2025-03-14',
     updates: [
@@ -1507,21 +1517,21 @@ export const componentMetadata = {
       }
     ]
   },
-  'Components/InfiniteSpiral': {
+  'Galleries/InfiniteSpiral': {
     videoUrl: '/assets/video/infinitespiral.webm',
     description: 'An endlessly looping 3D helix of images with adjustable motion, depth and spacing.',
-    category: 'Components',
+    category: 'Galleries',
     name: 'InfiniteSpiral',
-    docsUrl: 'https://kinora.dev/components/infinite-spiral',
+    docsUrl: 'https://kinora.dev/galleries/infinite-spiral',
     tags: [],
     added: '2026-08-29'
   },
-  'Components/InfiniteMenu': {
+  'Galleries/InfiniteMenu': {
     videoUrl: '/assets/video/infinitemenu.webm',
     description: 'A draggable sphere of image tiles that snaps the nearest one forward and shows its title.',
-    category: 'Components',
+    category: 'Galleries',
     name: 'InfiniteMenu',
-    docsUrl: 'https://kinora.dev/components/infinite-menu',
+    docsUrl: 'https://kinora.dev/galleries/infinite-menu',
     tags: [],
     added: '2025-01-28',
     updates: [
@@ -1569,12 +1579,12 @@ export const componentMetadata = {
       }
     ]
   },
-  'Components/Masonry': {
+  'Galleries/Masonry': {
     videoUrl: '/assets/video/masonry.webm',
     description: 'A masonry gallery that springs into place, reflows as it resizes and opens images in a lightbox.',
-    category: 'Components',
+    category: 'Galleries',
     name: 'Masonry',
-    docsUrl: 'https://kinora.dev/components/masonry',
+    docsUrl: 'https://kinora.dev/galleries/masonry',
     tags: [],
     added: '2024-08-08',
     updates: [
@@ -1603,12 +1613,12 @@ export const componentMetadata = {
       }
     ]
   },
-  'Components/PillNav': {
+  'Navigation/PillNav': {
     videoUrl: '/assets/video/pillnav.webm',
     description: 'A pill navigation bar where a fill rises through each link as its label rolls over, with a sliding active dot.',
-    category: 'Components',
+    category: 'Navigation',
     name: 'PillNav',
-    docsUrl: 'https://kinora.dev/components/pill-nav',
+    docsUrl: 'https://kinora.dev/navigation/pill-nav',
     tags: [],
     added: '2025-08-13',
     updates: [
@@ -1697,21 +1707,21 @@ export const componentMetadata = {
       }
     ]
   },
-  'Components/LineSidebar': {
+  'Navigation/LineSidebar': {
     videoUrl: '/assets/video/linesidebar.webm',
     description: 'Static list navigation with a cursor-proximity effect that shifts and highlights nearby items.',
-    category: 'Components',
+    category: 'Navigation',
     name: 'LineSidebar',
-    docsUrl: 'https://kinora.dev/components/line-sidebar',
+    docsUrl: 'https://kinora.dev/navigation/line-sidebar',
     tags: [],
     added: '2026-07-07'
   },
-  'Components/OptionWheel': {
+  'Navigation/OptionWheel': {
     videoUrl: '/assets/video/optionwheel.webm',
     description: 'Curved option picker that spins with scroll, drag or arrow keys, tilting items away.',
-    category: 'Components',
+    category: 'Navigation',
     name: 'OptionWheel',
-    docsUrl: 'https://kinora.dev/components/option-wheel',
+    docsUrl: 'https://kinora.dev/navigation/option-wheel',
     tags: [],
     added: '2026-07-14'
   },
@@ -1895,12 +1905,12 @@ export const componentMetadata = {
       }
     ]
   },
-  'Components/StaggeredMenu': {
+  'Navigation/StaggeredMenu': {
     videoUrl: '/assets/video/staggeredmenu.webm',
     description: 'Menu with staggered item animations and smooth transitions on open/close.',
-    category: 'Components',
+    category: 'Navigation',
     name: 'StaggeredMenu',
-    docsUrl: 'https://kinora.dev/components/staggered-menu',
+    docsUrl: 'https://kinora.dev/navigation/staggered-menu',
     tags: [],
     added: '2025-09-04'
   },
@@ -3102,13 +3112,13 @@ export const componentMetadata = {
     tags: ['orbit', 'rings', 'loop', 'dots', 'trail', 'loader', 'glow', 'space'],
     added: '2026-11-26'
   },
-  'Components/IconDock': {
+  'Navigation/IconDock': {
     videoUrl: '/assets/video/icondock.webm',
     description:
       'Dock of tool icons whose liquid highlight pours between items, with an optional labelled pill layout.',
-    category: 'Components',
+    category: 'Navigation',
     name: 'IconDock',
-    docsUrl: 'https://kinora.dev/components/icon-dock',
+    docsUrl: 'https://kinora.dev/navigation/icon-dock',
     tags: ['dock', 'icons', 'toolbar', 'nav', 'apps', 'hover', 'menu', 'tiles'],
     added: '2026-11-26'
   },
@@ -3152,13 +3162,13 @@ export const componentMetadata = {
     tags: ['globe', '3d', 'three', 'earth', 'world', 'map', 'markers', 'orbit', 'drag'],
     added: '2026-11-26'
   },
-  'Components/ImageCompare': {
+  'Galleries/ImageCompare': {
     videoUrl: '/assets/video/imagecompare.webm',
     description:
       'Before and after image slider that follows the pointer or a drag, with labelled edges, autoplay and arrow key control.',
-    category: 'Components',
+    category: 'Galleries',
     name: 'ImageCompare',
-    docsUrl: 'https://kinora.dev/components/image-compare',
+    docsUrl: 'https://kinora.dev/galleries/image-compare',
     tags: ['compare', 'before after', 'slider', 'image', 'drag', 'hover', 'comparison', 'reveal'],
     added: '2026-11-26'
   },

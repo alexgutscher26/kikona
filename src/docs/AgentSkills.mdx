@@ -1,0 +1,250 @@
+import DocPage from '../components/docs/DocPage';
+import DocsButtonBar from './DocsButtonBar';
+import CodeBlock from './CodeBlock';
+
+export const INSTALL = `# Claude Code, project scope
+mkdir -p .claude/skills/kinora
+curl -fsSL https://kinora.dev/skills/kinora/SKILL.md \\
+  -o .claude/skills/kinora/SKILL.md
+`;
+
+export const CURSOR_INSTALL = `# Cursor, OpenCode or Codex: same file, different folder
+mkdir -p .cursor/skills/kinora
+curl -fsSL https://kinora.dev/skills/kinora/SKILL.md \\
+  -o .cursor/skills/kinora/SKILL.md
+`;
+
+export const STRUCTURE = `skills/
+└── kinora/
+    └── SKILL.md
+`;
+
+<DocPage title="Agent Skills" source="src/docs/AgentSkills.mdx" className="docs-skills">
+  <p className="docs-lead">
+    A skill is a folder an agent reads before it starts: how to install a component, which flavour to pick, and what not
+    to break.
+  </p>
+
+<p className="docs-paragraph">
+  Kinora ships one{' '}
+  <a className="docs-inline-link" href="/skills/kinora/SKILL.md" target="_blank" rel="noopener noreferrer">
+    SKILL.md
+  </a>{' '}
+  in the{' '}
+  <a className="docs-inline-link" href="https://agentskills.io/home" target="_blank" rel="noopener noreferrer">
+    Agent Skills
+  </a>{' '}
+  format: YAML frontmatter with a name and a description, then Markdown instructions. Claude Code, Cursor, OpenCode,
+  Codex and Antigravity all read that format from a skills directory in the project. There is no package to install and
+  no server to run.
+</p>
+
+<h2 className="docs-section-title" id="install">
+  Install
+</h2>
+
+<p className="docs-paragraph">
+  Download the file into the folder your client reads from. Claude Code is <code>.claude/skills/</code>, and the
+  directory name becomes the skill name:
+</p>
+
+<CodeBlock language="bash">{INSTALL}</CodeBlock>
+
+<p className="docs-paragraph">
+  The other clients use the same file in a different folder. Commit it if the whole team should share it, or leave it
+  out of version control if it is your own working setup.
+</p>
+
+<table className="docs-principle-table docs-theme-table">
+  <thead>
+    <tr>
+      <th>Client</th>
+      <th>Project path</th>
+      <th>Reads</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Claude Code</td>
+      <td>
+        <code>.claude/skills/kinora/</code>
+      </td>
+      <td>
+        <code>SKILL.md</code>
+      </td>
+    </tr>
+    <tr>
+      <td>Cursor</td>
+      <td>
+        <code>.cursor/skills/kinora/</code>
+      </td>
+      <td>
+        <code>SKILL.md</code>
+      </td>
+    </tr>
+    <tr>
+      <td>OpenCode</td>
+      <td>
+        <code>.opencode/skills/kinora/</code>
+      </td>
+      <td>
+        <code>SKILL.md</code>
+      </td>
+    </tr>
+    <tr>
+      <td>Codex, Antigravity</td>
+      <td>
+        <code>.agents/skills/kinora/</code>
+      </td>
+      <td>
+        <code>SKILL.md</code>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<p className="docs-paragraph">
+  The same command for another folder, or for Claude Code&apos;s user-level directory at <code>~/.claude/skills/</code>{' '}
+  when every project should have it:
+</p>
+
+<CodeBlock language="bash">{CURSOR_INSTALL}</CodeBlock>
+
+<h2 className="docs-section-title" id="usage">
+  Usage
+</h2>
+
+<p className="docs-paragraph">
+  Skills are discovered automatically: the agent reads the description, decides the task matches, and loads the
+  instructions. You can also name it in the request when you want it to use Kinora rather than hand-writing an effect.
+</p>
+
+<ul className="docs-list">
+  <li className="docs-list-item">
+    <strong>Find and install.</strong> &ldquo;Add a split text headline to my hero&rdquo; — the skill reads the index,
+    picks Split Text, installs the flavour that matches the project and writes the usage.
+  </li>
+  <li className="docs-list-item">
+    <strong>Build a page.</strong> &ldquo;Make a pricing page with a background from Kinora&rdquo; — one animated
+    background, the rest composed from the project&apos;s own components.
+  </li>
+  <li className="docs-list-item">
+    <strong>Style.</strong> &ldquo;Recolour the voice card to match our brand&rdquo; — it reaches for{' '}
+    <code>--rv-*</code> and the shared tokens instead of hard-coding hex values.
+  </li>
+  <li className="docs-list-item">
+    <strong>Adapt.</strong> &ldquo;Make this carousel loop in both directions&rdquo; — the source is in the project, so
+    it edits the component rather than looking for a prop that does not exist.
+  </li>
+</ul>
+
+<h2 className="docs-section-title" id="inside">
+  What is in the skill
+</h2>
+
+<ul className="docs-list">
+  <li className="docs-list-item">
+    <strong>The workflow.</strong> Read the index, open the component page, install one flavour, then write the usage —
+    in that order, without guessing a component that is not listed.
+  </li>
+  <li className="docs-list-item">
+    <strong>Both install commands.</strong> The shadcn and jsrepo URL patterns, with the PascalCase name and the{' '}
+    <code>LANG-STYLE</code> suffix, so an install never needs a second lookup.
+  </li>
+  <li className="docs-list-item">
+    <strong>Flavour rules.</strong> Match the project&apos;s language and styling, never mix JS and TS or CSS and
+    Tailwind in one component, and install the dependencies the component declares.
+  </li>
+  <li className="docs-list-item">
+    <strong>Styling and theming.</strong> Component variables, BEM classes, data attributes, <code>className</code> on
+    the root, and the <code>data-theme</code> switch — the same rules as this documentation.
+  </li>
+  <li className="docs-list-item">
+    <strong>Guardrails.</strong> Keep <code>prefers-reduced-motion</code> and <code>&apos;use client&apos;</code>, keep
+    animation to two or three pieces per page, and respect the license.
+  </li>
+</ul>
+
+<h2 className="docs-section-title" id="structure">
+  Structure
+</h2>
+
+<p className="docs-paragraph">
+  The whole skill is one Markdown file. There are no scripts, no generated bundles and nothing to keep in sync:
+</p>
+
+<CodeBlock language="bash">{STRUCTURE}</CodeBlock>
+
+<h2 className="docs-section-title" id="current">
+  Why it stays current
+</h2>
+
+<p className="docs-paragraph">
+  The skill deliberately does not copy the catalogue. It points at{' '}
+  <a className="docs-inline-link" href="/llms.txt" target="_blank" rel="noopener noreferrer">
+    /llms.txt
+  </a>{' '}
+  for the component list and at the component page or registry JSON for props and source, so a component added after you
+  installed the skill is still found, and a prop table is never a stale duplicate.
+</p>
+
+<p className="docs-paragraph">
+  If you would rather have live search and one-command installs than a text file, the{' '}
+  <a className="docs-inline-link" href="/get-started/mcp">
+    MCP server
+  </a>{' '}
+  covers that. The two work together: the skill for how to build, MCP for what exists right now.
+</p>
+
+<h2 className="docs-section-title" id="related">
+  Related
+</h2>
+
+<ul className="docs-list">
+  <li className="docs-list-item">
+    <a className="docs-inline-link" href="https://agentskills.io/home" target="_blank" rel="noopener noreferrer">
+      Agent Skills specification
+    </a>{' '}
+    — the format, frontmatter fields and directory conventions.
+  </li>
+  <li className="docs-list-item">
+    <a
+      className="docs-inline-link"
+      href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Claude Agent Skills
+    </a>
+    ,{' '}
+    <a
+      className="docs-inline-link"
+      href="https://cursor.com/docs/context/skills"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Cursor Skills
+    </a>{' '}
+    and{' '}
+    <a className="docs-inline-link" href="https://opencode.ai/docs/skills" target="_blank" rel="noopener noreferrer">
+      OpenCode Skills
+    </a>{' '}
+    — client-specific setup.
+  </li>
+  <li className="docs-list-item">
+    <a className="docs-inline-link" href="/get-started/llms">
+      LLMs.txt
+    </a>{' '}
+    and{' '}
+    <a className="docs-inline-link" href="/get-started/mcp">
+      MCP
+    </a>{' '}
+    — the other two ways to give an agent the catalogue.
+  </li>
+</ul>
+
+  <DocsButtonBar
+    next={{ label: 'Theming for Agents', route: '/get-started/theming-for-agents' }}
+    previous={{ label: 'MCP Server', route: '/get-started/mcp' }}
+  />
+</DocPage>

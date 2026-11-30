@@ -92,6 +92,18 @@ export default defineConfig({
   resolve: {
     dedupe: ['react', 'react-dom'],
     alias: {
+      // The reference Pro block imports its dependencies the way a consumer does, through the
+      // `@/components/<Name>/<Name>` path the shadcn CLI installs to. These two entries point those
+      // specifiers at this repo's own sources so the dev-only preview at /pro-pricing can render.
+      // Specific keys must stay above the `@` prefix alias.
+      '@/components/SpotlightCard/SpotlightCard': path.resolve(
+        __dirname,
+        'src/ts-tailwind/Components/SpotlightCard/SpotlightCard.tsx'
+      ),
+      '@/components/ShinyText/ShinyText': path.resolve(
+        __dirname,
+        'src/ts-tailwind/TextAnimations/ShinyText/ShinyText.tsx'
+      ),
       '@': '/src',
       '@utils': path.resolve(__dirname, 'src/utils'),
       '@content': path.resolve(__dirname, 'src/content'),

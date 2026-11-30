@@ -1,0 +1,299 @@
+import DocPage from '../components/docs/DocPage';
+import DocsButtonBar from './DocsButtonBar';
+import CodeBlock from './CodeBlock';
+
+export const INSTALL = `# Claude Code, project scope
+mkdir -p .claude/skills/kinora-theming
+curl -fsSL https://kinora.dev/skills/kinora-theming/SKILL.md \\
+  -o .claude/skills/kinora-theming/SKILL.md
+`;
+
+export const SMALL_CHANGE = `/* your app.css, loaded after variables.css */
+:root {
+  --color-primary: #6366f1;
+  --radius-md: 10px;
+  --radius-xl: 16px;
+}
+
+:root[data-theme='light'] {
+--color-primary: #4f46e5;
+}
+`;
+
+export const THEME = `/* src/themes/arcade.css */
+:root[data-theme='arcade-dark'] {
+  color-scheme: dark;
+  --bg-body: #141018;
+  --bg-card: #1d1622;
+  --border-primary: #4a3a55;
+  --color-primary: #ff5fa2;
+  --text-primary: #fff6fb;
+}
+
+:root[data-theme='arcade-light'] {
+color-scheme: light;
+--bg-body: #fff5fa;
+--bg-card: #ffffff;
+--border-primary: #3b2a44;
+--color-primary: #d6216f;
+--text-primary: #22131c;
+}
+
+:root[data-theme='arcade-dark'] .realtime-voice {
+--rv-accent: #ff5fa2;
+}
+`;
+
+export const PROVIDER = `<ThemeProvider themes={['dark', 'light', 'arcade-dark', 'arcade-light']}>
+  {children}
+</ThemeProvider>
+`;
+
+export const APPLY = `<html lang="en" data-theme="arcade-dark">
+`;
+
+export const STRUCTURE = `skills/
+└── kinora-theming/
+    └── SKILL.md
+`;
+
+<DocPage title="Theming for Agents" source="src/docs/ThemingForAgents.mdx" className="docs-theming-agents">
+  <p className="docs-lead">
+    A second skill for the job that needs judgement: restyle the whole app, or author a complete theme from a
+    description of the look.
+  </p>
+
+<p className="docs-paragraph">
+  The{' '}
+  <a className="docs-inline-link" href="/get-started/agent-skills">
+    Agent Skills
+  </a>{' '}
+  page covers <code>kinora</code>, the skill that finds and installs components. This page covers{' '}
+  <code>kinora-theming</code>, which teaches an agent to change how they look — globally, per component, or as a named
+  theme with light and dark variants.
+</p>
+
+<h2 className="docs-section-title" id="why">
+  Why an agent can do this
+</h2>
+
+<p className="docs-paragraph">
+  Kinora keeps no visual state in JavaScript. Everything a theme touches is plain CSS that already sits in the project
+  after installation:
+</p>
+
+<ul className="docs-list">
+  <li className="docs-list-item">
+    <strong>Tokens.</strong> <code>src/css/variables.css</code> holds every global value for both themes — colour,
+    radius, shadow, easing and duration.
+  </li>
+  <li className="docs-list-item">
+    <strong>Component variables.</strong> Each port declares its own <code>--prefix-*</code> block at the top of its
+    stylesheet, so recolouring one component is a short, readable edit.
+  </li>
+  <li className="docs-list-item">
+    <strong>BEM classes.</strong> <code>.realtime-voice__card</code>, <code>.spring-check__label</code>,{' '}
+    <code>.dock--left</code> — every element has a name an agent can read and target.
+  </li>
+</ul>
+
+<p className="docs-paragraph">
+  There is no wrapper component to thread a theme through, nothing to fork, and no JavaScript to touch. The agent reads
+  the file in front of it and changes values, which is also why the result is reviewable as a diff.
+</p>
+
+<h2 className="docs-section-title" id="install">
+  Install the skill
+</h2>
+
+<p className="docs-paragraph">Same format and same folders as the other skill, under its own directory name:</p>
+
+<CodeBlock language="bash">{INSTALL}</CodeBlock>
+
+<p className="docs-paragraph">
+  Swap <code>.claude</code> for <code>.cursor</code>, <code>.opencode</code> or <code>.agents</code> for the other
+  clients, or use <code>~/.claude/skills/</code> when every project should have it. Your agent discovers the skill from
+  its description; name it in the request when you want it to take over.
+</p>
+
+<h2 className="docs-section-title" id="prompts">
+  Prompts to try
+</h2>
+
+<p className="docs-paragraph">
+  A prompt that names the feel and the constraints gets a better result than one that names a colour. These are written
+  for Kinora&apos;s token vocabulary:
+</p>
+
+<ul className="docs-list">
+  <li className="docs-list-item">
+    &ldquo;Make the whole site less rounded — drop every radius token one step and give cards a 1px border. Keep hover,
+    focus and disabled states working in both themes.&rdquo;
+  </li>
+  <li className="docs-list-item">
+    &ldquo;Change the brand colour to a deep violet, flatten the shadows and speed up the panels. Use tokens
+    only.&rdquo;
+  </li>
+  <li className="docs-list-item">
+    &ldquo;Create a theme called arcade: chunky and playful, thick dark outlines, hard offset shadows instead of soft
+    ones, saturated candy colours, and buttons that press down like keys. Light and dark.&rdquo;
+  </li>
+  <li className="docs-list-item">
+    &ldquo;Create a theme called ledger for a finance dashboard: calm, dense, low-contrast surfaces, hairline borders,
+    almost no shadows, one navy accent. Light and dark.&rdquo;
+  </li>
+  <li className="docs-list-item">
+    &ldquo;Keep the Realtime Voice card&apos;s layout but switch its palette to ours: neutral greys, #6466E9 accent, 8px
+    corners.&rdquo;
+  </li>
+</ul>
+
+<p className="docs-paragraph">
+  Shape, depth, colour and motion are the four things worth describing. A screenshot or a brand guide works as input
+  too.
+</p>
+
+<h2 className="docs-section-title" id="produces">
+  What the agent produces
+</h2>
+
+<p className="docs-paragraph">
+  A small change is a token override in the stylesheet that loads after <code>variables.css</code>, with a value per
+  theme it affects:
+</p>
+
+<CodeBlock language="css">{SMALL_CHANGE}</CodeBlock>
+
+<p className="docs-paragraph">
+  A named theme is one CSS file with a block per variant, and component overrides scoped under the variant so they never
+  leak into the default themes:
+</p>
+
+<CodeBlock language="css">{THEME}</CodeBlock>
+
+<h2 className="docs-section-title" id="apply">
+  Apply the theme
+</h2>
+
+<p className="docs-paragraph">
+  Import the file after the component styles, then name every variant in the provider. The keyboard shortcut still
+  toggles only <code>dark</code> and <code>light</code>; the extra names are yours to switch:
+</p>
+
+<CodeBlock language="jsx">{PROVIDER}</CodeBlock>
+
+<p className="docs-paragraph">
+  Activate a variant on the root element, not on a nested wrapper. A nested attribute recolours its own subtree, while
+  the rest of the page keeps reading the root tokens:
+</p>
+
+<CodeBlock language="jsx">{APPLY}</CodeBlock>
+
+<p className="docs-paragraph">
+  For the full token surface and the provider options, see{' '}
+  <a className="docs-inline-link" href="/get-started/theming">
+    Theming
+  </a>
+  .
+</p>
+
+<h2 className="docs-section-title" id="teaches">
+  What the skill teaches
+</h2>
+
+<p className="docs-paragraph">
+  The first instruction is to pick the smallest change that satisfies the request, because most theme bugs come from
+  rewriting a stylesheet to change one colour:
+</p>
+
+<table className="docs-principle-table docs-theme-table">
+  <thead>
+    <tr>
+      <th>Request</th>
+      <th>What the agent changes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>&ldquo;Change the brand colour&rdquo;, &ldquo;make everything less rounded&rdquo;</td>
+      <td>Global tokens</td>
+    </tr>
+    <tr>
+      <td>&ldquo;Recolour the voice card everywhere&rdquo;</td>
+      <td>
+        That component&apos;s <code>--prefix-*</code> variables
+      </td>
+    </tr>
+    <tr>
+      <td>&ldquo;Every card gets a 1px border&rdquo;</td>
+      <td>BEM classes, in your stylesheet or the component&apos;s</td>
+    </tr>
+    <tr>
+      <td>&ldquo;Add a gradient button&rdquo;</td>
+      <td>A new modifier class, or a prop in the component</td>
+    </tr>
+    <tr>
+      <td>&ldquo;Create a theme called X&rdquo;</td>
+      <td>
+        A <code>:root[data-theme=&apos;X&apos;]</code> block, registered with the provider
+      </td>
+    </tr>
+    <tr>
+      <td>&ldquo;Keep this look, use our colours&rdquo;</td>
+      <td>Colour tokens only</td>
+    </tr>
+  </tbody>
+</table>
+
+<p className="docs-paragraph">
+  It also carries the rules that keep a theme from falling apart: define both modes, check every text token against the
+  surface it lands on, style every state and data attribute, give every &ldquo;on&rdquo; state the same treatment, and
+  never remove focus rings or reduced-motion handling.
+</p>
+
+<h2 className="docs-section-title" id="structure">
+  Structure
+</h2>
+
+<p className="docs-paragraph">
+  One Markdown file, like the other skill. No scripts, no generated tokens, nothing to keep in sync:
+</p>
+
+<CodeBlock language="bash">{STRUCTURE}</CodeBlock>
+
+<h2 className="docs-section-title" id="related">
+  Related
+</h2>
+
+<ul className="docs-list">
+  <li className="docs-list-item">
+    <a className="docs-inline-link" href="/get-started/theming">
+      Theming
+    </a>{' '}
+    — attributes, token overrides, radius, motion, type and named themes.
+  </li>
+  <li className="docs-list-item">
+    <a className="docs-inline-link" href="/get-started/colors">
+      Colors
+    </a>{' '}
+    — every colour token with its dark and light value.
+  </li>
+  <li className="docs-list-item">
+    <a className="docs-inline-link" href="/get-started/styling">
+      Styling
+    </a>{' '}
+    — BEM classes, data attributes and the two flavours.
+  </li>
+  <li className="docs-list-item">
+    <a className="docs-inline-link" href="/get-started/agent-skills">
+      Agent Skills
+    </a>{' '}
+    — the <code>kinora</code> skill, and where each client reads skills from.
+  </li>
+</ul>
+
+  <DocsButtonBar
+    next={{ label: 'LLMs.txt', route: '/get-started/llms' }}
+    previous={{ label: 'Agent Skills', route: '/get-started/agent-skills' }}
+  />
+</DocPage>

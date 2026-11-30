@@ -1,0 +1,9 @@
+/* Tailwind entry for the Pro block preview.
+ *
+ * `pro-src/` sits outside the app and the ts-tailwind variants are excluded from the site's CSS on
+ * purpose, so the preview declares its sources explicitly. Only this document loads this file.
+ */
+@import 'tailwindcss';
+@source '../pro-src';
+@source '../src/ts-tailwind/Components/SpotlightCard';
+@source '../src/ts-tailwind/TextAnimations/ShinyText';

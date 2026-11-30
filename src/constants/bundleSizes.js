@@ -168,6 +168,7 @@ export const bundleSizes = {
   "ScrollStack": 62.4,
   "ScrollVelocity": 56.3,
   "ScrubField": 71,
+  "Shape": 38.7,
   "ShapeBlur": 128.3,
   "ShapeGrid": 113.5,
   "ShapeWaves": 135.8,

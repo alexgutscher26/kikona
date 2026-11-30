@@ -34,6 +34,9 @@ const WhatsNewRoute = lazy(() => loadExtra().then(module => ({ default: module.W
 const CollectionsRoute = lazy(() => loadExtra().then(module => ({ default: module.CollectionsRoute })));
 const CollectionRoute = lazy(() => loadExtra().then(module => ({ default: module.CollectionRoute })));
 const PlaygroundRoute = lazy(() => loadExtra().then(module => ({ default: module.PlaygroundRoute })));
+// Development only: renders the reference Pro block from `pro-src/` at /pro-pricing. In a build
+// `import.meta.env.DEV` is `false`, so Rollup drops the import and the route never ships.
+const ProPricingRoute = import.meta.env.DEV ? lazy(() => import('./pages/ProPricingPage')) : null;
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 const AdventGift = lazy(() => import('./components/common/AdventCalendar/AdventGift'));
 const ChakraScope = lazy(loadChakra);
@@ -88,6 +91,7 @@ function AppContent() {
       <Route path="/c/:category/:subcategory" element={<DocsRoute prefix="/c" />} />
       <Route path="/:category/:subcategory" element={<DocsRoute />} />
       <Route path="/favorites" element={<FavoritesRoute />} />
+      {ProPricingRoute && <Route exact path="/pro-pricing" element={<ProPricingRoute />} />}
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
   );

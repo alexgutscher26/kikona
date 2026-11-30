@@ -1654,23 +1654,6 @@ export const componentManifest = [
     }
   },
   {
-    "key": "Components/Breadcrumbs",
-    "name": "Breadcrumbs",
-    "category": "Components",
-    "categorySlug": "components",
-    "slug": "breadcrumbs",
-    "path": "/components/breadcrumbs",
-    "meta": {
-      "videoUrl": "/assets/video/breadcrumbs.webm",
-      "description": "A breadcrumb trail with chevron, slash, dot or arrow separators, plain or as chips.",
-      "category": "Components",
-      "name": "Breadcrumbs",
-      "docsUrl": "https://kinora.dev/components/breadcrumbs",
-      "tags": [],
-      "added": "2026-11-28"
-    }
-  },
-  {
     "key": "Components/RichTextEditor",
     "name": "Rich Text Editor",
     "category": "Components",
@@ -1722,114 +1705,6 @@ export const componentManifest = [
     }
   },
   {
-    "key": "Components/CircularCarousel",
-    "name": "Circular Carousel",
-    "category": "Components",
-    "categorySlug": "components",
-    "slug": "circular-carousel",
-    "path": "/components/circular-carousel",
-    "meta": {
-      "videoUrl": "/assets/video/circularcarousel.webm",
-      "description": "A 3D ring of images with bendable cards, momentum drag, snapping and click to focus.",
-      "category": "Components",
-      "name": "CircularCarousel",
-      "docsUrl": "https://kinora.dev/components/circular-carousel",
-      "tags": [],
-      "added": "2026-09-29"
-    }
-  },
-  {
-    "key": "Components/FlexCarousel",
-    "name": "Flex Carousel",
-    "category": "Components",
-    "categorySlug": "components",
-    "slug": "flex-carousel",
-    "path": "/components/flex-carousel",
-    "meta": {
-      "videoUrl": "/assets/video/flexcarousel.webm",
-      "description": "An infinite image row that flows through invisible liquid glass at its edges.",
-      "category": "Components",
-      "name": "FlexCarousel",
-      "docsUrl": "https://kinora.dev/components/flex-carousel",
-      "tags": [],
-      "added": "2026-09-26",
-      "updates": [
-        {
-          "date": "2026-11-08",
-          "note": "Prevents canvas flicker while resizing the container."
-        }
-      ]
-    }
-  },
-  {
-    "key": "Components/InfiniteSpiral",
-    "name": "Infinite Spiral",
-    "category": "Components",
-    "categorySlug": "components",
-    "slug": "infinite-spiral",
-    "path": "/components/infinite-spiral",
-    "meta": {
-      "videoUrl": "/assets/video/infinitespiral.webm",
-      "description": "An endlessly looping 3D helix of images with adjustable motion, depth and spacing.",
-      "category": "Components",
-      "name": "InfiniteSpiral",
-      "docsUrl": "https://kinora.dev/components/infinite-spiral",
-      "tags": [],
-      "added": "2026-08-29"
-    }
-  },
-  {
-    "key": "Components/DepthCarousel",
-    "name": "Depth Carousel",
-    "category": "Components",
-    "categorySlug": "components",
-    "slug": "depth-carousel",
-    "path": "/components/depth-carousel",
-    "meta": {
-      "videoUrl": "/assets/video/depthcarousel.webm",
-      "description": "Cards recede into depth on a 3D rail, with drag, keyboard and auto-advance.",
-      "category": "Components",
-      "name": "DepthCarousel",
-      "docsUrl": "https://kinora.dev/components/depth-carousel",
-      "tags": [],
-      "added": "2026-08-04"
-    }
-  },
-  {
-    "key": "Components/DriftWall",
-    "name": "Drift Wall",
-    "category": "Components",
-    "categorySlug": "components",
-    "slug": "drift-wall",
-    "path": "/components/drift-wall",
-    "meta": {
-      "videoUrl": "/assets/video/driftwall.webm",
-      "description": "An endless perspective wall of tiles drifting past, lifting on hover.",
-      "category": "Components",
-      "name": "DriftWall",
-      "docsUrl": "https://kinora.dev/components/drift-wall",
-      "tags": [],
-      "added": "2026-08-04"
-    }
-  },
-  {
-    "key": "Components/AccordionGallery",
-    "name": "Accordion Gallery",
-    "category": "Components",
-    "categorySlug": "components",
-    "slug": "accordion-gallery",
-    "path": "/components/accordion-gallery",
-    "meta": {
-      "videoUrl": "/assets/video/accordiongallery.webm",
-      "description": "Panels expand on hover or focus, revealing parallax imagery and captions.",
-      "category": "Components",
-      "name": "AccordionGallery",
-      "docsUrl": "https://kinora.dev/components/accordion-gallery",
-      "tags": [],
-      "added": "2026-08-04"
-    }
-  },
-  {
     "key": "Components/SpecularButton",
     "name": "Specular Button",
     "category": "Components",
@@ -1857,23 +1732,6 @@ export const componentManifest = [
     }
   },
   {
-    "key": "Components/OptionWheel",
-    "name": "Option Wheel",
-    "category": "Components",
-    "categorySlug": "components",
-    "slug": "option-wheel",
-    "path": "/components/option-wheel",
-    "meta": {
-      "videoUrl": "/assets/video/optionwheel.webm",
-      "description": "Curved option picker that spins with scroll, drag or arrow keys, tilting items away.",
-      "category": "Components",
-      "name": "OptionWheel",
-      "docsUrl": "https://kinora.dev/components/option-wheel",
-      "tags": [],
-      "added": "2026-07-14"
-    }
-  },
-  {
     "key": "Components/CurvedInput",
     "name": "Curved Input",
     "category": "Components",
@@ -1888,23 +1746,6 @@ export const componentManifest = [
       "docsUrl": "https://kinora.dev/components/curved-input",
       "tags": [],
       "added": "2026-07-12"
-    }
-  },
-  {
-    "key": "Components/LineSidebar",
-    "name": "Line Sidebar",
-    "category": "Components",
-    "categorySlug": "components",
-    "slug": "line-sidebar",
-    "path": "/components/line-sidebar",
-    "meta": {
-      "videoUrl": "/assets/video/linesidebar.webm",
-      "description": "Static list navigation with a cursor-proximity effect that shifts and highlights nearby items.",
-      "category": "Components",
-      "name": "LineSidebar",
-      "docsUrl": "https://kinora.dev/components/line-sidebar",
-      "tags": [],
-      "added": "2026-07-07"
     }
   },
   {
@@ -1977,37 +1818,6 @@ export const componentManifest = [
     }
   },
   {
-    "key": "Components/CircularGallery",
-    "name": "Circular Gallery",
-    "category": "Components",
-    "categorySlug": "components",
-    "slug": "circular-gallery",
-    "path": "/components/circular-gallery",
-    "meta": {
-      "videoUrl": "/assets/video/circulargallery.webm",
-      "description": "A curved image gallery you can drag, scroll or tab through, with cards that open to the full image.",
-      "category": "Components",
-      "name": "CircularGallery",
-      "docsUrl": "https://kinora.dev/components/circular-gallery",
-      "tags": [],
-      "added": "2025-02-03",
-      "updates": [
-        {
-          "date": "2026-10-12",
-          "note": "Rebuilt with crisp, smooth edges and no extra dependencies. Cards now open to the full image, respond to hover and the keyboard, and the gallery can drift, snap, fade and change shape."
-        },
-        {
-          "date": "2026-11-08",
-          "note": "Prevents canvas flicker while resizing the container."
-        },
-        {
-          "date": "2026-11-14",
-          "note": "No longer shows a blank canvas under React StrictMode, such as in Next.js or Vite during development."
-        }
-      ]
-    }
-  },
-  {
     "key": "Components/ReflectiveCard",
     "name": "Reflective Card",
     "category": "Components",
@@ -2030,33 +1840,6 @@ export const componentManifest = [
         {
           "date": "2026-11-08",
           "note": "Prevents canvas flicker while resizing the container."
-        }
-      ]
-    }
-  },
-  {
-    "key": "Components/CardNav",
-    "name": "Card Nav",
-    "category": "Components",
-    "categorySlug": "components",
-    "slug": "card-nav",
-    "path": "/components/card-nav",
-    "meta": {
-      "videoUrl": "/assets/video/cardnav.webm",
-      "description": "A navigation bar that springs open into a row of cards, each with its own links.",
-      "category": "Components",
-      "name": "CardNav",
-      "docsUrl": "https://kinora.dev/components/card-nav",
-      "tags": [],
-      "added": "2025-08-16",
-      "updates": [
-        {
-          "date": "2026-10-13",
-          "note": "Rebuilt with a springy open, cards that rise, unfold or fade in, sliding link arrows, open on hover, a stacked layout for small screens and a light mode."
-        },
-        {
-          "date": "2026-11-08",
-          "note": "Fixes TypeScript errors when rendering navigation links with custom components."
         }
       ]
     }
@@ -2116,33 +1899,6 @@ export const componentManifest = [
     }
   },
   {
-    "key": "Components/PillNav",
-    "name": "Pill Nav",
-    "category": "Components",
-    "categorySlug": "components",
-    "slug": "pill-nav",
-    "path": "/components/pill-nav",
-    "meta": {
-      "videoUrl": "/assets/video/pillnav.webm",
-      "description": "A pill navigation bar where a fill rises through each link as its label rolls over, with a sliding active dot.",
-      "category": "Components",
-      "name": "PillNav",
-      "docsUrl": "https://kinora.dev/components/pill-nav",
-      "tags": [],
-      "added": "2025-08-13",
-      "updates": [
-        {
-          "date": "2026-10-13",
-          "note": "Rebuilt with a smoother rising fill and rolling labels, a sliding active dot, a gliding pill option, a menu that folds in on small screens, and a light mode."
-        },
-        {
-          "date": "2026-11-08",
-          "note": "Fixes TypeScript errors when rendering navigation links with custom components."
-        }
-      ]
-    }
-  },
-  {
     "key": "Components/TiltedCard",
     "name": "Tilted Card",
     "category": "Components",
@@ -2167,95 +1923,6 @@ export const componentManifest = [
           "note": "Holding Enter or Space now activates the card only once per key press."
         }
       ]
-    }
-  },
-  {
-    "key": "Components/Masonry",
-    "name": "Masonry",
-    "category": "Components",
-    "categorySlug": "components",
-    "slug": "masonry",
-    "path": "/components/masonry",
-    "meta": {
-      "videoUrl": "/assets/video/masonry.webm",
-      "description": "A masonry gallery that springs into place, reflows as it resizes and opens images in a lightbox.",
-      "category": "Components",
-      "name": "Masonry",
-      "docsUrl": "https://kinora.dev/components/masonry",
-      "tags": [],
-      "added": "2024-08-08",
-      "updates": [
-        {
-          "date": "2026-10-13",
-          "note": "Rebuilt with springy reflow, tiles that appear as you scroll, hover zoom, lift and tilt, captions, a lightbox and drag to reorder. Columns now follow the container and tiles keep each image's shape."
-        }
-      ]
-    }
-  },
-  {
-    "key": "Components/DomeGallery",
-    "name": "Dome Gallery",
-    "category": "Components",
-    "categorySlug": "components",
-    "slug": "dome-gallery",
-    "path": "/components/dome-gallery",
-    "meta": {
-      "videoUrl": "/assets/video/domegallery.webm",
-      "description": "Immersive 3D dome gallery projecting images on a hemispheric surface.",
-      "category": "Components",
-      "name": "DomeGallery",
-      "docsUrl": "https://kinora.dev/components/dome-gallery",
-      "tags": [],
-      "added": "2025-08-29"
-    }
-  },
-  {
-    "key": "Components/ChromaGrid",
-    "name": "Chroma Grid",
-    "category": "Components",
-    "categorySlug": "components",
-    "slug": "chroma-grid",
-    "path": "/components/chroma-grid",
-    "meta": {
-      "videoUrl": "/assets/video/chromagrid.webm",
-      "description": "A grid of grayscale photo cards where a spotlight follows the cursor and brings back color.",
-      "category": "Components",
-      "name": "ChromaGrid",
-      "docsUrl": "https://kinora.dev/components/chroma-grid",
-      "tags": [],
-      "added": "2025-05-30",
-      "updates": [
-        {
-          "date": "2026-10-10",
-          "note": "Redesigned with responsive cards in both themes, a smoother color spotlight and borders that light up near the cursor."
-        }
-      ]
-    }
-  },
-  {
-    "key": "Components/ImageCompare",
-    "name": "Image Compare",
-    "category": "Components",
-    "categorySlug": "components",
-    "slug": "image-compare",
-    "path": "/components/image-compare",
-    "meta": {
-      "videoUrl": "/assets/video/imagecompare.webm",
-      "description": "Before and after image slider that follows the pointer or a drag, with labelled edges, autoplay and arrow key control.",
-      "category": "Components",
-      "name": "ImageCompare",
-      "docsUrl": "https://kinora.dev/components/image-compare",
-      "tags": [
-        "compare",
-        "before after",
-        "slider",
-        "image",
-        "drag",
-        "hover",
-        "comparison",
-        "reveal"
-      ],
-      "added": "2026-11-26"
     }
   },
   {
@@ -2304,23 +1971,6 @@ export const componentManifest = [
           "note": "Rebuilt from scratch. It can now also lie flat and open like a book, in solid, glass or matte, and its pages rise under the cursor."
         }
       ]
-    }
-  },
-  {
-    "key": "Components/StaggeredMenu",
-    "name": "Staggered Menu",
-    "category": "Components",
-    "categorySlug": "components",
-    "slug": "staggered-menu",
-    "path": "/components/staggered-menu",
-    "meta": {
-      "videoUrl": "/assets/video/staggeredmenu.webm",
-      "description": "Menu with staggered item animations and smooth transitions on open/close.",
-      "category": "Components",
-      "name": "StaggeredMenu",
-      "docsUrl": "https://kinora.dev/components/staggered-menu",
-      "tags": [],
-      "added": "2025-09-04"
     }
   },
   {
@@ -2401,52 +2051,6 @@ export const componentManifest = [
     }
   },
   {
-    "key": "Components/Dock",
-    "name": "Dock",
-    "category": "Components",
-    "categorySlug": "components",
-    "slug": "dock",
-    "path": "/components/dock",
-    "meta": {
-      "videoUrl": "/assets/video/dock.webm",
-      "description": "macOS style dock with smooth magnification, launch bounce, badges and context menus.",
-      "category": "Components",
-      "name": "Dock",
-      "docsUrl": "https://kinora.dev/components/dock",
-      "tags": [],
-      "added": "2024-08-08",
-      "updates": [
-        {
-          "date": "2026-10-08",
-          "note": "Rebuilt with smoother magnification, a right-click menu, badges, auto hide and placement on any edge."
-        }
-      ]
-    }
-  },
-  {
-    "key": "Components/GooeyNav",
-    "name": "Gooey Nav",
-    "category": "Components",
-    "categorySlug": "components",
-    "slug": "gooey-nav",
-    "path": "/components/gooey-nav",
-    "meta": {
-      "videoUrl": "/assets/video/gooeynav.webm",
-      "description": "A navigation bar whose active pill breaks into goo that flows over to the item you pick.",
-      "category": "Components",
-      "name": "GooeyNav",
-      "docsUrl": "https://kinora.dev/components/gooey-nav",
-      "tags": [],
-      "added": "2025-03-14",
-      "updates": [
-        {
-          "date": "2026-10-10",
-          "note": "Rebuilt so the active pill melts into droplets that flow to the new item, with a light theme, icons and sizes."
-        }
-      ]
-    }
-  },
-  {
     "key": "Components/PixelCard",
     "name": "Pixel Card",
     "category": "Components",
@@ -2465,29 +2069,6 @@ export const componentManifest = [
         {
           "date": "2026-10-11",
           "note": "Rebuilt with crisp pixels and a glowing reveal wave that can start from the cursor. It can run on hover, click or always on, with an edge fade that keeps card content readable."
-        }
-      ]
-    }
-  },
-  {
-    "key": "Components/Carousel",
-    "name": "Carousel",
-    "category": "Components",
-    "categorySlug": "components",
-    "slug": "carousel",
-    "path": "/components/carousel",
-    "meta": {
-      "videoUrl": "/assets/video/carousel.webm",
-      "description": "Swipeable cards for feature tours, stories and galleries, with five transitions and an autoplay timer.",
-      "category": "Components",
-      "name": "Carousel",
-      "docsUrl": "https://kinora.dev/components/carousel",
-      "tags": [],
-      "added": "2025-02-13",
-      "updates": [
-        {
-          "date": "2026-10-09",
-          "note": "Rebuilt with momentum swiping, five transitions, photo cards, an autoplay timer and a cleaner frame in both themes."
         }
       ]
     }
@@ -2654,33 +2235,6 @@ export const componentManifest = [
     }
   },
   {
-    "key": "Components/InfiniteMenu",
-    "name": "Infinite Menu",
-    "category": "Components",
-    "categorySlug": "components",
-    "slug": "infinite-menu",
-    "path": "/components/infinite-menu",
-    "meta": {
-      "videoUrl": "/assets/video/infinitemenu.webm",
-      "description": "A draggable sphere of image tiles that snaps the nearest one forward and shows its title.",
-      "category": "Components",
-      "name": "InfiniteMenu",
-      "docsUrl": "https://kinora.dev/components/infinite-menu",
-      "tags": [],
-      "added": "2025-01-28",
-      "updates": [
-        {
-          "date": "2026-10-09",
-          "note": "Rebuilt to be lighter, with more ways to shape the tiles, autoplay, keyboard support and click to select."
-        },
-        {
-          "date": "2026-11-08",
-          "note": "Prevents canvas flicker while resizing the container."
-        }
-      ]
-    }
-  },
-  {
     "key": "Components/Stepper",
     "name": "Stepper",
     "category": "Components",
@@ -2781,32 +2335,6 @@ export const componentManifest = [
         "timeline",
         "autoplay",
         "ci"
-      ],
-      "added": "2026-11-26"
-    }
-  },
-  {
-    "key": "Components/IconDock",
-    "name": "Icon Dock",
-    "category": "Components",
-    "categorySlug": "components",
-    "slug": "icon-dock",
-    "path": "/components/icon-dock",
-    "meta": {
-      "videoUrl": "/assets/video/icondock.webm",
-      "description": "Dock of tool icons whose liquid highlight pours between items, with an optional labelled pill layout.",
-      "category": "Components",
-      "name": "IconDock",
-      "docsUrl": "https://kinora.dev/components/icon-dock",
-      "tags": [
-        "dock",
-        "icons",
-        "toolbar",
-        "nav",
-        "apps",
-        "hover",
-        "menu",
-        "tiles"
       ],
       "added": "2026-11-26"
     }
@@ -3002,18 +2530,514 @@ export const componentManifest = [
     }
   },
   {
-    "key": "Components/AgentPipeline",
-    "name": "Agent Pipeline",
+    "key": "Components/Shape",
+    "name": "Shape",
     "category": "Components",
     "categorySlug": "components",
+    "slug": "shape",
+    "path": "/components/shape",
+    "meta": {
+      "videoUrl": "/assets/video/shape.webm",
+      "description": "Twelve vector contours with solid, outline and gradient fills and a slow breathing motion, for card accents, empty states and dividers.",
+      "category": "Components",
+      "name": "Shape",
+      "docsUrl": "https://kinora.dev/components/shape",
+      "tags": [
+        "svg",
+        "shape",
+        "blob",
+        "outline",
+        "gradient",
+        "decoration"
+      ],
+      "added": "2026-11-30"
+    }
+  },
+  {
+    "key": "Navigation/Breadcrumbs",
+    "name": "Breadcrumbs",
+    "category": "Navigation",
+    "categorySlug": "navigation",
+    "slug": "breadcrumbs",
+    "path": "/navigation/breadcrumbs",
+    "meta": {
+      "videoUrl": "/assets/video/breadcrumbs.webm",
+      "description": "A breadcrumb trail with chevron, slash, dot or arrow separators, plain or as chips.",
+      "category": "Navigation",
+      "name": "Breadcrumbs",
+      "docsUrl": "https://kinora.dev/navigation/breadcrumbs",
+      "tags": [],
+      "added": "2026-11-28"
+    }
+  },
+  {
+    "key": "Navigation/CardNav",
+    "name": "Card Nav",
+    "category": "Navigation",
+    "categorySlug": "navigation",
+    "slug": "card-nav",
+    "path": "/navigation/card-nav",
+    "meta": {
+      "videoUrl": "/assets/video/cardnav.webm",
+      "description": "A navigation bar that springs open into a row of cards, each with its own links.",
+      "category": "Navigation",
+      "name": "CardNav",
+      "docsUrl": "https://kinora.dev/navigation/card-nav",
+      "tags": [],
+      "added": "2025-08-16",
+      "updates": [
+        {
+          "date": "2026-10-13",
+          "note": "Rebuilt with a springy open, cards that rise, unfold or fade in, sliding link arrows, open on hover, a stacked layout for small screens and a light mode."
+        },
+        {
+          "date": "2026-11-08",
+          "note": "Fixes TypeScript errors when rendering navigation links with custom components."
+        }
+      ]
+    }
+  },
+  {
+    "key": "Navigation/LineSidebar",
+    "name": "Line Sidebar",
+    "category": "Navigation",
+    "categorySlug": "navigation",
+    "slug": "line-sidebar",
+    "path": "/navigation/line-sidebar",
+    "meta": {
+      "videoUrl": "/assets/video/linesidebar.webm",
+      "description": "Static list navigation with a cursor-proximity effect that shifts and highlights nearby items.",
+      "category": "Navigation",
+      "name": "LineSidebar",
+      "docsUrl": "https://kinora.dev/navigation/line-sidebar",
+      "tags": [],
+      "added": "2026-07-07"
+    }
+  },
+  {
+    "key": "Navigation/PillNav",
+    "name": "Pill Nav",
+    "category": "Navigation",
+    "categorySlug": "navigation",
+    "slug": "pill-nav",
+    "path": "/navigation/pill-nav",
+    "meta": {
+      "videoUrl": "/assets/video/pillnav.webm",
+      "description": "A pill navigation bar where a fill rises through each link as its label rolls over, with a sliding active dot.",
+      "category": "Navigation",
+      "name": "PillNav",
+      "docsUrl": "https://kinora.dev/navigation/pill-nav",
+      "tags": [],
+      "added": "2025-08-13",
+      "updates": [
+        {
+          "date": "2026-10-13",
+          "note": "Rebuilt with a smoother rising fill and rolling labels, a sliding active dot, a gliding pill option, a menu that folds in on small screens, and a light mode."
+        },
+        {
+          "date": "2026-11-08",
+          "note": "Fixes TypeScript errors when rendering navigation links with custom components."
+        }
+      ]
+    }
+  },
+  {
+    "key": "Navigation/GooeyNav",
+    "name": "Gooey Nav",
+    "category": "Navigation",
+    "categorySlug": "navigation",
+    "slug": "gooey-nav",
+    "path": "/navigation/gooey-nav",
+    "meta": {
+      "videoUrl": "/assets/video/gooeynav.webm",
+      "description": "A navigation bar whose active pill breaks into goo that flows over to the item you pick.",
+      "category": "Navigation",
+      "name": "GooeyNav",
+      "docsUrl": "https://kinora.dev/navigation/gooey-nav",
+      "tags": [],
+      "added": "2025-03-14",
+      "updates": [
+        {
+          "date": "2026-10-10",
+          "note": "Rebuilt so the active pill melts into droplets that flow to the new item, with a light theme, icons and sizes."
+        }
+      ]
+    }
+  },
+  {
+    "key": "Navigation/StaggeredMenu",
+    "name": "Staggered Menu",
+    "category": "Navigation",
+    "categorySlug": "navigation",
+    "slug": "staggered-menu",
+    "path": "/navigation/staggered-menu",
+    "meta": {
+      "videoUrl": "/assets/video/staggeredmenu.webm",
+      "description": "Menu with staggered item animations and smooth transitions on open/close.",
+      "category": "Navigation",
+      "name": "StaggeredMenu",
+      "docsUrl": "https://kinora.dev/navigation/staggered-menu",
+      "tags": [],
+      "added": "2025-09-04"
+    }
+  },
+  {
+    "key": "Navigation/Dock",
+    "name": "Dock",
+    "category": "Navigation",
+    "categorySlug": "navigation",
+    "slug": "dock",
+    "path": "/navigation/dock",
+    "meta": {
+      "videoUrl": "/assets/video/dock.webm",
+      "description": "macOS style dock with smooth magnification, launch bounce, badges and context menus.",
+      "category": "Navigation",
+      "name": "Dock",
+      "docsUrl": "https://kinora.dev/navigation/dock",
+      "tags": [],
+      "added": "2024-08-08",
+      "updates": [
+        {
+          "date": "2026-10-08",
+          "note": "Rebuilt with smoother magnification, a right-click menu, badges, auto hide and placement on any edge."
+        }
+      ]
+    }
+  },
+  {
+    "key": "Navigation/IconDock",
+    "name": "Icon Dock",
+    "category": "Navigation",
+    "categorySlug": "navigation",
+    "slug": "icon-dock",
+    "path": "/navigation/icon-dock",
+    "meta": {
+      "videoUrl": "/assets/video/icondock.webm",
+      "description": "Dock of tool icons whose liquid highlight pours between items, with an optional labelled pill layout.",
+      "category": "Navigation",
+      "name": "IconDock",
+      "docsUrl": "https://kinora.dev/navigation/icon-dock",
+      "tags": [
+        "dock",
+        "icons",
+        "toolbar",
+        "nav",
+        "apps",
+        "hover",
+        "menu",
+        "tiles"
+      ],
+      "added": "2026-11-26"
+    }
+  },
+  {
+    "key": "Navigation/OptionWheel",
+    "name": "Option Wheel",
+    "category": "Navigation",
+    "categorySlug": "navigation",
+    "slug": "option-wheel",
+    "path": "/navigation/option-wheel",
+    "meta": {
+      "videoUrl": "/assets/video/optionwheel.webm",
+      "description": "Curved option picker that spins with scroll, drag or arrow keys, tilting items away.",
+      "category": "Navigation",
+      "name": "OptionWheel",
+      "docsUrl": "https://kinora.dev/navigation/option-wheel",
+      "tags": [],
+      "added": "2026-07-14"
+    }
+  },
+  {
+    "key": "Galleries/CircularCarousel",
+    "name": "Circular Carousel",
+    "category": "Galleries",
+    "categorySlug": "galleries",
+    "slug": "circular-carousel",
+    "path": "/galleries/circular-carousel",
+    "meta": {
+      "videoUrl": "/assets/video/circularcarousel.webm",
+      "description": "A 3D ring of images with bendable cards, momentum drag, snapping and click to focus.",
+      "category": "Galleries",
+      "name": "CircularCarousel",
+      "docsUrl": "https://kinora.dev/galleries/circular-carousel",
+      "tags": [],
+      "added": "2026-09-29"
+    }
+  },
+  {
+    "key": "Galleries/FlexCarousel",
+    "name": "Flex Carousel",
+    "category": "Galleries",
+    "categorySlug": "galleries",
+    "slug": "flex-carousel",
+    "path": "/galleries/flex-carousel",
+    "meta": {
+      "videoUrl": "/assets/video/flexcarousel.webm",
+      "description": "An infinite image row that flows through invisible liquid glass at its edges.",
+      "category": "Galleries",
+      "name": "FlexCarousel",
+      "docsUrl": "https://kinora.dev/galleries/flex-carousel",
+      "tags": [],
+      "added": "2026-09-26",
+      "updates": [
+        {
+          "date": "2026-11-08",
+          "note": "Prevents canvas flicker while resizing the container."
+        }
+      ]
+    }
+  },
+  {
+    "key": "Galleries/InfiniteSpiral",
+    "name": "Infinite Spiral",
+    "category": "Galleries",
+    "categorySlug": "galleries",
+    "slug": "infinite-spiral",
+    "path": "/galleries/infinite-spiral",
+    "meta": {
+      "videoUrl": "/assets/video/infinitespiral.webm",
+      "description": "An endlessly looping 3D helix of images with adjustable motion, depth and spacing.",
+      "category": "Galleries",
+      "name": "InfiniteSpiral",
+      "docsUrl": "https://kinora.dev/galleries/infinite-spiral",
+      "tags": [],
+      "added": "2026-08-29"
+    }
+  },
+  {
+    "key": "Galleries/DepthCarousel",
+    "name": "Depth Carousel",
+    "category": "Galleries",
+    "categorySlug": "galleries",
+    "slug": "depth-carousel",
+    "path": "/galleries/depth-carousel",
+    "meta": {
+      "videoUrl": "/assets/video/depthcarousel.webm",
+      "description": "Cards recede into depth on a 3D rail, with drag, keyboard and auto-advance.",
+      "category": "Galleries",
+      "name": "DepthCarousel",
+      "docsUrl": "https://kinora.dev/galleries/depth-carousel",
+      "tags": [],
+      "added": "2026-08-04"
+    }
+  },
+  {
+    "key": "Galleries/DriftWall",
+    "name": "Drift Wall",
+    "category": "Galleries",
+    "categorySlug": "galleries",
+    "slug": "drift-wall",
+    "path": "/galleries/drift-wall",
+    "meta": {
+      "videoUrl": "/assets/video/driftwall.webm",
+      "description": "An endless perspective wall of tiles drifting past, lifting on hover.",
+      "category": "Galleries",
+      "name": "DriftWall",
+      "docsUrl": "https://kinora.dev/galleries/drift-wall",
+      "tags": [],
+      "added": "2026-08-04"
+    }
+  },
+  {
+    "key": "Galleries/AccordionGallery",
+    "name": "Accordion Gallery",
+    "category": "Galleries",
+    "categorySlug": "galleries",
+    "slug": "accordion-gallery",
+    "path": "/galleries/accordion-gallery",
+    "meta": {
+      "videoUrl": "/assets/video/accordiongallery.webm",
+      "description": "Panels expand on hover or focus, revealing parallax imagery and captions.",
+      "category": "Galleries",
+      "name": "AccordionGallery",
+      "docsUrl": "https://kinora.dev/galleries/accordion-gallery",
+      "tags": [],
+      "added": "2026-08-04"
+    }
+  },
+  {
+    "key": "Galleries/CircularGallery",
+    "name": "Circular Gallery",
+    "category": "Galleries",
+    "categorySlug": "galleries",
+    "slug": "circular-gallery",
+    "path": "/galleries/circular-gallery",
+    "meta": {
+      "videoUrl": "/assets/video/circulargallery.webm",
+      "description": "A curved image gallery you can drag, scroll or tab through, with cards that open to the full image.",
+      "category": "Galleries",
+      "name": "CircularGallery",
+      "docsUrl": "https://kinora.dev/galleries/circular-gallery",
+      "tags": [],
+      "added": "2025-02-03",
+      "updates": [
+        {
+          "date": "2026-10-12",
+          "note": "Rebuilt with crisp, smooth edges and no extra dependencies. Cards now open to the full image, respond to hover and the keyboard, and the gallery can drift, snap, fade and change shape."
+        },
+        {
+          "date": "2026-11-08",
+          "note": "Prevents canvas flicker while resizing the container."
+        },
+        {
+          "date": "2026-11-14",
+          "note": "No longer shows a blank canvas under React StrictMode, such as in Next.js or Vite during development."
+        }
+      ]
+    }
+  },
+  {
+    "key": "Galleries/DomeGallery",
+    "name": "Dome Gallery",
+    "category": "Galleries",
+    "categorySlug": "galleries",
+    "slug": "dome-gallery",
+    "path": "/galleries/dome-gallery",
+    "meta": {
+      "videoUrl": "/assets/video/domegallery.webm",
+      "description": "Immersive 3D dome gallery projecting images on a hemispheric surface.",
+      "category": "Galleries",
+      "name": "DomeGallery",
+      "docsUrl": "https://kinora.dev/galleries/dome-gallery",
+      "tags": [],
+      "added": "2025-08-29"
+    }
+  },
+  {
+    "key": "Galleries/Masonry",
+    "name": "Masonry",
+    "category": "Galleries",
+    "categorySlug": "galleries",
+    "slug": "masonry",
+    "path": "/galleries/masonry",
+    "meta": {
+      "videoUrl": "/assets/video/masonry.webm",
+      "description": "A masonry gallery that springs into place, reflows as it resizes and opens images in a lightbox.",
+      "category": "Galleries",
+      "name": "Masonry",
+      "docsUrl": "https://kinora.dev/galleries/masonry",
+      "tags": [],
+      "added": "2024-08-08",
+      "updates": [
+        {
+          "date": "2026-10-13",
+          "note": "Rebuilt with springy reflow, tiles that appear as you scroll, hover zoom, lift and tilt, captions, a lightbox and drag to reorder. Columns now follow the container and tiles keep each image's shape."
+        }
+      ]
+    }
+  },
+  {
+    "key": "Galleries/ChromaGrid",
+    "name": "Chroma Grid",
+    "category": "Galleries",
+    "categorySlug": "galleries",
+    "slug": "chroma-grid",
+    "path": "/galleries/chroma-grid",
+    "meta": {
+      "videoUrl": "/assets/video/chromagrid.webm",
+      "description": "A grid of grayscale photo cards where a spotlight follows the cursor and brings back color.",
+      "category": "Galleries",
+      "name": "ChromaGrid",
+      "docsUrl": "https://kinora.dev/galleries/chroma-grid",
+      "tags": [],
+      "added": "2025-05-30",
+      "updates": [
+        {
+          "date": "2026-10-10",
+          "note": "Redesigned with responsive cards in both themes, a smoother color spotlight and borders that light up near the cursor."
+        }
+      ]
+    }
+  },
+  {
+    "key": "Galleries/InfiniteMenu",
+    "name": "Infinite Menu",
+    "category": "Galleries",
+    "categorySlug": "galleries",
+    "slug": "infinite-menu",
+    "path": "/galleries/infinite-menu",
+    "meta": {
+      "videoUrl": "/assets/video/infinitemenu.webm",
+      "description": "A draggable sphere of image tiles that snaps the nearest one forward and shows its title.",
+      "category": "Galleries",
+      "name": "InfiniteMenu",
+      "docsUrl": "https://kinora.dev/galleries/infinite-menu",
+      "tags": [],
+      "added": "2025-01-28",
+      "updates": [
+        {
+          "date": "2026-10-09",
+          "note": "Rebuilt to be lighter, with more ways to shape the tiles, autoplay, keyboard support and click to select."
+        },
+        {
+          "date": "2026-11-08",
+          "note": "Prevents canvas flicker while resizing the container."
+        }
+      ]
+    }
+  },
+  {
+    "key": "Galleries/Carousel",
+    "name": "Carousel",
+    "category": "Galleries",
+    "categorySlug": "galleries",
+    "slug": "carousel",
+    "path": "/galleries/carousel",
+    "meta": {
+      "videoUrl": "/assets/video/carousel.webm",
+      "description": "Swipeable cards for feature tours, stories and galleries, with five transitions and an autoplay timer.",
+      "category": "Galleries",
+      "name": "Carousel",
+      "docsUrl": "https://kinora.dev/galleries/carousel",
+      "tags": [],
+      "added": "2025-02-13",
+      "updates": [
+        {
+          "date": "2026-10-09",
+          "note": "Rebuilt with momentum swiping, five transitions, photo cards, an autoplay timer and a cleaner frame in both themes."
+        }
+      ]
+    }
+  },
+  {
+    "key": "Galleries/ImageCompare",
+    "name": "Image Compare",
+    "category": "Galleries",
+    "categorySlug": "galleries",
+    "slug": "image-compare",
+    "path": "/galleries/image-compare",
+    "meta": {
+      "videoUrl": "/assets/video/imagecompare.webm",
+      "description": "Before and after image slider that follows the pointer or a drag, with labelled edges, autoplay and arrow key control.",
+      "category": "Galleries",
+      "name": "ImageCompare",
+      "docsUrl": "https://kinora.dev/galleries/image-compare",
+      "tags": [
+        "compare",
+        "before after",
+        "slider",
+        "image",
+        "drag",
+        "hover",
+        "comparison",
+        "reveal"
+      ],
+      "added": "2026-11-26"
+    }
+  },
+  {
+    "key": "Agents/AgentPipeline",
+    "name": "Agent Pipeline",
+    "category": "Agents",
+    "categorySlug": "agents",
     "slug": "agent-pipeline",
-    "path": "/components/agent-pipeline",
+    "path": "/agents/agent-pipeline",
     "meta": {
       "videoUrl": "/assets/video/agent-pipeline.webm",
       "description": "A living multi-agent run: task routing, specialist handoffs, an approval gate, a timestamped activity feed and playback controls.",
-      "category": "Components",
+      "category": "Agents",
       "name": "AgentPipeline",
-      "docsUrl": "https://kinora.dev/components/agent-pipeline",
+      "docsUrl": "https://kinora.dev/agents/agent-pipeline",
       "tags": [
         "agents",
         "pipeline",
@@ -3025,18 +3049,18 @@ export const componentManifest = [
     }
   },
   {
-    "key": "Components/AgentClearanceDeck",
+    "key": "Agents/AgentClearanceDeck",
     "name": "Agent Clearance Deck",
-    "category": "Components",
-    "categorySlug": "components",
+    "category": "Agents",
+    "categorySlug": "agents",
     "slug": "agent-clearance-deck",
-    "path": "/components/agent-clearance-deck",
+    "path": "/agents/agent-clearance-deck",
     "meta": {
       "videoUrl": "/assets/video/agent-clearance-deck.webm",
       "description": "An autonomous credential-approval deck: one elevation request at a time, risk-scoped permissions, an approval countdown, operator approve/reject and a decision trail.",
-      "category": "Components",
+      "category": "Agents",
       "name": "AgentClearanceDeck",
-      "docsUrl": "https://kinora.dev/components/agent-clearance-deck",
+      "docsUrl": "https://kinora.dev/agents/agent-clearance-deck",
       "tags": [
         "agents",
         "approvals",
@@ -3048,18 +3072,18 @@ export const componentManifest = [
     }
   },
   {
-    "key": "Components/AgentActivityFeed",
+    "key": "Agents/AgentActivityFeed",
     "name": "Agent Activity Feed",
-    "category": "Components",
-    "categorySlug": "components",
+    "category": "Agents",
+    "categorySlug": "agents",
     "slug": "agent-activity-feed",
-    "path": "/components/agent-activity-feed",
+    "path": "/agents/agent-activity-feed",
     "meta": {
       "videoUrl": "/assets/video/agent-activity-feed.webm",
       "description": "A live agent telemetry feed grouped by recency, with running, failed and completed statuses and click-through status filters.",
-      "category": "Components",
+      "category": "Agents",
       "name": "AgentActivityFeed",
-      "docsUrl": "https://kinora.dev/components/agent-activity-feed",
+      "docsUrl": "https://kinora.dev/agents/agent-activity-feed",
       "tags": [
         "agents",
         "activity feed",
@@ -3071,18 +3095,18 @@ export const componentManifest = [
     }
   },
   {
-    "key": "Components/CognitivePulseMonitor",
+    "key": "Agents/CognitivePulseMonitor",
     "name": "Cognitive Pulse Monitor",
-    "category": "Components",
-    "categorySlug": "components",
+    "category": "Agents",
+    "categorySlug": "agents",
     "slug": "cognitive-pulse-monitor",
-    "path": "/components/cognitive-pulse-monitor",
+    "path": "/agents/cognitive-pulse-monitor",
     "meta": {
       "videoUrl": "/assets/video/cognitive-pulse-monitor.webm",
       "description": "A neural-load monitor for one reasoning task at a time: ordered steps that check off as an epoch advances, a live phase pill and a liquid progress rail.",
-      "category": "Components",
+      "category": "Agents",
       "name": "CognitivePulseMonitor",
-      "docsUrl": "https://kinora.dev/components/cognitive-pulse-monitor",
+      "docsUrl": "https://kinora.dev/agents/cognitive-pulse-monitor",
       "tags": [
         "agents",
         "reasoning",
@@ -3094,18 +3118,18 @@ export const componentManifest = [
     }
   },
   {
-    "key": "Components/CapabilityMatrix",
+    "key": "Agents/CapabilityMatrix",
     "name": "Capability Matrix",
-    "category": "Components",
-    "categorySlug": "components",
+    "category": "Agents",
+    "categorySlug": "agents",
     "slug": "capability-matrix",
-    "path": "/components/capability-matrix",
+    "path": "/agents/capability-matrix",
     "meta": {
       "videoUrl": "/assets/video/capability-matrix.webm",
       "description": "A live capability registry: active and available agent tools with risk tiers, moved between lists as sandbox health checks and verification passes run.",
-      "category": "Components",
+      "category": "Agents",
       "name": "CapabilityMatrix",
-      "docsUrl": "https://kinora.dev/components/capability-matrix",
+      "docsUrl": "https://kinora.dev/agents/capability-matrix",
       "tags": [
         "agents",
         "capabilities",
@@ -3117,18 +3141,18 @@ export const componentManifest = [
     }
   },
   {
-    "key": "Components/AgentUsageCard",
+    "key": "Agents/AgentUsageCard",
     "name": "Agent Usage Card",
-    "category": "Components",
-    "categorySlug": "components",
+    "category": "Agents",
+    "categorySlug": "agents",
     "slug": "agent-usage-card",
-    "path": "/components/agent-usage-card",
+    "path": "/agents/agent-usage-card",
     "meta": {
       "videoUrl": "/assets/video/agent-usage-card.webm",
       "description": "An agent status and usage card with segmented hourly progress, live telemetry hours, a squish status avatar, and a collapsible hourly cost breakdown.",
-      "category": "Components",
+      "category": "Agents",
       "name": "AgentUsageCard",
-      "docsUrl": "https://kinora.dev/components/agent-usage-card",
+      "docsUrl": "https://kinora.dev/agents/agent-usage-card",
       "tags": [
         "agents",
         "usage",
@@ -3141,18 +3165,18 @@ export const componentManifest = [
     }
   },
   {
-    "key": "Components/PrioritySortLane",
+    "key": "Agents/PrioritySortLane",
     "name": "Priority Sort Lane",
-    "category": "Components",
-    "categorySlug": "components",
+    "category": "Agents",
+    "categorySlug": "agents",
     "slug": "priority-sort-lane",
-    "path": "/components/priority-sort-lane",
+    "path": "/agents/priority-sort-lane",
     "meta": {
       "videoUrl": "/assets/video/priority-sort-lane.webm",
       "description": "A dynamic priority queue that resolves high-urgency agent goals on its own, with drag-to-prioritize reordering and live resolved, critical and total counters.",
-      "category": "Components",
+      "category": "Agents",
       "name": "PrioritySortLane",
-      "docsUrl": "https://kinora.dev/components/priority-sort-lane",
+      "docsUrl": "https://kinora.dev/agents/priority-sort-lane",
       "tags": [
         "agents",
         "priority",
@@ -3165,18 +3189,18 @@ export const componentManifest = [
     }
   },
   {
-    "key": "Components/RealtimeVoice",
+    "key": "Agents/RealtimeVoice",
     "name": "Realtime Voice",
-    "category": "Components",
-    "categorySlug": "components",
+    "category": "Agents",
+    "categorySlug": "agents",
     "slug": "realtime-voice",
-    "path": "/components/realtime-voice",
+    "path": "/agents/realtime-voice",
     "meta": {
       "videoUrl": "/assets/video/realtime-voice.webm",
       "description": "A self-playing voice conversation: a morphing bloop orb, live transcription, Speaking/Listening turn-taking, preset scenarios and a session timer.",
-      "category": "Components",
+      "category": "Agents",
       "name": "RealtimeVoice",
-      "docsUrl": "https://kinora.dev/components/realtime-voice",
+      "docsUrl": "https://kinora.dev/agents/realtime-voice",
       "tags": [
         "voice",
         "ai",

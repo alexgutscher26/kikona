@@ -11,7 +11,7 @@ import './LiveDemo.css';
 const MicroSlats = lazy(() => import('../../../content/Backgrounds/MicroSlats/MicroSlats'));
 const ElectricLogo = lazy(() => import('../../../content/Animations/ElectricLogo/ElectricLogo'));
 const TechText = lazy(() => import('../../../content/TextAnimations/TechText/TechText'));
-const CircularCarousel = lazy(() => import('../../../content/Components/CircularCarousel/CircularCarousel'));
+const CircularCarousel = lazy(() => import('../../../content/Galleries/CircularCarousel/CircularCarousel'));
 const HoldButton = lazy(() => import('../../../content/Micro/HoldButton/HoldButton'));
 
 const WELL = { dark: '#0e0b13', light: '#ffffff' };

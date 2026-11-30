@@ -61,6 +61,16 @@ export const INDEX_EXAMPLE = `{
   ]
 }`;
 
+export const PRO_REGISTRY = `{
+  "registries": {
+    "@kinora": "https://kinora.dev/r/{name}.json",
+    "@kinora-pro": {
+      "url": "https://kinora.dev/r/pro/{name}.json",
+      "headers": { "Authorization": "Bearer \${KINORA_PRO_LICENSE}" }
+    }
+  }
+}`;
+
 <DocPage title="Registry" source="src/docs/Registry.mdx">
   <p className="docs-lead">
     Every component is also published as JSON. The format is the shadcn registry-item schema, so the shadcn and jsrepo
@@ -189,6 +199,39 @@ export const INDEX_EXAMPLE = `{
 <CodeBlock language="json" showLineNumbers>
   {INDEX_EXAMPLE}
 </CodeBlock>
+
+<h2 className="docs-section-title">Pro registry (optional)</h2>
+
+<p className="docs-paragraph">
+  Premium blocks, when this project publishes them, live in a second registry at{' '}
+  <code>/r/pro/&lt;name&gt;.json</code>. The item shape is identical; what differs is that every request has to carry a
+  licence key, and nothing in that registry appears in <code>/r/</code>, <code>llms.txt</code>, the sitemap, the search
+  index or the MCP catalogue.
+</p>
+
+<p className="docs-paragraph">
+  Point <code>components.json</code> at both registries. The key stays in an environment variable — the CLI expands{' '}
+  <code>{'${KINORA_PRO_LICENSE}'}</code> when it sends the request, so it never lands in a committed file:
+</p>
+
+<CodeBlock language="json" showLineNumbers>
+  {PRO_REGISTRY}
+</CodeBlock>
+
+<ul className="docs-list">
+  <li className="docs-list-item">
+    Pro blocks name the free components they build on in <code>registryDependencies</code>, so installing one also
+    installs, for example, <code>@kinora/Button-TS-TW</code> when you do not have it yet.
+  </li>
+  <li className="docs-list-item">
+    <code>401</code> means no key was sent, <code>403</code> that the key is unknown, expired or revoked, and{' '}
+    <code>503</code> that the deployment has no licence store configured. Responses are <code>no-store</code>: an
+    installed item is yours, but nothing is re-authorised from a cache.
+  </li>
+  <li className="docs-list-item">
+    A key is per purchase and cannot be shared. The free registry needs no key at all, and never will.
+  </li>
+</ul>
 
 <h2 className="docs-section-title">What the registry does not contain</h2>
 

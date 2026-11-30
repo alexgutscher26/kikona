@@ -4606,72 +4606,6 @@
 			]
 		},
 		{
-			"name": "Breadcrumbs-JS-CSS",
-			"title": "Breadcrumbs",
-			"description": "A breadcrumb trail with chevron, slash, dot or arrow separators, plain or as chips.",
-			"type": "registry:component",
-			"dependencies": [],
-			"registryDependencies": [],
-			"files": [
-				{
-					"type": "registry:file",
-					"path": "Breadcrumbs.css",
-					"target": "@components/Breadcrumbs.css"
-				},
-				{
-					"type": "registry:component",
-					"path": "Breadcrumbs.jsx"
-				}
-			]
-		},
-		{
-			"name": "Breadcrumbs-JS-TW",
-			"title": "Breadcrumbs",
-			"description": "A breadcrumb trail with chevron, slash, dot or arrow separators, plain or as chips.",
-			"type": "registry:component",
-			"dependencies": [],
-			"registryDependencies": [],
-			"files": [
-				{
-					"type": "registry:component",
-					"path": "Breadcrumbs/Breadcrumbs.jsx"
-				}
-			]
-		},
-		{
-			"name": "Breadcrumbs-TS-CSS",
-			"title": "Breadcrumbs",
-			"description": "A breadcrumb trail with chevron, slash, dot or arrow separators, plain or as chips.",
-			"type": "registry:component",
-			"dependencies": [],
-			"registryDependencies": [],
-			"files": [
-				{
-					"type": "registry:file",
-					"path": "Breadcrumbs.css",
-					"target": "@components/Breadcrumbs.css"
-				},
-				{
-					"type": "registry:component",
-					"path": "Breadcrumbs.tsx"
-				}
-			]
-		},
-		{
-			"name": "Breadcrumbs-TS-TW",
-			"title": "Breadcrumbs",
-			"description": "A breadcrumb trail with chevron, slash, dot or arrow separators, plain or as chips.",
-			"type": "registry:component",
-			"dependencies": [],
-			"registryDependencies": [],
-			"files": [
-				{
-					"type": "registry:component",
-					"path": "Breadcrumbs/Breadcrumbs.tsx"
-				}
-			]
-		},
-		{
 			"name": "RichTextEditor-JS-CSS",
 			"title": "RichTextEditor",
 			"description": "A light rich text editor with markdown shortcuts, a floating selection toolbar, a slash block menu and clean HTML plus Markdown output.",
@@ -4870,426 +4804,6 @@
 			]
 		},
 		{
-			"name": "CircularCarousel-JS-CSS",
-			"title": "CircularCarousel",
-			"description": "A 3D ring of images with bendable cards, momentum drag, snapping and click to focus.",
-			"type": "registry:component",
-			"dependencies": [],
-			"registryDependencies": [],
-			"files": [
-				{
-					"type": "registry:file",
-					"path": "CircularCarousel.css",
-					"target": "@components/CircularCarousel.css"
-				},
-				{
-					"type": "registry:component",
-					"path": "CircularCarousel.jsx"
-				}
-			]
-		},
-		{
-			"name": "CircularCarousel-JS-TW",
-			"title": "CircularCarousel",
-			"description": "A 3D ring of images with bendable cards, momentum drag, snapping and click to focus.",
-			"type": "registry:component",
-			"dependencies": [],
-			"registryDependencies": [],
-			"files": [
-				{
-					"type": "registry:component",
-					"path": "CircularCarousel/CircularCarousel.jsx"
-				}
-			]
-		},
-		{
-			"name": "CircularCarousel-TS-CSS",
-			"title": "CircularCarousel",
-			"description": "A 3D ring of images with bendable cards, momentum drag, snapping and click to focus.",
-			"type": "registry:component",
-			"dependencies": [],
-			"registryDependencies": [],
-			"files": [
-				{
-					"type": "registry:file",
-					"path": "CircularCarousel.css",
-					"target": "@components/CircularCarousel.css"
-				},
-				{
-					"type": "registry:component",
-					"path": "CircularCarousel.tsx"
-				}
-			]
-		},
-		{
-			"name": "CircularCarousel-TS-TW",
-			"title": "CircularCarousel",
-			"description": "A 3D ring of images with bendable cards, momentum drag, snapping and click to focus.",
-			"type": "registry:component",
-			"dependencies": [],
-			"registryDependencies": [],
-			"files": [
-				{
-					"type": "registry:component",
-					"path": "CircularCarousel/CircularCarousel.tsx"
-				}
-			]
-		},
-		{
-			"name": "FlexCarousel-JS-CSS",
-			"title": "FlexCarousel",
-			"description": "An infinite image row that flows through invisible liquid glass at its edges.",
-			"type": "registry:component",
-			"dependencies": [
-				"ogl@^1.0.11"
-			],
-			"registryDependencies": [],
-			"files": [
-				{
-					"type": "registry:file",
-					"path": "FlexCarousel.css",
-					"target": "@components/FlexCarousel.css"
-				},
-				{
-					"type": "registry:component",
-					"path": "FlexCarousel.jsx"
-				}
-			]
-		},
-		{
-			"name": "FlexCarousel-JS-TW",
-			"title": "FlexCarousel",
-			"description": "An infinite image row that flows through invisible liquid glass at its edges.",
-			"type": "registry:component",
-			"dependencies": [
-				"ogl@^1.0.11"
-			],
-			"registryDependencies": [],
-			"files": [
-				{
-					"type": "registry:component",
-					"path": "FlexCarousel/FlexCarousel.jsx"
-				}
-			]
-		},
-		{
-			"name": "FlexCarousel-TS-CSS",
-			"title": "FlexCarousel",
-			"description": "An infinite image row that flows through invisible liquid glass at its edges.",
-			"type": "registry:component",
-			"dependencies": [
-				"ogl@^1.0.11"
-			],
-			"registryDependencies": [],
-			"files": [
-				{
-					"type": "registry:file",
-					"path": "FlexCarousel.css",
-					"target": "@components/FlexCarousel.css"
-				},
-				{
-					"type": "registry:component",
-					"path": "FlexCarousel.tsx"
-				}
-			]
-		},
-		{
-			"name": "FlexCarousel-TS-TW",
-			"title": "FlexCarousel",
-			"description": "An infinite image row that flows through invisible liquid glass at its edges.",
-			"type": "registry:component",
-			"dependencies": [
-				"ogl@^1.0.11"
-			],
-			"registryDependencies": [],
-			"files": [
-				{
-					"type": "registry:component",
-					"path": "FlexCarousel/FlexCarousel.tsx"
-				}
-			]
-		},
-		{
-			"name": "InfiniteSpiral-JS-CSS",
-			"title": "InfiniteSpiral",
-			"description": "An endlessly looping 3D helix of images with adjustable motion, depth and spacing.",
-			"type": "registry:component",
-			"dependencies": [],
-			"registryDependencies": [],
-			"files": [
-				{
-					"type": "registry:file",
-					"path": "InfiniteSpiral.css",
-					"target": "@components/InfiniteSpiral.css"
-				},
-				{
-					"type": "registry:component",
-					"path": "InfiniteSpiral.jsx"
-				}
-			]
-		},
-		{
-			"name": "InfiniteSpiral-JS-TW",
-			"title": "InfiniteSpiral",
-			"description": "An endlessly looping 3D helix of images with adjustable motion, depth and spacing.",
-			"type": "registry:component",
-			"dependencies": [],
-			"registryDependencies": [],
-			"files": [
-				{
-					"type": "registry:component",
-					"path": "InfiniteSpiral/InfiniteSpiral.jsx"
-				}
-			]
-		},
-		{
-			"name": "InfiniteSpiral-TS-CSS",
-			"title": "InfiniteSpiral",
-			"description": "An endlessly looping 3D helix of images with adjustable motion, depth and spacing.",
-			"type": "registry:component",
-			"dependencies": [],
-			"registryDependencies": [],
-			"files": [
-				{
-					"type": "registry:file",
-					"path": "InfiniteSpiral.css",
-					"target": "@components/InfiniteSpiral.css"
-				},
-				{
-					"type": "registry:component",
-					"path": "InfiniteSpiral.tsx"
-				}
-			]
-		},
-		{
-			"name": "InfiniteSpiral-TS-TW",
-			"title": "InfiniteSpiral",
-			"description": "An endlessly looping 3D helix of images with adjustable motion, depth and spacing.",
-			"type": "registry:component",
-			"dependencies": [],
-			"registryDependencies": [],
-			"files": [
-				{
-					"type": "registry:component",
-					"path": "InfiniteSpiral/InfiniteSpiral.tsx"
-				}
-			]
-		},
-		{
-			"name": "DepthCarousel-JS-CSS",
-			"title": "DepthCarousel",
-			"description": "Cards recede into depth on a 3D rail, with drag, keyboard and auto-advance.",
-			"type": "registry:component",
-			"dependencies": [
-				"gsap@^3.13.0"
-			],
-			"registryDependencies": [],
-			"files": [
-				{
-					"type": "registry:file",
-					"path": "DepthCarousel.css",
-					"target": "@components/DepthCarousel.css"
-				},
-				{
-					"type": "registry:component",
-					"path": "DepthCarousel.jsx"
-				}
-			]
-		},
-		{
-			"name": "DepthCarousel-JS-TW",
-			"title": "DepthCarousel",
-			"description": "Cards recede into depth on a 3D rail, with drag, keyboard and auto-advance.",
-			"type": "registry:component",
-			"dependencies": [
-				"gsap@^3.13.0"
-			],
-			"registryDependencies": [],
-			"files": [
-				{
-					"type": "registry:component",
-					"path": "DepthCarousel/DepthCarousel.jsx"
-				}
-			]
-		},
-		{
-			"name": "DepthCarousel-TS-CSS",
-			"title": "DepthCarousel",
-			"description": "Cards recede into depth on a 3D rail, with drag, keyboard and auto-advance.",
-			"type": "registry:component",
-			"dependencies": [
-				"gsap@^3.13.0"
-			],
-			"registryDependencies": [],
-			"files": [
-				{
-					"type": "registry:file",
-					"path": "DepthCarousel.css",
-					"target": "@components/DepthCarousel.css"
-				},
-				{
-					"type": "registry:component",
-					"path": "DepthCarousel.tsx"
-				}
-			]
-		},
-		{
-			"name": "DepthCarousel-TS-TW",
-			"title": "DepthCarousel",
-			"description": "Cards recede into depth on a 3D rail, with drag, keyboard and auto-advance.",
-			"type": "registry:component",
-			"dependencies": [
-				"gsap@^3.13.0"
-			],
-			"registryDependencies": [],
-			"files": [
-				{
-					"type": "registry:component",
-					"path": "DepthCarousel/DepthCarousel.tsx"
-				}
-			]
-		},
-		{
-			"name": "DriftWall-JS-CSS",
-			"title": "DriftWall",
-			"description": "An endless perspective wall of tiles drifting past, lifting on hover.",
-			"type": "registry:component",
-			"dependencies": [],
-			"registryDependencies": [],
-			"files": [
-				{
-					"type": "registry:file",
-					"path": "DriftWall.css",
-					"target": "@components/DriftWall.css"
-				},
-				{
-					"type": "registry:component",
-					"path": "DriftWall.jsx"
-				}
-			]
-		},
-		{
-			"name": "DriftWall-JS-TW",
-			"title": "DriftWall",
-			"description": "An endless perspective wall of tiles drifting past, lifting on hover.",
-			"type": "registry:component",
-			"dependencies": [],
-			"registryDependencies": [],
-			"files": [
-				{
-					"type": "registry:component",
-					"path": "DriftWall/DriftWall.jsx"
-				}
-			]
-		},
-		{
-			"name": "DriftWall-TS-CSS",
-			"title": "DriftWall",
-			"description": "An endless perspective wall of tiles drifting past, lifting on hover.",
-			"type": "registry:component",
-			"dependencies": [],
-			"registryDependencies": [],
-			"files": [
-				{
-					"type": "registry:file",
-					"path": "DriftWall.css",
-					"target": "@components/DriftWall.css"
-				},
-				{
-					"type": "registry:component",
-					"path": "DriftWall.tsx"
-				}
-			]
-		},
-		{
-			"name": "DriftWall-TS-TW",
-			"title": "DriftWall",
-			"description": "An endless perspective wall of tiles drifting past, lifting on hover.",
-			"type": "registry:component",
-			"dependencies": [],
-			"registryDependencies": [],
-			"files": [
-				{
-					"type": "registry:component",
-					"path": "DriftWall/DriftWall.tsx"
-				}
-			]
-		},
-		{
-			"name": "AccordionGallery-JS-CSS",
-			"title": "AccordionGallery",
-			"description": "Panels expand on hover or focus, revealing parallax imagery and captions.",
-			"type": "registry:component",
-			"dependencies": [
-				"gsap@^3.13.0"
-			],
-			"registryDependencies": [],
-			"files": [
-				{
-					"type": "registry:file",
-					"path": "AccordionGallery.css",
-					"target": "@components/AccordionGallery.css"
-				},
-				{
-					"type": "registry:component",
-					"path": "AccordionGallery.jsx"
-				}
-			]
-		},
-		{
-			"name": "AccordionGallery-JS-TW",
-			"title": "AccordionGallery",
-			"description": "Panels expand on hover or focus, revealing parallax imagery and captions.",
-			"type": "registry:component",
-			"dependencies": [
-				"gsap@^3.13.0"
-			],
-			"registryDependencies": [],
-			"files": [
-				{
-					"type": "registry:component",
-					"path": "AccordionGallery/AccordionGallery.jsx"
-				}
-			]
-		},
-		{
-			"name": "AccordionGallery-TS-CSS",
-			"title": "AccordionGallery",
-			"description": "Panels expand on hover or focus, revealing parallax imagery and captions.",
-			"type": "registry:component",
-			"dependencies": [
-				"gsap@^3.13.0"
-			],
-			"registryDependencies": [],
-			"files": [
-				{
-					"type": "registry:file",
-					"path": "AccordionGallery.css",
-					"target": "@components/AccordionGallery.css"
-				},
-				{
-					"type": "registry:component",
-					"path": "AccordionGallery.tsx"
-				}
-			]
-		},
-		{
-			"name": "AccordionGallery-TS-TW",
-			"title": "AccordionGallery",
-			"description": "Panels expand on hover or focus, revealing parallax imagery and captions.",
-			"type": "registry:component",
-			"dependencies": [
-				"gsap@^3.13.0"
-			],
-			"registryDependencies": [],
-			"files": [
-				{
-					"type": "registry:component",
-					"path": "AccordionGallery/AccordionGallery.tsx"
-				}
-			]
-		},
-		{
 			"name": "SpecularButton-JS-CSS",
 			"title": "SpecularButton",
 			"description": "Glass button whose edge catches the light, with a highlight that glides toward the cursor.",
@@ -5356,72 +4870,6 @@
 			]
 		},
 		{
-			"name": "OptionWheel-JS-CSS",
-			"title": "OptionWheel",
-			"description": "Curved option picker that spins with scroll, drag or arrow keys, tilting items away.",
-			"type": "registry:component",
-			"dependencies": [],
-			"registryDependencies": [],
-			"files": [
-				{
-					"type": "registry:file",
-					"path": "OptionWheel.css",
-					"target": "@components/OptionWheel.css"
-				},
-				{
-					"type": "registry:component",
-					"path": "OptionWheel.jsx"
-				}
-			]
-		},
-		{
-			"name": "OptionWheel-JS-TW",
-			"title": "OptionWheel",
-			"description": "Curved option picker that spins with scroll, drag or arrow keys, tilting items away.",
-			"type": "registry:component",
-			"dependencies": [],
-			"registryDependencies": [],
-			"files": [
-				{
-					"type": "registry:component",
-					"path": "OptionWheel/OptionWheel.jsx"
-				}
-			]
-		},
-		{
-			"name": "OptionWheel-TS-CSS",
-			"title": "OptionWheel",
-			"description": "Curved option picker that spins with scroll, drag or arrow keys, tilting items away.",
-			"type": "registry:component",
-			"dependencies": [],
-			"registryDependencies": [],
-			"files": [
-				{
-					"type": "registry:file",
-					"path": "OptionWheel.css",
-					"target": "@components/OptionWheel.css"
-				},
-				{
-					"type": "registry:component",
-					"path": "OptionWheel.tsx"
-				}
-			]
-		},
-		{
-			"name": "OptionWheel-TS-TW",
-			"title": "OptionWheel",
-			"description": "Curved option picker that spins with scroll, drag or arrow keys, tilting items away.",
-			"type": "registry:component",
-			"dependencies": [],
-			"registryDependencies": [],
-			"files": [
-				{
-					"type": "registry:component",
-					"path": "OptionWheel/OptionWheel.tsx"
-				}
-			]
-		},
-		{
 			"name": "CurvedInput-JS-CSS",
 			"title": "CurvedInput",
 			"description": "Arc-bent input bar with text, caret and submit button all following the curve.",
@@ -5484,72 +4932,6 @@
 				{
 					"type": "registry:component",
 					"path": "CurvedInput/CurvedInput.tsx"
-				}
-			]
-		},
-		{
-			"name": "LineSidebar-JS-CSS",
-			"title": "LineSidebar",
-			"description": "Static list navigation with a cursor-proximity effect that shifts and highlights nearby items.",
-			"type": "registry:component",
-			"dependencies": [],
-			"registryDependencies": [],
-			"files": [
-				{
-					"type": "registry:file",
-					"path": "LineSidebar.css",
-					"target": "@components/LineSidebar.css"
-				},
-				{
-					"type": "registry:component",
-					"path": "LineSidebar.jsx"
-				}
-			]
-		},
-		{
-			"name": "LineSidebar-JS-TW",
-			"title": "LineSidebar",
-			"description": "Static list navigation with a cursor-proximity effect that shifts and highlights nearby items.",
-			"type": "registry:component",
-			"dependencies": [],
-			"registryDependencies": [],
-			"files": [
-				{
-					"type": "registry:component",
-					"path": "LineSidebar/LineSidebar.jsx"
-				}
-			]
-		},
-		{
-			"name": "LineSidebar-TS-CSS",
-			"title": "LineSidebar",
-			"description": "Static list navigation with a cursor-proximity effect that shifts and highlights nearby items.",
-			"type": "registry:component",
-			"dependencies": [],
-			"registryDependencies": [],
-			"files": [
-				{
-					"type": "registry:file",
-					"path": "LineSidebar.css",
-					"target": "@components/LineSidebar.css"
-				},
-				{
-					"type": "registry:component",
-					"path": "LineSidebar.tsx"
-				}
-			]
-		},
-		{
-			"name": "LineSidebar-TS-TW",
-			"title": "LineSidebar",
-			"description": "Static list navigation with a cursor-proximity effect that shifts and highlights nearby items.",
-			"type": "registry:component",
-			"dependencies": [],
-			"registryDependencies": [],
-			"files": [
-				{
-					"type": "registry:component",
-					"path": "LineSidebar/LineSidebar.tsx"
 				}
 			]
 		},
@@ -5776,72 +5158,6 @@
 			]
 		},
 		{
-			"name": "CircularGallery-JS-CSS",
-			"title": "CircularGallery",
-			"description": "A curved image gallery you can drag, scroll or tab through, with cards that open to the full image.",
-			"type": "registry:component",
-			"dependencies": [],
-			"registryDependencies": [],
-			"files": [
-				{
-					"type": "registry:file",
-					"path": "CircularGallery.css",
-					"target": "@components/CircularGallery.css"
-				},
-				{
-					"type": "registry:component",
-					"path": "CircularGallery.jsx"
-				}
-			]
-		},
-		{
-			"name": "CircularGallery-JS-TW",
-			"title": "CircularGallery",
-			"description": "A curved image gallery you can drag, scroll or tab through, with cards that open to the full image.",
-			"type": "registry:component",
-			"dependencies": [],
-			"registryDependencies": [],
-			"files": [
-				{
-					"type": "registry:component",
-					"path": "CircularGallery/CircularGallery.jsx"
-				}
-			]
-		},
-		{
-			"name": "CircularGallery-TS-CSS",
-			"title": "CircularGallery",
-			"description": "A curved image gallery you can drag, scroll or tab through, with cards that open to the full image.",
-			"type": "registry:component",
-			"dependencies": [],
-			"registryDependencies": [],
-			"files": [
-				{
-					"type": "registry:file",
-					"path": "CircularGallery.css",
-					"target": "@components/CircularGallery.css"
-				},
-				{
-					"type": "registry:component",
-					"path": "CircularGallery.tsx"
-				}
-			]
-		},
-		{
-			"name": "CircularGallery-TS-TW",
-			"title": "CircularGallery",
-			"description": "A curved image gallery you can drag, scroll or tab through, with cards that open to the full image.",
-			"type": "registry:component",
-			"dependencies": [],
-			"registryDependencies": [],
-			"files": [
-				{
-					"type": "registry:component",
-					"path": "CircularGallery/CircularGallery.tsx"
-				}
-			]
-		},
-		{
 			"name": "ReflectiveCard-JS-CSS",
 			"title": "ReflectiveCard",
 			"description": "A metal ID card that reflects your camera or a looping video and catches the light as it tilts.",
@@ -5916,84 +5232,6 @@
 				{
 					"type": "registry:component",
 					"path": "ReflectiveCard/ReflectiveCard.tsx"
-				}
-			]
-		},
-		{
-			"name": "CardNav-JS-CSS",
-			"title": "CardNav",
-			"description": "A navigation bar that springs open into a row of cards, each with its own links.",
-			"type": "registry:component",
-			"dependencies": [
-				"@hugeicons/react@^1.1.10",
-				"@hugeicons/core-free-icons@^4.3.3"
-			],
-			"registryDependencies": [],
-			"files": [
-				{
-					"type": "registry:file",
-					"path": "CardNav.css",
-					"target": "@components/CardNav.css"
-				},
-				{
-					"type": "registry:component",
-					"path": "CardNav.jsx"
-				}
-			]
-		},
-		{
-			"name": "CardNav-JS-TW",
-			"title": "CardNav",
-			"description": "A navigation bar that springs open into a row of cards, each with its own links.",
-			"type": "registry:component",
-			"dependencies": [
-				"@hugeicons/react@^1.1.10",
-				"@hugeicons/core-free-icons@^4.3.3"
-			],
-			"registryDependencies": [],
-			"files": [
-				{
-					"type": "registry:component",
-					"path": "CardNav/CardNav.jsx"
-				}
-			]
-		},
-		{
-			"name": "CardNav-TS-CSS",
-			"title": "CardNav",
-			"description": "A navigation bar that springs open into a row of cards, each with its own links.",
-			"type": "registry:component",
-			"dependencies": [
-				"@hugeicons/react@^1.1.10",
-				"@hugeicons/core-free-icons@^4.3.3"
-			],
-			"registryDependencies": [],
-			"files": [
-				{
-					"type": "registry:file",
-					"path": "CardNav.css",
-					"target": "@components/CardNav.css"
-				},
-				{
-					"type": "registry:component",
-					"path": "CardNav.tsx"
-				}
-			]
-		},
-		{
-			"name": "CardNav-TS-TW",
-			"title": "CardNav",
-			"description": "A navigation bar that springs open into a row of cards, each with its own links.",
-			"type": "registry:component",
-			"dependencies": [
-				"@hugeicons/react@^1.1.10",
-				"@hugeicons/core-free-icons@^4.3.3"
-			],
-			"registryDependencies": [],
-			"files": [
-				{
-					"type": "registry:component",
-					"path": "CardNav/CardNav.tsx"
 				}
 			]
 		},
@@ -6138,72 +5376,6 @@
 			]
 		},
 		{
-			"name": "PillNav-JS-CSS",
-			"title": "PillNav",
-			"description": "A pill navigation bar where a fill rises through each link as its label rolls over, with a sliding active dot.",
-			"type": "registry:component",
-			"dependencies": [],
-			"registryDependencies": [],
-			"files": [
-				{
-					"type": "registry:file",
-					"path": "PillNav.css",
-					"target": "@components/PillNav.css"
-				},
-				{
-					"type": "registry:component",
-					"path": "PillNav.jsx"
-				}
-			]
-		},
-		{
-			"name": "PillNav-JS-TW",
-			"title": "PillNav",
-			"description": "A pill navigation bar where a fill rises through each link as its label rolls over, with a sliding active dot.",
-			"type": "registry:component",
-			"dependencies": [],
-			"registryDependencies": [],
-			"files": [
-				{
-					"type": "registry:component",
-					"path": "PillNav/PillNav.jsx"
-				}
-			]
-		},
-		{
-			"name": "PillNav-TS-CSS",
-			"title": "PillNav",
-			"description": "A pill navigation bar where a fill rises through each link as its label rolls over, with a sliding active dot.",
-			"type": "registry:component",
-			"dependencies": [],
-			"registryDependencies": [],
-			"files": [
-				{
-					"type": "registry:file",
-					"path": "PillNav.css",
-					"target": "@components/PillNav.css"
-				},
-				{
-					"type": "registry:component",
-					"path": "PillNav.tsx"
-				}
-			]
-		},
-		{
-			"name": "PillNav-TS-TW",
-			"title": "PillNav",
-			"description": "A pill navigation bar where a fill rises through each link as its label rolls over, with a sliding active dot.",
-			"type": "registry:component",
-			"dependencies": [],
-			"registryDependencies": [],
-			"files": [
-				{
-					"type": "registry:component",
-					"path": "PillNav/PillNav.tsx"
-				}
-			]
-		},
-		{
 			"name": "TiltedCard-JS-CSS",
 			"title": "TiltedCard",
 			"description": "A 3D card that tilts toward the cursor, with glare, a soft shadow, floating layers and a flip side.",
@@ -6266,302 +5438,6 @@
 				{
 					"type": "registry:component",
 					"path": "TiltedCard/TiltedCard.tsx"
-				}
-			]
-		},
-		{
-			"name": "Masonry-JS-CSS",
-			"title": "Masonry",
-			"description": "A masonry gallery that springs into place, reflows as it resizes and opens images in a lightbox.",
-			"type": "registry:component",
-			"dependencies": [
-				"react-dom@^19.0.0",
-				"@hugeicons/react@^1.1.10",
-				"@hugeicons/core-free-icons@^4.3.3"
-			],
-			"registryDependencies": [],
-			"files": [
-				{
-					"type": "registry:file",
-					"path": "Masonry.css",
-					"target": "@components/Masonry.css"
-				},
-				{
-					"type": "registry:component",
-					"path": "Masonry.jsx"
-				}
-			]
-		},
-		{
-			"name": "Masonry-JS-TW",
-			"title": "Masonry",
-			"description": "A masonry gallery that springs into place, reflows as it resizes and opens images in a lightbox.",
-			"type": "registry:component",
-			"dependencies": [
-				"react-dom@^19.0.0",
-				"@hugeicons/react@^1.1.10",
-				"@hugeicons/core-free-icons@^4.3.3"
-			],
-			"registryDependencies": [],
-			"files": [
-				{
-					"type": "registry:component",
-					"path": "Masonry/Masonry.jsx"
-				}
-			]
-		},
-		{
-			"name": "Masonry-TS-CSS",
-			"title": "Masonry",
-			"description": "A masonry gallery that springs into place, reflows as it resizes and opens images in a lightbox.",
-			"type": "registry:component",
-			"dependencies": [
-				"react-dom@^19.0.0",
-				"@hugeicons/react@^1.1.10",
-				"@hugeicons/core-free-icons@^4.3.3"
-			],
-			"registryDependencies": [],
-			"files": [
-				{
-					"type": "registry:file",
-					"path": "Masonry.css",
-					"target": "@components/Masonry.css"
-				},
-				{
-					"type": "registry:component",
-					"path": "Masonry.tsx"
-				}
-			]
-		},
-		{
-			"name": "Masonry-TS-TW",
-			"title": "Masonry",
-			"description": "A masonry gallery that springs into place, reflows as it resizes and opens images in a lightbox.",
-			"type": "registry:component",
-			"dependencies": [
-				"react-dom@^19.0.0",
-				"@hugeicons/react@^1.1.10",
-				"@hugeicons/core-free-icons@^4.3.3"
-			],
-			"registryDependencies": [],
-			"files": [
-				{
-					"type": "registry:component",
-					"path": "Masonry/Masonry.tsx"
-				}
-			]
-		},
-		{
-			"name": "DomeGallery-JS-CSS",
-			"title": "DomeGallery",
-			"description": "Immersive 3D dome gallery projecting images on a hemispheric surface.",
-			"type": "registry:component",
-			"dependencies": [
-				"@use-gesture/react@^10.2.27"
-			],
-			"registryDependencies": [],
-			"files": [
-				{
-					"type": "registry:file",
-					"path": "DomeGallery.css",
-					"target": "@components/DomeGallery.css"
-				},
-				{
-					"type": "registry:component",
-					"path": "DomeGallery.jsx"
-				}
-			]
-		},
-		{
-			"name": "DomeGallery-JS-TW",
-			"title": "DomeGallery",
-			"description": "Immersive 3D dome gallery projecting images on a hemispheric surface.",
-			"type": "registry:component",
-			"dependencies": [
-				"@use-gesture/react@^10.2.27"
-			],
-			"registryDependencies": [],
-			"files": [
-				{
-					"type": "registry:component",
-					"path": "DomeGallery/DomeGallery.jsx"
-				}
-			]
-		},
-		{
-			"name": "DomeGallery-TS-CSS",
-			"title": "DomeGallery",
-			"description": "Immersive 3D dome gallery projecting images on a hemispheric surface.",
-			"type": "registry:component",
-			"dependencies": [
-				"@use-gesture/react@^10.2.27"
-			],
-			"registryDependencies": [],
-			"files": [
-				{
-					"type": "registry:file",
-					"path": "DomeGallery.css",
-					"target": "@components/DomeGallery.css"
-				},
-				{
-					"type": "registry:component",
-					"path": "DomeGallery.tsx"
-				}
-			]
-		},
-		{
-			"name": "DomeGallery-TS-TW",
-			"title": "DomeGallery",
-			"description": "Immersive 3D dome gallery projecting images on a hemispheric surface.",
-			"type": "registry:component",
-			"dependencies": [
-				"@use-gesture/react@^10.2.27"
-			],
-			"registryDependencies": [],
-			"files": [
-				{
-					"type": "registry:component",
-					"path": "DomeGallery/DomeGallery.tsx"
-				}
-			]
-		},
-		{
-			"name": "ChromaGrid-JS-CSS",
-			"title": "ChromaGrid",
-			"description": "A grid of grayscale photo cards where a spotlight follows the cursor and brings back color.",
-			"type": "registry:component",
-			"dependencies": [],
-			"registryDependencies": [],
-			"files": [
-				{
-					"type": "registry:file",
-					"path": "ChromaGrid.css",
-					"target": "@components/ChromaGrid.css"
-				},
-				{
-					"type": "registry:component",
-					"path": "ChromaGrid.jsx"
-				}
-			]
-		},
-		{
-			"name": "ChromaGrid-JS-TW",
-			"title": "ChromaGrid",
-			"description": "A grid of grayscale photo cards where a spotlight follows the cursor and brings back color.",
-			"type": "registry:component",
-			"dependencies": [],
-			"registryDependencies": [],
-			"files": [
-				{
-					"type": "registry:component",
-					"path": "ChromaGrid/ChromaGrid.jsx"
-				}
-			]
-		},
-		{
-			"name": "ChromaGrid-TS-CSS",
-			"title": "ChromaGrid",
-			"description": "A grid of grayscale photo cards where a spotlight follows the cursor and brings back color.",
-			"type": "registry:component",
-			"dependencies": [],
-			"registryDependencies": [],
-			"files": [
-				{
-					"type": "registry:file",
-					"path": "ChromaGrid.css",
-					"target": "@components/ChromaGrid.css"
-				},
-				{
-					"type": "registry:component",
-					"path": "ChromaGrid.tsx"
-				}
-			]
-		},
-		{
-			"name": "ChromaGrid-TS-TW",
-			"title": "ChromaGrid",
-			"description": "A grid of grayscale photo cards where a spotlight follows the cursor and brings back color.",
-			"type": "registry:component",
-			"dependencies": [],
-			"registryDependencies": [],
-			"files": [
-				{
-					"type": "registry:component",
-					"path": "ChromaGrid/ChromaGrid.tsx"
-				}
-			]
-		},
-		{
-			"name": "ImageCompare-JS-CSS",
-			"title": "ImageCompare",
-			"description": "Before and after image slider that follows the pointer or a drag, with labelled edges, autoplay and arrow key control.",
-			"type": "registry:component",
-			"dependencies": [
-				"motion@^12.23.12"
-			],
-			"registryDependencies": [],
-			"files": [
-				{
-					"type": "registry:file",
-					"path": "ImageCompare.css",
-					"target": "@components/ImageCompare.css"
-				},
-				{
-					"type": "registry:component",
-					"path": "ImageCompare.jsx"
-				}
-			]
-		},
-		{
-			"name": "ImageCompare-JS-TW",
-			"title": "ImageCompare",
-			"description": "Before and after image slider that follows the pointer or a drag, with labelled edges, autoplay and arrow key control.",
-			"type": "registry:component",
-			"dependencies": [
-				"motion@^12.23.12"
-			],
-			"registryDependencies": [],
-			"files": [
-				{
-					"type": "registry:component",
-					"path": "ImageCompare/ImageCompare.jsx"
-				}
-			]
-		},
-		{
-			"name": "ImageCompare-TS-CSS",
-			"title": "ImageCompare",
-			"description": "Before and after image slider that follows the pointer or a drag, with labelled edges, autoplay and arrow key control.",
-			"type": "registry:component",
-			"dependencies": [
-				"motion@^12.23.12"
-			],
-			"registryDependencies": [],
-			"files": [
-				{
-					"type": "registry:file",
-					"path": "ImageCompare.css",
-					"target": "@components/ImageCompare.css"
-				},
-				{
-					"type": "registry:component",
-					"path": "ImageCompare.tsx"
-				}
-			]
-		},
-		{
-			"name": "ImageCompare-TS-TW",
-			"title": "ImageCompare",
-			"description": "Before and after image slider that follows the pointer or a drag, with labelled edges, autoplay and arrow key control.",
-			"type": "registry:component",
-			"dependencies": [
-				"motion@^12.23.12"
-			],
-			"registryDependencies": [],
-			"files": [
-				{
-					"type": "registry:component",
-					"path": "ImageCompare/ImageCompare.tsx"
 				}
 			]
 		},
@@ -6702,80 +5578,6 @@
 				{
 					"type": "registry:component",
 					"path": "Folder/Folder.tsx"
-				}
-			]
-		},
-		{
-			"name": "StaggeredMenu-JS-CSS",
-			"title": "StaggeredMenu",
-			"description": "Menu with staggered item animations and smooth transitions on open/close.",
-			"type": "registry:component",
-			"dependencies": [
-				"gsap@^3.13.0"
-			],
-			"registryDependencies": [],
-			"files": [
-				{
-					"type": "registry:file",
-					"path": "StaggeredMenu.css",
-					"target": "@components/StaggeredMenu.css"
-				},
-				{
-					"type": "registry:component",
-					"path": "StaggeredMenu.jsx"
-				}
-			]
-		},
-		{
-			"name": "StaggeredMenu-JS-TW",
-			"title": "StaggeredMenu",
-			"description": "Menu with staggered item animations and smooth transitions on open/close.",
-			"type": "registry:component",
-			"dependencies": [
-				"gsap@^3.13.0"
-			],
-			"registryDependencies": [],
-			"files": [
-				{
-					"type": "registry:component",
-					"path": "StaggeredMenu/StaggeredMenu.jsx"
-				}
-			]
-		},
-		{
-			"name": "StaggeredMenu-TS-CSS",
-			"title": "StaggeredMenu",
-			"description": "Menu with staggered item animations and smooth transitions on open/close.",
-			"type": "registry:component",
-			"dependencies": [
-				"gsap@^3.13.0"
-			],
-			"registryDependencies": [],
-			"files": [
-				{
-					"type": "registry:file",
-					"path": "StaggeredMenu.css",
-					"target": "@components/StaggeredMenu.css"
-				},
-				{
-					"type": "registry:component",
-					"path": "StaggeredMenu.tsx"
-				}
-			]
-		},
-		{
-			"name": "StaggeredMenu-TS-TW",
-			"title": "StaggeredMenu",
-			"description": "Menu with staggered item animations and smooth transitions on open/close.",
-			"type": "registry:component",
-			"dependencies": [
-				"gsap@^3.13.0"
-			],
-			"registryDependencies": [],
-			"files": [
-				{
-					"type": "registry:component",
-					"path": "StaggeredMenu/StaggeredMenu.tsx"
 				}
 			]
 		},
@@ -7004,146 +5806,6 @@
 			]
 		},
 		{
-			"name": "Dock-JS-CSS",
-			"title": "Dock",
-			"description": "macOS style dock with smooth magnification, launch bounce, badges and context menus.",
-			"type": "registry:component",
-			"dependencies": [
-				"react-dom@^19.0.0"
-			],
-			"registryDependencies": [],
-			"files": [
-				{
-					"type": "registry:file",
-					"path": "Dock.css",
-					"target": "@components/Dock.css"
-				},
-				{
-					"type": "registry:component",
-					"path": "Dock.jsx"
-				}
-			]
-		},
-		{
-			"name": "Dock-JS-TW",
-			"title": "Dock",
-			"description": "macOS style dock with smooth magnification, launch bounce, badges and context menus.",
-			"type": "registry:component",
-			"dependencies": [
-				"react-dom@^19.0.0"
-			],
-			"registryDependencies": [],
-			"files": [
-				{
-					"type": "registry:component",
-					"path": "Dock/Dock.jsx"
-				}
-			]
-		},
-		{
-			"name": "Dock-TS-CSS",
-			"title": "Dock",
-			"description": "macOS style dock with smooth magnification, launch bounce, badges and context menus.",
-			"type": "registry:component",
-			"dependencies": [
-				"react-dom@^19.0.0"
-			],
-			"registryDependencies": [],
-			"files": [
-				{
-					"type": "registry:file",
-					"path": "Dock.css",
-					"target": "@components/Dock.css"
-				},
-				{
-					"type": "registry:component",
-					"path": "Dock.tsx"
-				}
-			]
-		},
-		{
-			"name": "Dock-TS-TW",
-			"title": "Dock",
-			"description": "macOS style dock with smooth magnification, launch bounce, badges and context menus.",
-			"type": "registry:component",
-			"dependencies": [
-				"react-dom@^19.0.0"
-			],
-			"registryDependencies": [],
-			"files": [
-				{
-					"type": "registry:component",
-					"path": "Dock/Dock.tsx"
-				}
-			]
-		},
-		{
-			"name": "GooeyNav-JS-CSS",
-			"title": "GooeyNav",
-			"description": "A navigation bar whose active pill breaks into goo that flows over to the item you pick.",
-			"type": "registry:component",
-			"dependencies": [],
-			"registryDependencies": [],
-			"files": [
-				{
-					"type": "registry:file",
-					"path": "GooeyNav.css",
-					"target": "@components/GooeyNav.css"
-				},
-				{
-					"type": "registry:component",
-					"path": "GooeyNav.jsx"
-				}
-			]
-		},
-		{
-			"name": "GooeyNav-JS-TW",
-			"title": "GooeyNav",
-			"description": "A navigation bar whose active pill breaks into goo that flows over to the item you pick.",
-			"type": "registry:component",
-			"dependencies": [],
-			"registryDependencies": [],
-			"files": [
-				{
-					"type": "registry:component",
-					"path": "GooeyNav/GooeyNav.jsx"
-				}
-			]
-		},
-		{
-			"name": "GooeyNav-TS-CSS",
-			"title": "GooeyNav",
-			"description": "A navigation bar whose active pill breaks into goo that flows over to the item you pick.",
-			"type": "registry:component",
-			"dependencies": [],
-			"registryDependencies": [],
-			"files": [
-				{
-					"type": "registry:file",
-					"path": "GooeyNav.css",
-					"target": "@components/GooeyNav.css"
-				},
-				{
-					"type": "registry:component",
-					"path": "GooeyNav.tsx"
-				}
-			]
-		},
-		{
-			"name": "GooeyNav-TS-TW",
-			"title": "GooeyNav",
-			"description": "A navigation bar whose active pill breaks into goo that flows over to the item you pick.",
-			"type": "registry:component",
-			"dependencies": [],
-			"registryDependencies": [],
-			"files": [
-				{
-					"type": "registry:component",
-					"path": "GooeyNav/GooeyNav.tsx"
-				}
-			]
-		},
-		{
 			"name": "PixelCard-JS-CSS",
 			"title": "PixelCard",
 			"description": "A card that fills with twinkling pixels on hover, rippling out from the center or the cursor.",
@@ -7206,84 +5868,6 @@
 				{
 					"type": "registry:component",
 					"path": "PixelCard/PixelCard.tsx"
-				}
-			]
-		},
-		{
-			"name": "Carousel-JS-CSS",
-			"title": "Carousel",
-			"description": "Swipeable cards for feature tours, stories and galleries, with five transitions and an autoplay timer.",
-			"type": "registry:component",
-			"dependencies": [
-				"@hugeicons/react@^1.1.10",
-				"@hugeicons/core-free-icons@^4.3.3"
-			],
-			"registryDependencies": [],
-			"files": [
-				{
-					"type": "registry:file",
-					"path": "Carousel.css",
-					"target": "@components/Carousel.css"
-				},
-				{
-					"type": "registry:component",
-					"path": "Carousel.jsx"
-				}
-			]
-		},
-		{
-			"name": "Carousel-JS-TW",
-			"title": "Carousel",
-			"description": "Swipeable cards for feature tours, stories and galleries, with five transitions and an autoplay timer.",
-			"type": "registry:component",
-			"dependencies": [
-				"@hugeicons/react@^1.1.10",
-				"@hugeicons/core-free-icons@^4.3.3"
-			],
-			"registryDependencies": [],
-			"files": [
-				{
-					"type": "registry:component",
-					"path": "Carousel/Carousel.jsx"
-				}
-			]
-		},
-		{
-			"name": "Carousel-TS-CSS",
-			"title": "Carousel",
-			"description": "Swipeable cards for feature tours, stories and galleries, with five transitions and an autoplay timer.",
-			"type": "registry:component",
-			"dependencies": [
-				"@hugeicons/react@^1.1.10",
-				"@hugeicons/core-free-icons@^4.3.3"
-			],
-			"registryDependencies": [],
-			"files": [
-				{
-					"type": "registry:file",
-					"path": "Carousel.css",
-					"target": "@components/Carousel.css"
-				},
-				{
-					"type": "registry:component",
-					"path": "Carousel.tsx"
-				}
-			]
-		},
-		{
-			"name": "Carousel-TS-TW",
-			"title": "Carousel",
-			"description": "Swipeable cards for feature tours, stories and galleries, with five transitions and an autoplay timer.",
-			"type": "registry:component",
-			"dependencies": [
-				"@hugeicons/react@^1.1.10",
-				"@hugeicons/core-free-icons@^4.3.3"
-			],
-			"registryDependencies": [],
-			"files": [
-				{
-					"type": "registry:component",
-					"path": "Carousel/Carousel.tsx"
 				}
 			]
 		},
@@ -7774,72 +6358,6 @@
 			]
 		},
 		{
-			"name": "InfiniteMenu-JS-CSS",
-			"title": "InfiniteMenu",
-			"description": "A draggable sphere of image tiles that snaps the nearest one forward and shows its title.",
-			"type": "registry:component",
-			"dependencies": [],
-			"registryDependencies": [],
-			"files": [
-				{
-					"type": "registry:file",
-					"path": "InfiniteMenu.css",
-					"target": "@components/InfiniteMenu.css"
-				},
-				{
-					"type": "registry:component",
-					"path": "InfiniteMenu.jsx"
-				}
-			]
-		},
-		{
-			"name": "InfiniteMenu-JS-TW",
-			"title": "InfiniteMenu",
-			"description": "A draggable sphere of image tiles that snaps the nearest one forward and shows its title.",
-			"type": "registry:component",
-			"dependencies": [],
-			"registryDependencies": [],
-			"files": [
-				{
-					"type": "registry:component",
-					"path": "InfiniteMenu/InfiniteMenu.jsx"
-				}
-			]
-		},
-		{
-			"name": "InfiniteMenu-TS-CSS",
-			"title": "InfiniteMenu",
-			"description": "A draggable sphere of image tiles that snaps the nearest one forward and shows its title.",
-			"type": "registry:component",
-			"dependencies": [],
-			"registryDependencies": [],
-			"files": [
-				{
-					"type": "registry:file",
-					"path": "InfiniteMenu.css",
-					"target": "@components/InfiniteMenu.css"
-				},
-				{
-					"type": "registry:component",
-					"path": "InfiniteMenu.tsx"
-				}
-			]
-		},
-		{
-			"name": "InfiniteMenu-TS-TW",
-			"title": "InfiniteMenu",
-			"description": "A draggable sphere of image tiles that snaps the nearest one forward and shows its title.",
-			"type": "registry:component",
-			"dependencies": [],
-			"registryDependencies": [],
-			"files": [
-				{
-					"type": "registry:component",
-					"path": "InfiniteMenu/InfiniteMenu.tsx"
-				}
-			]
-		},
-		{
 			"name": "Stepper-JS-CSS",
 			"title": "Stepper",
 			"description": "A multi-step flow with a gliding step indicator, spring transitions and horizontal or vertical layouts.",
@@ -8178,72 +6696,6 @@
 				{
 					"type": "registry:component",
 					"path": "DeployPipeline/DeployPipeline.tsx"
-				}
-			]
-		},
-		{
-			"name": "IconDock-JS-CSS",
-			"title": "IconDock",
-			"description": "Dock of tool icons whose liquid highlight pours between items, with an optional labelled pill layout.",
-			"type": "registry:component",
-			"dependencies": [],
-			"registryDependencies": [],
-			"files": [
-				{
-					"type": "registry:file",
-					"path": "IconDock.css",
-					"target": "@components/IconDock.css"
-				},
-				{
-					"type": "registry:component",
-					"path": "IconDock.jsx"
-				}
-			]
-		},
-		{
-			"name": "IconDock-JS-TW",
-			"title": "IconDock",
-			"description": "Dock of tool icons whose liquid highlight pours between items, with an optional labelled pill layout.",
-			"type": "registry:component",
-			"dependencies": [],
-			"registryDependencies": [],
-			"files": [
-				{
-					"type": "registry:component",
-					"path": "IconDock/IconDock.jsx"
-				}
-			]
-		},
-		{
-			"name": "IconDock-TS-CSS",
-			"title": "IconDock",
-			"description": "Dock of tool icons whose liquid highlight pours between items, with an optional labelled pill layout.",
-			"type": "registry:component",
-			"dependencies": [],
-			"registryDependencies": [],
-			"files": [
-				{
-					"type": "registry:file",
-					"path": "IconDock.css",
-					"target": "@components/IconDock.css"
-				},
-				{
-					"type": "registry:component",
-					"path": "IconDock.tsx"
-				}
-			]
-		},
-		{
-			"name": "IconDock-TS-TW",
-			"title": "IconDock",
-			"description": "Dock of tool icons whose liquid highlight pours between items, with an optional labelled pill layout.",
-			"type": "registry:component",
-			"dependencies": [],
-			"registryDependencies": [],
-			"files": [
-				{
-					"type": "registry:component",
-					"path": "IconDock/IconDock.tsx"
 				}
 			]
 		},
@@ -8770,6 +7222,1620 @@
 				{
 					"type": "registry:component",
 					"path": "Globe3D/Globe3D.tsx"
+				}
+			]
+		},
+		{
+			"name": "Shape-JS-CSS",
+			"title": "Shape",
+			"description": "Twelve vector contours with solid, outline and gradient fills and a slow breathing motion, for card accents, empty states and dividers.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "Shape.css",
+					"target": "@components/Shape.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "Shape.jsx"
+				}
+			]
+		},
+		{
+			"name": "Shape-JS-TW",
+			"title": "Shape",
+			"description": "Twelve vector contours with solid, outline and gradient fills and a slow breathing motion, for card accents, empty states and dividers.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "Shape/Shape.jsx"
+				}
+			]
+		},
+		{
+			"name": "Shape-TS-CSS",
+			"title": "Shape",
+			"description": "Twelve vector contours with solid, outline and gradient fills and a slow breathing motion, for card accents, empty states and dividers.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "Shape.css",
+					"target": "@components/Shape.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "Shape.tsx"
+				}
+			]
+		},
+		{
+			"name": "Shape-TS-TW",
+			"title": "Shape",
+			"description": "Twelve vector contours with solid, outline and gradient fills and a slow breathing motion, for card accents, empty states and dividers.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "Shape/Shape.tsx"
+				}
+			]
+		},
+		{
+			"name": "Breadcrumbs-JS-CSS",
+			"title": "Breadcrumbs",
+			"description": "A breadcrumb trail with chevron, slash, dot or arrow separators, plain or as chips.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "Breadcrumbs.css",
+					"target": "@components/Breadcrumbs.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "Breadcrumbs.jsx"
+				}
+			]
+		},
+		{
+			"name": "Breadcrumbs-JS-TW",
+			"title": "Breadcrumbs",
+			"description": "A breadcrumb trail with chevron, slash, dot or arrow separators, plain or as chips.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "Breadcrumbs/Breadcrumbs.jsx"
+				}
+			]
+		},
+		{
+			"name": "Breadcrumbs-TS-CSS",
+			"title": "Breadcrumbs",
+			"description": "A breadcrumb trail with chevron, slash, dot or arrow separators, plain or as chips.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "Breadcrumbs.css",
+					"target": "@components/Breadcrumbs.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "Breadcrumbs.tsx"
+				}
+			]
+		},
+		{
+			"name": "Breadcrumbs-TS-TW",
+			"title": "Breadcrumbs",
+			"description": "A breadcrumb trail with chevron, slash, dot or arrow separators, plain or as chips.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "Breadcrumbs/Breadcrumbs.tsx"
+				}
+			]
+		},
+		{
+			"name": "CardNav-JS-CSS",
+			"title": "CardNav",
+			"description": "A navigation bar that springs open into a row of cards, each with its own links.",
+			"type": "registry:component",
+			"dependencies": [
+				"@hugeicons/react@^1.1.10",
+				"@hugeicons/core-free-icons@^4.3.3"
+			],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "CardNav.css",
+					"target": "@components/CardNav.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "CardNav.jsx"
+				}
+			]
+		},
+		{
+			"name": "CardNav-JS-TW",
+			"title": "CardNav",
+			"description": "A navigation bar that springs open into a row of cards, each with its own links.",
+			"type": "registry:component",
+			"dependencies": [
+				"@hugeicons/react@^1.1.10",
+				"@hugeicons/core-free-icons@^4.3.3"
+			],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "CardNav/CardNav.jsx"
+				}
+			]
+		},
+		{
+			"name": "CardNav-TS-CSS",
+			"title": "CardNav",
+			"description": "A navigation bar that springs open into a row of cards, each with its own links.",
+			"type": "registry:component",
+			"dependencies": [
+				"@hugeicons/react@^1.1.10",
+				"@hugeicons/core-free-icons@^4.3.3"
+			],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "CardNav.css",
+					"target": "@components/CardNav.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "CardNav.tsx"
+				}
+			]
+		},
+		{
+			"name": "CardNav-TS-TW",
+			"title": "CardNav",
+			"description": "A navigation bar that springs open into a row of cards, each with its own links.",
+			"type": "registry:component",
+			"dependencies": [
+				"@hugeicons/react@^1.1.10",
+				"@hugeicons/core-free-icons@^4.3.3"
+			],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "CardNav/CardNav.tsx"
+				}
+			]
+		},
+		{
+			"name": "LineSidebar-JS-CSS",
+			"title": "LineSidebar",
+			"description": "Static list navigation with a cursor-proximity effect that shifts and highlights nearby items.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "LineSidebar.css",
+					"target": "@components/LineSidebar.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "LineSidebar.jsx"
+				}
+			]
+		},
+		{
+			"name": "LineSidebar-JS-TW",
+			"title": "LineSidebar",
+			"description": "Static list navigation with a cursor-proximity effect that shifts and highlights nearby items.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "LineSidebar/LineSidebar.jsx"
+				}
+			]
+		},
+		{
+			"name": "LineSidebar-TS-CSS",
+			"title": "LineSidebar",
+			"description": "Static list navigation with a cursor-proximity effect that shifts and highlights nearby items.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "LineSidebar.css",
+					"target": "@components/LineSidebar.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "LineSidebar.tsx"
+				}
+			]
+		},
+		{
+			"name": "LineSidebar-TS-TW",
+			"title": "LineSidebar",
+			"description": "Static list navigation with a cursor-proximity effect that shifts and highlights nearby items.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "LineSidebar/LineSidebar.tsx"
+				}
+			]
+		},
+		{
+			"name": "PillNav-JS-CSS",
+			"title": "PillNav",
+			"description": "A pill navigation bar where a fill rises through each link as its label rolls over, with a sliding active dot.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "PillNav.css",
+					"target": "@components/PillNav.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "PillNav.jsx"
+				}
+			]
+		},
+		{
+			"name": "PillNav-JS-TW",
+			"title": "PillNav",
+			"description": "A pill navigation bar where a fill rises through each link as its label rolls over, with a sliding active dot.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "PillNav/PillNav.jsx"
+				}
+			]
+		},
+		{
+			"name": "PillNav-TS-CSS",
+			"title": "PillNav",
+			"description": "A pill navigation bar where a fill rises through each link as its label rolls over, with a sliding active dot.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "PillNav.css",
+					"target": "@components/PillNav.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "PillNav.tsx"
+				}
+			]
+		},
+		{
+			"name": "PillNav-TS-TW",
+			"title": "PillNav",
+			"description": "A pill navigation bar where a fill rises through each link as its label rolls over, with a sliding active dot.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "PillNav/PillNav.tsx"
+				}
+			]
+		},
+		{
+			"name": "GooeyNav-JS-CSS",
+			"title": "GooeyNav",
+			"description": "A navigation bar whose active pill breaks into goo that flows over to the item you pick.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "GooeyNav.css",
+					"target": "@components/GooeyNav.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "GooeyNav.jsx"
+				}
+			]
+		},
+		{
+			"name": "GooeyNav-JS-TW",
+			"title": "GooeyNav",
+			"description": "A navigation bar whose active pill breaks into goo that flows over to the item you pick.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "GooeyNav/GooeyNav.jsx"
+				}
+			]
+		},
+		{
+			"name": "GooeyNav-TS-CSS",
+			"title": "GooeyNav",
+			"description": "A navigation bar whose active pill breaks into goo that flows over to the item you pick.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "GooeyNav.css",
+					"target": "@components/GooeyNav.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "GooeyNav.tsx"
+				}
+			]
+		},
+		{
+			"name": "GooeyNav-TS-TW",
+			"title": "GooeyNav",
+			"description": "A navigation bar whose active pill breaks into goo that flows over to the item you pick.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "GooeyNav/GooeyNav.tsx"
+				}
+			]
+		},
+		{
+			"name": "StaggeredMenu-JS-CSS",
+			"title": "StaggeredMenu",
+			"description": "Menu with staggered item animations and smooth transitions on open/close.",
+			"type": "registry:component",
+			"dependencies": [
+				"gsap@^3.13.0"
+			],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "StaggeredMenu.css",
+					"target": "@components/StaggeredMenu.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "StaggeredMenu.jsx"
+				}
+			]
+		},
+		{
+			"name": "StaggeredMenu-JS-TW",
+			"title": "StaggeredMenu",
+			"description": "Menu with staggered item animations and smooth transitions on open/close.",
+			"type": "registry:component",
+			"dependencies": [
+				"gsap@^3.13.0"
+			],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "StaggeredMenu/StaggeredMenu.jsx"
+				}
+			]
+		},
+		{
+			"name": "StaggeredMenu-TS-CSS",
+			"title": "StaggeredMenu",
+			"description": "Menu with staggered item animations and smooth transitions on open/close.",
+			"type": "registry:component",
+			"dependencies": [
+				"gsap@^3.13.0"
+			],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "StaggeredMenu.css",
+					"target": "@components/StaggeredMenu.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "StaggeredMenu.tsx"
+				}
+			]
+		},
+		{
+			"name": "StaggeredMenu-TS-TW",
+			"title": "StaggeredMenu",
+			"description": "Menu with staggered item animations and smooth transitions on open/close.",
+			"type": "registry:component",
+			"dependencies": [
+				"gsap@^3.13.0"
+			],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "StaggeredMenu/StaggeredMenu.tsx"
+				}
+			]
+		},
+		{
+			"name": "Dock-JS-CSS",
+			"title": "Dock",
+			"description": "macOS style dock with smooth magnification, launch bounce, badges and context menus.",
+			"type": "registry:component",
+			"dependencies": [
+				"react-dom@^19.0.0"
+			],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "Dock.css",
+					"target": "@components/Dock.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "Dock.jsx"
+				}
+			]
+		},
+		{
+			"name": "Dock-JS-TW",
+			"title": "Dock",
+			"description": "macOS style dock with smooth magnification, launch bounce, badges and context menus.",
+			"type": "registry:component",
+			"dependencies": [
+				"react-dom@^19.0.0"
+			],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "Dock/Dock.jsx"
+				}
+			]
+		},
+		{
+			"name": "Dock-TS-CSS",
+			"title": "Dock",
+			"description": "macOS style dock with smooth magnification, launch bounce, badges and context menus.",
+			"type": "registry:component",
+			"dependencies": [
+				"react-dom@^19.0.0"
+			],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "Dock.css",
+					"target": "@components/Dock.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "Dock.tsx"
+				}
+			]
+		},
+		{
+			"name": "Dock-TS-TW",
+			"title": "Dock",
+			"description": "macOS style dock with smooth magnification, launch bounce, badges and context menus.",
+			"type": "registry:component",
+			"dependencies": [
+				"react-dom@^19.0.0"
+			],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "Dock/Dock.tsx"
+				}
+			]
+		},
+		{
+			"name": "IconDock-JS-CSS",
+			"title": "IconDock",
+			"description": "Dock of tool icons whose liquid highlight pours between items, with an optional labelled pill layout.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "IconDock.css",
+					"target": "@components/IconDock.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "IconDock.jsx"
+				}
+			]
+		},
+		{
+			"name": "IconDock-JS-TW",
+			"title": "IconDock",
+			"description": "Dock of tool icons whose liquid highlight pours between items, with an optional labelled pill layout.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "IconDock/IconDock.jsx"
+				}
+			]
+		},
+		{
+			"name": "IconDock-TS-CSS",
+			"title": "IconDock",
+			"description": "Dock of tool icons whose liquid highlight pours between items, with an optional labelled pill layout.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "IconDock.css",
+					"target": "@components/IconDock.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "IconDock.tsx"
+				}
+			]
+		},
+		{
+			"name": "IconDock-TS-TW",
+			"title": "IconDock",
+			"description": "Dock of tool icons whose liquid highlight pours between items, with an optional labelled pill layout.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "IconDock/IconDock.tsx"
+				}
+			]
+		},
+		{
+			"name": "OptionWheel-JS-CSS",
+			"title": "OptionWheel",
+			"description": "Curved option picker that spins with scroll, drag or arrow keys, tilting items away.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "OptionWheel.css",
+					"target": "@components/OptionWheel.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "OptionWheel.jsx"
+				}
+			]
+		},
+		{
+			"name": "OptionWheel-JS-TW",
+			"title": "OptionWheel",
+			"description": "Curved option picker that spins with scroll, drag or arrow keys, tilting items away.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "OptionWheel/OptionWheel.jsx"
+				}
+			]
+		},
+		{
+			"name": "OptionWheel-TS-CSS",
+			"title": "OptionWheel",
+			"description": "Curved option picker that spins with scroll, drag or arrow keys, tilting items away.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "OptionWheel.css",
+					"target": "@components/OptionWheel.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "OptionWheel.tsx"
+				}
+			]
+		},
+		{
+			"name": "OptionWheel-TS-TW",
+			"title": "OptionWheel",
+			"description": "Curved option picker that spins with scroll, drag or arrow keys, tilting items away.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "OptionWheel/OptionWheel.tsx"
+				}
+			]
+		},
+		{
+			"name": "CircularCarousel-JS-CSS",
+			"title": "CircularCarousel",
+			"description": "A 3D ring of images with bendable cards, momentum drag, snapping and click to focus.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "CircularCarousel.css",
+					"target": "@components/CircularCarousel.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "CircularCarousel.jsx"
+				}
+			]
+		},
+		{
+			"name": "CircularCarousel-JS-TW",
+			"title": "CircularCarousel",
+			"description": "A 3D ring of images with bendable cards, momentum drag, snapping and click to focus.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "CircularCarousel/CircularCarousel.jsx"
+				}
+			]
+		},
+		{
+			"name": "CircularCarousel-TS-CSS",
+			"title": "CircularCarousel",
+			"description": "A 3D ring of images with bendable cards, momentum drag, snapping and click to focus.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "CircularCarousel.css",
+					"target": "@components/CircularCarousel.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "CircularCarousel.tsx"
+				}
+			]
+		},
+		{
+			"name": "CircularCarousel-TS-TW",
+			"title": "CircularCarousel",
+			"description": "A 3D ring of images with bendable cards, momentum drag, snapping and click to focus.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "CircularCarousel/CircularCarousel.tsx"
+				}
+			]
+		},
+		{
+			"name": "FlexCarousel-JS-CSS",
+			"title": "FlexCarousel",
+			"description": "An infinite image row that flows through invisible liquid glass at its edges.",
+			"type": "registry:component",
+			"dependencies": [
+				"ogl@^1.0.11"
+			],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "FlexCarousel.css",
+					"target": "@components/FlexCarousel.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "FlexCarousel.jsx"
+				}
+			]
+		},
+		{
+			"name": "FlexCarousel-JS-TW",
+			"title": "FlexCarousel",
+			"description": "An infinite image row that flows through invisible liquid glass at its edges.",
+			"type": "registry:component",
+			"dependencies": [
+				"ogl@^1.0.11"
+			],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "FlexCarousel/FlexCarousel.jsx"
+				}
+			]
+		},
+		{
+			"name": "FlexCarousel-TS-CSS",
+			"title": "FlexCarousel",
+			"description": "An infinite image row that flows through invisible liquid glass at its edges.",
+			"type": "registry:component",
+			"dependencies": [
+				"ogl@^1.0.11"
+			],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "FlexCarousel.css",
+					"target": "@components/FlexCarousel.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "FlexCarousel.tsx"
+				}
+			]
+		},
+		{
+			"name": "FlexCarousel-TS-TW",
+			"title": "FlexCarousel",
+			"description": "An infinite image row that flows through invisible liquid glass at its edges.",
+			"type": "registry:component",
+			"dependencies": [
+				"ogl@^1.0.11"
+			],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "FlexCarousel/FlexCarousel.tsx"
+				}
+			]
+		},
+		{
+			"name": "InfiniteSpiral-JS-CSS",
+			"title": "InfiniteSpiral",
+			"description": "An endlessly looping 3D helix of images with adjustable motion, depth and spacing.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "InfiniteSpiral.css",
+					"target": "@components/InfiniteSpiral.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "InfiniteSpiral.jsx"
+				}
+			]
+		},
+		{
+			"name": "InfiniteSpiral-JS-TW",
+			"title": "InfiniteSpiral",
+			"description": "An endlessly looping 3D helix of images with adjustable motion, depth and spacing.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "InfiniteSpiral/InfiniteSpiral.jsx"
+				}
+			]
+		},
+		{
+			"name": "InfiniteSpiral-TS-CSS",
+			"title": "InfiniteSpiral",
+			"description": "An endlessly looping 3D helix of images with adjustable motion, depth and spacing.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "InfiniteSpiral.css",
+					"target": "@components/InfiniteSpiral.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "InfiniteSpiral.tsx"
+				}
+			]
+		},
+		{
+			"name": "InfiniteSpiral-TS-TW",
+			"title": "InfiniteSpiral",
+			"description": "An endlessly looping 3D helix of images with adjustable motion, depth and spacing.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "InfiniteSpiral/InfiniteSpiral.tsx"
+				}
+			]
+		},
+		{
+			"name": "DepthCarousel-JS-CSS",
+			"title": "DepthCarousel",
+			"description": "Cards recede into depth on a 3D rail, with drag, keyboard and auto-advance.",
+			"type": "registry:component",
+			"dependencies": [
+				"gsap@^3.13.0"
+			],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "DepthCarousel.css",
+					"target": "@components/DepthCarousel.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "DepthCarousel.jsx"
+				}
+			]
+		},
+		{
+			"name": "DepthCarousel-JS-TW",
+			"title": "DepthCarousel",
+			"description": "Cards recede into depth on a 3D rail, with drag, keyboard and auto-advance.",
+			"type": "registry:component",
+			"dependencies": [
+				"gsap@^3.13.0"
+			],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "DepthCarousel/DepthCarousel.jsx"
+				}
+			]
+		},
+		{
+			"name": "DepthCarousel-TS-CSS",
+			"title": "DepthCarousel",
+			"description": "Cards recede into depth on a 3D rail, with drag, keyboard and auto-advance.",
+			"type": "registry:component",
+			"dependencies": [
+				"gsap@^3.13.0"
+			],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "DepthCarousel.css",
+					"target": "@components/DepthCarousel.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "DepthCarousel.tsx"
+				}
+			]
+		},
+		{
+			"name": "DepthCarousel-TS-TW",
+			"title": "DepthCarousel",
+			"description": "Cards recede into depth on a 3D rail, with drag, keyboard and auto-advance.",
+			"type": "registry:component",
+			"dependencies": [
+				"gsap@^3.13.0"
+			],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "DepthCarousel/DepthCarousel.tsx"
+				}
+			]
+		},
+		{
+			"name": "DriftWall-JS-CSS",
+			"title": "DriftWall",
+			"description": "An endless perspective wall of tiles drifting past, lifting on hover.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "DriftWall.css",
+					"target": "@components/DriftWall.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "DriftWall.jsx"
+				}
+			]
+		},
+		{
+			"name": "DriftWall-JS-TW",
+			"title": "DriftWall",
+			"description": "An endless perspective wall of tiles drifting past, lifting on hover.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "DriftWall/DriftWall.jsx"
+				}
+			]
+		},
+		{
+			"name": "DriftWall-TS-CSS",
+			"title": "DriftWall",
+			"description": "An endless perspective wall of tiles drifting past, lifting on hover.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "DriftWall.css",
+					"target": "@components/DriftWall.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "DriftWall.tsx"
+				}
+			]
+		},
+		{
+			"name": "DriftWall-TS-TW",
+			"title": "DriftWall",
+			"description": "An endless perspective wall of tiles drifting past, lifting on hover.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "DriftWall/DriftWall.tsx"
+				}
+			]
+		},
+		{
+			"name": "AccordionGallery-JS-CSS",
+			"title": "AccordionGallery",
+			"description": "Panels expand on hover or focus, revealing parallax imagery and captions.",
+			"type": "registry:component",
+			"dependencies": [
+				"gsap@^3.13.0"
+			],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "AccordionGallery.css",
+					"target": "@components/AccordionGallery.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "AccordionGallery.jsx"
+				}
+			]
+		},
+		{
+			"name": "AccordionGallery-JS-TW",
+			"title": "AccordionGallery",
+			"description": "Panels expand on hover or focus, revealing parallax imagery and captions.",
+			"type": "registry:component",
+			"dependencies": [
+				"gsap@^3.13.0"
+			],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "AccordionGallery/AccordionGallery.jsx"
+				}
+			]
+		},
+		{
+			"name": "AccordionGallery-TS-CSS",
+			"title": "AccordionGallery",
+			"description": "Panels expand on hover or focus, revealing parallax imagery and captions.",
+			"type": "registry:component",
+			"dependencies": [
+				"gsap@^3.13.0"
+			],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "AccordionGallery.css",
+					"target": "@components/AccordionGallery.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "AccordionGallery.tsx"
+				}
+			]
+		},
+		{
+			"name": "AccordionGallery-TS-TW",
+			"title": "AccordionGallery",
+			"description": "Panels expand on hover or focus, revealing parallax imagery and captions.",
+			"type": "registry:component",
+			"dependencies": [
+				"gsap@^3.13.0"
+			],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "AccordionGallery/AccordionGallery.tsx"
+				}
+			]
+		},
+		{
+			"name": "CircularGallery-JS-CSS",
+			"title": "CircularGallery",
+			"description": "A curved image gallery you can drag, scroll or tab through, with cards that open to the full image.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "CircularGallery.css",
+					"target": "@components/CircularGallery.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "CircularGallery.jsx"
+				}
+			]
+		},
+		{
+			"name": "CircularGallery-JS-TW",
+			"title": "CircularGallery",
+			"description": "A curved image gallery you can drag, scroll or tab through, with cards that open to the full image.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "CircularGallery/CircularGallery.jsx"
+				}
+			]
+		},
+		{
+			"name": "CircularGallery-TS-CSS",
+			"title": "CircularGallery",
+			"description": "A curved image gallery you can drag, scroll or tab through, with cards that open to the full image.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "CircularGallery.css",
+					"target": "@components/CircularGallery.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "CircularGallery.tsx"
+				}
+			]
+		},
+		{
+			"name": "CircularGallery-TS-TW",
+			"title": "CircularGallery",
+			"description": "A curved image gallery you can drag, scroll or tab through, with cards that open to the full image.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "CircularGallery/CircularGallery.tsx"
+				}
+			]
+		},
+		{
+			"name": "DomeGallery-JS-CSS",
+			"title": "DomeGallery",
+			"description": "Immersive 3D dome gallery projecting images on a hemispheric surface.",
+			"type": "registry:component",
+			"dependencies": [
+				"@use-gesture/react@^10.2.27"
+			],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "DomeGallery.css",
+					"target": "@components/DomeGallery.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "DomeGallery.jsx"
+				}
+			]
+		},
+		{
+			"name": "DomeGallery-JS-TW",
+			"title": "DomeGallery",
+			"description": "Immersive 3D dome gallery projecting images on a hemispheric surface.",
+			"type": "registry:component",
+			"dependencies": [
+				"@use-gesture/react@^10.2.27"
+			],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "DomeGallery/DomeGallery.jsx"
+				}
+			]
+		},
+		{
+			"name": "DomeGallery-TS-CSS",
+			"title": "DomeGallery",
+			"description": "Immersive 3D dome gallery projecting images on a hemispheric surface.",
+			"type": "registry:component",
+			"dependencies": [
+				"@use-gesture/react@^10.2.27"
+			],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "DomeGallery.css",
+					"target": "@components/DomeGallery.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "DomeGallery.tsx"
+				}
+			]
+		},
+		{
+			"name": "DomeGallery-TS-TW",
+			"title": "DomeGallery",
+			"description": "Immersive 3D dome gallery projecting images on a hemispheric surface.",
+			"type": "registry:component",
+			"dependencies": [
+				"@use-gesture/react@^10.2.27"
+			],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "DomeGallery/DomeGallery.tsx"
+				}
+			]
+		},
+		{
+			"name": "Masonry-JS-CSS",
+			"title": "Masonry",
+			"description": "A masonry gallery that springs into place, reflows as it resizes and opens images in a lightbox.",
+			"type": "registry:component",
+			"dependencies": [
+				"react-dom@^19.0.0",
+				"@hugeicons/react@^1.1.10",
+				"@hugeicons/core-free-icons@^4.3.3"
+			],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "Masonry.css",
+					"target": "@components/Masonry.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "Masonry.jsx"
+				}
+			]
+		},
+		{
+			"name": "Masonry-JS-TW",
+			"title": "Masonry",
+			"description": "A masonry gallery that springs into place, reflows as it resizes and opens images in a lightbox.",
+			"type": "registry:component",
+			"dependencies": [
+				"react-dom@^19.0.0",
+				"@hugeicons/react@^1.1.10",
+				"@hugeicons/core-free-icons@^4.3.3"
+			],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "Masonry/Masonry.jsx"
+				}
+			]
+		},
+		{
+			"name": "Masonry-TS-CSS",
+			"title": "Masonry",
+			"description": "A masonry gallery that springs into place, reflows as it resizes and opens images in a lightbox.",
+			"type": "registry:component",
+			"dependencies": [
+				"react-dom@^19.0.0",
+				"@hugeicons/react@^1.1.10",
+				"@hugeicons/core-free-icons@^4.3.3"
+			],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "Masonry.css",
+					"target": "@components/Masonry.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "Masonry.tsx"
+				}
+			]
+		},
+		{
+			"name": "Masonry-TS-TW",
+			"title": "Masonry",
+			"description": "A masonry gallery that springs into place, reflows as it resizes and opens images in a lightbox.",
+			"type": "registry:component",
+			"dependencies": [
+				"react-dom@^19.0.0",
+				"@hugeicons/react@^1.1.10",
+				"@hugeicons/core-free-icons@^4.3.3"
+			],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "Masonry/Masonry.tsx"
+				}
+			]
+		},
+		{
+			"name": "ChromaGrid-JS-CSS",
+			"title": "ChromaGrid",
+			"description": "A grid of grayscale photo cards where a spotlight follows the cursor and brings back color.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "ChromaGrid.css",
+					"target": "@components/ChromaGrid.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "ChromaGrid.jsx"
+				}
+			]
+		},
+		{
+			"name": "ChromaGrid-JS-TW",
+			"title": "ChromaGrid",
+			"description": "A grid of grayscale photo cards where a spotlight follows the cursor and brings back color.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "ChromaGrid/ChromaGrid.jsx"
+				}
+			]
+		},
+		{
+			"name": "ChromaGrid-TS-CSS",
+			"title": "ChromaGrid",
+			"description": "A grid of grayscale photo cards where a spotlight follows the cursor and brings back color.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "ChromaGrid.css",
+					"target": "@components/ChromaGrid.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "ChromaGrid.tsx"
+				}
+			]
+		},
+		{
+			"name": "ChromaGrid-TS-TW",
+			"title": "ChromaGrid",
+			"description": "A grid of grayscale photo cards where a spotlight follows the cursor and brings back color.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "ChromaGrid/ChromaGrid.tsx"
+				}
+			]
+		},
+		{
+			"name": "InfiniteMenu-JS-CSS",
+			"title": "InfiniteMenu",
+			"description": "A draggable sphere of image tiles that snaps the nearest one forward and shows its title.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "InfiniteMenu.css",
+					"target": "@components/InfiniteMenu.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "InfiniteMenu.jsx"
+				}
+			]
+		},
+		{
+			"name": "InfiniteMenu-JS-TW",
+			"title": "InfiniteMenu",
+			"description": "A draggable sphere of image tiles that snaps the nearest one forward and shows its title.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "InfiniteMenu/InfiniteMenu.jsx"
+				}
+			]
+		},
+		{
+			"name": "InfiniteMenu-TS-CSS",
+			"title": "InfiniteMenu",
+			"description": "A draggable sphere of image tiles that snaps the nearest one forward and shows its title.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "InfiniteMenu.css",
+					"target": "@components/InfiniteMenu.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "InfiniteMenu.tsx"
+				}
+			]
+		},
+		{
+			"name": "InfiniteMenu-TS-TW",
+			"title": "InfiniteMenu",
+			"description": "A draggable sphere of image tiles that snaps the nearest one forward and shows its title.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "InfiniteMenu/InfiniteMenu.tsx"
+				}
+			]
+		},
+		{
+			"name": "Carousel-JS-CSS",
+			"title": "Carousel",
+			"description": "Swipeable cards for feature tours, stories and galleries, with five transitions and an autoplay timer.",
+			"type": "registry:component",
+			"dependencies": [
+				"@hugeicons/react@^1.1.10",
+				"@hugeicons/core-free-icons@^4.3.3"
+			],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "Carousel.css",
+					"target": "@components/Carousel.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "Carousel.jsx"
+				}
+			]
+		},
+		{
+			"name": "Carousel-JS-TW",
+			"title": "Carousel",
+			"description": "Swipeable cards for feature tours, stories and galleries, with five transitions and an autoplay timer.",
+			"type": "registry:component",
+			"dependencies": [
+				"@hugeicons/react@^1.1.10",
+				"@hugeicons/core-free-icons@^4.3.3"
+			],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "Carousel/Carousel.jsx"
+				}
+			]
+		},
+		{
+			"name": "Carousel-TS-CSS",
+			"title": "Carousel",
+			"description": "Swipeable cards for feature tours, stories and galleries, with five transitions and an autoplay timer.",
+			"type": "registry:component",
+			"dependencies": [
+				"@hugeicons/react@^1.1.10",
+				"@hugeicons/core-free-icons@^4.3.3"
+			],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "Carousel.css",
+					"target": "@components/Carousel.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "Carousel.tsx"
+				}
+			]
+		},
+		{
+			"name": "Carousel-TS-TW",
+			"title": "Carousel",
+			"description": "Swipeable cards for feature tours, stories and galleries, with five transitions and an autoplay timer.",
+			"type": "registry:component",
+			"dependencies": [
+				"@hugeicons/react@^1.1.10",
+				"@hugeicons/core-free-icons@^4.3.3"
+			],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "Carousel/Carousel.tsx"
+				}
+			]
+		},
+		{
+			"name": "ImageCompare-JS-CSS",
+			"title": "ImageCompare",
+			"description": "Before and after image slider that follows the pointer or a drag, with labelled edges, autoplay and arrow key control.",
+			"type": "registry:component",
+			"dependencies": [
+				"motion@^12.23.12"
+			],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "ImageCompare.css",
+					"target": "@components/ImageCompare.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "ImageCompare.jsx"
+				}
+			]
+		},
+		{
+			"name": "ImageCompare-JS-TW",
+			"title": "ImageCompare",
+			"description": "Before and after image slider that follows the pointer or a drag, with labelled edges, autoplay and arrow key control.",
+			"type": "registry:component",
+			"dependencies": [
+				"motion@^12.23.12"
+			],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "ImageCompare/ImageCompare.jsx"
+				}
+			]
+		},
+		{
+			"name": "ImageCompare-TS-CSS",
+			"title": "ImageCompare",
+			"description": "Before and after image slider that follows the pointer or a drag, with labelled edges, autoplay and arrow key control.",
+			"type": "registry:component",
+			"dependencies": [
+				"motion@^12.23.12"
+			],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "ImageCompare.css",
+					"target": "@components/ImageCompare.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "ImageCompare.tsx"
+				}
+			]
+		},
+		{
+			"name": "ImageCompare-TS-TW",
+			"title": "ImageCompare",
+			"description": "Before and after image slider that follows the pointer or a drag, with labelled edges, autoplay and arrow key control.",
+			"type": "registry:component",
+			"dependencies": [
+				"motion@^12.23.12"
+			],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "ImageCompare/ImageCompare.tsx"
 				}
 			]
 		},

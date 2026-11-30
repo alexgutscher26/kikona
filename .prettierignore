@@ -29,6 +29,7 @@ Thumbs.db
 .env.*.local
 
 # Generated files
+pro-registry/
 coverage/
 *.tsbuildinfo
 registry.json

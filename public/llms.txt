@@ -4,7 +4,7 @@
 
 Important notes for agents:
 
-- Components are organized by semantics first: UI Components, Animations, Backgrounds, Text Animations, Micro (small, satisfying micro-interactions such as switches, buttons and loaders).
+- Components are organized by semantics first: Text Animations, Animations, Backgrounds, UI Components, Navigation, Galleries, Agents and Micro (small, satisfying micro-interactions such as switches, buttons and loaders).
 - Each component has 4 variants. All variants are kept in sync when updated.
 - Dependencies vary by component (e.g., gsap, motion, three, ogl). Always check and install dependencies before usage.
 - Everything on kinora.dev is free and open source.
@@ -15,12 +15,17 @@ Important notes for agents:
 - [Introduction](https://kinora.dev/get-started/introduction): What Kinora is, its five categories, the four flavours (JS or TS, CSS or Tailwind), AI features and the license.
 - [Design Principles](https://kinora.dev/get-started/design-principles): The ten rules behind every component: source ownership, props, four flavours, motion, accessibility, theming, dependencies, AI readability and licensing.
 - [Colors](https://kinora.dev/get-started/colors): The colour tokens: brand, background, surface, text, border, code and control groups, with light and dark values and the var() usage.
+- [Theming](https://kinora.dev/get-started/theming): Theme switching with data-theme and next-themes, token overrides, radius, motion, typography, custom themes and per-component themes.
+- [Styling](https://kinora.dev/get-started/styling): className and style, BEM classes, data-state attributes, the CSS and Tailwind flavours, dynamic variables and responsive rules.
 - [Installation](https://kinora.dev/get-started/installation): Manual copy and CLI commands (jsrepo, shadcn).
 - [Frameworks](https://kinora.dev/get-started/frameworks): Next.js App Router, Vite, Remix/React Router and Astro islands, with the client directive, SSR and canvas caveats.
 - [Recipes](https://kinora.dev/get-started/recipes): Hero with a background and text reveal, a dashboard shell, and a glass card with a hover state.
 - [Upgrading](https://kinora.dev/get-started/upgrading): How to merge component updates into your copy, with the recorded change history.
 - [Registry](https://kinora.dev/get-started/registry): The /r/ JSON: item and index shapes, every field, and consuming it without shadcn or jsrepo.
 - [MCP Setup](https://kinora.dev/get-started/mcp): Set up a MCP server to help you with development.
+- [Agent Skills](https://kinora.dev/get-started/agent-skills): The SKILL.md that teaches an agent to find, install and restyle Kinora components, and where to install it.
+- [Theming for Agents](https://kinora.dev/get-started/theming-for-agents): The kinora-theming skill: global token overrides, per-component variables, named themes and the rules that keep them readable.
+- [LLMs.txt](https://kinora.dev/get-started/llms): The llms.txt index and full reference for AI assistants, and how to point an agent at them.
 - [FAQ](https://kinora.dev/get-started/faq): Variants, Tailwind, SSR, blank canvases, licensing, updates and reading the catalogue as data.
 - [Full component reference](https://kinora.dev/llms-full.txt): Every component with usage examples and complete prop tables.
 
@@ -116,113 +121,6 @@ Notes:
 - [Swarm Cursor](https://kinora.dev/animations/swarm-cursor): A liquid swarm of particles that flows after the cursor, curls into eddies and pours around hovered buttons. CLI: `SwarmCursor`.
 - [Target Cursor](https://kinora.dev/animations/target-cursor): A reticle cursor whose corner brackets snap around targets, matching their shape. CLI: `TargetCursor`.
 
-## Components (68)
-
-- [Accordion Gallery](https://kinora.dev/components/accordion-gallery): Panels expand on hover or focus, revealing parallax imagery and captions. CLI: `AccordionGallery`.
-- [Agent Activity Feed](https://kinora.dev/components/agent-activity-feed): A live agent telemetry feed grouped by recency, with running, failed and completed statuses and click-through status filters. CLI: `AgentActivityFeed`.
-- [Agent Clearance Deck](https://kinora.dev/components/agent-clearance-deck): An autonomous credential-approval deck: one elevation request at a time, risk-scoped permissions, an approval countdown, operator approve/reject and a decision trail. CLI: `AgentClearanceDeck`.
-- [Agent Pipeline](https://kinora.dev/components/agent-pipeline): A living multi-agent run: task routing, specialist handoffs, an approval gate, a timestamped activity feed and playback controls. CLI: `AgentPipeline`.
-- [Agent Usage Card](https://kinora.dev/components/agent-usage-card): An agent status and usage card with segmented hourly progress, live telemetry hours, a squish status avatar, and a collapsible hourly cost breakdown. CLI: `AgentUsageCard`.
-- [Animated List](https://kinora.dev/components/animated-list): A scrolling list whose rows spring into view, with a gliding selection and arrow keys. CLI: `AnimatedList`.
-- [Animated Tooltip](https://kinora.dev/components/animated-tooltip): Overlapping avatar row whose tooltip follows the cursor on a spring, tilts with its position and works from the keyboard. CLI: `AnimatedTooltip`.
-- [Avatar Stack](https://kinora.dev/components/avatar-stack): Overlapping avatar group that springs open on hover, with photo or gradient-initial faces and a +N overflow chip. CLI: `AvatarStack`.
-- [Badge](https://kinora.dev/components/badge): A status pill with tinted, outline, solid and gradient fills, six tones and an optional pulsing dot. CLI: `Badge`.
-- [Border Glow](https://kinora.dev/components/border-glow): Glowing mesh-gradient border that follows cursor direction and intensifies near edges. CLI: `BorderGlow`.
-- [Bounce Cards](https://kinora.dev/components/bounce-cards): A fan of photo cards that bounce in, then spread apart and straighten the one you hover. CLI: `BounceCards`.
-- [Breadcrumbs](https://kinora.dev/components/breadcrumbs): A breadcrumb trail with chevron, slash, dot or arrow separators, plain or as chips. CLI: `Breadcrumbs`.
-- [Capability Matrix](https://kinora.dev/components/capability-matrix): A live capability registry: active and available agent tools with risk tiers, moved between lists as sandbox health checks and verification passes run. CLI: `CapabilityMatrix`.
-- [Card Nav](https://kinora.dev/components/card-nav): A navigation bar that springs open into a row of cards, each with its own links. CLI: `CardNav`.
-- [Card Swap](https://kinora.dev/components/card-swap): A 3D stack of cards that sends the front card to the back on a timer, or when you fling it. CLI: `CardSwap`.
-- [Carousel](https://kinora.dev/components/carousel): Swipeable cards for feature tours, stories and galleries, with five transitions and an autoplay timer. CLI: `Carousel`.
-- [Chroma Grid](https://kinora.dev/components/chroma-grid): A grid of grayscale photo cards where a spotlight follows the cursor and brings back color. CLI: `ChromaGrid`.
-- [Circular Carousel](https://kinora.dev/components/circular-carousel): A 3D ring of images with bendable cards, momentum drag, snapping and click to focus. CLI: `CircularCarousel`.
-- [Circular Gallery](https://kinora.dev/components/circular-gallery): A curved image gallery you can drag, scroll or tab through, with cards that open to the full image. CLI: `CircularGallery`.
-- [Cognitive Pulse Monitor](https://kinora.dev/components/cognitive-pulse-monitor): A neural-load monitor for one reasoning task at a time: ordered steps that check off as an epoch advances, a live phase pill and a liquid progress rail. CLI: `CognitivePulseMonitor`.
-- [Counter](https://kinora.dev/components/counter): An odometer-style number whose digits roll to every new value, with currency, separators and locales. CLI: `Counter`.
-- [Curved Input](https://kinora.dev/components/curved-input): Arc-bent input bar with text, caret and submit button all following the curve. CLI: `CurvedInput`.
-- [Decay Card](https://kinora.dev/components/decay-card): An image card that tears and melts as the pointer moves, then pulls itself back together. CLI: `DecayCard`.
-- [Deploy Pipeline](https://kinora.dev/components/deploy-pipeline): A deploy pipeline that plays itself: stages advance on a timer, duration badges update, and the running stage unfolds its own details while the rest wait their turn. CLI: `DeployPipeline`.
-- [Depth Carousel](https://kinora.dev/components/depth-carousel): Cards recede into depth on a 3D rail, with drag, keyboard and auto-advance. CLI: `DepthCarousel`.
-- [Dock](https://kinora.dev/components/dock): macOS style dock with smooth magnification, launch bounce, badges and context menus. CLI: `Dock`.
-- [Dome Gallery](https://kinora.dev/components/dome-gallery): Immersive 3D dome gallery projecting images on a hemispheric surface. CLI: `DomeGallery`.
-- [Drift Wall](https://kinora.dev/components/drift-wall): An endless perspective wall of tiles drifting past, lifting on hover. CLI: `DriftWall`.
-- [Elastic Slider](https://kinora.dev/components/elastic-slider): A slider that grows under your cursor and stretches like rubber when pulled past either end, then springs back. CLI: `ElasticSlider`.
-- [Facebook Card](https://kinora.dev/components/facebook-card): Facebook follow link that opens a profile card with a cover, overlapping avatar, friends line and 3D tilt. CLI: `FacebookCard`.
-- [Flex Carousel](https://kinora.dev/components/flex-carousel): An infinite image row that flows through invisible liquid glass at its edges. CLI: `FlexCarousel`.
-- [Fluid Glass](https://kinora.dev/components/fluid-glass): A 3D glass object that refracts your headline, image or video, follows the cursor and melts between shapes. CLI: `FluidGlass`.
-- [Folder](https://kinora.dev/components/folder): Folder that drops its flap open or swings open like a book, with pages you can pick. CLI: `Folder`.
-- [Github Card](https://kinora.dev/components/github-card): Follow link that unfolds a 3D-tilted GitHub profile card with a live contributions heatmap and cell tooltips. CLI: `GithubCard`.
-- [Glass Icons](https://kinora.dev/components/glass-icons): Liquid glass icons that bend the color behind them, for app grids, docks and social links. CLI: `GlassIcons`.
-- [Globe 3D](https://kinora.dev/components/globe-3d): Dotted 3D globe you can drag to spin, with avatar pins on real cities, hover tooltips and a soft atmosphere glow. CLI: `Globe3D`.
-- [Gooey Nav](https://kinora.dev/components/gooey-nav): A navigation bar whose active pill breaks into goo that flows over to the item you pick. CLI: `GooeyNav`.
-- [Icon Dock](https://kinora.dev/components/icon-dock): Dock of tool icons whose liquid highlight pours between items, with an optional labelled pill layout. CLI: `IconDock`.
-- [Image Compare](https://kinora.dev/components/image-compare): Before and after image slider that follows the pointer or a drag, with labelled edges, autoplay and arrow key control. CLI: `ImageCompare`.
-- [Infinite Menu](https://kinora.dev/components/infinite-menu): A draggable sphere of image tiles that snaps the nearest one forward and shows its title. CLI: `InfiniteMenu`.
-- [Infinite Spiral](https://kinora.dev/components/infinite-spiral): An endlessly looping 3D helix of images with adjustable motion, depth and spacing. CLI: `InfiniteSpiral`.
-- [Instagram Card](https://kinora.dev/components/instagram-card): Instagram follow link that opens a gradient-ringed profile card with posts, followers and a magnetic 3D tilt. CLI: `InstagramCard`.
-- [Lanyard](https://kinora.dev/components/lanyard): Swinging 3D badge on a stretchy woven band that you can drag, throw or click to flip. CLI: `Lanyard`.
-- [Line Sidebar](https://kinora.dev/components/line-sidebar): Static list navigation with a cursor-proximity effect that shifts and highlights nearby items. CLI: `LineSidebar`.
-- [LinkedIn Card](https://kinora.dev/components/linkedin-card): LinkedIn connect link that opens a profile card with a banner, overlapping avatar, headline, location and connections. CLI: `LinkedinCard`.
-- [Magic Bento](https://kinora.dev/components/magic-bento): A bento grid of feature cards with live artwork, edge light that follows the cursor and a click wave. CLI: `MagicBento`.
-- [Masonry](https://kinora.dev/components/masonry): A masonry gallery that springs into place, reflows as it resizes and opens images in a lightbox. CLI: `Masonry`.
-- [Mention Input](https://kinora.dev/components/mention-input): A textarea with @people and #channel mentions that act as single tokens, with suggestions at the caret. CLI: `MentionInput`.
-- [Model Viewer](https://kinora.dev/components/model-viewer): A product-style 3D model viewer that frames itself and floats over a soft shadow. CLI: `ModelViewer`.
-- [Option Wheel](https://kinora.dev/components/option-wheel): Curved option picker that spins with scroll, drag or arrow keys, tilting items away. CLI: `OptionWheel`.
-- [Pill Nav](https://kinora.dev/components/pill-nav): A pill navigation bar where a fill rises through each link as its label rolls over, with a sliding active dot. CLI: `PillNav`.
-- [Pixel Card](https://kinora.dev/components/pixel-card): A card that fills with twinkling pixels on hover, rippling out from the center or the cursor. CLI: `PixelCard`.
-- [Priority Sort Lane](https://kinora.dev/components/priority-sort-lane): A dynamic priority queue that resolves high-urgency agent goals on its own, with drag-to-prioritize reordering and live resolved, critical and total counters. CLI: `PrioritySortLane`.
-- [Profile Card](https://kinora.dev/components/profile-card): A framed profile card that tilts toward the cursor, with holographic foil shining through a tiled pattern. CLI: `ProfileCard`.
-- [Reactions](https://kinora.dev/components/reactions): Reaction pills with rolling counts and a picker tray for one-tap acknowledgement. CLI: `Reactions`.
-- [Realtime Voice](https://kinora.dev/components/realtime-voice): A self-playing voice conversation: a morphing bloop orb, live transcription, Speaking/Listening turn-taking, preset scenarios and a session timer. CLI: `RealtimeVoice`.
-- [Reflective Card](https://kinora.dev/components/reflective-card): A metal ID card that reflects your camera or a looping video and catches the light as it tilts. CLI: `ReflectiveCard`.
-- [Rich Text Editor](https://kinora.dev/components/rich-text-editor): A light rich text editor with markdown shortcuts, a floating selection toolbar, a slash block menu and clean HTML plus Markdown output. CLI: `RichTextEditor`.
-- [Scroll Stack](https://kinora.dev/components/scroll-stack): Cards pin and stack as you scroll, settling back into a dimmed deck with smooth, jitter-free motion. CLI: `ScrollStack`.
-- [Specular Button](https://kinora.dev/components/specular-button): Glass button whose edge catches the light, with a highlight that glides toward the cursor. CLI: `SpecularButton`.
-- [Spotlight Card](https://kinora.dev/components/spotlight-card): Card lit by a soft spotlight that follows the pointer, catches its edge and reaches nearby cards. CLI: `SpotlightCard`.
-- [Stack](https://kinora.dev/components/stack): Pile of cards you can drag, flick or click through, with thrown cards tucking underneath. CLI: `Stack`.
-- [Staggered Menu](https://kinora.dev/components/staggered-menu): Menu with staggered item animations and smooth transitions on open/close. CLI: `StaggeredMenu`.
-- [Stepper](https://kinora.dev/components/stepper): A multi-step flow with a gliding step indicator, spring transitions and horizontal or vertical layouts. CLI: `Stepper`.
-- [Tilted Card](https://kinora.dev/components/tilted-card): A 3D card that tilts toward the cursor, with glare, a soft shadow, floating layers and a flip side. CLI: `TiltedCard`.
-- [Trusted Brands](https://kinora.dev/components/trusted-brands): A logo cloud with a heading, as a scrolling marquee, a centred grid or an outlined table. CLI: `TrustedBrands`.
-- [Twitter Card](https://kinora.dev/components/twitter-card): X follow link that opens a profile card with cover, bio, location, join date, follower counts and a static mode. CLI: `TwitterCard`.
-- [Usage Meter](https://kinora.dev/components/usage-meter): A segmented allowance bar that shows what fills a quota, the space still free, and a hatched overage once the limit is passed. CLI: `UsageMeter`.
-
-## Micro (33)
-
-- [Bell Toggle](https://kinora.dev/micro/bell-toggle): Pill toggle where a press rings the bell, crossfades the label and unfurls the pill. CLI: `BellToggle`.
-- [Branched Menu](https://kinora.dev/micro/branched-menu): Collapsible menu that branches each section from a trunk and traces a line to your pick. CLI: `BranchedMenu`.
-- [Call Chip](https://kinora.dev/micro/call-chip): Tool-call chip whose fill wipes across as a live timer ticks, ending green or shaking red. CLI: `CallChip`.
-- [Code Slots](https://kinora.dev/micro/code-slots): One-time code input whose digits spring into their slots, with paste and SMS autofill. CLI: `CodeSlots`.
-- [Comet Dial](https://kinora.dev/micro/comet-dial): Tick-ring dial you flick by angle, with a comet that streaks behind the lit head. CLI: `CometDial`.
-- [Copy Button](https://kinora.dev/micro/copy-button): Copy button that writes to the clipboard, draws a tick into place and sends a green ripple out as the label flips. CLI: `CopyButton`.
-- [Folder Float](https://kinora.dev/micro/folder-float): Folder whose notes spring out into a floating cloud when it opens on hover or press. CLI: `FolderFloat`.
-- [Fuse Button](https://kinora.dev/micro/fuse-button): Action button whose done state carries an undo on a burning fuse. CLI: `FuseButton`.
-- [Hold Button](https://kinora.dev/micro/hold-button): Hold-to-confirm button whose liquid fill rises while pressed and snaps back if you let go. CLI: `HoldButton`.
-- [Jelly Radio](https://kinora.dev/micro/jelly-radio): Radio group of chips where the chosen one swells and barges its neighbours outward. CLI: `JellyRadio`.
-- [Lattice Loader](https://kinora.dev/micro/lattice-loader): Agent status row with a lattice of cells that brighten in a wave beside a live stopwatch. CLI: `LatticeLoader`.
-- [Paper Crumple](https://kinora.dev/micro/paper-crumple): An image that crumples into a textured 3D sheet while you hold and drag it. CLI: `PaperCrumple`.
-- [Peek Rating](https://kinora.dev/micro/peek-rating): Star rating that lifts a wave of stars up to the pointer, then commits with a pop on click. CLI: `PeekRating`.
-- [Prompt Bar](https://kinora.dev/micro/prompt-bar): Chat composer with @ sources, / commands, a model picker, dictation and attachments. CLI: `PromptBar`.
-- [Pulse Heart](https://kinora.dev/micro/pulse-heart): Like button that contracts to a dot, flips colour and pulses back as the count ticks over. CLI: `PulseHeart`.
-- [Quote Switch](https://kinora.dev/micro/quote-switch): Italic serif quote with a sliding language rail that swaps quote and attribution across EN, HI, JA and ES. CLI: `QuoteSwitch`.
-- [Refine Frame](https://kinora.dev/micro/refine-frame): Media frame that steps an image through generation stages without any layout shift. CLI: `RefineFrame`.
-- [Rubber Segment](https://kinora.dev/micro/rubber-segment): Segmented control whose rubber thumb stretches across the gap and squashes into place. CLI: `RubberSegment`.
-- [Scrub Field](https://kinora.dev/micro/scrub-field): Number chip you drag to scrub, with rubber-band limits and click to type. CLI: `ScrubField`.
-- [Shredder](https://kinora.dev/micro/shredder): A list with a paper shredder at the bottom that cuts dragged rows into curling strips. CLI: `Shredder`.
-- [Slide Commit](https://kinora.dev/micro/slide-commit): Slide-to-confirm handle that spins while your action runs and unfurls into a done pill. CLI: `SlideCommit`.
-- [Sling Button](https://kinora.dev/micro/sling-button): Send button you pull back like a slingshot and release to fire. CLI: `SlingButton`.
-- [Slosh Gauge](https://kinora.dev/micro/slosh-gauge): Tank gauge whose liquid chases the value, tilts as it moves and splashes when it fills. CLI: `SloshGauge`.
-- [Spring Check](https://kinora.dev/micro/spring-check): Checkbox row where one spring fills the box, draws the tick and strikes through the label. CLI: `SpringCheck`.
-- [Squish Switch](https://kinora.dev/micro/squish-switch): Switch whose thumb stretches with speed and squashes against the end when you flick it. CLI: `SquishSwitch`.
-- [Status Mark](https://kinora.dev/micro/status-mark): Agent task status glyph that morphs from an idle ring to a progress arc, then a check. CLI: `StatusMark`.
-- [Swipe Row](https://kinora.dev/micro/swipe-row): List row that swipes open to reveal actions and deletes on a full swipe. CLI: `SwipeRow`.
-- [Swipe Toast](https://kinora.dev/micro/swipe-toast): Toast that swipes down to dismiss and burns a thin fuse for its remaining time. CLI: `SwipeToast`.
-- [Tear Ticket](https://kinora.dev/micro/tear-ticket): Ticket whose perforated stub tears off by hand, fibre by fibre, and drops away. CLI: `TearTicket`.
-- [Thought Line](https://kinora.dev/micro/thought-line): Reasoning trace header with a live clock that folds its steps into one line when done. CLI: `ThoughtLine`.
-- [Voice Pill](https://kinora.dev/micro/voice-pill): Mic button that swells into a capsule of live equalizer bars and a timer while recording. CLI: `VoicePill`.
-- [Wake Slider](https://kinora.dev/micro/wake-slider): Thumbless range slider of thin bars where drag speed raises a wake behind the handle. CLI: `WakeSlider`.
-- [Warm Tooltip](https://kinora.dev/micro/warm-tooltip): Tooltip group where the first label waits, then its siblings open instantly while warm. CLI: `WarmTooltip`.
-
 ## Backgrounds (47)
 
 - [Acid Squares](https://kinora.dev/backgrounds/acid-squares): A rolling field of glossy squares that ripples under two drifting colored lights. CLI: `AcidSquares`.
@@ -272,6 +170,123 @@ Notes:
 - [Topography](https://kinora.dev/backgrounds/topography): A 3D landscape drawn in glowing contour lines that rises under the cursor, with light pulses on click. CLI: `Topography`.
 - [Waves](https://kinora.dev/backgrounds/waves): Dense flowing lines that sway like silk, bend around the cursor and spring back into place. CLI: `Waves`.
 - [Web Threads](https://kinora.dev/backgrounds/web-threads): Glowing threads woven through luminous pinch points that light up under the cursor and carry light on click. CLI: `WebThreads`.
+
+## Components (39)
+
+- [Animated List](https://kinora.dev/components/animated-list): A scrolling list whose rows spring into view, with a gliding selection and arrow keys. CLI: `AnimatedList`.
+- [Animated Tooltip](https://kinora.dev/components/animated-tooltip): Overlapping avatar row whose tooltip follows the cursor on a spring, tilts with its position and works from the keyboard. CLI: `AnimatedTooltip`.
+- [Avatar Stack](https://kinora.dev/components/avatar-stack): Overlapping avatar group that springs open on hover, with photo or gradient-initial faces and a +N overflow chip. CLI: `AvatarStack`.
+- [Badge](https://kinora.dev/components/badge): A status pill with tinted, outline, solid and gradient fills, six tones and an optional pulsing dot. CLI: `Badge`.
+- [Border Glow](https://kinora.dev/components/border-glow): Glowing mesh-gradient border that follows cursor direction and intensifies near edges. CLI: `BorderGlow`.
+- [Bounce Cards](https://kinora.dev/components/bounce-cards): A fan of photo cards that bounce in, then spread apart and straighten the one you hover. CLI: `BounceCards`.
+- [Card Swap](https://kinora.dev/components/card-swap): A 3D stack of cards that sends the front card to the back on a timer, or when you fling it. CLI: `CardSwap`.
+- [Counter](https://kinora.dev/components/counter): An odometer-style number whose digits roll to every new value, with currency, separators and locales. CLI: `Counter`.
+- [Curved Input](https://kinora.dev/components/curved-input): Arc-bent input bar with text, caret and submit button all following the curve. CLI: `CurvedInput`.
+- [Decay Card](https://kinora.dev/components/decay-card): An image card that tears and melts as the pointer moves, then pulls itself back together. CLI: `DecayCard`.
+- [Deploy Pipeline](https://kinora.dev/components/deploy-pipeline): A deploy pipeline that plays itself: stages advance on a timer, duration badges update, and the running stage unfolds its own details while the rest wait their turn. CLI: `DeployPipeline`.
+- [Elastic Slider](https://kinora.dev/components/elastic-slider): A slider that grows under your cursor and stretches like rubber when pulled past either end, then springs back. CLI: `ElasticSlider`.
+- [Facebook Card](https://kinora.dev/components/facebook-card): Facebook follow link that opens a profile card with a cover, overlapping avatar, friends line and 3D tilt. CLI: `FacebookCard`.
+- [Fluid Glass](https://kinora.dev/components/fluid-glass): A 3D glass object that refracts your headline, image or video, follows the cursor and melts between shapes. CLI: `FluidGlass`.
+- [Folder](https://kinora.dev/components/folder): Folder that drops its flap open or swings open like a book, with pages you can pick. CLI: `Folder`.
+- [Github Card](https://kinora.dev/components/github-card): Follow link that unfolds a 3D-tilted GitHub profile card with a live contributions heatmap and cell tooltips. CLI: `GithubCard`.
+- [Glass Icons](https://kinora.dev/components/glass-icons): Liquid glass icons that bend the color behind them, for app grids, docks and social links. CLI: `GlassIcons`.
+- [Globe 3D](https://kinora.dev/components/globe-3d): Dotted 3D globe you can drag to spin, with avatar pins on real cities, hover tooltips and a soft atmosphere glow. CLI: `Globe3D`.
+- [Instagram Card](https://kinora.dev/components/instagram-card): Instagram follow link that opens a gradient-ringed profile card with posts, followers and a magnetic 3D tilt. CLI: `InstagramCard`.
+- [Lanyard](https://kinora.dev/components/lanyard): Swinging 3D badge on a stretchy woven band that you can drag, throw or click to flip. CLI: `Lanyard`.
+- [LinkedIn Card](https://kinora.dev/components/linkedin-card): LinkedIn connect link that opens a profile card with a banner, overlapping avatar, headline, location and connections. CLI: `LinkedinCard`.
+- [Magic Bento](https://kinora.dev/components/magic-bento): A bento grid of feature cards with live artwork, edge light that follows the cursor and a click wave. CLI: `MagicBento`.
+- [Mention Input](https://kinora.dev/components/mention-input): A textarea with @people and #channel mentions that act as single tokens, with suggestions at the caret. CLI: `MentionInput`.
+- [Model Viewer](https://kinora.dev/components/model-viewer): A product-style 3D model viewer that frames itself and floats over a soft shadow. CLI: `ModelViewer`.
+- [Pixel Card](https://kinora.dev/components/pixel-card): A card that fills with twinkling pixels on hover, rippling out from the center or the cursor. CLI: `PixelCard`.
+- [Profile Card](https://kinora.dev/components/profile-card): A framed profile card that tilts toward the cursor, with holographic foil shining through a tiled pattern. CLI: `ProfileCard`.
+- [Reactions](https://kinora.dev/components/reactions): Reaction pills with rolling counts and a picker tray for one-tap acknowledgement. CLI: `Reactions`.
+- [Reflective Card](https://kinora.dev/components/reflective-card): A metal ID card that reflects your camera or a looping video and catches the light as it tilts. CLI: `ReflectiveCard`.
+- [Rich Text Editor](https://kinora.dev/components/rich-text-editor): A light rich text editor with markdown shortcuts, a floating selection toolbar, a slash block menu and clean HTML plus Markdown output. CLI: `RichTextEditor`.
+- [Scroll Stack](https://kinora.dev/components/scroll-stack): Cards pin and stack as you scroll, settling back into a dimmed deck with smooth, jitter-free motion. CLI: `ScrollStack`.
+- [Shape](https://kinora.dev/components/shape): Twelve vector contours with solid, outline and gradient fills and a slow breathing motion, for card accents, empty states and dividers. CLI: `Shape`.
+- [Specular Button](https://kinora.dev/components/specular-button): Glass button whose edge catches the light, with a highlight that glides toward the cursor. CLI: `SpecularButton`.
+- [Spotlight Card](https://kinora.dev/components/spotlight-card): Card lit by a soft spotlight that follows the pointer, catches its edge and reaches nearby cards. CLI: `SpotlightCard`.
+- [Stack](https://kinora.dev/components/stack): Pile of cards you can drag, flick or click through, with thrown cards tucking underneath. CLI: `Stack`.
+- [Stepper](https://kinora.dev/components/stepper): A multi-step flow with a gliding step indicator, spring transitions and horizontal or vertical layouts. CLI: `Stepper`.
+- [Tilted Card](https://kinora.dev/components/tilted-card): A 3D card that tilts toward the cursor, with glare, a soft shadow, floating layers and a flip side. CLI: `TiltedCard`.
+- [Trusted Brands](https://kinora.dev/components/trusted-brands): A logo cloud with a heading, as a scrolling marquee, a centred grid or an outlined table. CLI: `TrustedBrands`.
+- [Twitter Card](https://kinora.dev/components/twitter-card): X follow link that opens a profile card with cover, bio, location, join date, follower counts and a static mode. CLI: `TwitterCard`.
+- [Usage Meter](https://kinora.dev/components/usage-meter): A segmented allowance bar that shows what fills a quota, the space still free, and a hatched overage once the limit is passed. CLI: `UsageMeter`.
+
+## Navigation (9)
+
+- [Breadcrumbs](https://kinora.dev/navigation/breadcrumbs): A breadcrumb trail with chevron, slash, dot or arrow separators, plain or as chips. CLI: `Breadcrumbs`.
+- [Card Nav](https://kinora.dev/navigation/card-nav): A navigation bar that springs open into a row of cards, each with its own links. CLI: `CardNav`.
+- [Dock](https://kinora.dev/navigation/dock): macOS style dock with smooth magnification, launch bounce, badges and context menus. CLI: `Dock`.
+- [Gooey Nav](https://kinora.dev/navigation/gooey-nav): A navigation bar whose active pill breaks into goo that flows over to the item you pick. CLI: `GooeyNav`.
+- [Icon Dock](https://kinora.dev/navigation/icon-dock): Dock of tool icons whose liquid highlight pours between items, with an optional labelled pill layout. CLI: `IconDock`.
+- [Line Sidebar](https://kinora.dev/navigation/line-sidebar): Static list navigation with a cursor-proximity effect that shifts and highlights nearby items. CLI: `LineSidebar`.
+- [Option Wheel](https://kinora.dev/navigation/option-wheel): Curved option picker that spins with scroll, drag or arrow keys, tilting items away. CLI: `OptionWheel`.
+- [Pill Nav](https://kinora.dev/navigation/pill-nav): A pill navigation bar where a fill rises through each link as its label rolls over, with a sliding active dot. CLI: `PillNav`.
+- [Staggered Menu](https://kinora.dev/navigation/staggered-menu): Menu with staggered item animations and smooth transitions on open/close. CLI: `StaggeredMenu`.
+
+## Galleries (13)
+
+- [Accordion Gallery](https://kinora.dev/galleries/accordion-gallery): Panels expand on hover or focus, revealing parallax imagery and captions. CLI: `AccordionGallery`.
+- [Carousel](https://kinora.dev/galleries/carousel): Swipeable cards for feature tours, stories and galleries, with five transitions and an autoplay timer. CLI: `Carousel`.
+- [Chroma Grid](https://kinora.dev/galleries/chroma-grid): A grid of grayscale photo cards where a spotlight follows the cursor and brings back color. CLI: `ChromaGrid`.
+- [Circular Carousel](https://kinora.dev/galleries/circular-carousel): A 3D ring of images with bendable cards, momentum drag, snapping and click to focus. CLI: `CircularCarousel`.
+- [Circular Gallery](https://kinora.dev/galleries/circular-gallery): A curved image gallery you can drag, scroll or tab through, with cards that open to the full image. CLI: `CircularGallery`.
+- [Depth Carousel](https://kinora.dev/galleries/depth-carousel): Cards recede into depth on a 3D rail, with drag, keyboard and auto-advance. CLI: `DepthCarousel`.
+- [Dome Gallery](https://kinora.dev/galleries/dome-gallery): Immersive 3D dome gallery projecting images on a hemispheric surface. CLI: `DomeGallery`.
+- [Drift Wall](https://kinora.dev/galleries/drift-wall): An endless perspective wall of tiles drifting past, lifting on hover. CLI: `DriftWall`.
+- [Flex Carousel](https://kinora.dev/galleries/flex-carousel): An infinite image row that flows through invisible liquid glass at its edges. CLI: `FlexCarousel`.
+- [Image Compare](https://kinora.dev/galleries/image-compare): Before and after image slider that follows the pointer or a drag, with labelled edges, autoplay and arrow key control. CLI: `ImageCompare`.
+- [Infinite Menu](https://kinora.dev/galleries/infinite-menu): A draggable sphere of image tiles that snaps the nearest one forward and shows its title. CLI: `InfiniteMenu`.
+- [Infinite Spiral](https://kinora.dev/galleries/infinite-spiral): An endlessly looping 3D helix of images with adjustable motion, depth and spacing. CLI: `InfiniteSpiral`.
+- [Masonry](https://kinora.dev/galleries/masonry): A masonry gallery that springs into place, reflows as it resizes and opens images in a lightbox. CLI: `Masonry`.
+
+## Agents (8)
+
+- [Agent Activity Feed](https://kinora.dev/agents/agent-activity-feed): A live agent telemetry feed grouped by recency, with running, failed and completed statuses and click-through status filters. CLI: `AgentActivityFeed`.
+- [Agent Clearance Deck](https://kinora.dev/agents/agent-clearance-deck): An autonomous credential-approval deck: one elevation request at a time, risk-scoped permissions, an approval countdown, operator approve/reject and a decision trail. CLI: `AgentClearanceDeck`.
+- [Agent Pipeline](https://kinora.dev/agents/agent-pipeline): A living multi-agent run: task routing, specialist handoffs, an approval gate, a timestamped activity feed and playback controls. CLI: `AgentPipeline`.
+- [Agent Usage Card](https://kinora.dev/agents/agent-usage-card): An agent status and usage card with segmented hourly progress, live telemetry hours, a squish status avatar, and a collapsible hourly cost breakdown. CLI: `AgentUsageCard`.
+- [Capability Matrix](https://kinora.dev/agents/capability-matrix): A live capability registry: active and available agent tools with risk tiers, moved between lists as sandbox health checks and verification passes run. CLI: `CapabilityMatrix`.
+- [Cognitive Pulse Monitor](https://kinora.dev/agents/cognitive-pulse-monitor): A neural-load monitor for one reasoning task at a time: ordered steps that check off as an epoch advances, a live phase pill and a liquid progress rail. CLI: `CognitivePulseMonitor`.
+- [Priority Sort Lane](https://kinora.dev/agents/priority-sort-lane): A dynamic priority queue that resolves high-urgency agent goals on its own, with drag-to-prioritize reordering and live resolved, critical and total counters. CLI: `PrioritySortLane`.
+- [Realtime Voice](https://kinora.dev/agents/realtime-voice): A self-playing voice conversation: a morphing bloop orb, live transcription, Speaking/Listening turn-taking, preset scenarios and a session timer. CLI: `RealtimeVoice`.
+
+## Micro (33)
+
+- [Bell Toggle](https://kinora.dev/micro/bell-toggle): Pill toggle where a press rings the bell, crossfades the label and unfurls the pill. CLI: `BellToggle`.
+- [Branched Menu](https://kinora.dev/micro/branched-menu): Collapsible menu that branches each section from a trunk and traces a line to your pick. CLI: `BranchedMenu`.
+- [Call Chip](https://kinora.dev/micro/call-chip): Tool-call chip whose fill wipes across as a live timer ticks, ending green or shaking red. CLI: `CallChip`.
+- [Code Slots](https://kinora.dev/micro/code-slots): One-time code input whose digits spring into their slots, with paste and SMS autofill. CLI: `CodeSlots`.
+- [Comet Dial](https://kinora.dev/micro/comet-dial): Tick-ring dial you flick by angle, with a comet that streaks behind the lit head. CLI: `CometDial`.
+- [Copy Button](https://kinora.dev/micro/copy-button): Copy button that writes to the clipboard, draws a tick into place and sends a green ripple out as the label flips. CLI: `CopyButton`.
+- [Folder Float](https://kinora.dev/micro/folder-float): Folder whose notes spring out into a floating cloud when it opens on hover or press. CLI: `FolderFloat`.
+- [Fuse Button](https://kinora.dev/micro/fuse-button): Action button whose done state carries an undo on a burning fuse. CLI: `FuseButton`.
+- [Hold Button](https://kinora.dev/micro/hold-button): Hold-to-confirm button whose liquid fill rises while pressed and snaps back if you let go. CLI: `HoldButton`.
+- [Jelly Radio](https://kinora.dev/micro/jelly-radio): Radio group of chips where the chosen one swells and barges its neighbours outward. CLI: `JellyRadio`.
+- [Lattice Loader](https://kinora.dev/micro/lattice-loader): Agent status row with a lattice of cells that brighten in a wave beside a live stopwatch. CLI: `LatticeLoader`.
+- [Paper Crumple](https://kinora.dev/micro/paper-crumple): An image that crumples into a textured 3D sheet while you hold and drag it. CLI: `PaperCrumple`.
+- [Peek Rating](https://kinora.dev/micro/peek-rating): Star rating that lifts a wave of stars up to the pointer, then commits with a pop on click. CLI: `PeekRating`.
+- [Prompt Bar](https://kinora.dev/micro/prompt-bar): Chat composer with @ sources, / commands, a model picker, dictation and attachments. CLI: `PromptBar`.
+- [Pulse Heart](https://kinora.dev/micro/pulse-heart): Like button that contracts to a dot, flips colour and pulses back as the count ticks over. CLI: `PulseHeart`.
+- [Quote Switch](https://kinora.dev/micro/quote-switch): Italic serif quote with a sliding language rail that swaps quote and attribution across EN, HI, JA and ES. CLI: `QuoteSwitch`.
+- [Refine Frame](https://kinora.dev/micro/refine-frame): Media frame that steps an image through generation stages without any layout shift. CLI: `RefineFrame`.
+- [Rubber Segment](https://kinora.dev/micro/rubber-segment): Segmented control whose rubber thumb stretches across the gap and squashes into place. CLI: `RubberSegment`.
+- [Scrub Field](https://kinora.dev/micro/scrub-field): Number chip you drag to scrub, with rubber-band limits and click to type. CLI: `ScrubField`.
+- [Shredder](https://kinora.dev/micro/shredder): A list with a paper shredder at the bottom that cuts dragged rows into curling strips. CLI: `Shredder`.
+- [Slide Commit](https://kinora.dev/micro/slide-commit): Slide-to-confirm handle that spins while your action runs and unfurls into a done pill. CLI: `SlideCommit`.
+- [Sling Button](https://kinora.dev/micro/sling-button): Send button you pull back like a slingshot and release to fire. CLI: `SlingButton`.
+- [Slosh Gauge](https://kinora.dev/micro/slosh-gauge): Tank gauge whose liquid chases the value, tilts as it moves and splashes when it fills. CLI: `SloshGauge`.
+- [Spring Check](https://kinora.dev/micro/spring-check): Checkbox row where one spring fills the box, draws the tick and strikes through the label. CLI: `SpringCheck`.
+- [Squish Switch](https://kinora.dev/micro/squish-switch): Switch whose thumb stretches with speed and squashes against the end when you flick it. CLI: `SquishSwitch`.
+- [Status Mark](https://kinora.dev/micro/status-mark): Agent task status glyph that morphs from an idle ring to a progress arc, then a check. CLI: `StatusMark`.
+- [Swipe Row](https://kinora.dev/micro/swipe-row): List row that swipes open to reveal actions and deletes on a full swipe. CLI: `SwipeRow`.
+- [Swipe Toast](https://kinora.dev/micro/swipe-toast): Toast that swipes down to dismiss and burns a thin fuse for its remaining time. CLI: `SwipeToast`.
+- [Tear Ticket](https://kinora.dev/micro/tear-ticket): Ticket whose perforated stub tears off by hand, fibre by fibre, and drops away. CLI: `TearTicket`.
+- [Thought Line](https://kinora.dev/micro/thought-line): Reasoning trace header with a live clock that folds its steps into one line when done. CLI: `ThoughtLine`.
+- [Voice Pill](https://kinora.dev/micro/voice-pill): Mic button that swells into a capsule of live equalizer bars and a timer while recording. CLI: `VoicePill`.
+- [Wake Slider](https://kinora.dev/micro/wake-slider): Thumbless range slider of thin bars where drag speed raises a wake behind the handle. CLI: `WakeSlider`.
+- [Warm Tooltip](https://kinora.dev/micro/warm-tooltip): Tooltip group where the first label waits, then its siblings open instantly while warm. CLI: `WarmTooltip`.
 
 ## Variants
 

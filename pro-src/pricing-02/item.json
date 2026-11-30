@@ -1,0 +1,8 @@
+{
+  "title": "Pricing — three tiers",
+  "description": "A three-tier pricing section with a monthly/yearly toggle, a highlighted middle plan and a licence note, composed from SpotlightCard and ShinyText.",
+  "type": "registry:block",
+  "category": "Blocks",
+  "dependencies": [],
+  "registryDependencies": ["SpotlightCard-TS-TW", "ShinyText-TS-TW"]
+}

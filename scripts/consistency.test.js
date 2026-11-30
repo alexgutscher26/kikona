@@ -17,12 +17,17 @@ const DOC_LOADERS = new Set([
   'introduction',
   'design-principles',
   'colors',
+  'theming',
+  'styling',
   'installation',
   'frameworks',
   'recipes',
   'upgrading',
   'registry',
   'mcp',
+  'agent-skills',
+  'theming-for-agents',
+  'llms',
   'changelog',
   'faq'
 ]);

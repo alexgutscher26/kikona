@@ -19,6 +19,15 @@
     <loc>https://kinora.dev/c/backgrounds</loc>
   </url>
   <url>
+    <loc>https://kinora.dev/c/navigation</loc>
+  </url>
+  <url>
+    <loc>https://kinora.dev/c/galleries</loc>
+  </url>
+  <url>
+    <loc>https://kinora.dev/c/agents</loc>
+  </url>
+  <url>
     <loc>https://kinora.dev/c/micro</loc>
   </url>
   <url>
@@ -294,10 +303,6 @@
     <lastmod>2026-11-28</lastmod>
   </url>
   <url>
-    <loc>https://kinora.dev/components/breadcrumbs</loc>
-    <lastmod>2026-11-28</lastmod>
-  </url>
-  <url>
     <loc>https://kinora.dev/components/rich-text-editor</loc>
     <lastmod>2026-11-28</lastmod>
   </url>
@@ -310,44 +315,12 @@
     <lastmod>2026-11-27</lastmod>
   </url>
   <url>
-    <loc>https://kinora.dev/components/circular-carousel</loc>
-    <lastmod>2026-09-29</lastmod>
-  </url>
-  <url>
-    <loc>https://kinora.dev/components/flex-carousel</loc>
-    <lastmod>2026-11-08</lastmod>
-  </url>
-  <url>
-    <loc>https://kinora.dev/components/infinite-spiral</loc>
-    <lastmod>2026-08-29</lastmod>
-  </url>
-  <url>
-    <loc>https://kinora.dev/components/depth-carousel</loc>
-    <lastmod>2026-08-04</lastmod>
-  </url>
-  <url>
-    <loc>https://kinora.dev/components/drift-wall</loc>
-    <lastmod>2026-08-04</lastmod>
-  </url>
-  <url>
-    <loc>https://kinora.dev/components/accordion-gallery</loc>
-    <lastmod>2026-08-04</lastmod>
-  </url>
-  <url>
     <loc>https://kinora.dev/components/specular-button</loc>
     <lastmod>2026-11-14</lastmod>
   </url>
   <url>
-    <loc>https://kinora.dev/components/option-wheel</loc>
-    <lastmod>2026-07-14</lastmod>
-  </url>
-  <url>
     <loc>https://kinora.dev/components/curved-input</loc>
     <lastmod>2026-07-12</lastmod>
-  </url>
-  <url>
-    <loc>https://kinora.dev/components/line-sidebar</loc>
-    <lastmod>2026-07-07</lastmod>
   </url>
   <url>
     <loc>https://kinora.dev/components/animated-list</loc>
@@ -362,15 +335,7 @@
     <lastmod>2026-10-12</lastmod>
   </url>
   <url>
-    <loc>https://kinora.dev/components/circular-gallery</loc>
-    <lastmod>2026-11-14</lastmod>
-  </url>
-  <url>
     <loc>https://kinora.dev/components/reflective-card</loc>
-    <lastmod>2026-11-08</lastmod>
-  </url>
-  <url>
-    <loc>https://kinora.dev/components/card-nav</loc>
     <lastmod>2026-11-08</lastmod>
   </url>
   <url>
@@ -382,28 +347,8 @@
     <lastmod>2026-11-08</lastmod>
   </url>
   <url>
-    <loc>https://kinora.dev/components/pill-nav</loc>
-    <lastmod>2026-11-08</lastmod>
-  </url>
-  <url>
     <loc>https://kinora.dev/components/tilted-card</loc>
     <lastmod>2026-11-08</lastmod>
-  </url>
-  <url>
-    <loc>https://kinora.dev/components/masonry</loc>
-    <lastmod>2026-10-13</lastmod>
-  </url>
-  <url>
-    <loc>https://kinora.dev/components/dome-gallery</loc>
-    <lastmod>2025-08-29</lastmod>
-  </url>
-  <url>
-    <loc>https://kinora.dev/components/chroma-grid</loc>
-    <lastmod>2026-10-10</lastmod>
-  </url>
-  <url>
-    <loc>https://kinora.dev/components/image-compare</loc>
-    <lastmod>2026-11-26</lastmod>
   </url>
   <url>
     <loc>https://kinora.dev/components/animated-tooltip</loc>
@@ -412,10 +357,6 @@
   <url>
     <loc>https://kinora.dev/components/folder</loc>
     <lastmod>2026-10-10</lastmod>
-  </url>
-  <url>
-    <loc>https://kinora.dev/components/staggered-menu</loc>
-    <lastmod>2025-09-04</lastmod>
   </url>
   <url>
     <loc>https://kinora.dev/components/model-viewer</loc>
@@ -430,20 +371,8 @@
     <lastmod>2026-10-10</lastmod>
   </url>
   <url>
-    <loc>https://kinora.dev/components/dock</loc>
-    <lastmod>2026-10-08</lastmod>
-  </url>
-  <url>
-    <loc>https://kinora.dev/components/gooey-nav</loc>
-    <lastmod>2026-10-10</lastmod>
-  </url>
-  <url>
     <loc>https://kinora.dev/components/pixel-card</loc>
     <lastmod>2026-10-11</lastmod>
-  </url>
-  <url>
-    <loc>https://kinora.dev/components/carousel</loc>
-    <lastmod>2026-10-09</lastmod>
   </url>
   <url>
     <loc>https://kinora.dev/components/spotlight-card</loc>
@@ -474,10 +403,6 @@
     <lastmod>2026-10-13</lastmod>
   </url>
   <url>
-    <loc>https://kinora.dev/components/infinite-menu</loc>
-    <lastmod>2026-11-08</lastmod>
-  </url>
-  <url>
     <loc>https://kinora.dev/components/stepper</loc>
     <lastmod>2026-10-10</lastmod>
   </url>
@@ -495,10 +420,6 @@
   </url>
   <url>
     <loc>https://kinora.dev/components/deploy-pipeline</loc>
-    <lastmod>2026-11-26</lastmod>
-  </url>
-  <url>
-    <loc>https://kinora.dev/components/icon-dock</loc>
     <lastmod>2026-11-26</lastmod>
   </url>
   <url>
@@ -530,35 +451,127 @@
     <lastmod>2026-11-26</lastmod>
   </url>
   <url>
-    <loc>https://kinora.dev/components/agent-pipeline</loc>
+    <loc>https://kinora.dev/components/shape</loc>
     <lastmod>2026-11-30</lastmod>
   </url>
   <url>
-    <loc>https://kinora.dev/components/agent-clearance-deck</loc>
+    <loc>https://kinora.dev/navigation/breadcrumbs</loc>
+    <lastmod>2026-11-28</lastmod>
+  </url>
+  <url>
+    <loc>https://kinora.dev/navigation/card-nav</loc>
+    <lastmod>2026-11-08</lastmod>
+  </url>
+  <url>
+    <loc>https://kinora.dev/navigation/line-sidebar</loc>
+    <lastmod>2026-07-07</lastmod>
+  </url>
+  <url>
+    <loc>https://kinora.dev/navigation/pill-nav</loc>
+    <lastmod>2026-11-08</lastmod>
+  </url>
+  <url>
+    <loc>https://kinora.dev/navigation/gooey-nav</loc>
+    <lastmod>2026-10-10</lastmod>
+  </url>
+  <url>
+    <loc>https://kinora.dev/navigation/staggered-menu</loc>
+    <lastmod>2025-09-04</lastmod>
+  </url>
+  <url>
+    <loc>https://kinora.dev/navigation/dock</loc>
+    <lastmod>2026-10-08</lastmod>
+  </url>
+  <url>
+    <loc>https://kinora.dev/navigation/icon-dock</loc>
+    <lastmod>2026-11-26</lastmod>
+  </url>
+  <url>
+    <loc>https://kinora.dev/navigation/option-wheel</loc>
+    <lastmod>2026-07-14</lastmod>
+  </url>
+  <url>
+    <loc>https://kinora.dev/galleries/circular-carousel</loc>
+    <lastmod>2026-09-29</lastmod>
+  </url>
+  <url>
+    <loc>https://kinora.dev/galleries/flex-carousel</loc>
+    <lastmod>2026-11-08</lastmod>
+  </url>
+  <url>
+    <loc>https://kinora.dev/galleries/infinite-spiral</loc>
+    <lastmod>2026-08-29</lastmod>
+  </url>
+  <url>
+    <loc>https://kinora.dev/galleries/depth-carousel</loc>
+    <lastmod>2026-08-04</lastmod>
+  </url>
+  <url>
+    <loc>https://kinora.dev/galleries/drift-wall</loc>
+    <lastmod>2026-08-04</lastmod>
+  </url>
+  <url>
+    <loc>https://kinora.dev/galleries/accordion-gallery</loc>
+    <lastmod>2026-08-04</lastmod>
+  </url>
+  <url>
+    <loc>https://kinora.dev/galleries/circular-gallery</loc>
+    <lastmod>2026-11-14</lastmod>
+  </url>
+  <url>
+    <loc>https://kinora.dev/galleries/dome-gallery</loc>
+    <lastmod>2025-08-29</lastmod>
+  </url>
+  <url>
+    <loc>https://kinora.dev/galleries/masonry</loc>
+    <lastmod>2026-10-13</lastmod>
+  </url>
+  <url>
+    <loc>https://kinora.dev/galleries/chroma-grid</loc>
+    <lastmod>2026-10-10</lastmod>
+  </url>
+  <url>
+    <loc>https://kinora.dev/galleries/infinite-menu</loc>
+    <lastmod>2026-11-08</lastmod>
+  </url>
+  <url>
+    <loc>https://kinora.dev/galleries/carousel</loc>
+    <lastmod>2026-10-09</lastmod>
+  </url>
+  <url>
+    <loc>https://kinora.dev/galleries/image-compare</loc>
+    <lastmod>2026-11-26</lastmod>
+  </url>
+  <url>
+    <loc>https://kinora.dev/agents/agent-pipeline</loc>
     <lastmod>2026-11-30</lastmod>
   </url>
   <url>
-    <loc>https://kinora.dev/components/agent-activity-feed</loc>
+    <loc>https://kinora.dev/agents/agent-clearance-deck</loc>
     <lastmod>2026-11-30</lastmod>
   </url>
   <url>
-    <loc>https://kinora.dev/components/cognitive-pulse-monitor</loc>
+    <loc>https://kinora.dev/agents/agent-activity-feed</loc>
     <lastmod>2026-11-30</lastmod>
   </url>
   <url>
-    <loc>https://kinora.dev/components/capability-matrix</loc>
+    <loc>https://kinora.dev/agents/cognitive-pulse-monitor</loc>
     <lastmod>2026-11-30</lastmod>
   </url>
   <url>
-    <loc>https://kinora.dev/components/agent-usage-card</loc>
+    <loc>https://kinora.dev/agents/capability-matrix</loc>
     <lastmod>2026-11-30</lastmod>
   </url>
   <url>
-    <loc>https://kinora.dev/components/priority-sort-lane</loc>
+    <loc>https://kinora.dev/agents/agent-usage-card</loc>
     <lastmod>2026-11-30</lastmod>
   </url>
   <url>
-    <loc>https://kinora.dev/components/realtime-voice</loc>
+    <loc>https://kinora.dev/agents/priority-sort-lane</loc>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://kinora.dev/agents/realtime-voice</loc>
     <lastmod>2026-11-30</lastmod>
   </url>
   <url>
@@ -891,6 +904,12 @@
     <loc>https://kinora.dev/get-started/colors</loc>
   </url>
   <url>
+    <loc>https://kinora.dev/get-started/theming</loc>
+  </url>
+  <url>
+    <loc>https://kinora.dev/get-started/styling</loc>
+  </url>
+  <url>
     <loc>https://kinora.dev/get-started/installation</loc>
   </url>
   <url>
@@ -907,6 +926,15 @@
   </url>
   <url>
     <loc>https://kinora.dev/get-started/mcp</loc>
+  </url>
+  <url>
+    <loc>https://kinora.dev/get-started/agent-skills</loc>
+  </url>
+  <url>
+    <loc>https://kinora.dev/get-started/theming-for-agents</loc>
+  </url>
+  <url>
+    <loc>https://kinora.dev/get-started/llms</loc>
   </url>
   <url>
     <loc>https://kinora.dev/get-started/changelog</loc>

@@ -14,7 +14,10 @@ const CATEGORY_KEYS = {
   animations: 'Animations',
   backgrounds: 'Backgrounds',
   'text-animations': 'TextAnimations',
-  micro: 'Micro'
+  micro: 'Micro',
+  navigation: 'Navigation',
+  galleries: 'Galleries',
+  agents: 'Agents'
 };
 const CategoryIndexPage = () => {
   const { category } = useParams();

@@ -17,11 +17,32 @@ const CATEGORY_SLUGS = {
   Components: 'components',
   Backgrounds: 'backgrounds',
   TextAnimations: 'text-animations',
-  Micro: 'micro'
+  Micro: 'micro',
+  Navigation: 'navigation',
+  Galleries: 'galleries',
+  Agents: 'agents'
 };
 
-const CATEGORY_ORDER = ['TextAnimations', 'Animations', 'Components', 'Micro', 'Backgrounds'];
-const FULL_CATEGORY_ORDER = ['Text Animations', 'Animations', 'Components', 'Micro', 'Backgrounds'];
+const CATEGORY_ORDER = [
+  'TextAnimations',
+  'Animations',
+  'Backgrounds',
+  'Components',
+  'Navigation',
+  'Galleries',
+  'Agents',
+  'Micro'
+];
+const FULL_CATEGORY_ORDER = [
+  'Text Animations',
+  'Animations',
+  'Backgrounds',
+  'Components',
+  'Navigation',
+  'Galleries',
+  'Agents',
+  'Micro'
+];
 
 function pascalToTitle(name) {
   return name
@@ -68,7 +89,7 @@ const INTRO_LINES = [
 ];
 
 const AGENT_NOTES = [
-  'Components are organized by semantics first: UI Components, Animations, Backgrounds, Text Animations, Micro (small, satisfying micro-interactions such as switches, buttons and loaders).',
+  'Components are organized by semantics first: Text Animations, Animations, Backgrounds, UI Components, Navigation, Galleries, Agents and Micro (small, satisfying micro-interactions such as switches, buttons and loaders).',
   'Each component has 4 variants. All variants are kept in sync when updated.',
   'Dependencies vary by component (e.g., gsap, motion, three, ogl). Always check and install dependencies before usage.',
   'Everything on kinora.dev is free and open source.'
@@ -94,6 +115,16 @@ const DOC_LINKS = [
     label: 'Colors',
     url: `${SITE}/get-started/colors`,
     note: 'The colour tokens: brand, background, surface, text, border, code and control groups, with light and dark values and the var() usage.'
+  },
+  {
+    label: 'Theming',
+    url: `${SITE}/get-started/theming`,
+    note: 'Theme switching with data-theme and next-themes, token overrides, radius, motion, typography, custom themes and per-component themes.'
+  },
+  {
+    label: 'Styling',
+    url: `${SITE}/get-started/styling`,
+    note: 'className and style, BEM classes, data-state attributes, the CSS and Tailwind flavours, dynamic variables and responsive rules.'
   },
   {
     label: 'Installation',
@@ -124,6 +155,21 @@ const DOC_LINKS = [
     label: 'MCP Setup',
     url: `${SITE}/get-started/mcp`,
     note: 'Set up a MCP server to help you with development.'
+  },
+  {
+    label: 'Agent Skills',
+    url: `${SITE}/get-started/agent-skills`,
+    note: 'The SKILL.md that teaches an agent to find, install and restyle Kinora components, and where to install it.'
+  },
+  {
+    label: 'Theming for Agents',
+    url: `${SITE}/get-started/theming-for-agents`,
+    note: 'The kinora-theming skill: global token overrides, per-component variables, named themes and the rules that keep them readable.'
+  },
+  {
+    label: 'LLMs.txt',
+    url: `${SITE}/get-started/llms`,
+    note: 'The llms.txt index and full reference for AI assistants, and how to point an agent at them.'
   },
   {
     label: 'FAQ',

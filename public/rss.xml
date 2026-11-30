@@ -14,81 +14,91 @@
     </image>
     <item>
       <title>New: Agent Activity Feed</title>
-      <link>https://kinora.dev/components/agent-activity-feed</link>
-      <guid isPermaLink="false">kinora:Components/AgentActivityFeed@added</guid>
+      <link>https://kinora.dev/agents/agent-activity-feed</link>
+      <guid isPermaLink="false">kinora:Agents/AgentActivityFeed@added</guid>
       <pubDate>Mon, 30 Nov 2026 12:00:00 GMT</pubDate>
-      <category>Components</category>
+      <category>Agents</category>
       <description>A live agent telemetry feed grouped by recency, with running, failed and completed statuses and click-through status filters.</description>
       <enclosure url="https://kinora.dev/og.jpg" length="0" type="image/jpeg" />
       <media:content url="https://kinora.dev/og.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>New: Agent Clearance Deck</title>
-      <link>https://kinora.dev/components/agent-clearance-deck</link>
-      <guid isPermaLink="false">kinora:Components/AgentClearanceDeck@added</guid>
+      <link>https://kinora.dev/agents/agent-clearance-deck</link>
+      <guid isPermaLink="false">kinora:Agents/AgentClearanceDeck@added</guid>
       <pubDate>Mon, 30 Nov 2026 12:00:00 GMT</pubDate>
-      <category>Components</category>
+      <category>Agents</category>
       <description>An autonomous credential-approval deck: one elevation request at a time, risk-scoped permissions, an approval countdown, operator approve/reject and a decision trail.</description>
       <enclosure url="https://kinora.dev/og.jpg" length="0" type="image/jpeg" />
       <media:content url="https://kinora.dev/og.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>New: Agent Pipeline</title>
-      <link>https://kinora.dev/components/agent-pipeline</link>
-      <guid isPermaLink="false">kinora:Components/AgentPipeline@added</guid>
+      <link>https://kinora.dev/agents/agent-pipeline</link>
+      <guid isPermaLink="false">kinora:Agents/AgentPipeline@added</guid>
       <pubDate>Mon, 30 Nov 2026 12:00:00 GMT</pubDate>
-      <category>Components</category>
+      <category>Agents</category>
       <description>A living multi-agent run: task routing, specialist handoffs, an approval gate, a timestamped activity feed and playback controls.</description>
       <enclosure url="https://kinora.dev/og.jpg" length="0" type="image/jpeg" />
       <media:content url="https://kinora.dev/og.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>New: Agent Usage Card</title>
-      <link>https://kinora.dev/components/agent-usage-card</link>
-      <guid isPermaLink="false">kinora:Components/AgentUsageCard@added</guid>
+      <link>https://kinora.dev/agents/agent-usage-card</link>
+      <guid isPermaLink="false">kinora:Agents/AgentUsageCard@added</guid>
       <pubDate>Mon, 30 Nov 2026 12:00:00 GMT</pubDate>
-      <category>Components</category>
+      <category>Agents</category>
       <description>An agent status and usage card with segmented hourly progress, live telemetry hours, a squish status avatar, and a collapsible hourly cost breakdown.</description>
       <enclosure url="https://kinora.dev/og.jpg" length="0" type="image/jpeg" />
       <media:content url="https://kinora.dev/og.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>New: Capability Matrix</title>
-      <link>https://kinora.dev/components/capability-matrix</link>
-      <guid isPermaLink="false">kinora:Components/CapabilityMatrix@added</guid>
+      <link>https://kinora.dev/agents/capability-matrix</link>
+      <guid isPermaLink="false">kinora:Agents/CapabilityMatrix@added</guid>
       <pubDate>Mon, 30 Nov 2026 12:00:00 GMT</pubDate>
-      <category>Components</category>
+      <category>Agents</category>
       <description>A live capability registry: active and available agent tools with risk tiers, moved between lists as sandbox health checks and verification passes run.</description>
       <enclosure url="https://kinora.dev/og.jpg" length="0" type="image/jpeg" />
       <media:content url="https://kinora.dev/og.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>New: Cognitive Pulse Monitor</title>
-      <link>https://kinora.dev/components/cognitive-pulse-monitor</link>
-      <guid isPermaLink="false">kinora:Components/CognitivePulseMonitor@added</guid>
+      <link>https://kinora.dev/agents/cognitive-pulse-monitor</link>
+      <guid isPermaLink="false">kinora:Agents/CognitivePulseMonitor@added</guid>
       <pubDate>Mon, 30 Nov 2026 12:00:00 GMT</pubDate>
-      <category>Components</category>
+      <category>Agents</category>
       <description>A neural-load monitor for one reasoning task at a time: ordered steps that check off as an epoch advances, a live phase pill and a liquid progress rail.</description>
       <enclosure url="https://kinora.dev/og.jpg" length="0" type="image/jpeg" />
       <media:content url="https://kinora.dev/og.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>New: Priority Sort Lane</title>
-      <link>https://kinora.dev/components/priority-sort-lane</link>
-      <guid isPermaLink="false">kinora:Components/PrioritySortLane@added</guid>
+      <link>https://kinora.dev/agents/priority-sort-lane</link>
+      <guid isPermaLink="false">kinora:Agents/PrioritySortLane@added</guid>
       <pubDate>Mon, 30 Nov 2026 12:00:00 GMT</pubDate>
-      <category>Components</category>
+      <category>Agents</category>
       <description>A dynamic priority queue that resolves high-urgency agent goals on its own, with drag-to-prioritize reordering and live resolved, critical and total counters.</description>
       <enclosure url="https://kinora.dev/og.jpg" length="0" type="image/jpeg" />
       <media:content url="https://kinora.dev/og.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>New: Realtime Voice</title>
-      <link>https://kinora.dev/components/realtime-voice</link>
-      <guid isPermaLink="false">kinora:Components/RealtimeVoice@added</guid>
+      <link>https://kinora.dev/agents/realtime-voice</link>
+      <guid isPermaLink="false">kinora:Agents/RealtimeVoice@added</guid>
+      <pubDate>Mon, 30 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Agents</category>
+      <description>A self-playing voice conversation: a morphing bloop orb, live transcription, Speaking/Listening turn-taking, preset scenarios and a session timer.</description>
+      <enclosure url="https://kinora.dev/og.jpg" length="0" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>New: Shape</title>
+      <link>https://kinora.dev/components/shape</link>
+      <guid isPermaLink="false">kinora:Components/Shape@added</guid>
       <pubDate>Mon, 30 Nov 2026 12:00:00 GMT</pubDate>
       <category>Components</category>
-      <description>A self-playing voice conversation: a morphing bloop orb, live transcription, Speaking/Listening turn-taking, preset scenarios and a session timer.</description>
+      <description>Twelve vector contours with solid, outline and gradient fills and a slow breathing motion, for card accents, empty states and dividers.</description>
       <enclosure url="https://kinora.dev/og.jpg" length="0" type="image/jpeg" />
       <media:content url="https://kinora.dev/og.jpg" medium="image" type="image/jpeg" />
     </item>
@@ -104,13 +114,13 @@
     </item>
     <item>
       <title>New: Breadcrumbs</title>
-      <link>https://kinora.dev/components/breadcrumbs</link>
-      <guid isPermaLink="false">kinora:Components/Breadcrumbs@added</guid>
+      <link>https://kinora.dev/navigation/breadcrumbs</link>
+      <guid isPermaLink="false">kinora:Navigation/Breadcrumbs@added</guid>
       <pubDate>Sat, 28 Nov 2026 12:00:00 GMT</pubDate>
-      <category>Components</category>
+      <category>Navigation</category>
       <description>A breadcrumb trail with chevron, slash, dot or arrow separators, plain or as chips.</description>
-      <enclosure url="https://kinora.dev/og/components/breadcrumbs.jpg" length="36361" type="image/jpeg" />
-      <media:content url="https://kinora.dev/og/components/breadcrumbs.jpg" medium="image" type="image/jpeg" />
+      <enclosure url="https://kinora.dev/og.jpg" length="0" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>New: Rich Text Editor</title>
@@ -244,23 +254,23 @@
     </item>
     <item>
       <title>New: Icon Dock</title>
-      <link>https://kinora.dev/components/icon-dock</link>
-      <guid isPermaLink="false">kinora:Components/IconDock@added</guid>
+      <link>https://kinora.dev/navigation/icon-dock</link>
+      <guid isPermaLink="false">kinora:Navigation/IconDock@added</guid>
       <pubDate>Thu, 26 Nov 2026 12:00:00 GMT</pubDate>
-      <category>Components</category>
+      <category>Navigation</category>
       <description>Dock of tool icons whose liquid highlight pours between items, with an optional labelled pill layout.</description>
-      <enclosure url="https://kinora.dev/og/components/icon-dock.jpg" length="38070" type="image/jpeg" />
-      <media:content url="https://kinora.dev/og/components/icon-dock.jpg" medium="image" type="image/jpeg" />
+      <enclosure url="https://kinora.dev/og.jpg" length="0" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>New: Image Compare</title>
-      <link>https://kinora.dev/components/image-compare</link>
-      <guid isPermaLink="false">kinora:Components/ImageCompare@added</guid>
+      <link>https://kinora.dev/galleries/image-compare</link>
+      <guid isPermaLink="false">kinora:Galleries/ImageCompare@added</guid>
       <pubDate>Thu, 26 Nov 2026 12:00:00 GMT</pubDate>
-      <category>Components</category>
+      <category>Galleries</category>
       <description>Before and after image slider that follows the pointer or a drag, with labelled edges, autoplay and arrow key control.</description>
-      <enclosure url="https://kinora.dev/og/components/image-compare.jpg" length="67792" type="image/jpeg" />
-      <media:content url="https://kinora.dev/og/components/image-compare.jpg" medium="image" type="image/jpeg" />
+      <enclosure url="https://kinora.dev/og.jpg" length="0" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>New: Instagram Card</title>
@@ -334,13 +344,13 @@
     </item>
     <item>
       <title>Updated: Circular Gallery</title>
-      <link>https://kinora.dev/components/circular-gallery</link>
-      <guid isPermaLink="false">kinora:Components/CircularGallery@2026-11-14</guid>
+      <link>https://kinora.dev/galleries/circular-gallery</link>
+      <guid isPermaLink="false">kinora:Galleries/CircularGallery@2026-11-14</guid>
       <pubDate>Sat, 14 Nov 2026 12:00:00 GMT</pubDate>
-      <category>Components</category>
+      <category>Galleries</category>
       <description>No longer shows a blank canvas under React StrictMode, such as in Next.js or Vite during development.</description>
-      <enclosure url="https://kinora.dev/og/components/circular-gallery.jpg" length="65912" type="image/jpeg" />
-      <media:content url="https://kinora.dev/og/components/circular-gallery.jpg" medium="image" type="image/jpeg" />
+      <enclosure url="https://kinora.dev/og.jpg" length="0" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Cursor Grid</title>
@@ -754,23 +764,23 @@
     </item>
     <item>
       <title>Updated: Card Nav</title>
-      <link>https://kinora.dev/components/card-nav</link>
-      <guid isPermaLink="false">kinora:Components/CardNav@2026-11-08</guid>
+      <link>https://kinora.dev/navigation/card-nav</link>
+      <guid isPermaLink="false">kinora:Navigation/CardNav@2026-11-08</guid>
       <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
-      <category>Components</category>
+      <category>Navigation</category>
       <description>Fixes TypeScript errors when rendering navigation links with custom components.</description>
-      <enclosure url="https://kinora.dev/og/components/card-nav.jpg" length="33765" type="image/jpeg" />
-      <media:content url="https://kinora.dev/og/components/card-nav.jpg" medium="image" type="image/jpeg" />
+      <enclosure url="https://kinora.dev/og.jpg" length="0" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Circular Gallery</title>
-      <link>https://kinora.dev/components/circular-gallery</link>
-      <guid isPermaLink="false">kinora:Components/CircularGallery@2026-11-08</guid>
+      <link>https://kinora.dev/galleries/circular-gallery</link>
+      <guid isPermaLink="false">kinora:Galleries/CircularGallery@2026-11-08</guid>
       <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
-      <category>Components</category>
+      <category>Galleries</category>
       <description>Prevents canvas flicker while resizing the container.</description>
-      <enclosure url="https://kinora.dev/og/components/circular-gallery.jpg" length="65912" type="image/jpeg" />
-      <media:content url="https://kinora.dev/og/components/circular-gallery.jpg" medium="image" type="image/jpeg" />
+      <enclosure url="https://kinora.dev/og.jpg" length="0" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Crosshair</title>
@@ -874,13 +884,13 @@
     </item>
     <item>
       <title>Updated: Flex Carousel</title>
-      <link>https://kinora.dev/components/flex-carousel</link>
-      <guid isPermaLink="false">kinora:Components/FlexCarousel@2026-11-08</guid>
+      <link>https://kinora.dev/galleries/flex-carousel</link>
+      <guid isPermaLink="false">kinora:Galleries/FlexCarousel@2026-11-08</guid>
       <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
-      <category>Components</category>
+      <category>Galleries</category>
       <description>Prevents canvas flicker while resizing the container.</description>
-      <enclosure url="https://kinora.dev/og/components/flex-carousel.jpg" length="45725" type="image/jpeg" />
-      <media:content url="https://kinora.dev/og/components/flex-carousel.jpg" medium="image" type="image/jpeg" />
+      <enclosure url="https://kinora.dev/og.jpg" length="0" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Fluid Glass</title>
@@ -944,13 +954,13 @@
     </item>
     <item>
       <title>Updated: Infinite Menu</title>
-      <link>https://kinora.dev/components/infinite-menu</link>
-      <guid isPermaLink="false">kinora:Components/InfiniteMenu@2026-11-08</guid>
+      <link>https://kinora.dev/galleries/infinite-menu</link>
+      <guid isPermaLink="false">kinora:Galleries/InfiniteMenu@2026-11-08</guid>
       <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
-      <category>Components</category>
+      <category>Galleries</category>
       <description>Prevents canvas flicker while resizing the container.</description>
-      <enclosure url="https://kinora.dev/og/components/infinite-menu.jpg" length="54201" type="image/jpeg" />
-      <media:content url="https://kinora.dev/og/components/infinite-menu.jpg" medium="image" type="image/jpeg" />
+      <enclosure url="https://kinora.dev/og.jpg" length="0" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Updated: Lanyard</title>
@@ -1001,16 +1011,6 @@
       <description>Prevents canvas flicker while resizing the container.</description>
       <enclosure url="https://kinora.dev/og/backgrounds/line-waves.jpg" length="84983" type="image/jpeg" />
       <media:content url="https://kinora.dev/og/backgrounds/line-waves.jpg" medium="image" type="image/jpeg" />
-    </item>
-    <item>
-      <title>Updated: Liquid Ether</title>
-      <link>https://kinora.dev/backgrounds/liquid-ether</link>
-      <guid isPermaLink="false">kinora:Backgrounds/LiquidEther@2026-11-08</guid>
-      <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
-      <category>Backgrounds</category>
-      <description>Prevents canvas flicker while resizing the container.</description>
-      <enclosure url="https://kinora.dev/og/backgrounds/liquid-ether.jpg" length="43469" type="image/jpeg" />
-      <media:content url="https://kinora.dev/og/backgrounds/liquid-ether.jpg" medium="image" type="image/jpeg" />
     </item>
   </channel>
 </rss>

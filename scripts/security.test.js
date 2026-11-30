@@ -177,10 +177,10 @@ test('nothing in src evaluates code at runtime', () => {
 
 test('DomeGallery defaults are local files, not third-party hotlinks', () => {
   const variants = [
-    'src/content/Components/DomeGallery/DomeGallery.jsx',
-    'src/tailwind/Components/DomeGallery/DomeGallery.jsx',
-    'src/ts-default/Components/DomeGallery/DomeGallery.tsx',
-    'src/ts-tailwind/Components/DomeGallery/DomeGallery.tsx'
+    'src/content/Galleries/DomeGallery/DomeGallery.jsx',
+    'src/tailwind/Galleries/DomeGallery/DomeGallery.jsx',
+    'src/ts-default/Galleries/DomeGallery/DomeGallery.tsx',
+    'src/ts-tailwind/Galleries/DomeGallery/DomeGallery.tsx'
   ];
   for (const variant of variants) {
     const source = read(variant);

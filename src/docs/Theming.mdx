@@ -1,0 +1,463 @@
+import DocPage from '../components/docs/DocPage';
+import DocsButtonBar from './DocsButtonBar';
+import CodeBlock from './CodeBlock';
+
+export const RADII = [
+  { token: '--radius-xs', value: '6px' },
+  { token: '--radius-sm', value: '10px' },
+  { token: '--radius-md', value: '12px' },
+  { token: '--radius-lg', value: '14px' },
+  { token: '--radius-xl', value: '24px' },
+  { token: '--radius-full', value: '999px' }
+];
+
+export const MOTION = [
+  { duration: '--dur-press', ease: '--ease-out' },
+  { duration: '--dur-menu', ease: '--ease-out' },
+  { duration: '--dur-panel', ease: '--ease-in-out' },
+  { duration: '--dur-panel', ease: '--ease-drawer' }
+];
+
+export const THEME_ATTR = `<html lang="en" data-theme="dark">
+  <body>
+    <div class="app-shell">…</div>
+  </body>
+</html>
+`;
+
+export const PROVIDER = `import { ThemeProvider } from 'next-themes';
+
+<ThemeProvider
+  attribute="data-theme"
+  defaultTheme="dark"
+  enableSystem={false}
+  themes={['dark', 'light']}
+  storageKey="kinora-theme"
+  disableTransitionOnChange
+>
+  {children}
+</ThemeProvider>
+`;
+
+export const USE_COLOR_MODE = `import { useTheme } from 'next-themes';
+
+const { resolvedTheme, setTheme } = useTheme();
+const isDark = resolvedTheme === 'dark';
+
+<button onClick={() => setTheme(isDark ? 'light' : 'dark')}>{isDark ? 'Light mode' : 'Dark mode'}</button>
+`;
+
+export const OVERRIDE = `/* your app.css, loaded after variables.css */
+:root {
+  --color-primary: #6366f1;
+  --radius-md: 10px;
+  --dur-panel: 220ms;
+}
+
+:root[data-theme='light'] {
+--color-primary: #4f46e5;
+}
+`;
+
+export const RESPECT_MOTION = `@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-press: 1ms;
+    --dur-tooltip: 1ms;
+    --dur-menu: 1ms;
+    --dur-panel: 1ms;
+  }
+}
+`;
+
+export const TYPOGRAPHY = `body {
+  font-family: var(--font-geist-sans);
+}
+
+code,
+pre {
+font-family: var(--font-geist-mono);
+}
+`;
+
+export const CUSTOM_THEME = `:root[data-theme='sepia'] {
+  color-scheme: light;
+  --bg-body: #f5efe6;
+  --bg-card: #fffaf2;
+  --surface-ghost-track: rgba(43, 33, 24, 0.05);
+  --border-subtle: #e3d8c8;
+  --text-primary: #2b2118;
+  --text-muted: #6b5c4c;
+}
+`;
+
+export const CUSTOM_PROVIDER = `<ThemeProvider themes={['dark', 'light', 'sepia']} …>
+  {children}
+</ThemeProvider>
+`;
+
+export const COMPONENT_THEME = `<RealtimeVoice theme="light" />
+`;
+
+export const COMPONENT_TOKENS = `/* src/content/Agents/RealtimeVoice/RealtimeVoice.css */
+.realtime-voice {
+  --rv-accent: #6366f1;
+  --rv-orb-b: #818cf8;
+}
+`;
+
+<DocPage title="Theming" source="src/docs/Theming.mdx" className="docs-theming">
+  <p className="docs-lead">
+    One attribute for light and dark, custom properties for everything else, and no theme object to import.
+  </p>
+
+<p className="docs-paragraph">
+  Kinora has no theme provider to install and no design-system package to import. A theme is the <code>data-theme</code>{' '}
+  attribute on <code>&lt;html&gt;</code> plus the custom properties in <code>src/css/variables.css</code>. Radius,
+  motion, type and colour are all tokens in that same file, so changing the look of a page means changing a value, not
+  an API. The colours themselves are on the{' '}
+  <a className="docs-inline-link" href="/get-started/colors">
+    Colors page
+  </a>
+  .
+</p>
+
+<h2 className="docs-section-title" id="how-it-works">
+  How it works
+</h2>
+
+<p className="docs-paragraph">There are three layers, and they all end up as plain CSS:</p>
+
+<ul className="docs-list">
+  <li className="docs-list-item">
+    <strong>The attribute.</strong> <code>data-theme=&quot;light&quot;</code> or{' '}
+    <code>data-theme=&quot;dark&quot;</code> on the root element. Without it the dark values on <code>:root</code>{' '}
+    apply, so dark is the default rather than a fallback you have to define.
+  </li>
+  <li className="docs-list-item">
+    <strong>The tokens.</strong> Raw values for radius, shadows, easing and duration, plus the theme values that flip
+    between light and dark. Every component reads them through <code>var()</code>.
+  </li>
+  <li className="docs-list-item">
+    <strong>The component layer.</strong> Each port declares its own <code>--prefix-*</code> block scoped to its root
+    class, so a component can have a theme without touching yours.
+  </li>
+</ul>
+
+<h2 className="docs-section-title" id="switch">
+  Switch themes
+</h2>
+
+<p className="docs-paragraph">
+  For a static page, set the attribute yourself. Dark needs nothing at all; light is one attribute:
+</p>
+
+<CodeBlock language="jsx">{THEME_ATTR}</CodeBlock>
+
+<p className="docs-paragraph">
+  For an app, let a tiny provider own the attribute. This site wraps{' '}
+  <a
+    className="docs-inline-link"
+    href="https://github.com/pacocoursey/next-themes"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    next-themes
+  </a>{' '}
+  in <code>ColorModeProvider</code> with exactly these options, and stores the choice under <code>kinora-theme</code>:
+</p>
+
+<CodeBlock language="jsx">{PROVIDER}</CodeBlock>
+
+<p className="docs-paragraph">
+  It also exposes <code>useColorMode()</code> — returning <code>colorMode</code>, <code>setColorMode</code> and{' '}
+  <code>toggleColorMode</code> — plus <code>useColorModeValue(light, dark)</code> for the rare value that cannot be a
+  CSS variable. Pressing <code>D</code> or <code>T</code> toggles the theme anywhere outside a text field.
+</p>
+
+<CodeBlock language="jsx">{USE_COLOR_MODE}</CodeBlock>
+
+<h2 className="docs-section-title" id="override">
+  Override a token
+</h2>
+
+<p className="docs-paragraph">
+  Load your stylesheet after <code>variables.css</code> and redeclare whatever you want. Because every component reads
+  the same property, the override reaches hover states, focus rings and the animated parts without a second rule:
+</p>
+
+<CodeBlock language="css">{OVERRIDE}</CodeBlock>
+
+<p className="docs-paragraph">
+  Override in both blocks. A value set only on <code>:root</code> is the dark value, and the light theme will keep its
+  own — which is right for a colour, and wrong for a radius you meant to change everywhere. Put theme-independent
+  changes inside <code>:root</code> only, and colour changes in both.
+</p>
+
+<h2 className="docs-section-title" id="radius">
+  Radius
+</h2>
+
+<p className="docs-paragraph">
+  Six steps, used consistently across the catalogue. The tiles below use the live tokens, so they follow the site.
+</p>
+
+<div className="docs-theme-radii">
+  {RADII.map(({ token, value }) => (
+    <div className="docs-theme-radius" key={token}>
+      <span className="docs-theme-radius-shape" style={{ borderRadius: `var(${token})` }} aria-hidden="true" />
+      <code className="docs-theme-radius-token">{token}</code>
+      <span className="docs-theme-radius-value">{value}</span>
+    </div>
+  ))}
+</div>
+
+<table className="docs-principle-table docs-theme-table">
+  <thead>
+    <tr>
+      <th>Token</th>
+      <th>Value</th>
+      <th>Used for</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <code>--radius-xs</code>
+      </td>
+      <td>6px</td>
+      <td>Badges, chips, inline code</td>
+    </tr>
+    <tr>
+      <td>
+        <code>--radius-sm</code>
+      </td>
+      <td>10px</td>
+      <td>Small controls, menu items</td>
+    </tr>
+    <tr>
+      <td>
+        <code>--radius-md</code>
+      </td>
+      <td>12px</td>
+      <td>Cards, inputs, doc panels</td>
+    </tr>
+    <tr>
+      <td>
+        <code>--radius-lg</code>
+      </td>
+      <td>14px</td>
+      <td>Larger panels and dialogs</td>
+    </tr>
+    <tr>
+      <td>
+        <code>--radius-xl</code>
+      </td>
+      <td>24px</td>
+      <td>Component cards, modals</td>
+    </tr>
+    <tr>
+      <td>
+        <code>--radius-full</code>
+      </td>
+      <td>999px</td>
+      <td>Pills, avatars, switches</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 className="docs-section-title" id="motion">
+  Motion
+</h2>
+
+<p className="docs-paragraph">
+  Timing is tokens too: four durations and three easing curves, chosen so two components animated together feel like one
+  system. Hover a row to see its pair run.
+</p>
+
+<div className="docs-theme-motion">
+  {MOTION.map(item => (
+    <div className="docs-theme-motion-row" key={`${item.duration}-${item.ease}`}>
+      <span className="docs-theme-motion-label">
+        <code>{item.duration}</code>
+        <span>+</span>
+        <code>{item.ease}</code>
+      </span>
+      <span className="docs-theme-motion-track">
+        <span
+          className="docs-theme-motion-fill"
+          style={{ '--motion-dur': `var(${item.duration})`, '--motion-ease': `var(${item.ease})` }}
+        />
+      </span>
+    </div>
+  ))}
+</div>
+
+<table className="docs-principle-table docs-theme-table">
+  <thead>
+    <tr>
+      <th>Token</th>
+      <th>Value</th>
+      <th>Used for</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <code>--dur-press</code>
+      </td>
+      <td>120ms</td>
+      <td>Press and release feedback</td>
+    </tr>
+    <tr>
+      <td>
+        <code>--dur-tooltip</code>
+      </td>
+      <td>160ms</td>
+      <td>Tooltips and small reveals</td>
+    </tr>
+    <tr>
+      <td>
+        <code>--dur-menu</code>
+      </td>
+      <td>200ms</td>
+      <td>Menus, dropdowns, popovers</td>
+    </tr>
+    <tr>
+      <td>
+        <code>--dur-panel</code>
+      </td>
+      <td>280ms</td>
+      <td>Drawers, sheets, large panels</td>
+    </tr>
+    <tr>
+      <td>
+        <code>--ease-out</code>
+      </td>
+      <td>
+        <code>cubic-bezier(0.23, 1, 0.32, 1)</code>
+      </td>
+      <td>Things arriving or settling</td>
+    </tr>
+    <tr>
+      <td>
+        <code>--ease-in-out</code>
+      </td>
+      <td>
+        <code>cubic-bezier(0.77, 0, 0.175, 1)</code>
+      </td>
+      <td>Reversible moves</td>
+    </tr>
+    <tr>
+      <td>
+        <code>--ease-drawer</code>
+      </td>
+      <td>
+        <code>cubic-bezier(0.32, 0.72, 0, 1)</code>
+      </td>
+      <td>Sheets and drawers</td>
+    </tr>
+  </tbody>
+</table>
+
+<p className="docs-paragraph">
+  Most ports already answer <code>prefers-reduced-motion</code> on their own. If you want to damp every remaining
+  transition in your app, the durations are tokens as well:
+</p>
+
+<CodeBlock language="css">{RESPECT_MOTION}</CodeBlock>
+
+<h2 className="docs-section-title" id="typography">
+  Typography
+</h2>
+
+<p className="docs-paragraph">
+  The site and the docs are set in Geist and Geist Mono, shipped as variable fonts (weights 100–900,{' '}
+  <code>font-display: swap</code>) and exposed as two properties. Components inherit their family, so this is the one
+  place to change it.
+</p>
+
+<div className="docs-theme-type">
+  <p className="docs-theme-type-sans">Geist — Agent Clearance Deck 0123456789</p>
+  <p className="docs-theme-type-mono">Geist Mono — const theme = &apos;dark&apos;;</p>
+  <div className="docs-theme-type-tokens">
+    <code>--font-geist-sans</code>
+    <code>--font-geist-mono</code>
+  </div>
+</div>
+
+<CodeBlock language="css">{TYPOGRAPHY}</CodeBlock>
+
+<h2 className="docs-section-title" id="own-theme">
+  A theme of your own
+</h2>
+
+<p className="docs-paragraph">
+  Because a theme is only an attribute and a block of values, a third one is additive: write a{' '}
+  <code>:root[data-theme=&apos;sepia&apos;]</code> block, then tell the provider it exists. Nothing in the components
+  needs to know about it.
+</p>
+
+<CodeBlock language="css">{CUSTOM_THEME}</CodeBlock>
+
+<CodeBlock language="jsx">{CUSTOM_PROVIDER}</CodeBlock>
+
+<p className="docs-paragraph">
+  Start from the dark block and replace every value a component might read, or the ones you miss will fall through to a
+  near-black surface. The{' '}
+  <a className="docs-inline-link" href="/get-started/colors">
+    Colors page
+  </a>{' '}
+  lists the groups to cover.
+</p>
+
+<h2 className="docs-section-title" id="components">
+  Per-component themes
+</h2>
+
+<p className="docs-paragraph">
+  Components that have a look of their own accept a <code>theme</code> prop and already ship the light block, so one
+  card can be light on a dark page:
+</p>
+
+<CodeBlock language="jsx">{COMPONENT_THEME}</CodeBlock>
+
+<p className="docs-paragraph">
+  For anything finer, override the component&apos;s own variables. Their names are on each component page and in its
+  code, and they never collide with the site&apos;s tokens:
+</p>
+
+<CodeBlock language="css">{COMPONENT_TOKENS}</CodeBlock>
+
+<h2 className="docs-section-title" id="next">
+  Where to go next
+</h2>
+
+<ul className="docs-list">
+  <li className="docs-list-item">
+    <strong>Colours.</strong> Every token, its dark and light value, and how to use it —{' '}
+    <a className="docs-inline-link" href="/get-started/colors">
+      Colors
+    </a>
+    .
+  </li>
+  <li className="docs-list-item">
+    <strong>The rules behind this.</strong> Why theming lives in the source rather than an API —{' '}
+    <a className="docs-inline-link" href="/get-started/design-principles">
+      Design Principles
+    </a>
+    .
+  </li>
+  <li className="docs-list-item">
+    <strong>Getting a component in.</strong> CLI commands and manual copies —{' '}
+    <a className="docs-inline-link" href="/get-started/installation">
+      Installation
+    </a>
+    .
+  </li>
+</ul>
+
+  <DocsButtonBar
+    next={{ label: 'Styling', route: '/get-started/styling' }}
+    previous={{ label: 'Colors', route: '/get-started/colors' }}
+  />
+</DocPage>

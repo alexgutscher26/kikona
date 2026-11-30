@@ -51,7 +51,10 @@ const CATEGORY_LINES = {
   'text-animations': 'Free text animation for React/Next.js',
   animations: 'Free animation for React/Next.js',
   components: 'Free animated component for React/Next.js',
-  micro: 'Free micro-interaction for React/Next.js'
+  micro: 'Free micro-interaction for React/Next.js',
+  navigation: 'Free navigation component for React/Next.js',
+  galleries: 'Free gallery component for React/Next.js',
+  agents: 'Free AI agent interface for React/Next.js'
 };
 
 const MIME_TYPES = {

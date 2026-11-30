@@ -48,6 +48,33 @@ export const CATEGORY_SEO = {
     path: '/c/backgrounds',
     intro: ''
   },
+  navigation: {
+    title: 'React Navigation Components — Menus, Docks and Sidebars | Kinora',
+    description:
+      'Free React navigation components: breadcrumbs, docks, pill menus, sidebars and staggered menus. Preview each one live and copy the JavaScript or TypeScript source.',
+    heading: 'Navigation',
+    label: 'Navigation',
+    path: '/c/navigation',
+    intro: ''
+  },
+  galleries: {
+    title: 'React Gallery and Carousel Components | Kinora',
+    description:
+      'Free React gallery components: circular carousels, dome galleries, masonry walls, drift walls and image comparisons. Live demos with editable source.',
+    heading: 'Galleries',
+    label: 'Galleries',
+    path: '/c/galleries',
+    intro: ''
+  },
+  agents: {
+    title: 'React Interfaces for AI Agents | Kinora',
+    description:
+      'Free React components for AI products: agent pipelines, capability matrices, voice conversations, task monitors and usage meters. Live demos and source.',
+    heading: 'Agents',
+    label: 'Agents',
+    path: '/c/agents',
+    intro: ''
+  },
   micro: {
     title: 'React Micro Interactions — Free Components | Kinora',
     description:
@@ -66,7 +93,10 @@ const componentTypes = {
   animations: 'React Animation Effect',
   components: 'React Component',
   backgrounds: 'React Background',
-  micro: 'React Micro Interaction'
+  micro: 'React Micro Interaction',
+  navigation: 'React Navigation Component',
+  galleries: 'React Gallery',
+  agents: 'React Agent Interface'
 };
 const stopWords = new Set([
   'a',

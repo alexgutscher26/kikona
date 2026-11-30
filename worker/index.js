@@ -5,6 +5,7 @@ import { handleExample } from './example.js';
 import { handleAccount } from './account.js';
 import { handleUsage } from './usage.js';
 import { handlePublicApi } from './api.js';
+import { handleProRegistry } from './pro.js';
 import { withSecurityHeaders } from './securityHeaders.js';
 
 const RESERVED_PREFIXES = new Set(['tools', 'guides', 'c', 'r', 'embed', 'assets', 'og', 'api']);
@@ -52,6 +53,11 @@ export default {
 
     if (url.pathname === '/mcp' || url.pathname === '/mcp/') {
       return withSecurityHeaders(await handleMcp(request, env, url));
+    }
+
+    // Licence-gated Pro registry. Never a static asset: see worker/pro.js.
+    if (url.pathname.startsWith('/r/pro/')) {
+      return withSecurityHeaders(await handleProRegistry(request, env, url));
     }
 
     if (url.pathname === '/api/components.json' || url.pathname === '/api/search') {

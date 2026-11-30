@@ -24,6 +24,20 @@ export const PAGE_METADATA = {
     intro:
       'Seven token groups cover the whole interface: one file, two themes, and no colour hard-coded inside a component.'
   },
+  '/get-started/theming': {
+    title: 'Theming | Kinora',
+    heading: 'Theming',
+    description:
+      'How Kinora theming works: data-theme switching with next-themes, token overrides, radius, motion, typography, custom themes and per-component theme props.',
+    intro: 'One attribute for light and dark, custom properties for everything else, and no theme object to import.'
+  },
+  '/get-started/styling': {
+    title: 'Styling | Kinora',
+    heading: 'Styling',
+    description:
+      'How to style Kinora components: className and style, BEM classes, data-state attributes, the CSS and Tailwind flavours, dynamic variables and responsive rules.',
+    intro: 'Styles are not an API you opt into. They are the file next to the component, and you can read all of it.'
+  },
   '/get-started/installation': {
     title: 'Install Kinora Components | Kinora',
     heading: 'Installation',
@@ -71,6 +85,30 @@ export const PAGE_METADATA = {
       'Connect your coding agent to the Kinora MCP server for catalogue search, prop schemas and install commands, with the shadcn MCP server writing the files.',
     intro:
       'Connect your coding agent to the Kinora MCP server for catalogue search, prop schemas and install commands, then let shadcn write the files.'
+  },
+  '/get-started/agent-skills': {
+    title: 'Agent Skills | Kinora for AI Assistants',
+    heading: 'Agent Skills',
+    description:
+      'Install the Kinora agent skill so Claude Code, Cursor, OpenCode, Codex or Antigravity knows how to find, install and restyle Kinora components.',
+    intro:
+      'A skill is a folder an agent reads before it starts: how to install a component, which flavour to pick, and what not to break.'
+  },
+  '/get-started/theming-for-agents': {
+    title: 'Theming for Agents | Kinora',
+    heading: 'Theming for Agents',
+    description:
+      'Teach a coding agent to restyle Kinora globally or author a complete theme with light and dark variants, using the kinora-theming skill, with prompts and examples.',
+    intro:
+      'A second skill for the job that needs judgement: restyle the whole app, or author a complete theme from a description of the look.'
+  },
+  '/get-started/llms': {
+    title: 'LLMs.txt | Kinora for AI Assistants',
+    heading: 'LLMs.txt',
+    description:
+      'Kinora publishes an llms.txt index and a full reference for AI assistants, generated from the same metadata as the site, plus how to point Claude, Cursor or Windsurf at them.',
+    intro:
+      'Two plain-text files make the whole catalogue legible to an agent: an index to route the task, and a full reference with usage and props.'
   },
   '/get-started/changelog': {
     title: 'Kinora Changelog | New Components and Updates',

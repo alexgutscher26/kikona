@@ -15,6 +15,12 @@ lerna-debug.log*
 components-mcp.json
 scripts/mcp.js
 
+# Pro sources compile into the Worker bundle, never into public assets. The catalog is private by
+# default; `pricing-02` is the tracked reference block that documents the pipeline.
+pro-src/*
+!pro-src/pricing-02/
+!pro-src/pricing-02/**
+
 node_modules
 dist
 dist-ssr

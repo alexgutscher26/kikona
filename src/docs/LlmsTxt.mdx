@@ -1,0 +1,245 @@
+import DocPage from '../components/docs/DocPage';
+import DocsButtonBar from './DocsButtonBar';
+import CodeBlock from './CodeBlock';
+
+export const INDEX_EXCERPT = `## Docs
+
+- [Homepage](https://kinora.dev): Landing page, quick presentation of the library, testimonials.
+- [Introduction](https://kinora.dev/get-started/introduction): What Kinora is, its five categories, the four flavours (JS or TS, CSS or Tailwind), AI features and the license.
+
+## Text Animations (32)
+
+- [Blur Text](https://kinora.dev/text-animations/blur-text): Text starts blurred then crisply resolves for a soft-focus reveal effect. CLI: \`BlurText\`.
+  `;
+
+export const FULL_EXCERPT = `### Blur Text
+
+Canonical URL: https://kinora.dev/text-animations/blur-text
+
+Text starts blurred then crisply resolves for a soft-focus reveal effect.
+
+**Usage**
+
+\`\`\`jsx
+import BlurText from "./BlurText";
+
+<BlurText text="Isn't this so cool?!" />
+\`\`\`
+
+**Props**
+
+| Prop | Type | Default | Description |
+| ---- | ---- | ------- | ----------- |
+
+`;
+
+export const AGENTS_SNIPPET = `# In AGENTS.md or CLAUDE.md
+
+Before using a Kinora component, read https://kinora.dev/llms.txt
+and the page it links for that component.
+`;
+
+export const GENERATE = `npm run llms:text
+`;
+
+<DocPage title="LLMs.txt" source="src/docs/LlmsTxt.mdx" className="docs-llms">
+  <p className="docs-lead">
+    Two plain-text files make the whole catalogue legible to an agent: an index to route the task, and a full reference
+    with usage and props.
+  </p>
+
+<p className="docs-paragraph">
+  Kinora publishes{' '}
+  <a className="docs-inline-link" href="/llms.txt" target="_blank" rel="noopener noreferrer">
+    /llms.txt
+  </a>{' '}
+  in the format described at{' '}
+  <a className="docs-inline-link" href="https://llmstxt.org/" target="_blank" rel="noopener noreferrer">
+    llmstxt.org
+  </a>
+  , plus a longer companion. Both are generated from the same metadata the site renders, so they describe the source you
+  install rather than a summary someone wrote once.
+</p>
+
+<h2 className="docs-section-title" id="files">
+  Available files
+</h2>
+
+<table className="docs-principle-table docs-theme-table">
+  <thead>
+    <tr>
+      <th>File</th>
+      <th>Size</th>
+      <th>Holds</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <code>/llms.txt</code>
+      </td>
+      <td>≈ 42 KB</td>
+      <td>
+        The index: what Kinora is, every docs page, both CLI commands, all 215 components by category with their URL,
+        description and CLI name, the four variants, key dependencies and MCP.
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <code>/llms-full.txt</code>
+      </td>
+      <td>≈ 576 KB</td>
+      <td>
+        The full reference: every component&apos;s canonical URL, published usage example and complete prop table.
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<p className="docs-paragraph">
+  Start with the index. It is small enough to load whole into a context window, and each line carries the URL to read
+  next, so an agent can pick one component instead of pulling the entire reference.
+</p>
+
+<h2 className="docs-section-title" id="index">
+  Inside the index
+</h2>
+
+<p className="docs-paragraph">
+  The header says what the library is and the four implementation variants, then a short notes block covers the things
+  an agent gets wrong without being told: how the categories are split, that every component has four variants, that
+  dependencies differ per component, and that everything is free.
+</p>
+
+<CodeBlock language="markdown">{INDEX_EXCERPT}</CodeBlock>
+
+<p className="docs-paragraph">
+  Each component line ends with its CLI identifier, so an agent that decides on Blur Text has the name for the install
+  command in the same sentence — no second lookup, and no guessing between the page slug and the PascalCase name.
+</p>
+
+<p className="docs-paragraph">
+  After the five category sections, the file lists the CLI patterns for shadcn and jsrepo, the four source folders, the
+  dependencies that recur across the catalogue, the MCP endpoint and the contributing files.
+</p>
+
+<h2 className="docs-section-title" id="full">
+  Inside the full reference
+</h2>
+
+<p className="docs-paragraph">
+  <code>/llms-full.txt</code> repeats the index content and then gives each component its own section, grouped by
+  category and sorted by name:
+</p>
+
+<CodeBlock language="markdown">{FULL_EXCERPT}</CodeBlock>
+
+<p className="docs-paragraph">
+  Usage examples are the ones published on the component page, and prop rows are read from the demo&apos;s prop table —
+  an em dash means the demo does not document a type or default, not that the prop has none.
+</p>
+
+<h2 className="docs-section-title" id="generated">
+  How they are built
+</h2>
+
+<p className="docs-paragraph">
+  <code>scripts/generateLlmsText.js</code> reads the component manifest, the <code>Information.js</code> descriptions
+  and the demo prop tables, and writes both files into <code>public/</code>. It runs on every build, so a new component
+  appears in both without anyone remembering to update a list:
+</p>
+
+<CodeBlock language="bash">{GENERATE}</CodeBlock>
+
+<p className="docs-paragraph">
+  The output is deterministic. If the files differ from the metadata, the build regenerates them; there is no
+  hand-edited copy to drift.
+</p>
+
+<h2 className="docs-section-title" id="integrate">
+  Pointing an agent at them
+</h2>
+
+<p className="docs-paragraph">
+  Any assistant that can fetch a URL can use the index. Putting the instruction in the project&apos;s agent file is the
+  part that makes it reliable, because the agent reads it before it starts guessing:
+</p>
+
+<CodeBlock language="markdown">{AGENTS_SNIPPET}</CodeBlock>
+
+<p className="docs-paragraph">
+  For tools with their own documentation feature, give them the full reference directly: Cursor through{' '}
+  <code>@Docs https://kinora.dev/llms-full.txt</code>, Windsurf as a <code>#docs https://kinora.dev/llms-full.txt</code>{' '}
+  line in <code>.windsurfrules</code>. Everything else — a chat window, a custom script, an agent with a fetch tool —
+  needs the index URL and nothing more: <code>https://kinora.dev/llms.txt</code>.
+</p>
+
+<h2 className="docs-section-title" id="per-component">
+  Smaller slices
+</h2>
+
+<p className="docs-paragraph">
+  Sometimes the whole library is the wrong shape for the question. Three smaller pieces cover the common cases:
+</p>
+
+<ul className="docs-list">
+  <li className="docs-list-item">
+    <strong>Copy for AI</strong> on any component page builds a prompt for that one component — a description, your
+    configured code or the install command — and can open it in ChatGPT, Claude or v0.
+  </li>
+  <li className="docs-list-item">
+    <strong>Copy as Markdown</strong> on any docs page, this one included, copies the page as plain text for pasting
+    into a chat.
+  </li>
+  <li className="docs-list-item">
+    <strong>Registry JSON</strong> is the smallest unit: one URL per component and variant, with the files inline.
+    <br />
+    <code>https://kinora.dev/r/BlurText-JS-CSS.json</code>
+  </li>
+</ul>
+
+<p className="docs-paragraph">
+  The{' '}
+  <a className="docs-inline-link" href="/get-started/registry">
+    Registry
+  </a>{' '}
+  page documents that shape, and the{' '}
+  <a className="docs-inline-link" href="/get-started/mcp">
+    MCP page
+  </a>{' '}
+  sets up a server that can search and install without a URL at all.
+</p>
+
+<h2 className="docs-section-title" id="limits">
+  What the files cannot know
+</h2>
+
+<p className="docs-paragraph">
+  They describe the components as they are on kinora.dev today, not the copy in your project. Once you rename a prop or
+  replace a stylesheet, the hosted text is out of date for you — at that point your file is the better source, and the
+  agent should read the file it is editing.
+</p>
+
+<p className="docs-paragraph">
+  The full reference is also large by design. If a tool truncates it, fetch the one page or the one registry JSON
+  instead of the whole catalogue; the index has every URL you need.
+</p>
+
+<h2 className="docs-section-title" id="fix">
+  Fixing a description
+</h2>
+
+<p className="docs-paragraph">
+  Descriptions come from <code>Information.js</code>, and usage examples and props come from the demos, so the fix
+  belongs there rather than in the generated text. Change the source, run the generator, and{' '}
+  <a className="docs-inline-link" href="https://github.com/kinora-ui/kinora" target="_blank" rel="noopener noreferrer">
+    open a pull request
+  </a>
+  .
+</p>
+
+  <DocsButtonBar
+    next={{ label: 'Changelog', route: '/get-started/changelog' }}
+    previous={{ label: 'Theming for Agents', route: '/get-started/theming-for-agents' }}
+  />
+</DocPage>

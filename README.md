@@ -131,6 +131,13 @@ npx wrangler d1 execute kinora --file=worker/schema.sql --remote
 
 Create a GitHub OAuth app whose callback is `https://kinora.dev/api/auth/github/callback`, then set `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET` as Worker secrets and `SESSION_SECRET` to a random 32+ character string. `APP_ORIGIN` is already set to `https://kinora.dev` in `wrangler.jsonc`; change it for a fork. Build with `VITE_FAVORITES_SYNC=1` and/or `VITE_USAGE_COUNTERS=1`. The sync stores only a GitHub user id and component keys; counters store a component path and total, never an IP or account. Without the binding the endpoints return `503` and neither UI is built.
 
+**Pro registry (optional).** Premium blocks are served from `/r/pro/<name>.json` to a licence key rather than as static
+files. Put the sources in `pro-src/<item>/` (an `item.json` plus the files to ship), run `npm run pro:build`, and apply
+the `pro_licenses` table from `worker/schema.sql`. `npm run license:issue -- --email ada@example.com --plan solo` prints
+a key and the SQL that stores its hash; `license:revoke` retires one. Requests carry `Authorization: Bearer <key>` and
+answer `503` without the `DB` binding. `pro-src/` is gitignored and the compiled items are bundled into the Worker,
+never written to `public/` or `dist/` — keep the sources in a private repository.
+
 **Newsletter (optional).** Set `VITE_NEWSLETTER_USERNAME` to a Buttondown handle at build time and the changelog renders its double opt-in form. Without it, the page offers the RSS feed and an email subscription link instead.
 
 **Showcase submissions.** The Showcase page links to the GitHub issue form. After reviewing the issue and screenshot, a maintainer runs `npm run showcase:add -- --name "Ada" --url https://example.com --using Silk --image ./screenshot.png`; the script validates the component, converts the image to a 1200×750 WebP and appends the entry to `src/constants/Showcase.js`. `npm run showcase:check` validates every entry in CI.

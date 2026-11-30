@@ -1,0 +1,419 @@
+import DocPage from '../components/docs/DocPage';
+import DocsButtonBar from './DocsButtonBar';
+import CodeBlock from './CodeBlock';
+
+export const STATES = [
+  { key: 'speaking', label: 'Speaking' },
+  { key: 'listening', label: 'Listening' },
+  { key: 'idle', label: 'Idle' }
+];
+
+export const FILES = `src/content/Agents/RealtimeVoice/     # JavaScript + CSS
+  RealtimeVoice.jsx
+  RealtimeVoice.css
+
+src/tailwind/Agents/RealtimeVoice/ # JavaScript + Tailwind
+RealtimeVoice.jsx
+`;
+
+export const CLASSNAME = `<RealtimeVoice className="hero-voice" theme="light" />
+`;
+
+export const SCOPED = `/* your stylesheet, loaded after the component's */
+.hero-voice .realtime-voice__card {
+  max-width: 380px;
+}
+`;
+
+export const STATE_CSS = `.realtime-voice__status[data-state='listening'] .realtime-voice__status-dot {
+  background: var(--rv-listen);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--rv-listen) 16%, transparent);
+}
+`;
+
+export const CSS_FLAVOUR = `.realtime-voice {
+  --rv-surface: #17171a;
+  --rv-accent: #34d399;
+}
+
+.realtime-voice\_\_card {
+border: 1px solid var(--rv-line);
+background: var(--rv-surface);
+}
+
+.realtime-voice\_\_status-dot {
+background: var(--rv-accent);
+}
+`;
+
+export const TAILWIND_FLAVOUR = `<div className="relative flex justify-center rounded-[20px] border border-[var(--rv-line)] bg-[var(--rv-surface)] p-[5px] max-[460px]:rounded-[16px]">
+  …
+</div>
+`;
+
+export const DYNAMIC = `<RealtimeVoice style={{ '--rv-accent': brand }} />
+`;
+
+export const RESPONSIVE_CSS = `@media (max-width: 460px) {
+  .realtime-voice__card {
+    border-radius: 16px;
+  }
+}
+`;
+
+export const RESPONSIVE_TW = `<div className="rounded-[20px] max-[460px]:rounded-[16px]">
+  …
+</div>
+`;
+
+<DocPage title="Styling" source="src/docs/Styling.mdx" className="docs-styling">
+  <p className="docs-lead">
+    Styles are not an API you opt into. They are the file next to the component, and you can read all of it.
+  </p>
+
+<p className="docs-paragraph">
+  Every component ships in two styling flavours. The CSS flavour is a component file plus a stylesheet using BEM classes
+  and custom properties; the Tailwind flavour is the same component with the utilities written inline and no stylesheet
+  at all. Both expose the same props, and both accept <code>className</code>, so what changes between them is where you
+  edit, not what you can do.
+</p>
+
+<h2 className="docs-section-title" id="where">
+  Where the styles live
+</h2>
+
+<p className="docs-paragraph">
+  One stylesheet per component, imported by that component and scoped to a single root class. There is no global
+  stylesheet to prune and nothing is registered for a component you did not install.
+</p>
+
+<CodeBlock language="bash">{FILES}</CodeBlock>
+
+<p className="docs-paragraph">
+  If you are reading the Tailwind flavour, there is no second file: the design is the <code>className</code> strings in
+  the component.
+</p>
+
+<h2 className="docs-section-title" id="classname">
+  className and style
+</h2>
+
+<p className="docs-paragraph">
+  Almost every port takes <code>className</code> and puts it on its root element, next to its own block class — so your
+  class is a hook for everything inside it, and the component&apos;s CSS keeps working:
+</p>
+
+<CodeBlock language="jsx">{CLASSNAME}</CodeBlock>
+
+<p className="docs-paragraph">
+  It lands on the root, not on every element. To reach an element, target its BEM class from a rule scoped by yours.
+  This is the same pattern the site uses for its own demos:
+</p>
+
+<CodeBlock language="css">{SCOPED}</CodeBlock>
+
+<p className="docs-paragraph">
+  Ports that document a <code>style</code> prop also accept inline styles, which is the shortest path for a value that
+  changes at runtime. Everything else you would want to restyle is a class or a variable in the source.
+</p>
+
+<h2 className="docs-section-title" id="bem">
+  BEM, without a build step
+</h2>
+
+<p className="docs-paragraph">
+  The CSS flavour names things the BEM way: a block for the component, <code>__</code> for the parts inside it, and{' '}
+  <code>--</code> for a variant, on the block or on an element. A prop adds the modifier class; you never add it by
+  hand.
+</p>
+
+<table className="docs-principle-table docs-theme-table">
+  <thead>
+    <tr>
+      <th>Component</th>
+      <th>Block</th>
+      <th>Elements</th>
+      <th>Modifiers</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Realtime Voice</td>
+      <td>
+        <code>.realtime-voice</code>
+      </td>
+      <td>
+        <code>__card</code>, <code>__status</code>, <code>__orb</code>, <code>__mic</code>, <code>__transcript</code>
+      </td>
+      <td>
+        <code>__ring--two</code>
+      </td>
+    </tr>
+    <tr>
+      <td>Spring Check</td>
+      <td>
+        <code>.spring-check</code>
+      </td>
+      <td>
+        <code>__box</code>, <code>__fill</code>, <code>__label</code>, <code>__tick</code>
+      </td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td>Dock</td>
+      <td>
+        <code>.dock</code>
+      </td>
+      <td>—</td>
+      <td>
+        <code>--bare</code>, <code>--bottom</code>, <code>--left</code>
+      </td>
+    </tr>
+    <tr>
+      <td>Accordion Gallery</td>
+      <td>
+        <code>.accordion-gallery</code>
+      </td>
+      <td>—</td>
+      <td>
+        <code>--vertical</code>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<p className="docs-paragraph">
+  Because the block class is unique to the component, an override cannot leak into the rest of your page, and a global
+  reset cannot reach in and break it by accident.
+</p>
+
+<h2 className="docs-section-title" id="state">
+  State attributes
+</h2>
+
+<p className="docs-paragraph">
+  Anything that changes at runtime is on the element as a data attribute, so you style state without a second prop and
+  without a class the component has to toggle for you. These are the ones in use across the catalogue:
+</p>
+
+<table className="docs-principle-table docs-theme-table">
+  <thead>
+    <tr>
+      <th>Attribute</th>
+      <th>Carries</th>
+      <th>Seen on</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <code>data-theme</code>
+      </td>
+      <td>
+        <code>dark</code> or <code>light</code>
+      </td>
+      <td>Components with their own theme</td>
+    </tr>
+    <tr>
+      <td>
+        <code>data-state</code>
+      </td>
+      <td>A component-defined state</td>
+      <td>Realtime Voice: speaking, listening, idle</td>
+    </tr>
+    <tr>
+      <td>
+        <code>data-status</code>
+      </td>
+      <td>A run, step or request outcome</td>
+      <td>Agent and deploy components</td>
+    </tr>
+    <tr>
+      <td>
+        <code>data-active</code>, <code>data-open</code>, <code>data-on</code>
+      </td>
+      <td>
+        <code>true</code> or <code>false</code>
+      </td>
+      <td>Menus, toggles, sliders, tabs</td>
+    </tr>
+    <tr>
+      <td>
+        <code>data-disabled</code>
+      </td>
+      <td>
+        <code>true</code> when the control cannot be used
+      </td>
+      <td>Buttons, fields, rows</td>
+    </tr>
+    <tr>
+      <td>
+        <code>data-tone</code>, <code>data-kind</code>, <code>data-variant</code>, <code>data-phase</code>
+      </td>
+      <td>Which variant or stage is showing</td>
+      <td>Cards, feeds, pipelines</td>
+    </tr>
+  </tbody>
+</table>
+
+<p className="docs-paragraph">
+  The selectors read like pseudo-classes, and the two work together. This is the real rule that recolours the status dot
+  when the voice agent starts listening:
+</p>
+
+<CodeBlock language="css">{STATE_CSS}</CodeBlock>
+
+<div className="docs-style-states">
+  {STATES.map(({ key, label }) => (
+    <span className="docs-style-pill" data-state={key} key={key}>
+      <i aria-hidden="true" />
+      {label}
+      <code>data-state=&quot;{key}&quot;</code>
+    </span>
+  ))}
+</div>
+
+<p className="docs-paragraph">
+  Hover, focus and press stay on pseudo-classes — <code>:hover</code>, <code>:focus-visible</code>, <code>:active</code>{' '}
+  — and the ports pair them with the matching attributes so a keyboard user sees the same thing a pointer user does.
+</p>
+
+<h2 className="docs-section-title" id="css-flavour">
+  The CSS flavour
+</h2>
+
+<p className="docs-paragraph">
+  The block declares its palette at the top and consumes it below, so a component is themed by editing a handful of
+  values rather than hunting for hex codes:
+</p>
+
+<CodeBlock language="css">{CSS_FLAVOUR}</CodeBlock>
+
+<p className="docs-paragraph">
+  Edit that file directly, or override from a stylesheet loaded after it. With equal specificity, the later rule wins —
+  which is why a scoped override like <code>.hero-voice .realtime-voice__card</code> beats the component&apos;s own
+  single-class rule without <code>!important</code>.
+</p>
+
+<h2 className="docs-section-title" id="tailwind-flavour">
+  The Tailwind flavour
+</h2>
+
+<p className="docs-paragraph">
+  There is no stylesheet to import. The same design lives in utility strings, with values from the component&apos;s
+  variables in arbitrary-value brackets, and the ports write their own compact breakpoints:
+</p>
+
+<CodeBlock language="jsx">{TAILWIND_FLAVOUR}</CodeBlock>
+
+<p className="docs-paragraph">
+  Restyling means changing the string in the file — there is no class to override from outside, which is the trade:
+  fewer moving parts, but the source is the only place to edit. If you need a variant, add a prop and a lookup object in
+  the component; that is how the shipped variants are written.
+</p>
+
+<h2 className="docs-section-title" id="dynamic">
+  Values that change at runtime
+</h2>
+
+<p className="docs-paragraph">
+  Custom properties pass straight through a <code>style</code> prop, which is the cleanest way to feed a colour or a
+  size from React state. It works in both flavours, because both read the same variables:
+</p>
+
+<CodeBlock language="jsx">{DYNAMIC}</CodeBlock>
+
+<h2 className="docs-section-title" id="responsive">
+  Responsive
+</h2>
+
+<p className="docs-paragraph">
+  Every port is built to survive a 360px viewport, and the two flavours express that differently. In CSS, a media query
+  next to the rule it changes:
+</p>
+
+<CodeBlock language="css">{RESPONSIVE_CSS}</CodeBlock>
+
+<p className="docs-paragraph">
+  In Tailwind, an arbitrary breakpoint variant on the same element. The catalogue uses <code>max-[460px]:</code> and{' '}
+  <code>max-[360px]:</code> throughout:
+</p>
+
+<CodeBlock language="jsx">{RESPONSIVE_TW}</CodeBlock>
+
+<h2 className="docs-section-title" id="choose">
+  What do you want to change?
+</h2>
+
+<table className="docs-principle-table docs-theme-table">
+  <thead>
+    <tr>
+      <th>Goal</th>
+      <th>Change</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Recolour a component everywhere</td>
+      <td>
+        Its <code>--prefix-*</code> variables, or the shared tokens
+      </td>
+    </tr>
+    <tr>
+      <td>Recolour one instance</td>
+      <td>
+        <code>style</code> with a variable, or a scoped rule
+      </td>
+    </tr>
+    <tr>
+      <td>Adjust one part of a component</td>
+      <td>
+        Its BEM class, scoped by your <code>className</code>
+      </td>
+    </tr>
+    <tr>
+      <td>Change layout or size of one instance</td>
+      <td>
+        <code>className</code> on a wrapper or the root
+      </td>
+    </tr>
+    <tr>
+      <td>Change behaviour or timing</td>
+      <td>Props, not CSS</td>
+    </tr>
+    <tr>
+      <td>Replace the design</td>
+      <td>Edit the file — it is yours</td>
+    </tr>
+  </tbody>
+</table>
+
+<ul className="docs-list">
+  <li className="docs-list-item">
+    <strong>Theming.</strong> Attributes, tokens, radius, motion and type —{' '}
+    <a className="docs-inline-link" href="/get-started/theming">
+      Theming
+    </a>
+    .
+  </li>
+  <li className="docs-list-item">
+    <strong>Colours.</strong> Every token with its dark and light value —{' '}
+    <a className="docs-inline-link" href="/get-started/colors">
+      Colors
+    </a>
+    .
+  </li>
+  <li className="docs-list-item">
+    <strong>Getting one in.</strong> CLI and manual copies —{' '}
+    <a className="docs-inline-link" href="/get-started/installation">
+      Installation
+    </a>
+    .
+  </li>
+</ul>
+
+  <DocsButtonBar
+    next={{ label: 'Installation', route: '/get-started/installation' }}
+    previous={{ label: 'Theming', route: '/get-started/theming' }}
+  />
+</DocPage>
