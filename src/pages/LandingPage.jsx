@@ -1,10 +1,10 @@
 import { useEffect, useLayoutEffect, useState } from 'react';
 import { LazyMotion } from 'motion/react';
 import Navbar from '@/components/landingnew/Navbar/Navbar';
-import Hero from '@/components/landingnew/Hero/Hero';
-import Features from '@/components/landingnew/Features/Features';
+import Hero from '@/components/landing/Hero/Hero';
+import Library from '@/components/landing/Library/Library';
 import LiveDemo from '@/components/landingnew/LiveDemo/LiveDemo';
-import HowItWorks from '@/components/landingnew/HowItWorks/HowItWorks';
+import Workflow from '@/components/landing/Workflow/Workflow';
 import Sponsors from '@/components/landingnew/Sponsors/Sponsors';
 import CTA from '@/components/landingnew/CTA/CTA';
 import Footer from '@/components/landingnew/Footer/Footer';
@@ -98,10 +98,10 @@ const LandingPage = () => {
       >
         <Navbar />
         <main id="main-content" tabIndex={-1}>
-          <Hero />
-          <Features />
+          <Hero ready={ready} />
+          <Library />
           <LiveDemo />
-          <HowItWorks />
+          <Workflow />
           <Sponsors />
         </main>
         <Footer lead={<CTA />} />

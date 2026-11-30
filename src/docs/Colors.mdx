@@ -1,0 +1,341 @@
+import DocPage from '../components/docs/DocPage';
+import DocsButtonBar from './DocsButtonBar';
+import CodeBlock from './CodeBlock';
+
+export const GROUPS = [
+  {
+    id: 'brand',
+    title: 'Brand',
+    note: 'One colour says Kinora: focus rings, active states, links and the gradient on section titles. The accent is its quieter companion, for text and icons that need a purple tone without competing. Both are used sparingly — a page with five purple buttons has no accent at all.',
+    tokens: [
+      { name: 'Primary', token: '--color-primary', dark: '#a855f7', light: '#8f36e8' },
+      { name: 'Accent', token: '--color-accent', dark: '#b497cf', light: '#7e3db8' },
+      { name: 'Accent muted', token: '--color-accent-muted', dark: '#b497cf', light: '#8a719d' },
+      { name: 'Text on accent', token: '--text-on-accent', dark: '#ffffff', light: '#ffffff' },
+      { name: 'New badge background', token: '--new-badge-bg', dark: 'rgba(168, 85, 247, 0.32)', light: '#eee1f7' },
+      { name: 'New badge text', token: '--new-badge-text', dark: '#e2c9ff', light: '#6f249d' }
+    ]
+  },
+  {
+    id: 'background',
+    title: 'Background',
+    note: 'Backgrounds are the canvas: the body colour for the page, the card colour for anything sitting on it, and the elevated colour for a control lifted out of a card. The hover token is the state a surface takes when you point at it. In dark they are three near-black purples a step apart; in light they invert to white and two greys.',
+    tokens: [
+      { name: 'Body', token: '--bg-body', dark: '#120f17', light: '#ffffff' },
+      { name: 'Card', token: '--bg-card', dark: '#1b1722', light: '#ffffff' },
+      { name: 'Elevated', token: '--bg-elevated', dark: '#1b1722', light: '#f1f1f2' },
+      { name: 'Hover', token: '--bg-hover', dark: '#373044', light: '#e9e9eb' },
+      { name: 'Field', token: '--field-bg', dark: '#120f17', light: '#ffffff' },
+      { name: 'Menu', token: '--menu-bg', dark: '#1a1720', light: '#ffffff' }
+    ]
+  },
+  {
+    id: 'surface',
+    title: 'Surface',
+    note: 'Surfaces are translucent by design, so a gradient or a blurred backdrop can show through them. The ghost pair is the default fill for inert panels and cards; the shell and floating tokens are the frosted layers behind the header, menus and floating toolbars.',
+    tokens: [
+      { name: 'Ghost', token: '--surface-ghost', dark: 'rgba(255, 255, 255, 0.07)', light: 'rgba(24, 24, 27, 0.07)' },
+      {
+        name: 'Ghost hover',
+        token: '--surface-ghost-hover',
+        dark: 'rgba(255, 255, 255, 0.12)',
+        light: 'rgba(24, 24, 27, 0.11)'
+      },
+      {
+        name: 'Ghost track',
+        token: '--surface-ghost-track',
+        dark: 'rgba(255, 255, 255, 0.04)',
+        light: 'rgba(24, 24, 27, 0.055)'
+      },
+      {
+        name: 'Shell panel',
+        token: '--shell-panel',
+        dark: 'rgba(18, 15, 23, 0.82)',
+        light: 'rgba(255, 255, 255, 0.86)'
+      },
+      {
+        name: 'Floating control',
+        token: '--floating-control-bg',
+        dark: 'rgba(18, 15, 23, 0.72)',
+        light: 'rgba(255, 255, 255, 0.92)'
+      },
+      { name: 'Row hover', token: '--row-hover', dark: 'rgba(255, 255, 255, 0.022)', light: 'rgba(24, 24, 27, 0.035)' }
+    ]
+  },
+  {
+    id: 'text',
+    title: 'Text',
+    note: 'Six text tokens, in descending emphasis: primary for headings and body, secondary for dense UI labels, muted for descriptions, dimmed for meta and placeholders. The link token keeps links distinguishable without reaching for a second accent, and the section heading token is the slightly softened colour used by section titles.',
+    tokens: [
+      { name: 'Primary', token: '--text-primary', dark: '#ffffff', light: '#18181b' },
+      { name: 'Secondary', token: '--text-secondary', dark: '#f5f5f5', light: '#2f2f33' },
+      { name: 'Muted', token: '--text-muted', dark: '#aaaaaa', light: '#52525b' },
+      { name: 'Dimmed', token: '--text-dimmed', dark: '#a1a1aa', light: '#64646d' },
+      { name: 'Link', token: '--text-link', dark: '#ffffff', light: '#27272a' },
+      { name: 'Section heading', token: '--section-heading', dark: '#f4f4f5', light: '#3f3f46' }
+    ]
+  },
+  {
+    id: 'border',
+    title: 'Border',
+    note: 'Borders are most of the structure in a flat interface. The primary token outlines real containers, secondary separates rows inside them, and subtle draws the hairline you barely see. The shell and inset tokens stay translucent, so an overlay keeps its edge over any backdrop.',
+    tokens: [
+      { name: 'Primary', token: '--border-primary', dark: '#2f293a', light: '#d1d1d4' },
+      { name: 'Secondary', token: '--border-secondary', dark: '#2f293a', light: '#dedee1' },
+      { name: 'Subtle', token: '--border-subtle', dark: '#2f293a', light: '#e7e7e9' },
+      { name: 'Shell', token: '--shell-border', dark: 'rgba(255, 255, 255, 0.07)', light: 'rgba(24, 24, 27, 0.09)' },
+      {
+        name: 'Shell strong',
+        token: '--shell-border-strong',
+        dark: 'rgba(255, 255, 255, 0.1)',
+        light: 'rgba(24, 24, 27, 0.14)'
+      },
+      { name: 'Inset', token: '--inset-border', dark: 'rgba(255, 255, 255, 0.055)', light: 'rgba(24, 24, 27, 0.14)' },
+      {
+        name: 'Preview',
+        token: '--preview-border',
+        dark: 'rgba(255, 255, 255, 0.05)',
+        light: 'rgba(24, 24, 27, 0.055)'
+      }
+    ]
+  },
+  {
+    id: 'code',
+    title: 'Code',
+    note: 'Code uses its own tokens rather than borrowing text colours, so syntax highlighting stays readable on both code backgrounds: names, types, literal values, and the chip behind inline code.',
+    tokens: [
+      { name: 'Background', token: '--code-bg', dark: '#120f17', light: '#ffffff' },
+      { name: 'Accent background', token: '--code-bg-accent', dark: '#1b1722', light: '#ececee' },
+      { name: 'Name', token: '--code-name', dark: 'rgba(216, 180, 254, 0.9)', light: '#7c25b4' },
+      { name: 'Type', token: '--code-type', dark: 'rgba(215, 205, 226, 0.68)', light: '#554c5e' },
+      { name: 'Value', token: '--code-value', dark: 'rgba(220, 214, 229, 0.86)', light: '#332a3a' },
+      { name: 'Inline chip', token: '--code-chip', dark: 'rgba(255, 255, 255, 0.055)', light: 'rgba(24, 24, 27, 0.06)' }
+    ]
+  },
+  {
+    id: 'controls',
+    title: 'Controls',
+    note: 'Form controls keep a separate set so a switch never borrows a text colour. Track, checked track, knob and checked knob are four tokens with four values per theme; the slider thumb and fill are two more. Change them once and every control on the site follows.',
+    tokens: [
+      { name: 'Switch track', token: '--switch-track', dark: '#37313f', light: '#d4d4d8' },
+      { name: 'Switch track, checked', token: '--switch-track-checked', dark: '#d4d4d8', light: '#52525b' },
+      { name: 'Switch knob', token: '--switch-knob', dark: '#a1a1aa', light: '#ffffff' },
+      { name: 'Switch knob, checked', token: '--switch-knob-checked', dark: '#27222e', light: '#ffffff' },
+      { name: 'Slider thumb', token: '--slider-thumb', dark: 'rgba(255, 255, 255, 0.9)', light: '#71717a' },
+      {
+        name: 'Slider fill',
+        token: '--slider-fill',
+        dark: 'rgba(255, 255, 255, 0.06)',
+        light: 'rgba(24, 24, 27, 0.09)'
+      }
+    ]
+  }
+];
+
+export const TOKENS = `/* src/css/variables.css */
+:root {
+  --bg-body: #120f17;
+  --bg-card: #1b1722;
+  --border-subtle: #2f293a;
+  --color-primary: #a855f7;
+  --text-primary: #ffffff;
+  --text-muted: #aaaaaa;
+}
+
+:root[data-theme='light'] {
+--bg-body: #ffffff;
+--bg-card: #ffffff;
+--border-subtle: #e7e7e9;
+--color-primary: #8f36e8;
+--text-primary: #18181b;
+--text-muted: #52525b;
+}
+`;
+
+export const COMPONENT_LAYER = `/* src/content/Components/RealtimeVoice/RealtimeVoice.css */
+.realtime-voice {
+  --rv-surface: #17171a;
+  --rv-ink: #f4f4f6;
+  --rv-accent: #34d399;
+}
+
+.realtime-voice[data-theme='light'] {
+--rv-surface: #ffffff;
+--rv-ink: #17171b;
+}
+`;
+
+export const USAGE_CSS = `.card {
+  display: grid;
+  gap: 12px;
+  padding: 20px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  background: var(--bg-card);
+  color: var(--text-primary);
+}
+
+.card:hover {
+background: var(--bg-hover);
+}
+
+.card p {
+color: var(--text-muted);
+}
+`;
+
+export const USAGE_TAILWIND = `<div className="rounded-[14px] border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 text-[var(--text-primary)]">
+  <p className="text-[var(--text-muted)]">The same card, in Tailwind.</p>
+  <button className="bg-[var(--color-primary)] text-[var(--text-on-accent)]">Save</button>
+</div>
+`;
+
+export const ADD_COLOR = `:root {
+  --color-info: #7aa2ff;
+}
+
+:root[data-theme='light'] {
+--color-info: #3a6fd8;
+}
+`;
+
+<DocPage title="Colors" source="src/docs/Colors.mdx" className="docs-colors">
+  <p className="docs-lead">
+    Seven token groups cover the whole interface: one file, two themes, and no colour hard-coded inside a component.
+  </p>
+
+<p className="docs-paragraph">
+  Kinora does not ship a palette of forty shades. It ships a small set of roles — brand, background, surface, text,
+  border, code and controls — and every page, component and docs page is painted with them. Change{' '}
+  <code>--color-primary</code> and every accent on the site moves with it; switch to the light theme and the same tokens
+  resolve to a second set of values.
+</p>
+
+<p className="docs-paragraph">
+  All of it lives in <code>src/css/variables.css</code>. The swatches below are painted with <code>var(--token)</code>,
+  so they show the theme you are reading in, and every card lists the dark and light value next to it. Translucent
+  tokens are shown over a chequer so you can see how much shows through.
+</p>
+
+<nav className="docs-principles-nav docs-colors-nav" aria-label="Colour groups on this page">
+  {GROUPS.map(group => (
+    <a href={`#${group.id}`} key={group.id}>
+      {group.title}
+    </a>
+  ))}
+</nav>
+
+{GROUPS.map(group => (
+
+  <section className="docs-colors-group" key={group.id}>
+    <h2 className="docs-section-title" id={group.id}>
+      {group.title}
+    </h2>
+
+    <p className="docs-paragraph">{group.note}</p>
+
+    <div className="docs-color-grid">
+      {group.tokens.map(({ name, token, dark, light }) => (
+        <div className="docs-color-card" key={token}>
+          <span className="docs-color-chip" aria-hidden="true">
+            <span style={{ background: `var(${token})` }} />
+          </span>
+          <div className="docs-color-meta">
+            <span className="docs-color-name">{name}</span>
+            <code className="docs-color-token">{token}</code>
+            <span className="docs-color-values">
+              <span>
+                <i>Dark</i>
+                {dark}
+              </span>
+              <span>
+                <i>Light</i>
+                {light}
+              </span>
+            </span>
+          </div>
+        </div>
+      ))}
+    </div>
+
+  </section>
+))}
+
+<h2 className="docs-section-title" id="two-layers">
+  Two layers
+</h2>
+
+<p className="docs-paragraph">
+  Tokens come in two layers. The global layer in <code>variables.css</code> is what the site and these docs are painted
+  with. The component layer is scoped to a component&apos;s own root class: each port declares a <code>--prefix-*</code>{' '}
+  block for its colours and a matching block for the light theme, then uses those variables everywhere inside. Nothing
+  reaches outside the component, and nothing from outside leaks in.
+</p>
+
+<CodeBlock language="css">{COMPONENT_LAYER}</CodeBlock>
+
+<p className="docs-paragraph">
+  That is why you can recolour one card without touching the site, and retheme a whole page without touching a
+  component.
+</p>
+
+<h2 className="docs-section-title" id="using">
+  In CSS and Tailwind
+</h2>
+
+<p className="docs-paragraph">
+  Every token is a plain custom property, so <code>var()</code> works in the CSS flavour and Tailwind v4 accepts the
+  same thing in an arbitrary value. There is no config file to extend and no class name to memorise.
+</p>
+
+<CodeBlock language="css">{USAGE_CSS}</CodeBlock>
+
+<CodeBlock language="jsx">{USAGE_TAILWIND}</CodeBlock>
+
+<h2 className="docs-section-title" id="theme">
+  Light and dark
+</h2>
+
+<p className="docs-paragraph">
+  Dark values sit on <code>:root</code>; the light theme overrides the same names on{' '}
+  <code>:root[data-theme=&apos;light&apos;]</code>, and the site toggles that attribute on <code>&lt;html&gt;</code>.
+  Components with their own <code>theme</code> prop do the same thing locally, with <code>data-theme</code> on their
+  root element.
+</p>
+
+<CodeBlock language="css">{TOKENS}</CodeBlock>
+
+<p className="docs-paragraph">
+  Anything you add to <code>:root</code> should get a light value too. A token with only a dark value is a bug waiting
+  for a white background.
+</p>
+
+<h2 className="docs-section-title" id="adding">
+  Adding a colour
+</h2>
+
+<p className="docs-paragraph">
+  Define the value in both themes, then use it like any other token — <code>color: var(--color-info)</code> in CSS, or{' '}
+  <code>text-[var(--color-info)]</code> in Tailwind. Name it for the job, not for the shade, so the light theme can
+  change the value without renaming anything.
+</p>
+
+<CodeBlock language="css">{ADD_COLOR}</CodeBlock>
+
+<h2 className="docs-section-title" id="contrast">
+  Watch the contrast
+</h2>
+
+<p className="docs-paragraph">
+  A colour that looks right is not automatically readable. Body copy uses <code>--text-primary</code>;{' '}
+  <code>--text-muted</code> is the lightest value that still reads on <code>--bg-body</code>; <code>--text-dimmed</code>{' '}
+  is for meta, placeholders and disabled states, not paragraphs. Accent colours belong on large text, icons and fills
+  rather than 12px labels. When you add a token, check it against both <code>--bg-body</code> and <code>--bg-card</code>
+  , in both themes.
+</p>
+
+  <DocsButtonBar
+    next={{ label: 'Installation', route: '/get-started/installation' }}
+    previous={{ label: 'Design Principles', route: '/get-started/design-principles' }}
+  />
+</DocPage>

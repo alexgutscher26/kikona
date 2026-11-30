@@ -1,0 +1,454 @@
+.cognitive-pulse-monitor {
+  --cpm-width: 520px;
+  --cpm-surface: #141416;
+  --cpm-sheen: radial-gradient(120% 100% at 10% -30%, rgba(56, 189, 248, 0.1), transparent 60%);
+  --cpm-panel: #0b0b0d;
+  --cpm-panel-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.025), transparent 40%);
+  --cpm-track: #09090b;
+  --cpm-active: #1d1d21;
+  --cpm-tile: #1b1b1f;
+  --cpm-line: rgba(255, 255, 255, 0.07);
+  --cpm-line-strong: rgba(255, 255, 255, 0.14);
+  --cpm-ink: #f4f4f6;
+  --cpm-muted: rgba(244, 244, 246, 0.52);
+  --cpm-faint: rgba(244, 244, 246, 0.28);
+  --cpm-ok: #34d399;
+  --cpm-warn: #fbbf24;
+  --cpm-danger: #fb7185;
+  --cpm-accent: #3b82f6;
+  --cpm-shadow: 0 30px 70px -40px rgba(0, 0, 0, 0.94);
+  --cpm-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  width: 100%;
+  max-width: var(--cpm-width);
+  color: var(--cpm-ink);
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: left;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cognitive-pulse-monitor[data-theme='light'] {
+  --cpm-surface: #ffffff;
+  --cpm-sheen: radial-gradient(120% 100% at 10% -30%, rgba(14, 165, 233, 0.09), transparent 60%);
+  --cpm-panel: #f7f8fb;
+  --cpm-panel-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.9), transparent 44%);
+  --cpm-track: #eceef3;
+  --cpm-active: #eceff5;
+  --cpm-tile: #ffffff;
+  --cpm-line: rgba(24, 24, 27, 0.08);
+  --cpm-line-strong: rgba(24, 24, 27, 0.16);
+  --cpm-ink: #17171b;
+  --cpm-muted: rgba(23, 23, 27, 0.56);
+  --cpm-faint: rgba(23, 23, 27, 0.3);
+  --cpm-ok: #059669;
+  --cpm-warn: #b45309;
+  --cpm-danger: #be123c;
+  --cpm-accent: #2563eb;
+  --cpm-shadow: 0 24px 60px -38px rgba(24, 24, 27, 0.35);
+}
+
+.cognitive-pulse-monitor *,
+.cognitive-pulse-monitor *::before,
+.cognitive-pulse-monitor *::after {
+  box-sizing: border-box;
+}
+
+.cognitive-pulse-monitor__frame {
+  display: flex;
+  flex-direction: column;
+  padding: 8px;
+  border: 1px solid var(--cpm-line);
+  border-radius: 26px;
+  background-color: var(--cpm-surface);
+  background-image: var(--cpm-sheen);
+  box-shadow: var(--cpm-shadow);
+}
+
+.cognitive-pulse-monitor__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 2px 6px 10px;
+}
+
+.cognitive-pulse-monitor__mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  background: linear-gradient(145deg, #60a5fa, #2563eb 55%, #1d4ed8);
+  color: #f8fbff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 8px 18px -10px rgba(37, 99, 235, 0.9);
+}
+
+.cognitive-pulse-monitor__mark svg {
+  width: 18px;
+  height: 18px;
+}
+
+.cognitive-pulse-monitor__title {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  color: var(--cpm-ink);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cognitive-pulse-monitor__status {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  padding: 5px 11px 5px 9px;
+  border: 1px solid var(--cpm-line);
+  border-radius: 999px;
+  background: var(--cpm-panel);
+  color: var(--cpm-ink);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.005em;
+  white-space: nowrap;
+}
+
+.cognitive-pulse-monitor__status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--cpm-ok);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--cpm-ok) 16%, transparent);
+  animation: cpm-pulse 2.4s ease-in-out infinite;
+}
+
+.cognitive-pulse-monitor__status[data-tone='warm'] .cognitive-pulse-monitor__status-dot {
+  background: var(--cpm-warn);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--cpm-warn) 16%, transparent);
+}
+
+.cognitive-pulse-monitor__status[data-tone='hot'] .cognitive-pulse-monitor__status-dot,
+.cognitive-pulse-monitor__status[data-tone='done'] .cognitive-pulse-monitor__status-dot {
+  background: var(--cpm-danger);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--cpm-danger) 16%, transparent);
+}
+
+.cognitive-pulse-monitor__panel {
+  display: flex;
+  flex-direction: column;
+  padding: 14px;
+  overflow: hidden;
+  border: 1px solid var(--cpm-line);
+  border-radius: 18px;
+  background-color: var(--cpm-panel);
+  background-image: var(--cpm-panel-sheen);
+  animation: cpm-in 280ms var(--cpm-ease) both;
+}
+
+.cognitive-pulse-monitor__task {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 2px 2px 0;
+}
+
+.cognitive-pulse-monitor__task-title {
+  flex: 1 1 auto;
+  margin: 0;
+  color: var(--cpm-ink);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.cognitive-pulse-monitor__count {
+  flex: none;
+  padding: 3px 9px;
+  border-radius: 9px;
+  background: var(--cpm-tile);
+  color: var(--cpm-muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.cognitive-pulse-monitor__steps {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cognitive-pulse-monitor__step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  transition:
+    background-color 220ms ease,
+    color 220ms ease,
+    box-shadow 220ms ease;
+  animation: cpm-in 260ms var(--cpm-ease) both;
+}
+
+.cognitive-pulse-monitor__step[data-state='active'] {
+  background: var(--cpm-active);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+
+.cognitive-pulse-monitor[data-theme='light'] .cognitive-pulse-monitor__step[data-state='active'] {
+  box-shadow: inset 0 0 0 1px rgba(24, 24, 27, 0.05);
+}
+
+.cognitive-pulse-monitor__step-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+}
+
+.cognitive-pulse-monitor__step-text {
+  min-width: 0;
+  font-size: 12.5px;
+  line-height: 1.4;
+  letter-spacing: -0.005em;
+  overflow-wrap: anywhere;
+}
+
+.cognitive-pulse-monitor__step[data-state='pending'] .cognitive-pulse-monitor__step-text {
+  color: var(--cpm-muted);
+}
+
+.cognitive-pulse-monitor__step[data-state='done'] .cognitive-pulse-monitor__step-text {
+  color: color-mix(in srgb, var(--cpm-ink) 82%, transparent);
+}
+
+.cognitive-pulse-monitor__step[data-state='active'] .cognitive-pulse-monitor__step-text {
+  color: var(--cpm-ink);
+  font-weight: 600;
+}
+
+.cognitive-pulse-monitor__ring {
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid var(--cpm-faint);
+  border-radius: 50%;
+}
+
+.cognitive-pulse-monitor__check {
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--cpm-ok);
+  color: #04140d;
+  box-shadow: 0 0 10px -3px color-mix(in srgb, var(--cpm-ok) 70%, transparent);
+}
+
+.cognitive-pulse-monitor__check svg {
+  width: 11px;
+  height: 11px;
+  stroke-width: 2.8;
+}
+
+.cognitive-pulse-monitor[data-theme='light'] .cognitive-pulse-monitor__check {
+  color: #ffffff;
+}
+
+.cognitive-pulse-monitor__spinner {
+  width: 15px;
+  height: 15px;
+  border: 2px solid color-mix(in srgb, var(--cpm-ink) 16%, transparent);
+  border-top-color: var(--cpm-ink);
+  border-radius: 50%;
+  animation: cpm-spin 720ms linear infinite;
+}
+
+.cognitive-pulse-monitor[data-paused='true'] .cognitive-pulse-monitor__spinner {
+  animation-play-state: paused;
+}
+
+.cognitive-pulse-monitor__foot {
+  margin-top: 18px;
+  padding: 0 2px;
+}
+
+.cognitive-pulse-monitor__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--cpm-muted);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.cognitive-pulse-monitor__percent {
+  color: color-mix(in srgb, var(--cpm-ink) 78%, transparent);
+  font-variant-numeric: tabular-nums;
+}
+
+.cognitive-pulse-monitor__track {
+  position: relative;
+  height: 30px;
+  margin-top: 8px;
+  overflow: hidden;
+  border: 1px solid var(--cpm-line);
+  border-radius: 999px;
+  background-color: var(--cpm-track);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.55);
+}
+
+.cognitive-pulse-monitor[data-theme='light'] .cognitive-pulse-monitor__track {
+  box-shadow: inset 0 1px 3px rgba(24, 24, 27, 0.08);
+}
+
+.cognitive-pulse-monitor__fill {
+  position: relative;
+  display: block;
+  min-width: 3px;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--cpm-ink) 5%, transparent),
+    color-mix(in srgb, var(--cpm-ink) 16%, transparent)
+  );
+}
+
+.cognitive-pulse-monitor__marker {
+  position: absolute;
+  top: 50%;
+  right: 1px;
+  width: 3px;
+  height: 16px;
+  border-radius: 2px;
+  background: #ffffff;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.6);
+  transform: translateY(-50%);
+}
+
+.cognitive-pulse-monitor[data-theme='light'] .cognitive-pulse-monitor__marker {
+  background: #ffffff;
+  box-shadow: 0 0 8px rgba(24, 24, 27, 0.35);
+}
+
+.cognitive-pulse-monitor__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  border: 0;
+  white-space: nowrap;
+}
+
+@keyframes cpm-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cpm-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes cpm-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+@media (max-width: 480px) {
+  .cognitive-pulse-monitor__frame {
+    padding: 6px;
+    border-radius: 22px;
+  }
+
+  .cognitive-pulse-monitor__panel {
+    padding: 12px;
+    border-radius: 16px;
+  }
+
+  .cognitive-pulse-monitor__title {
+    font-size: 13.5px;
+  }
+
+  .cognitive-pulse-monitor__status {
+    padding: 4px 9px 4px 8px;
+    font-size: 10px;
+  }
+
+  .cognitive-pulse-monitor__task-title {
+    font-size: 14.5px;
+  }
+
+  .cognitive-pulse-monitor__step {
+    gap: 8px;
+    padding: 7px 8px;
+  }
+
+  .cognitive-pulse-monitor__step-text {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 380px) {
+  .cognitive-pulse-monitor__title {
+    font-size: 12.5px;
+  }
+
+  .cognitive-pulse-monitor__status {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cognitive-pulse-monitor__panel,
+  .cognitive-pulse-monitor__step,
+  .cognitive-pulse-monitor__status-dot {
+    animation: none;
+  }
+
+  .cognitive-pulse-monitor__spinner {
+    animation: none;
+  }
+
+  .cognitive-pulse-monitor__step,
+  .cognitive-pulse-monitor__fill {
+    transition: none;
+  }
+}

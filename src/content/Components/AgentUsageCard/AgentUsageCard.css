@@ -1,0 +1,421 @@
+.agent-usage-card {
+  --auc-surface: #161618;
+  --auc-raise: #1b1b1e;
+  --auc-line: rgba(255, 255, 255, 0.09);
+  --auc-ink: #f4f4f6;
+  --auc-muted: #8d8d96;
+  --auc-track: rgba(255, 255, 255, 0.13);
+  --auc-fill: #ffffff;
+  --auc-btn: #2a2a2e;
+  --auc-btn-hover: #37373d;
+
+  position: relative;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  font-family: inherit;
+  color: var(--auc-ink);
+}
+
+.agent-usage-card[data-theme='light'] {
+  --auc-surface: #ffffff;
+  --auc-raise: #f7f8fb;
+  --auc-line: rgba(19, 19, 24, 0.09);
+  --auc-ink: #17171b;
+  --auc-muted: #6a6a74;
+  --auc-track: rgba(19, 19, 24, 0.11);
+  --auc-fill: #17171b;
+  --auc-btn: #f0f0f4;
+  --auc-btn-hover: #e5e5ea;
+}
+
+.agent-usage-card__card {
+  width: 100%;
+  max-width: 560px;
+  overflow: hidden;
+  border: 1px solid var(--auc-line);
+  border-radius: 24px;
+  background: var(--auc-surface);
+}
+
+.agent-usage-card__main {
+  padding: 18px 20px 16px;
+}
+
+.agent-usage-card__header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.agent-usage-card__avatar {
+  display: block;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  filter: drop-shadow(0 2px 6px rgba(240, 73, 122, 0.28));
+}
+
+.agent-usage-card__avatar svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 75%;
+}
+
+.agent-usage-card[data-working='true'] .agent-usage-card__avatar svg {
+  animation: auc-avatar-wobble 2.6s ease-in-out infinite;
+}
+
+.agent-usage-card__title {
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--auc-ink);
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.agent-usage-card__controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.agent-usage-card__status {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--auc-raise);
+  color: var(--auc-muted);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.agent-usage-card[data-working='true'] .agent-usage-card__status {
+  display: inline-flex;
+}
+
+.agent-usage-card__status-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.agent-usage-card__status-dots i {
+  display: block;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: auc-status-dot 1.2s ease-in-out infinite;
+}
+
+.agent-usage-card__status-dots i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.agent-usage-card__status-dots i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.agent-usage-card__toggle {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--auc-btn);
+  color: var(--auc-ink);
+  cursor: pointer;
+  transition:
+    background 180ms ease,
+    transform 180ms ease;
+}
+
+.agent-usage-card__toggle:hover {
+  background: var(--auc-btn-hover);
+}
+
+.agent-usage-card__toggle:active {
+  transform: scale(0.94);
+}
+
+.agent-usage-card__toggle:focus-visible,
+.agent-usage-card__breakdown-toggle:focus-visible {
+  outline: 2px solid #7aa2ff;
+  outline-offset: 2px;
+}
+
+.agent-usage-card__toggle svg {
+  width: 20px;
+  height: 20px;
+  overflow: visible;
+  fill: currentColor;
+}
+
+.agent-usage-card__icon-play,
+.agent-usage-card__icon-pause {
+  transition: opacity 160ms ease;
+}
+
+.agent-usage-card__icon-pause {
+  opacity: 0;
+}
+
+.agent-usage-card[data-working='true'] .agent-usage-card__icon-play {
+  opacity: 0;
+}
+
+.agent-usage-card[data-working='true'] .agent-usage-card__icon-pause {
+  opacity: 1;
+}
+
+.agent-usage-card__description {
+  margin: 12px 0 0;
+  color: var(--auc-muted);
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+.agent-usage-card__segments {
+  display: flex;
+  gap: 3px;
+  margin-top: 14px;
+}
+
+.agent-usage-card__segment {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--auc-track);
+}
+
+.agent-usage-card__segment-fill {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--auc-fill);
+  transition: width 140ms linear;
+}
+
+.agent-usage-card__meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 10px;
+  color: var(--auc-muted);
+  font-size: 12px;
+}
+
+.agent-usage-card__hours {
+  font-variant-numeric: tabular-nums;
+}
+
+.agent-usage-card__hours strong {
+  color: var(--auc-ink);
+  font-weight: 600;
+}
+
+.agent-usage-card__costs {
+  display: grid;
+  grid-template-rows: 0fr;
+}
+
+.agent-usage-card__costs[data-open='true'] {
+  grid-template-rows: 1fr;
+}
+
+.agent-usage-card__costs-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.agent-usage-card__costs[data-open='true'] .agent-usage-card__costs-inner {
+  border-top: 1px solid var(--auc-line);
+}
+
+.agent-usage-card__cost-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.agent-usage-card__cost-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 20px;
+  font-size: 13.5px;
+}
+
+.agent-usage-card__cost-row + .agent-usage-card__cost-row {
+  border-top: 1px solid var(--auc-line);
+}
+
+.agent-usage-card__cost-name {
+  overflow: hidden;
+  color: var(--auc-ink);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.agent-usage-card__cost-role {
+  flex: none;
+  color: var(--auc-muted);
+  font-size: 10.5px;
+}
+
+.agent-usage-card__cost-price {
+  flex: none;
+  margin-left: auto;
+  color: var(--auc-muted);
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.agent-usage-card__cost-price strong {
+  color: var(--auc-ink);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.agent-usage-card__breakdown-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 14px 20px;
+  border: 0;
+  border-top: 1px solid var(--auc-line);
+  background: transparent;
+  color: var(--auc-muted);
+  font-family: inherit;
+  font-size: 12.5px;
+  text-align: left;
+  cursor: pointer;
+  transition: background 180ms ease;
+}
+
+.agent-usage-card__breakdown-toggle:hover {
+  background: var(--auc-raise);
+}
+
+.agent-usage-card__chevron {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 280ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.agent-usage-card__breakdown-toggle[aria-expanded='true'] .agent-usage-card__chevron {
+  transform: rotate(180deg);
+}
+
+.agent-usage-card__breakdown-total {
+  margin-left: auto;
+  color: var(--auc-muted);
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.agent-usage-card__breakdown-total strong {
+  color: var(--auc-ink);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.agent-usage-card__sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@keyframes auc-status-dot {
+  0%,
+  70%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.8);
+  }
+  35% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes auc-avatar-wobble {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+  45% {
+    transform: scale(1.06, 0.95) rotate(-3deg);
+  }
+  70% {
+    transform: scale(0.97, 1.03) rotate(2deg);
+  }
+}
+
+@media (max-width: 460px) {
+  .agent-usage-card__main {
+    padding: 16px 16px 14px;
+  }
+
+  .agent-usage-card__title {
+    font-size: 17px;
+  }
+
+  .agent-usage-card__description {
+    font-size: 12.5px;
+  }
+
+  .agent-usage-card__cost-row,
+  .agent-usage-card__breakdown-toggle {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .agent-usage-card__cost-role {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .agent-usage-card[data-working='true'] .agent-usage-card__avatar svg,
+  .agent-usage-card__status-dots i {
+    animation: none;
+  }
+
+  .agent-usage-card__segment-fill,
+  .agent-usage-card__chevron {
+    transition: none;
+  }
+}

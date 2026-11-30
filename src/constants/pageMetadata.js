@@ -9,6 +9,21 @@ export const PAGE_METADATA = {
     intro:
       'Kinora is a free, open source library of animated React components and backgrounds that you copy into your project and make your own.'
   },
+  '/get-started/design-principles': {
+    title: 'Design Principles | Kinora',
+    heading: 'Design Principles',
+    description:
+      'The ten principles behind every Kinora component: source you own, props-first APIs, four flavours, motion with restraint, explicit dependencies and a free license.',
+    intro: 'Ten decisions behind every component: what we ship, what we leave out, and what you are free to change.'
+  },
+  '/get-started/colors': {
+    title: 'Colors | Kinora',
+    heading: 'Colors',
+    description:
+      'The Kinora colour system: brand, background, surface, text, border, code and control tokens, their light and dark values, and how to change them.',
+    intro:
+      'Seven token groups cover the whole interface: one file, two themes, and no colour hard-coded inside a component.'
+  },
   '/get-started/installation': {
     title: 'Install Kinora Components | Kinora',
     heading: 'Installation',

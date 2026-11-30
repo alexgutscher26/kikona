@@ -86,6 +86,16 @@ const DOC_LINKS = [
     note: 'What Kinora is, its five categories, the four flavours (JS or TS, CSS or Tailwind), AI features and the license.'
   },
   {
+    label: 'Design Principles',
+    url: `${SITE}/get-started/design-principles`,
+    note: 'The ten rules behind every component: source ownership, props, four flavours, motion, accessibility, theming, dependencies, AI readability and licensing.'
+  },
+  {
+    label: 'Colors',
+    url: `${SITE}/get-started/colors`,
+    note: 'The colour tokens: brand, background, surface, text, border, code and control groups, with light and dark values and the var() usage.'
+  },
+  {
     label: 'Installation',
     url: `${SITE}/get-started/installation`,
     note: 'Manual copy and CLI commands (jsrepo, shadcn).'

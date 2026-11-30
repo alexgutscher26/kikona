@@ -2861,6 +2861,115 @@ export const searchIndex = [
     ]
   },
   {
+    "path": "/components/agent-activity-feed",
+    "name": "Agent Activity Feed",
+    "category": "Components",
+    "categorySlug": "components",
+    "description": "A live agent telemetry feed grouped by recency, with running, failed and completed statuses and click-through status filters.",
+    "tags": [
+      "agents",
+      "activity feed",
+      "telemetry",
+      "status",
+      "event stream"
+    ],
+    "props": [
+      "animation",
+      "autoPlay",
+      "className",
+      "cyclePresets",
+      "pauseOnHover",
+      "preset",
+      "speed",
+      "style",
+      "theme"
+    ]
+  },
+  {
+    "path": "/components/agent-clearance-deck",
+    "name": "Agent Clearance Deck",
+    "category": "Components",
+    "categorySlug": "components",
+    "description": "An autonomous credential-approval deck: one elevation request at a time, risk-scoped permissions, an approval countdown, operator approve/reject and a decision trail.",
+    "tags": [
+      "agents",
+      "approvals",
+      "permissions",
+      "countdown",
+      "audit trail"
+    ],
+    "props": [
+      "autoPlay",
+      "className",
+      "cycle",
+      "initialRequests",
+      "onSequenceComplete",
+      "pauseOnHover",
+      "speed",
+      "style",
+      "theme"
+    ]
+  },
+  {
+    "path": "/components/agent-pipeline",
+    "name": "Agent Pipeline",
+    "category": "Components",
+    "categorySlug": "components",
+    "description": "A living multi-agent run: task routing, specialist handoffs, an approval gate, a timestamped activity feed and playback controls.",
+    "tags": [
+      "agents",
+      "pipeline",
+      "workflow",
+      "activity feed",
+      "approvals"
+    ],
+    "props": [
+      "agents",
+      "autoPlay",
+      "className",
+      "cycleFlows",
+      "cyclePresets",
+      "flow",
+      "pauseOnHover",
+      "preset",
+      "runId",
+      "speed",
+      "style",
+      "taskTitle",
+      "theme",
+      "travelDuration"
+    ]
+  },
+  {
+    "path": "/components/agent-usage-card",
+    "name": "Agent Usage Card",
+    "category": "Components",
+    "categorySlug": "components",
+    "description": "An agent status and usage card with segmented hourly progress, live telemetry hours, a squish status avatar, and a collapsible hourly cost breakdown.",
+    "tags": [
+      "agents",
+      "usage",
+      "quota",
+      "progress",
+      "cost",
+      "dashboard"
+    ],
+    "props": [
+      "className",
+      "costItems",
+      "defaultExpanded",
+      "defaultWorking",
+      "description",
+      "onWorkingChange",
+      "resetLabel",
+      "style",
+      "theme",
+      "title",
+      "totalHours",
+      "usedHours"
+    ]
+  },
+  {
     "path": "/components/animated-list",
     "name": "Animated List",
     "category": "Components",
@@ -3038,6 +3147,31 @@ export const searchIndex = [
       "size",
       "style",
       "variant"
+    ]
+  },
+  {
+    "path": "/components/capability-matrix",
+    "name": "Capability Matrix",
+    "category": "Components",
+    "categorySlug": "components",
+    "description": "A live capability registry: active and available agent tools with risk tiers, moved between lists as sandbox health checks and verification passes run.",
+    "tags": [
+      "agents",
+      "capabilities",
+      "registry",
+      "risk",
+      "verification"
+    ],
+    "props": [
+      "autoPlay",
+      "className",
+      "cycle",
+      "initialCapabilities",
+      "onSequenceComplete",
+      "pauseOnHover",
+      "speed",
+      "style",
+      "theme"
     ]
   },
   {
@@ -3245,6 +3379,31 @@ export const searchIndex = [
     ]
   },
   {
+    "path": "/components/cognitive-pulse-monitor",
+    "name": "Cognitive Pulse Monitor",
+    "category": "Components",
+    "categorySlug": "components",
+    "description": "A neural-load monitor for one reasoning task at a time: ordered steps that check off as an epoch advances, a live phase pill and a liquid progress rail.",
+    "tags": [
+      "agents",
+      "reasoning",
+      "progress",
+      "monitoring",
+      "steps"
+    ],
+    "props": [
+      "autoPlay",
+      "className",
+      "cycle",
+      "onSequenceComplete",
+      "pauseOnHover",
+      "speed",
+      "style",
+      "tasks",
+      "theme"
+    ]
+  },
+  {
     "path": "/components/counter",
     "name": "Counter",
     "category": "Components",
@@ -3353,32 +3512,25 @@ export const searchIndex = [
     "name": "Deploy Pipeline",
     "category": "Components",
     "categorySlug": "components",
-    "description": "Deploy pipeline card whose stages run in order, with a scripted failure, inline logs and a retry button.",
+    "description": "A deploy pipeline that plays itself: stages advance on a timer, duration badges update, and the running stage unfolds its own details while the rest wait their turn.",
     "tags": [
       "pipeline",
       "deploy",
-      "ci",
-      "steps",
+      "stages",
       "status",
-      "logs",
-      "terminal",
-      "retry",
-      "card"
+      "timeline",
+      "autoplay",
+      "ci"
     ],
     "props": [
-      "autoRun",
+      "autoPlay",
       "className",
-      "closable",
-      "failAt",
-      "onClose",
-      "onRetry",
-      "skipAt",
+      "cycle",
+      "pauseOnHover",
       "speed",
       "steps",
       "style",
-      "subtitle",
-      "title",
-      "width"
+      "theme"
     ]
   },
   {
@@ -4332,6 +4484,33 @@ export const searchIndex = [
     ]
   },
   {
+    "path": "/components/priority-sort-lane",
+    "name": "Priority Sort Lane",
+    "category": "Components",
+    "categorySlug": "components",
+    "description": "A dynamic priority queue that resolves high-urgency agent goals on its own, with drag-to-prioritize reordering and live resolved, critical and total counters.",
+    "tags": [
+      "agents",
+      "priority",
+      "queue",
+      "reorder",
+      "drag",
+      "triage"
+    ],
+    "props": [
+      "autoPlay",
+      "className",
+      "cycle",
+      "initialTasks",
+      "laneLabel",
+      "onSequenceComplete",
+      "pauseOnHover",
+      "speed",
+      "style",
+      "theme"
+    ]
+  },
+  {
     "path": "/components/profile-card",
     "name": "Profile Card",
     "category": "Components",
@@ -4381,6 +4560,39 @@ export const searchIndex = [
       "showAdd",
       "theme",
       "value"
+    ]
+  },
+  {
+    "path": "/components/realtime-voice",
+    "name": "Realtime Voice",
+    "category": "Components",
+    "categorySlug": "components",
+    "description": "A self-playing voice conversation: a morphing bloop orb, live transcription, Speaking/Listening turn-taking, preset scenarios and a session timer.",
+    "tags": [
+      "voice",
+      "ai",
+      "conversation",
+      "orb",
+      "transcript",
+      "waveform",
+      "agents"
+    ],
+    "props": [
+      "autoPlay",
+      "className",
+      "cyclePresets",
+      "dialogues",
+      "enableSounds",
+      "loop",
+      "modelName",
+      "onSequenceComplete",
+      "pauseOnHover",
+      "preset",
+      "showWaveform",
+      "speed",
+      "style",
+      "targetLoops",
+      "theme"
     ]
   },
   {

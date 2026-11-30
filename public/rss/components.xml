@@ -5,13 +5,93 @@
     <link>https://kinora.dev/c/components</link>
     <description>New and updated Kinora components.</description>
     <language>en-us</language>
-    <lastBuildDate>Sat, 28 Nov 2026 12:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 30 Nov 2026 12:00:00 GMT</lastBuildDate>
     <atom:link href="https://kinora.dev/rss/components.xml" rel="self" type="application/rss+xml" />
     <image>
       <url>https://kinora.dev/og.jpg</url>
       <title>Kinora components changelog</title>
       <link>https://kinora.dev/c/components</link>
     </image>
+    <item>
+      <title>New: Agent Activity Feed</title>
+      <link>https://kinora.dev/components/agent-activity-feed</link>
+      <guid isPermaLink="false">kinora:Components/AgentActivityFeed@added</guid>
+      <pubDate>Mon, 30 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Components</category>
+      <description>A live agent telemetry feed grouped by recency, with running, failed and completed statuses and click-through status filters.</description>
+      <enclosure url="https://kinora.dev/og.jpg" length="0" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>New: Agent Clearance Deck</title>
+      <link>https://kinora.dev/components/agent-clearance-deck</link>
+      <guid isPermaLink="false">kinora:Components/AgentClearanceDeck@added</guid>
+      <pubDate>Mon, 30 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Components</category>
+      <description>An autonomous credential-approval deck: one elevation request at a time, risk-scoped permissions, an approval countdown, operator approve/reject and a decision trail.</description>
+      <enclosure url="https://kinora.dev/og.jpg" length="0" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>New: Agent Pipeline</title>
+      <link>https://kinora.dev/components/agent-pipeline</link>
+      <guid isPermaLink="false">kinora:Components/AgentPipeline@added</guid>
+      <pubDate>Mon, 30 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Components</category>
+      <description>A living multi-agent run: task routing, specialist handoffs, an approval gate, a timestamped activity feed and playback controls.</description>
+      <enclosure url="https://kinora.dev/og.jpg" length="0" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>New: Agent Usage Card</title>
+      <link>https://kinora.dev/components/agent-usage-card</link>
+      <guid isPermaLink="false">kinora:Components/AgentUsageCard@added</guid>
+      <pubDate>Mon, 30 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Components</category>
+      <description>An agent status and usage card with segmented hourly progress, live telemetry hours, a squish status avatar, and a collapsible hourly cost breakdown.</description>
+      <enclosure url="https://kinora.dev/og.jpg" length="0" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>New: Capability Matrix</title>
+      <link>https://kinora.dev/components/capability-matrix</link>
+      <guid isPermaLink="false">kinora:Components/CapabilityMatrix@added</guid>
+      <pubDate>Mon, 30 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Components</category>
+      <description>A live capability registry: active and available agent tools with risk tiers, moved between lists as sandbox health checks and verification passes run.</description>
+      <enclosure url="https://kinora.dev/og.jpg" length="0" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>New: Cognitive Pulse Monitor</title>
+      <link>https://kinora.dev/components/cognitive-pulse-monitor</link>
+      <guid isPermaLink="false">kinora:Components/CognitivePulseMonitor@added</guid>
+      <pubDate>Mon, 30 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Components</category>
+      <description>A neural-load monitor for one reasoning task at a time: ordered steps that check off as an epoch advances, a live phase pill and a liquid progress rail.</description>
+      <enclosure url="https://kinora.dev/og.jpg" length="0" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>New: Priority Sort Lane</title>
+      <link>https://kinora.dev/components/priority-sort-lane</link>
+      <guid isPermaLink="false">kinora:Components/PrioritySortLane@added</guid>
+      <pubDate>Mon, 30 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Components</category>
+      <description>A dynamic priority queue that resolves high-urgency agent goals on its own, with drag-to-prioritize reordering and live resolved, critical and total counters.</description>
+      <enclosure url="https://kinora.dev/og.jpg" length="0" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>New: Realtime Voice</title>
+      <link>https://kinora.dev/components/realtime-voice</link>
+      <guid isPermaLink="false">kinora:Components/RealtimeVoice@added</guid>
+      <pubDate>Mon, 30 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Components</category>
+      <description>A self-playing voice conversation: a morphing bloop orb, live transcription, Speaking/Listening turn-taking, preset scenarios and a session timer.</description>
+      <enclosure url="https://kinora.dev/og.jpg" length="0" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og.jpg" medium="image" type="image/jpeg" />
+    </item>
     <item>
       <title>New: Badge</title>
       <link>https://kinora.dev/components/badge</link>
@@ -88,7 +168,7 @@
       <guid isPermaLink="false">kinora:Components/DeployPipeline@added</guid>
       <pubDate>Thu, 26 Nov 2026 12:00:00 GMT</pubDate>
       <category>Components</category>
-      <description>Deploy pipeline card whose stages run in order, with a scripted failure, inline logs and a retry button.</description>
+      <description>A deploy pipeline that plays itself: stages advance on a timer, duration badges update, and the running stage unfolds its own details while the rest wait their turn.</description>
       <enclosure url="https://kinora.dev/og/components/deploy-pipeline.jpg" length="49510" type="image/jpeg" />
       <media:content url="https://kinora.dev/og/components/deploy-pipeline.jpg" medium="image" type="image/jpeg" />
     </item>

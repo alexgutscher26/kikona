@@ -1,0 +1,313 @@
+import DocPage from '../components/docs/DocPage';
+import DocsButtonBar from './DocsButtonBar';
+import CodeBlock from './CodeBlock';
+import { FlavourGrid, VariantCommands } from '../components/docs/variantParts';
+import { TOTAL_COMPONENTS } from '../constants/Categories';
+
+export const INSTALL = `npx shadcn@latest add https://kinora.dev/r/SplitText-TS-TW`;
+
+export const PROPS = `import SplitText from "./SplitText/SplitText";
+
+<SplitText text="Built to be changed" effect="rise" delay={45} duration={1.1} className="hero-title" />
+`;
+
+export const CONSISTENT = `import SplitText from "./SplitText/SplitText";
+import CountUp from "./CountUp/CountUp";
+
+<SplitText text="Built to be changed" duration={1.2} className="hero-title" />
+<CountUp to={120} duration={1.2} className="metric" />
+`;
+
+export const REDUCED_MOTION = `@media (prefers-reduced-motion: reduce) {
+  .hero-title {
+    animation: none;
+    transition: none;
+  }
+}`;
+
+export const THEME = `<RealtimeVoice theme="light" />`;
+
+export const THEME_CSS = `.realtime-voice {
+  --rv-accent: #6366f1;
+  --rv-orb-b: #818cf8;
+}`;
+
+export const REGISTRY = `{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "SplitText-TS-TW",
+  "type": "registry:component",
+  "dependencies": ["gsap@^3.13.0", "@gsap/react@^2.1.2"],
+  "files": [{ "path": "SplitText/SplitText.tsx", "type": "registry:component" }]
+}`;
+
+<DocPage title="Design Principles" source="src/docs/DesignPrinciples.mdx" className="docs-principles">
+  <p className="docs-lead">
+    Ten decisions behind every component: what we ship, what we leave out, and what you are free to change.
+  </p>
+
+<p className="docs-paragraph">
+  Kinora is a library with no package, no runtime and no locked styles. These principles keep that promise consistent
+  across {TOTAL_COMPONENTS} components, and every one of them shows up in the source you install.
+</p>
+
+<nav className="docs-principles-nav" aria-label="Principles on this page">
+  <a href="#own-the-source">
+    <span>01</span> You own the source
+  </a>
+  <a href="#props-first">
+    <span>02</span> Props carry the intent
+  </a>
+  <a href="#four-flavours">
+    <span>03</span> One design, four flavours
+  </a>
+  <a href="#predictable">
+    <span>04</span> Predictable surfaces
+  </a>
+  <a href="#motion-with-intent">
+    <span>05</span> Motion with intent
+  </a>
+  <a href="#respect-the-user">
+    <span>06</span> Respect the user
+  </a>
+  <a href="#theme-at-the-source">
+    <span>07</span> Theme at the source
+  </a>
+  <a href="#explicit-dependencies">
+    <span>08</span> Dependencies are explicit
+  </a>
+  <a href="#readable-by-agents">
+    <span>09</span> Readable by agents
+  </a>
+  <a href="#free-forever">
+    <span>10</span> Free, with no tiers
+  </a>
+</nav>
+
+<h2 className="docs-section-title" id="own-the-source">
+  <span className="docs-principle-number">01</span> You own the source
+</h2>
+
+<p className="docs-paragraph">
+  A component is delivered as files, not as an import from a package. Installation writes the component into your
+  project, and from that moment it is your code: rename it, delete a prop, replace the easing, keep it for years. There
+  is no umbrella dependency, no version to bump and no build step of ours in your bundle.
+</p>
+
+<CodeBlock language="bash">{INSTALL}</CodeBlock>
+
+<p className="docs-paragraph">
+  The same is true of every flavour. Nothing phones home, and nothing breaks when this site changes.
+</p>
+
+<h2 className="docs-section-title" id="props-first">
+  <span className="docs-principle-number">02</span> Props carry the intent
+</h2>
+
+<p className="docs-paragraph">
+  If you would want to adjust it, it should be a prop. Text, timing, easing, colours, direction and layout details are
+  exposed with sensible defaults, so the common case needs no edits at all and the uncommon case needs one line.
+  Everything else stays open through <code>className</code> and the file itself.
+</p>
+
+<CodeBlock language="jsx">{PROPS}</CodeBlock>
+
+<p className="docs-paragraph">
+  Defaults aim to look finished on first render. A prop only exists where it changes behaviour you would otherwise
+  rewrite, which keeps the API small enough to read in one sitting.
+</p>
+
+<h2 className="docs-section-title" id="four-flavours">
+  <span className="docs-principle-number">03</span> One design, four flavours
+</h2>
+
+<p className="docs-paragraph">
+  Every component ships as JavaScript or TypeScript, styled with plain CSS or Tailwind. All four are the same design
+  with the same props and the same behaviour; only the syntax and the styling layer change. Pick the pair that matches
+  your project and stay with it.
+</p>
+
+<FlavourGrid />
+
+<p className="docs-paragraph">
+  The install name ends with the flavour: <code>JS-CSS</code>, <code>JS-TW</code>, <code>TS-CSS</code> or{' '}
+  <code>TS-TW</code>. The site remembers your preference and every code tab, install command and file name follows it.
+</p>
+
+<VariantCommands component="SplitText" />
+
+<h2 className="docs-section-title" id="predictable">
+  <span className="docs-principle-number">04</span> Predictable surfaces
+</h2>
+
+<p className="docs-paragraph">
+  Learn one component and the next one behaves the way you expect. Shared prop names mean the same thing everywhere:
+  <code>delay</code> and <code>duration</code> are time, <code>className</code> is yours, <code>theme</code> picks a
+  light or dark design where one exists. Components clean up their timers, listeners and canvases on unmount, and
+  <code>'use client'</code> is already at the top of every file.
+</p>
+
+<CodeBlock language="jsx">{CONSISTENT}</CodeBlock>
+
+<p className="docs-paragraph">
+  Styles are scoped to the component, so two effects on one page do not fight over a class name. Nothing is registered
+  globally that you did not ask for.
+</p>
+
+<h2 className="docs-section-title" id="motion-with-intent">
+  <span className="docs-principle-number">05</span> Motion with intent
+</h2>
+
+<p className="docs-paragraph">
+  Animation is there to explain something: where an element came from, what changed, what is interactive. It is not
+  there to fill silence. A component that moves should still be readable while it moves, and it should stop moving when
+  it has made its point.
+</p>
+
+<ul className="docs-list">
+  <li className="docs-list-item">
+    <strong>Two or three per page.</strong> Effects compete for attention and for the GPU, so save them for the moments
+    that matter.
+  </li>
+  <li className="docs-list-item">
+    <strong>Motion follows meaning.</strong> Text reveals run when the text enters view, not on a loop that never ends.
+  </li>
+  <li className="docs-list-item">
+    <strong>Plan for mobile.</strong> Swap heavy effects for lighter versions or static images on small screens.
+  </li>
+</ul>
+
+<h2 className="docs-section-title" id="respect-the-user">
+  <span className="docs-principle-number">06</span> Respect the user
+</h2>
+
+<p className="docs-paragraph">
+  A beautiful effect is not worth a page that cannot be used. Interactive components are reachable by keyboard, show a
+  visible focus ring, keep their labels and states in the accessibility tree, and never hijack scrolling or the cursor.
+  Decorative animation is hidden from assistive technology.
+</p>
+
+<p className="docs-paragraph">
+  Motion is a preference, not a requirement. Ports check <code>prefers-reduced-motion</code> and settle into a calm
+  static state, and any CSS you add around them should do the same:
+</p>
+
+<CodeBlock language="css">{REDUCED_MOTION}</CodeBlock>
+
+<h2 className="docs-section-title" id="theme-at-the-source">
+  <span className="docs-principle-number">07</span> Theme at the source
+</h2>
+
+<p className="docs-paragraph">
+  Colours are plain CSS values and custom properties in a stylesheet you own, not a closed theme API with three allowed
+  shades. Where a design has a light and a dark version, a <code>theme</code> prop switches between them; everything
+  else is a variable you can overwrite from your own CSS.
+</p>
+
+<CodeBlock language="jsx">{THEME}</CodeBlock>
+
+<CodeBlock language="css">{THEME_CSS}</CodeBlock>
+
+<p className="docs-paragraph">
+  That override reaches every state of the component, including hover, focus and the animated parts, because the styles
+  are already written against the variable.
+</p>
+
+<h2 className="docs-section-title" id="explicit-dependencies">
+  <span className="docs-principle-number">08</span> Dependencies are explicit
+</h2>
+
+<p className="docs-paragraph">
+  Nothing is hidden behind a shared runtime. Each component lists exactly what it needs in its Code tab and in its
+  registry entry, and a component that can be written without a dependency is written without one. You install only what
+  the components you use actually import.
+</p>
+
+<table className="docs-principle-table">
+  <thead>
+    <tr>
+      <th>Component</th>
+      <th>What it needs</th>
+      <th>Why</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Split Text</td>
+      <td>
+        <code>gsap</code>, <code>@gsap/react</code>
+      </td>
+      <td>Splitting text and staggering the reveal</td>
+    </tr>
+    <tr>
+      <td>Realtime Voice</td>
+      <td>Nothing</td>
+      <td>CSS, SVG and the Web Audio API</td>
+    </tr>
+    <tr>
+      <td>Model Viewer</td>
+      <td>
+        <code>three</code>, <code>@react-three/fiber</code>
+      </td>
+      <td>Loading and rendering a 3D model</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 className="docs-section-title" id="readable-by-agents">
+  <span className="docs-principle-number">09</span> Readable by agents
+</h2>
+
+<p className="docs-paragraph">
+  The source is also the documentation. Components are plain, typed where it helps and free of clever indirection, so a
+  coding agent can read a file and change it correctly. Around that, every page can be copied as Markdown, every
+  component can be copied as an AI prompt, and the whole catalogue is available as registry JSON, an MCP server and{' '}
+  <a className="docs-inline-link" href="/llms.txt" target="_blank" rel="noopener noreferrer">
+    llms.txt
+  </a>
+  .
+</p>
+
+<CodeBlock language="json">{REGISTRY}</CodeBlock>
+
+<p className="docs-paragraph">
+  The same JSON is what the shadcn and jsrepo CLIs read, so a person, a script and an agent all install the component
+  the same way.
+</p>
+
+<h2 className="docs-section-title" id="free-forever">
+  <span className="docs-principle-number">10</span> Free, with no tiers
+</h2>
+
+<p className="docs-paragraph">
+  Every component on this site is free for personal and commercial work, with no pro tier, no account and no locked
+  previews. Kinora is licensed under MIT plus the Commons Clause: use the components in any app, website or product,
+  client work included. What you cannot do is sell, sublicense or redistribute the components themselves, on their own,
+  in a bundle or as a port.{' '}
+  <a
+    className="docs-inline-link"
+    href="https://github.com/kinora-ui/kinora/blob/main/LICENSE.md"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Read the license
+  </a>
+</p>
+
+<h2 className="docs-section-title">Applying them</h2>
+
+<p className="docs-paragraph">Two questions settle most decisions when you build with Kinora:</p>
+
+<ul className="docs-list">
+  <li className="docs-list-item">
+    <strong>Can the reader change it?</strong> If not, it belongs in a prop or in the file, not in a fixed design.
+  </li>
+  <li className="docs-list-item">
+    <strong>Does the motion earn its place?</strong> If it does not explain a change or invite an action, remove it.
+  </li>
+</ul>
+
+  <DocsButtonBar
+    next={{ label: 'Colors', route: '/get-started/colors' }}
+    previous={{ label: 'Introduction', route: '/get-started/introduction' }}
+  />
+</DocPage>

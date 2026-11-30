@@ -2,7 +2,7 @@ import useScrollToTop from '../hooks/useScrollToTop';
 import usePageSEO from '../hooks/usePageSEO';
 import Navbar from '../components/landingnew/Navbar/Navbar';
 import Footer from '../components/landingnew/Footer/Footer';
-import DotField from '../components/landingnew/Hero/DotField';
+import DotField from '../components/common/DotField';
 import { SHOWCASE_ITEMS } from '../constants/Showcase';
 import { FaArrowRight } from 'react-icons/fa6';
 

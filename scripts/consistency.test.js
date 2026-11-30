@@ -15,6 +15,8 @@ import { getSeoRoutes } from './seoRoutes.js';
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const DOC_LOADERS = new Set([
   'introduction',
+  'design-principles',
+  'colors',
   'installation',
   'frameworks',
   'recipes',

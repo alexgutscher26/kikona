@@ -69,6 +69,13 @@
   letter-spacing: -2px;
 }
 
+.ln-cta-headline .gradient-text {
+  max-width: 100%;
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+}
+
 .ln-cta-sub {
   position: relative;
   z-index: 1;
@@ -85,6 +92,13 @@
   z-index: 1;
   display: flex;
   gap: 10px;
+}
+
+.ln-cta-star {
+  gap: 8px;
+  padding: 0.7rem 1.2rem;
+  font-family: 'Geist', sans-serif;
+  font-size: 13px;
 }
 
 .ln-cta-btn {

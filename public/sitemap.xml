@@ -530,6 +530,38 @@
     <lastmod>2026-11-26</lastmod>
   </url>
   <url>
+    <loc>https://kinora.dev/components/agent-pipeline</loc>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://kinora.dev/components/agent-clearance-deck</loc>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://kinora.dev/components/agent-activity-feed</loc>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://kinora.dev/components/cognitive-pulse-monitor</loc>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://kinora.dev/components/capability-matrix</loc>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://kinora.dev/components/agent-usage-card</loc>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://kinora.dev/components/priority-sort-lane</loc>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://kinora.dev/components/realtime-voice</loc>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
     <loc>https://kinora.dev/micro/copy-button</loc>
     <lastmod>2026-11-26</lastmod>
   </url>
@@ -851,6 +883,12 @@
   </url>
   <url>
     <loc>https://kinora.dev/get-started/introduction</loc>
+  </url>
+  <url>
+    <loc>https://kinora.dev/get-started/design-principles</loc>
+  </url>
+  <url>
+    <loc>https://kinora.dev/get-started/colors</loc>
   </url>
   <url>
     <loc>https://kinora.dev/get-started/installation</loc>

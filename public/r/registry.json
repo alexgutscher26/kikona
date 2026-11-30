@@ -8118,7 +8118,7 @@
 		{
 			"name": "DeployPipeline-JS-CSS",
 			"title": "DeployPipeline",
-			"description": "Deploy pipeline card whose stages run in order, with a scripted failure, inline logs and a retry button.",
+			"description": "A deploy pipeline that plays itself: stages advance on a timer, duration badges update, and the running stage unfolds its own details while the rest wait their turn.",
 			"type": "registry:component",
 			"dependencies": [],
 			"registryDependencies": [],
@@ -8137,7 +8137,7 @@
 		{
 			"name": "DeployPipeline-JS-TW",
 			"title": "DeployPipeline",
-			"description": "Deploy pipeline card whose stages run in order, with a scripted failure, inline logs and a retry button.",
+			"description": "A deploy pipeline that plays itself: stages advance on a timer, duration badges update, and the running stage unfolds its own details while the rest wait their turn.",
 			"type": "registry:component",
 			"dependencies": [],
 			"registryDependencies": [],
@@ -8151,7 +8151,7 @@
 		{
 			"name": "DeployPipeline-TS-CSS",
 			"title": "DeployPipeline",
-			"description": "Deploy pipeline card whose stages run in order, with a scripted failure, inline logs and a retry button.",
+			"description": "A deploy pipeline that plays itself: stages advance on a timer, duration badges update, and the running stage unfolds its own details while the rest wait their turn.",
 			"type": "registry:component",
 			"dependencies": [],
 			"registryDependencies": [],
@@ -8170,7 +8170,7 @@
 		{
 			"name": "DeployPipeline-TS-TW",
 			"title": "DeployPipeline",
-			"description": "Deploy pipeline card whose stages run in order, with a scripted failure, inline logs and a retry button.",
+			"description": "A deploy pipeline that plays itself: stages advance on a timer, duration badges update, and the running stage unfolds its own details while the rest wait their turn.",
 			"type": "registry:component",
 			"dependencies": [],
 			"registryDependencies": [],
@@ -8770,6 +8770,534 @@
 				{
 					"type": "registry:component",
 					"path": "Globe3D/Globe3D.tsx"
+				}
+			]
+		},
+		{
+			"name": "AgentPipeline-JS-CSS",
+			"title": "AgentPipeline",
+			"description": "A living multi-agent run: task routing, specialist handoffs, an approval gate, a timestamped activity feed and playback controls.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "AgentPipeline.css",
+					"target": "@components/AgentPipeline.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "AgentPipeline.jsx"
+				}
+			]
+		},
+		{
+			"name": "AgentPipeline-JS-TW",
+			"title": "AgentPipeline",
+			"description": "A living multi-agent run: task routing, specialist handoffs, an approval gate, a timestamped activity feed and playback controls.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "AgentPipeline/AgentPipeline.jsx"
+				}
+			]
+		},
+		{
+			"name": "AgentPipeline-TS-CSS",
+			"title": "AgentPipeline",
+			"description": "A living multi-agent run: task routing, specialist handoffs, an approval gate, a timestamped activity feed and playback controls.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "AgentPipeline.css",
+					"target": "@components/AgentPipeline.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "AgentPipeline.tsx"
+				}
+			]
+		},
+		{
+			"name": "AgentPipeline-TS-TW",
+			"title": "AgentPipeline",
+			"description": "A living multi-agent run: task routing, specialist handoffs, an approval gate, a timestamped activity feed and playback controls.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "AgentPipeline/AgentPipeline.tsx"
+				}
+			]
+		},
+		{
+			"name": "AgentClearanceDeck-JS-CSS",
+			"title": "AgentClearanceDeck",
+			"description": "An autonomous credential-approval deck: one elevation request at a time, risk-scoped permissions, an approval countdown, operator approve/reject and a decision trail.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "AgentClearanceDeck.css",
+					"target": "@components/AgentClearanceDeck.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "AgentClearanceDeck.jsx"
+				}
+			]
+		},
+		{
+			"name": "AgentClearanceDeck-JS-TW",
+			"title": "AgentClearanceDeck",
+			"description": "An autonomous credential-approval deck: one elevation request at a time, risk-scoped permissions, an approval countdown, operator approve/reject and a decision trail.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "AgentClearanceDeck/AgentClearanceDeck.jsx"
+				}
+			]
+		},
+		{
+			"name": "AgentClearanceDeck-TS-CSS",
+			"title": "AgentClearanceDeck",
+			"description": "An autonomous credential-approval deck: one elevation request at a time, risk-scoped permissions, an approval countdown, operator approve/reject and a decision trail.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "AgentClearanceDeck.css",
+					"target": "@components/AgentClearanceDeck.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "AgentClearanceDeck.tsx"
+				}
+			]
+		},
+		{
+			"name": "AgentClearanceDeck-TS-TW",
+			"title": "AgentClearanceDeck",
+			"description": "An autonomous credential-approval deck: one elevation request at a time, risk-scoped permissions, an approval countdown, operator approve/reject and a decision trail.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "AgentClearanceDeck/AgentClearanceDeck.tsx"
+				}
+			]
+		},
+		{
+			"name": "AgentActivityFeed-JS-CSS",
+			"title": "AgentActivityFeed",
+			"description": "A live agent telemetry feed grouped by recency, with running, failed and completed statuses and click-through status filters.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "AgentActivityFeed.css",
+					"target": "@components/AgentActivityFeed.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "AgentActivityFeed.jsx"
+				}
+			]
+		},
+		{
+			"name": "AgentActivityFeed-JS-TW",
+			"title": "AgentActivityFeed",
+			"description": "A live agent telemetry feed grouped by recency, with running, failed and completed statuses and click-through status filters.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "AgentActivityFeed/AgentActivityFeed.jsx"
+				}
+			]
+		},
+		{
+			"name": "AgentActivityFeed-TS-CSS",
+			"title": "AgentActivityFeed",
+			"description": "A live agent telemetry feed grouped by recency, with running, failed and completed statuses and click-through status filters.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "AgentActivityFeed.css",
+					"target": "@components/AgentActivityFeed.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "AgentActivityFeed.tsx"
+				}
+			]
+		},
+		{
+			"name": "AgentActivityFeed-TS-TW",
+			"title": "AgentActivityFeed",
+			"description": "A live agent telemetry feed grouped by recency, with running, failed and completed statuses and click-through status filters.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "AgentActivityFeed/AgentActivityFeed.tsx"
+				}
+			]
+		},
+		{
+			"name": "CognitivePulseMonitor-JS-CSS",
+			"title": "CognitivePulseMonitor",
+			"description": "A neural-load monitor for one reasoning task at a time: ordered steps that check off as an epoch advances, a live phase pill and a liquid progress rail.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "CognitivePulseMonitor.css",
+					"target": "@components/CognitivePulseMonitor.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "CognitivePulseMonitor.jsx"
+				}
+			]
+		},
+		{
+			"name": "CognitivePulseMonitor-JS-TW",
+			"title": "CognitivePulseMonitor",
+			"description": "A neural-load monitor for one reasoning task at a time: ordered steps that check off as an epoch advances, a live phase pill and a liquid progress rail.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "CognitivePulseMonitor/CognitivePulseMonitor.jsx"
+				}
+			]
+		},
+		{
+			"name": "CognitivePulseMonitor-TS-CSS",
+			"title": "CognitivePulseMonitor",
+			"description": "A neural-load monitor for one reasoning task at a time: ordered steps that check off as an epoch advances, a live phase pill and a liquid progress rail.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "CognitivePulseMonitor.css",
+					"target": "@components/CognitivePulseMonitor.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "CognitivePulseMonitor.tsx"
+				}
+			]
+		},
+		{
+			"name": "CognitivePulseMonitor-TS-TW",
+			"title": "CognitivePulseMonitor",
+			"description": "A neural-load monitor for one reasoning task at a time: ordered steps that check off as an epoch advances, a live phase pill and a liquid progress rail.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "CognitivePulseMonitor/CognitivePulseMonitor.tsx"
+				}
+			]
+		},
+		{
+			"name": "CapabilityMatrix-JS-CSS",
+			"title": "CapabilityMatrix",
+			"description": "A live capability registry: active and available agent tools with risk tiers, moved between lists as sandbox health checks and verification passes run.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "CapabilityMatrix.css",
+					"target": "@components/CapabilityMatrix.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "CapabilityMatrix.jsx"
+				}
+			]
+		},
+		{
+			"name": "CapabilityMatrix-JS-TW",
+			"title": "CapabilityMatrix",
+			"description": "A live capability registry: active and available agent tools with risk tiers, moved between lists as sandbox health checks and verification passes run.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "CapabilityMatrix/CapabilityMatrix.jsx"
+				}
+			]
+		},
+		{
+			"name": "CapabilityMatrix-TS-CSS",
+			"title": "CapabilityMatrix",
+			"description": "A live capability registry: active and available agent tools with risk tiers, moved between lists as sandbox health checks and verification passes run.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "CapabilityMatrix.css",
+					"target": "@components/CapabilityMatrix.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "CapabilityMatrix.tsx"
+				}
+			]
+		},
+		{
+			"name": "CapabilityMatrix-TS-TW",
+			"title": "CapabilityMatrix",
+			"description": "A live capability registry: active and available agent tools with risk tiers, moved between lists as sandbox health checks and verification passes run.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "CapabilityMatrix/CapabilityMatrix.tsx"
+				}
+			]
+		},
+		{
+			"name": "AgentUsageCard-JS-CSS",
+			"title": "AgentUsageCard",
+			"description": "An agent status and usage card with segmented hourly progress, live telemetry hours, a squish status avatar, and a collapsible hourly cost breakdown.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "AgentUsageCard.css",
+					"target": "@components/AgentUsageCard.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "AgentUsageCard.jsx"
+				}
+			]
+		},
+		{
+			"name": "AgentUsageCard-JS-TW",
+			"title": "AgentUsageCard",
+			"description": "An agent status and usage card with segmented hourly progress, live telemetry hours, a squish status avatar, and a collapsible hourly cost breakdown.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "AgentUsageCard/AgentUsageCard.jsx"
+				}
+			]
+		},
+		{
+			"name": "AgentUsageCard-TS-CSS",
+			"title": "AgentUsageCard",
+			"description": "An agent status and usage card with segmented hourly progress, live telemetry hours, a squish status avatar, and a collapsible hourly cost breakdown.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "AgentUsageCard.css",
+					"target": "@components/AgentUsageCard.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "AgentUsageCard.tsx"
+				}
+			]
+		},
+		{
+			"name": "AgentUsageCard-TS-TW",
+			"title": "AgentUsageCard",
+			"description": "An agent status and usage card with segmented hourly progress, live telemetry hours, a squish status avatar, and a collapsible hourly cost breakdown.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "AgentUsageCard/AgentUsageCard.tsx"
+				}
+			]
+		},
+		{
+			"name": "PrioritySortLane-JS-CSS",
+			"title": "PrioritySortLane",
+			"description": "A dynamic priority queue that resolves high-urgency agent goals on its own, with drag-to-prioritize reordering and live resolved, critical and total counters.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "PrioritySortLane.css",
+					"target": "@components/PrioritySortLane.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "PrioritySortLane.jsx"
+				}
+			]
+		},
+		{
+			"name": "PrioritySortLane-JS-TW",
+			"title": "PrioritySortLane",
+			"description": "A dynamic priority queue that resolves high-urgency agent goals on its own, with drag-to-prioritize reordering and live resolved, critical and total counters.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "PrioritySortLane/PrioritySortLane.jsx"
+				}
+			]
+		},
+		{
+			"name": "PrioritySortLane-TS-CSS",
+			"title": "PrioritySortLane",
+			"description": "A dynamic priority queue that resolves high-urgency agent goals on its own, with drag-to-prioritize reordering and live resolved, critical and total counters.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "PrioritySortLane.css",
+					"target": "@components/PrioritySortLane.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "PrioritySortLane.tsx"
+				}
+			]
+		},
+		{
+			"name": "PrioritySortLane-TS-TW",
+			"title": "PrioritySortLane",
+			"description": "A dynamic priority queue that resolves high-urgency agent goals on its own, with drag-to-prioritize reordering and live resolved, critical and total counters.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "PrioritySortLane/PrioritySortLane.tsx"
+				}
+			]
+		},
+		{
+			"name": "RealtimeVoice-JS-CSS",
+			"title": "RealtimeVoice",
+			"description": "A self-playing voice conversation: a morphing bloop orb, live transcription, Speaking/Listening turn-taking, preset scenarios and a session timer.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "RealtimeVoice.css",
+					"target": "@components/RealtimeVoice.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "RealtimeVoice.jsx"
+				}
+			]
+		},
+		{
+			"name": "RealtimeVoice-JS-TW",
+			"title": "RealtimeVoice",
+			"description": "A self-playing voice conversation: a morphing bloop orb, live transcription, Speaking/Listening turn-taking, preset scenarios and a session timer.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "RealtimeVoice/RealtimeVoice.jsx"
+				}
+			]
+		},
+		{
+			"name": "RealtimeVoice-TS-CSS",
+			"title": "RealtimeVoice",
+			"description": "A self-playing voice conversation: a morphing bloop orb, live transcription, Speaking/Listening turn-taking, preset scenarios and a session timer.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "RealtimeVoice.css",
+					"target": "@components/RealtimeVoice.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "RealtimeVoice.tsx"
+				}
+			]
+		},
+		{
+			"name": "RealtimeVoice-TS-TW",
+			"title": "RealtimeVoice",
+			"description": "A self-playing voice conversation: a morphing bloop orb, live transcription, Speaking/Listening turn-taking, preset scenarios and a session timer.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "RealtimeVoice/RealtimeVoice.tsx"
 				}
 			]
 		},

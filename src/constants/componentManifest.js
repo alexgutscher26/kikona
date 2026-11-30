@@ -2769,20 +2769,18 @@ export const componentManifest = [
     "path": "/components/deploy-pipeline",
     "meta": {
       "videoUrl": "/assets/video/deploypipeline.webm",
-      "description": "Deploy pipeline card whose stages run in order, with a scripted failure, inline logs and a retry button.",
+      "description": "A deploy pipeline that plays itself: stages advance on a timer, duration badges update, and the running stage unfolds its own details while the rest wait their turn.",
       "category": "Components",
       "name": "DeployPipeline",
       "docsUrl": "https://kinora.dev/components/deploy-pipeline",
       "tags": [
         "pipeline",
         "deploy",
-        "ci",
-        "steps",
+        "stages",
         "status",
-        "logs",
-        "terminal",
-        "retry",
-        "card"
+        "timeline",
+        "autoplay",
+        "ci"
       ],
       "added": "2026-11-26"
     }
@@ -3001,6 +2999,194 @@ export const componentManifest = [
         "drag"
       ],
       "added": "2026-11-26"
+    }
+  },
+  {
+    "key": "Components/AgentPipeline",
+    "name": "Agent Pipeline",
+    "category": "Components",
+    "categorySlug": "components",
+    "slug": "agent-pipeline",
+    "path": "/components/agent-pipeline",
+    "meta": {
+      "videoUrl": "/assets/video/agent-pipeline.webm",
+      "description": "A living multi-agent run: task routing, specialist handoffs, an approval gate, a timestamped activity feed and playback controls.",
+      "category": "Components",
+      "name": "AgentPipeline",
+      "docsUrl": "https://kinora.dev/components/agent-pipeline",
+      "tags": [
+        "agents",
+        "pipeline",
+        "workflow",
+        "activity feed",
+        "approvals"
+      ],
+      "added": "2026-11-30"
+    }
+  },
+  {
+    "key": "Components/AgentClearanceDeck",
+    "name": "Agent Clearance Deck",
+    "category": "Components",
+    "categorySlug": "components",
+    "slug": "agent-clearance-deck",
+    "path": "/components/agent-clearance-deck",
+    "meta": {
+      "videoUrl": "/assets/video/agent-clearance-deck.webm",
+      "description": "An autonomous credential-approval deck: one elevation request at a time, risk-scoped permissions, an approval countdown, operator approve/reject and a decision trail.",
+      "category": "Components",
+      "name": "AgentClearanceDeck",
+      "docsUrl": "https://kinora.dev/components/agent-clearance-deck",
+      "tags": [
+        "agents",
+        "approvals",
+        "permissions",
+        "countdown",
+        "audit trail"
+      ],
+      "added": "2026-11-30"
+    }
+  },
+  {
+    "key": "Components/AgentActivityFeed",
+    "name": "Agent Activity Feed",
+    "category": "Components",
+    "categorySlug": "components",
+    "slug": "agent-activity-feed",
+    "path": "/components/agent-activity-feed",
+    "meta": {
+      "videoUrl": "/assets/video/agent-activity-feed.webm",
+      "description": "A live agent telemetry feed grouped by recency, with running, failed and completed statuses and click-through status filters.",
+      "category": "Components",
+      "name": "AgentActivityFeed",
+      "docsUrl": "https://kinora.dev/components/agent-activity-feed",
+      "tags": [
+        "agents",
+        "activity feed",
+        "telemetry",
+        "status",
+        "event stream"
+      ],
+      "added": "2026-11-30"
+    }
+  },
+  {
+    "key": "Components/CognitivePulseMonitor",
+    "name": "Cognitive Pulse Monitor",
+    "category": "Components",
+    "categorySlug": "components",
+    "slug": "cognitive-pulse-monitor",
+    "path": "/components/cognitive-pulse-monitor",
+    "meta": {
+      "videoUrl": "/assets/video/cognitive-pulse-monitor.webm",
+      "description": "A neural-load monitor for one reasoning task at a time: ordered steps that check off as an epoch advances, a live phase pill and a liquid progress rail.",
+      "category": "Components",
+      "name": "CognitivePulseMonitor",
+      "docsUrl": "https://kinora.dev/components/cognitive-pulse-monitor",
+      "tags": [
+        "agents",
+        "reasoning",
+        "progress",
+        "monitoring",
+        "steps"
+      ],
+      "added": "2026-11-30"
+    }
+  },
+  {
+    "key": "Components/CapabilityMatrix",
+    "name": "Capability Matrix",
+    "category": "Components",
+    "categorySlug": "components",
+    "slug": "capability-matrix",
+    "path": "/components/capability-matrix",
+    "meta": {
+      "videoUrl": "/assets/video/capability-matrix.webm",
+      "description": "A live capability registry: active and available agent tools with risk tiers, moved between lists as sandbox health checks and verification passes run.",
+      "category": "Components",
+      "name": "CapabilityMatrix",
+      "docsUrl": "https://kinora.dev/components/capability-matrix",
+      "tags": [
+        "agents",
+        "capabilities",
+        "registry",
+        "risk",
+        "verification"
+      ],
+      "added": "2026-11-30"
+    }
+  },
+  {
+    "key": "Components/AgentUsageCard",
+    "name": "Agent Usage Card",
+    "category": "Components",
+    "categorySlug": "components",
+    "slug": "agent-usage-card",
+    "path": "/components/agent-usage-card",
+    "meta": {
+      "videoUrl": "/assets/video/agent-usage-card.webm",
+      "description": "An agent status and usage card with segmented hourly progress, live telemetry hours, a squish status avatar, and a collapsible hourly cost breakdown.",
+      "category": "Components",
+      "name": "AgentUsageCard",
+      "docsUrl": "https://kinora.dev/components/agent-usage-card",
+      "tags": [
+        "agents",
+        "usage",
+        "quota",
+        "progress",
+        "cost",
+        "dashboard"
+      ],
+      "added": "2026-11-30"
+    }
+  },
+  {
+    "key": "Components/PrioritySortLane",
+    "name": "Priority Sort Lane",
+    "category": "Components",
+    "categorySlug": "components",
+    "slug": "priority-sort-lane",
+    "path": "/components/priority-sort-lane",
+    "meta": {
+      "videoUrl": "/assets/video/priority-sort-lane.webm",
+      "description": "A dynamic priority queue that resolves high-urgency agent goals on its own, with drag-to-prioritize reordering and live resolved, critical and total counters.",
+      "category": "Components",
+      "name": "PrioritySortLane",
+      "docsUrl": "https://kinora.dev/components/priority-sort-lane",
+      "tags": [
+        "agents",
+        "priority",
+        "queue",
+        "reorder",
+        "drag",
+        "triage"
+      ],
+      "added": "2026-11-30"
+    }
+  },
+  {
+    "key": "Components/RealtimeVoice",
+    "name": "Realtime Voice",
+    "category": "Components",
+    "categorySlug": "components",
+    "slug": "realtime-voice",
+    "path": "/components/realtime-voice",
+    "meta": {
+      "videoUrl": "/assets/video/realtime-voice.webm",
+      "description": "A self-playing voice conversation: a morphing bloop orb, live transcription, Speaking/Listening turn-taking, preset scenarios and a session timer.",
+      "category": "Components",
+      "name": "RealtimeVoice",
+      "docsUrl": "https://kinora.dev/components/realtime-voice",
+      "tags": [
+        "voice",
+        "ai",
+        "conversation",
+        "orb",
+        "transcript",
+        "waveform",
+        "agents"
+      ],
+      "added": "2026-11-30"
     }
   },
   {

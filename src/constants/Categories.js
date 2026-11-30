@@ -4,6 +4,8 @@ export const CATEGORIES = [
     name: 'Get Started',
     subcategories: [
       'Introduction',
+      'Design Principles',
+      'Colors',
       'Installation',
       'Frameworks',
       'Recipes',
@@ -153,7 +155,15 @@ export const CATEGORIES = [
       'Twitter Card',
       'LinkedIn Card',
       'Avatar Stack',
-      'Globe 3D'
+      'Globe 3D',
+      'Agent Pipeline',
+      'Agent Clearance Deck',
+      'Agent Activity Feed',
+      'Cognitive Pulse Monitor',
+      'Capability Matrix',
+      'Agent Usage Card',
+      'Priority Sort Lane',
+      'Realtime Voice'
     ]
   },
   {

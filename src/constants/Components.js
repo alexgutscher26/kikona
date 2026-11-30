@@ -1,5 +1,7 @@
 const getStarted = {
   introduction: () => import('../docs/Introduction.mdx'),
+  'design-principles': () => import('../docs/DesignPrinciples.mdx'),
+  colors: () => import('../docs/Colors.mdx'),
   installation: () => import('../docs/Installation.mdx'),
   frameworks: () => import('../docs/Frameworks.mdx'),
   recipes: () => import('../docs/Recipes.mdx'),
@@ -141,7 +143,15 @@ const components = {
   'badge': () => import('../demo/Components/BadgeDemo'),
   'breadcrumbs': () => import('../demo/Components/BreadcrumbsDemo'),
   'rich-text-editor': () => import('../demo/Components/RichTextEditorDemo'),
-  'usage-meter': () => import('../demo/Components/UsageMeterDemo')
+  'usage-meter': () => import('../demo/Components/UsageMeterDemo'),
+  'agent-pipeline': () => import('../demo/Components/AgentPipelineDemo'),
+  'agent-clearance-deck': () => import('../demo/Components/AgentClearanceDeckDemo'),
+  'agent-activity-feed': () => import('../demo/Components/AgentActivityFeedDemo'),
+  'cognitive-pulse-monitor': () => import('../demo/Components/CognitivePulseMonitorDemo'),
+  'capability-matrix': () => import('../demo/Components/CapabilityMatrixDemo'),
+  'agent-usage-card': () => import('../demo/Components/AgentUsageCardDemo'),
+  'priority-sort-lane': () => import('../demo/Components/PrioritySortLaneDemo'),
+  'realtime-voice': () => import('../demo/Components/RealtimeVoiceDemo')
 };
 
 const micro = {

@@ -35,6 +35,30 @@ export const kitDependencies = {
       "vgpu@^0.3.1"
     ]
   },
+  "AgentActivityFeed": {
+    "JS-CSS": [],
+    "JS-TW": [],
+    "TS-CSS": [],
+    "TS-TW": []
+  },
+  "AgentClearanceDeck": {
+    "JS-CSS": [],
+    "JS-TW": [],
+    "TS-CSS": [],
+    "TS-TW": []
+  },
+  "AgentPipeline": {
+    "JS-CSS": [],
+    "JS-TW": [],
+    "TS-CSS": [],
+    "TS-TW": []
+  },
+  "AgentUsageCard": {
+    "JS-CSS": [],
+    "JS-TW": [],
+    "TS-CSS": [],
+    "TS-TW": []
+  },
   "AnimatedContent": {
     "JS-CSS": [
       "gsap@^3.13.0"
@@ -217,6 +241,12 @@ export const kitDependencies = {
       "@hugeicons/react@^1.1.10"
     ]
   },
+  "CapabilityMatrix": {
+    "JS-CSS": [],
+    "JS-TW": [],
+    "TS-CSS": [],
+    "TS-TW": []
+  },
   "CardNav": {
     "JS-CSS": [
       "@hugeicons/core-free-icons@^4.3.3",
@@ -330,6 +360,12 @@ export const kitDependencies = {
       "@hugeicons/react@^1.1.10",
       "motion@^12.23.12"
     ]
+  },
+  "CognitivePulseMonitor": {
+    "JS-CSS": [],
+    "JS-TW": [],
+    "TS-CSS": [],
+    "TS-TW": []
   },
   "CometDial": {
     "JS-CSS": [
@@ -1299,6 +1335,12 @@ export const kitDependencies = {
     "TS-CSS": [],
     "TS-TW": []
   },
+  "PrioritySortLane": {
+    "JS-CSS": [],
+    "JS-TW": [],
+    "TS-CSS": [],
+    "TS-TW": []
+  },
   "Prism": {
     "JS-CSS": [],
     "JS-TW": [],
@@ -1372,6 +1414,12 @@ export const kitDependencies = {
     "TS-TW": []
   },
   "Reactions": {
+    "JS-CSS": [],
+    "JS-TW": [],
+    "TS-CSS": [],
+    "TS-TW": []
+  },
+  "RealtimeVoice": {
     "JS-CSS": [],
     "JS-TW": [],
     "TS-CSS": [],

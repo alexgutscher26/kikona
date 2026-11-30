@@ -3651,7 +3651,7 @@ export default function App() {
 | clickEffect | boolean | true | Squeezes the brackets and dot while the mouse button is held. |
 | container | RefObject \| HTMLElement | - | Limits the cursor to one element. By default it works across the whole page. |
 
-## Components (60)
+## Components (68)
 
 ### Accordion Gallery
 
@@ -3702,6 +3702,217 @@ const items = [
 | radius | number | 16 | Corner radius of each panel in pixels. |
 | expandRatio | number | 0.52 | Fraction of the row the expanded panel occupies (0.2 – 0.9). |
 | orientation | "horizontal" \| "vertical" | "horizontal" | Lay the accordion out as a row or a column. |
+
+### Agent Activity Feed
+
+Canonical URL: https://kinora.dev/components/agent-activity-feed
+
+A live agent telemetry feed grouped by recency, with running, failed and completed statuses and click-through status filters.
+
+**Usage**
+
+```jsx
+import AgentActivityFeed from './AgentActivityFeed';
+
+<AgentActivityFeed
+  preset="general"
+  autoPlay
+  speed={1}
+  pauseOnHover
+  theme="dark"
+/>
+
+// Or the infrastructure stream, with the filters held still:
+<AgentActivityFeed preset="devops" animation="inactive" autoPlay={false} />
+```
+
+**Props**
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| preset | 'general' \| 'devops' | 'general' | Event stream to show: autonomous operations or infrastructure and edge telemetry. |
+| animation | 'active' \| 'inactive' \| boolean | 'active' | Turns on the row entrance and status dot motion. Use "inactive" for a still feed. |
+| autoPlay | boolean | true | Cycles through the status filters on its own. Turn it off to hold one filter. |
+| speed | number | 1 | Multiplier for the auto-advance delay. 2 switches filters twice as fast. |
+| pauseOnHover | boolean | true | Freezes auto-advance while the pointer is over the frame, then resumes. |
+| cyclePresets | boolean | false | Moves on to the next preset after the last filter instead of wrapping back to all events. |
+| theme | 'dark' \| 'light' | 'dark' | Card theme; follows the surrounding design tokens. |
+| className | string | '' | Extra classes for the outer section. |
+| style | CSSProperties | - | Inline styles for the outer section. |
+
+### Agent Clearance Deck
+
+Canonical URL: https://kinora.dev/components/agent-clearance-deck
+
+An autonomous credential-approval deck: one elevation request at a time, risk-scoped permissions, an approval countdown, operator approve/reject and a decision trail.
+
+**Usage**
+
+```jsx
+import AgentClearanceDeck from './AgentClearanceDeck';
+
+<AgentClearanceDeck
+  autoPlay
+  speed={1}
+  cycle
+  pauseOnHover
+  theme="dark"
+  onSequenceComplete={() => console.log('Clearance cycle finished')}
+/>
+
+// Or hand it your own requests:
+<AgentClearanceDeck
+  initialRequests={[
+    {
+      requester: 'Vault Sentinel',
+      risk: 'low',
+      verb: 'Inspect file',
+      scope: 'env.vault.enc',
+      ttl: 6,
+      auto: 'approved',
+      note: 'Read-only scope'
+    },
+    {
+      requester: 'IAM Supervisor',
+      risk: 'high',
+      verb: 'Execute',
+      scope: 'revoke-all-session-tokens',
+      tail: 'on edge auth nodes',
+      ttl: 7,
+      auto: 'rejected',
+      note: 'Above the standing risk ceiling'
+    }
+  ]}
+/>
+```
+
+**Props**
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| initialRequests | ClearanceRequest[] | CLEARANCE_REQUESTS | Requests waiting for clearance, each with a requester, risk level, verb, scope, TTL and the verdict policy applies when the timer runs out. |
+| autoPlay | boolean | true | Starts the approval countdown on mount. Turn it off to hold every request for a manual call. |
+| speed | number | 1 | Multiplier for the approval countdown timers. 2 clears the deck twice as fast. |
+| cycle | boolean | true | Refills the deck automatically once every request is resolved. |
+| pauseOnHover | boolean | true | Freezes the countdown while the card is hovered, then resumes where it left off. |
+| theme | 'dark' \| 'light' | 'dark' | Card theme; follows the surrounding design tokens. |
+| onSequenceComplete | () => void | - | Called once the last request in the deck has been resolved. |
+| className | string | '' | Extra classes for the outer section. |
+| style | CSSProperties | - | Inline styles for the outer section. |
+
+### Agent Pipeline
+
+Canonical URL: https://kinora.dev/components/agent-pipeline
+
+A living multi-agent run: task routing, specialist handoffs, an approval gate, a timestamped activity feed and playback controls.
+
+**Usage**
+
+```jsx
+import AgentPipeline from './AgentPipeline';
+
+<AgentPipeline
+  preset="incident"
+  flow="success"
+  cycleFlows
+  autoPlay
+  speed={1}
+  travelDuration={0.7}
+  pauseOnHover
+  theme="dark"
+/>
+
+// Or hand it your own team:
+<AgentPipeline
+  taskTitle="Weekly churn report"
+  agents={[
+    {
+      name: 'Scout',
+      role: 'Researcher',
+      activity: 'Pulling churn cohorts',
+      handoff: 'cohorts ready for analysis',
+      duration: 3,
+      colors: ['#c084fc', '#7c3aed'],
+      events: ['Querying warehouse', 'Segmenting by plan']
+    },
+    {
+      name: 'Writer',
+      role: 'Analyst',
+      activity: 'Writing the summary',
+      duration: 3.2,
+      events: ['Drafting findings', 'Shipping the report']
+    }
+  ]}
+/>
+```
+
+**Props**
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| preset | 'incident' \| 'codereview' | 'incident' | Which workflow to run: an incident response or a code review. |
+| flow | 'success' \| 'error' | 'success' | How the run ends. Error routes the last agent into an approval failure. |
+| cyclePresets | boolean | false | Advances to the next preset after every run. |
+| cycleFlows | boolean | true | Alternates between success and error after every run. |
+| taskTitle | string | Preset task title | Title of the task assigned to the agent team. |
+| runId | string | Preset run id | Identifier shown in the task row, e.g. sp_7f3a. |
+| agents | AgentPipelineAgent[] | Preset agents | Custom sequence of agents with a name, role, activity, events and duration. |
+| autoPlay | boolean | true | Starts running as soon as it mounts. Turn it off for a still picture. |
+| speed | number | 1 | Multiplier for the whole timeline. 2 runs twice as fast. |
+| travelDuration | number | 0.7 | Seconds a handoff spends travelling between two agents. |
+| pauseOnHover | boolean | true | Holds the run while the card is hovered, then resumes where it left off. |
+| theme | 'dark' \| 'light' | 'dark' | Card theme; follows the surrounding design tokens. |
+| className | string | '' | Extra classes for the outer section. |
+| style | CSSProperties | - | Inline styles for the outer section. |
+
+### Agent Usage Card
+
+Canonical URL: https://kinora.dev/components/agent-usage-card
+
+An agent status and usage card with segmented hourly progress, live telemetry hours, a squish status avatar, and a collapsible hourly cost breakdown.
+
+**Usage**
+
+```jsx
+import AgentUsageCard from './AgentUsageCard';
+
+<AgentUsageCard
+  title="Site Reliability Agent"
+  description="Autonomous incident mitigation and cluster telemetry."
+  usedHours={185}
+  totalHours={320}
+  resetLabel="Resets in 8 days"
+  defaultWorking
+  defaultExpanded={false}
+  onWorkingChange={working => console.log('agent working:', working)}
+/>
+
+// Or itemise the hourly spend yourself:
+<AgentUsageCard
+  title="Research Agent"
+  costItems={[
+    { id: 'model', name: 'GPT-5 Mini', role: 'Reasoning', cost: 0.32 },
+    { id: 'browser', name: 'Headless Browser', role: 'Tool Runtime', cost: 0.18 }
+  ]}
+/>
+```
+
+**Props**
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| title | string | 'Site Reliability Agent' | Title of the agent or service. |
+| description | string | 'Autonomous incident mitigation and cluster telemetry.' | Subtitle description beneath the title. |
+| usedHours | number | 185 | Number of hours consumed so far. |
+| totalHours | number | 320 | Total monthly quota in hours. |
+| resetLabel | string | 'Resets in 8 days' | Helper text indicating when the billing quota resets. |
+| costItems | AgentUsageCostItem[] | DEFAULT_COST_ITEMS | Breakdown of hourly costs per component or model, each with a name, role and hourly cost. |
+| defaultWorking | boolean | false | Initial working state; the card advances consumed hours live while working. |
+| defaultExpanded | boolean | false | Initial expanded state of the cost breakdown accordion. |
+| onWorkingChange | (working: boolean) => void | - | Callback triggered when the agent is started or paused. |
+| theme | 'dark' \| 'light' | 'dark' | Card theme. |
+| className | string | '' | Additional class name applied to the outer section. |
+| style | CSSProperties | - | Inline styles for the outer section. |
 
 ### Animated List
 
@@ -4025,6 +4236,62 @@ import Breadcrumbs from './Breadcrumbs';
 | size | 'sm' \| 'md' \| 'lg' | 'md' | Text size, spacing and chip padding. |
 | className | string | '' | Extra classes for the nav element. |
 | style | CSSProperties | - | Inline styles for the nav element. |
+
+### Capability Matrix
+
+Canonical URL: https://kinora.dev/components/capability-matrix
+
+A live capability registry: active and available agent tools with risk tiers, moved between lists as sandbox health checks and verification passes run.
+
+**Usage**
+
+```jsx
+import CapabilityMatrix from './CapabilityMatrix';
+
+<CapabilityMatrix
+  autoPlay
+  speed={1}
+  cycle
+  pauseOnHover
+  theme="dark"
+  onSequenceComplete={() => console.log('Capability audit complete')}
+/>
+
+// Or register your own tools:
+<CapabilityMatrix
+  initialCapabilities={[
+    {
+      id: 'browser',
+      name: 'Headless Agent Browser',
+      category: 'Search',
+      risk: 'moderate',
+      active: true
+    },
+    {
+      id: 'shell',
+      name: 'Sandboxed Shell',
+      category: 'System',
+      risk: 'high',
+      active: false,
+      audit: true
+    }
+  ]}
+/>
+```
+
+**Props**
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| initialCapabilities | CapabilityItem[] | DEFAULT_CAPABILITIES | Registered tools, each with a name, category, risk level and whether it starts active. Items flagged with audit are suspended at the start of a pass. |
+| autoPlay | boolean | true | Runs the audit pass: capabilities are health-checked and verified into the active set on their own. |
+| speed | number | 1 | Multiplier for the verification transitions. 2 audits twice as fast. |
+| cycle | boolean | true | Resets the matrix to its initial capabilities once every capability is active. |
+| pauseOnHover | boolean | true | Holds the audit while the card is hovered, then resumes where it left off. |
+| theme | 'dark' \| 'light' | 'dark' | Card theme; follows the surrounding design tokens. |
+| onSequenceComplete | () => void | - | Called once a full audit pass brings every capability online. |
+| className | string | '' | Extra classes for the outer section. |
+| style | CSSProperties | - | Inline styles for the outer section. |
 
 ### Card Nav
 
@@ -4397,6 +4664,57 @@ import CircularGallery from './CircularGallery'
 | className | string | '' | Extra class names for the container. |
 | style | CSSProperties | - | Inline styles for the container. |
 
+### Cognitive Pulse Monitor
+
+Canonical URL: https://kinora.dev/components/cognitive-pulse-monitor
+
+A neural-load monitor for one reasoning task at a time: ordered steps that check off as an epoch advances, a live phase pill and a liquid progress rail.
+
+**Usage**
+
+```jsx
+import CognitivePulseMonitor from './CognitivePulseMonitor';
+
+<CognitivePulseMonitor
+  autoPlay
+  speed={1}
+  cycle
+  pauseOnHover
+  theme="dark"
+  onSequenceComplete={() => console.log('Telemetry cycle concluded')}
+/>
+
+// Or hand it your own reasoning trace:
+<CognitivePulseMonitor
+  tasks={[
+    {
+      id: 'incident-review',
+      title: 'Reconstruct the checkout outage timeline',
+      phase: 'Reading traces',
+      steps: [
+        'Pull spans for checkout-api',
+        'Align the 14:03 latency spike',
+        'Confirm the pool exhaustion window'
+      ]
+    }
+  ]}
+/>
+```
+
+**Props**
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| tasks | CognitiveTask[] | TASKS | Cognitive tasks to monitor, each with a title, phase label and ordered reasoning steps. |
+| autoPlay | boolean | true | Runs the progress simulation. Turn it off to hold the task at its first step. |
+| speed | number | 1 | Multiplier for the sampling frequency. 2 completes an epoch twice as fast. |
+| cycle | boolean | true | Moves on to the next task once an epoch completes. |
+| pauseOnHover | boolean | true | Freezes the progress rail while the frame is hovered, then resumes where it left off. |
+| theme | 'dark' \| 'light' | 'dark' | Card theme; follows the surrounding design tokens. |
+| onSequenceComplete | () => void | - | Called each time a full cognitive monitoring epoch reaches 100%. |
+| className | string | '' | Extra classes for the outer section. |
+| style | CSSProperties | - | Inline styles for the outer section. |
+
 ### Counter
 
 Canonical URL: https://kinora.dev/components/counter
@@ -4575,24 +4893,40 @@ import DecayCard from './DecayCard';
 
 Canonical URL: https://kinora.dev/components/deploy-pipeline
 
-Deploy pipeline card whose stages run in order, with a scripted failure, inline logs and a retry button.
+A deploy pipeline that plays itself: stages advance on a timer, duration badges update, and the running stage unfolds its own details while the rest wait their turn.
 
 **Usage**
 
 ```jsx
 import DeployPipeline from './DeployPipeline';
 
+<DeployPipeline />
+
+// Or script the stages and their pacing yourself:
 <DeployPipeline
-  title="CI/CD Pipeline Protocol"
-  subtitle="Execute build and deployment stages sequentially."
-  speed={900}
-  autoRun
-  failAt={4}
-  skipAt={3}
-  closable
-  onClose={() => {}}
-  onRetry={() => {}}
-  width={460}
+  steps={[
+    {
+      id: 'checkout',
+      title: 'Source Code Checkout',
+      duration: '12s',
+      owner: { name: 'Maya Chen', role: 'Release' },
+      detail: 'Cloned main@4f21c9b and restored the build cache.'
+    },
+    {
+      id: 'build',
+      title: 'Production Edge Build',
+      duration: '46s',
+      owner: { name: 'Rin Takahashi', role: 'Platform' },
+      detail: 'Bundling 18 edge functions for the production bucket.'
+    }
+  ]}
+  cycle={[
+    { active: 0, duration: 1800 },
+    { active: 1, duration: 2400 },
+    { active: -1, duration: 2600 }
+  ]}
+  speed={1}
+  pauseOnHover
 />
 ```
 
@@ -4600,19 +4934,14 @@ import DeployPipeline from './DeployPipeline';
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| title | string | "CI/CD Pipeline Protocol" | Card heading, paired with the sparkle glyph. |
-| subtitle | string | "Execute build and deployment stages sequentially." | One line under the heading explaining what the run does. |
-| steps | DeployPipelineStep[] | five deploy steps | Ordered stages: title, description, optional icon key and log line. |
-| speed | number | 900 | Milliseconds each step stays active before the next one starts. |
-| autoRun | boolean | true | Starts the run shortly after mount. Turn it off for a still picture. |
-| failAt | number | 4 | Index of the step that errors out. -1 runs every step to completion. |
-| skipAt | number | 3 | Index of the step reported as bypassed, with its own log line. |
-| closable | boolean | true | Shows the close button in the header. |
-| onClose | () => void | - | Called when the close button is pressed. |
-| onRetry | () => void | - | Called before the run restarts. |
-| width | number | 460 | Maximum card width in pixels; it shrinks to fit narrow containers. |
-| className | string | "" | Extra classes for the wrapper. |
-| style | CSSProperties | - | Inline styles for the wrapper. |
+| steps | DeployPipelineStep[] | four deploy stages | Stages rendered in the pipeline: title, duration label, owner (name and optional role) and the detail line revealed while running. |
+| cycle | DeployPipelineFrame[] | sample frames | Keyframes the pipeline auto-advances through: active step index (-1 means every stage is done) and a per-frame duration in milliseconds. |
+| autoPlay | boolean | true | Auto-advances through cycle on a timer. |
+| pauseOnHover | boolean | true | Pauses auto-advance while the pointer is over the pipeline. |
+| speed | number | 1 | Multiplier applied to each frame's duration. |
+| theme | 'dark' \| 'light' | 'dark' | Card theme. |
+| className | string | '' | Additional classes for the outer container. |
+| style | CSSProperties | - | Inline styles for the outer container. |
 
 ### Depth Carousel
 
@@ -6246,6 +6575,52 @@ import PixelCard from './PixelCard';
 | style | CSSProperties | - | Inline styles for the card. |
 | children | ReactNode | - | Card content. It is centered and sits above the pixels. |
 
+### Priority Sort Lane
+
+Canonical URL: https://kinora.dev/components/priority-sort-lane
+
+A dynamic priority queue that resolves high-urgency agent goals on its own, with drag-to-prioritize reordering and live resolved, critical and total counters.
+
+**Usage**
+
+```jsx
+import PrioritySortLane from './PrioritySortLane';
+
+<PrioritySortLane
+  autoPlay
+  speed={1}
+  cycle
+  pauseOnHover
+  laneLabel="Engine Roadmap"
+  onSequenceComplete={() => console.log('Sort lane rebalanced')}
+/>
+
+// Or feed the lane your own priority queue:
+<PrioritySortLane
+  laneLabel="Incident Triage"
+  initialTasks={[
+    { id: 'pager', title: 'Page the on-call engineer', priority: 'critical' },
+    { id: 'postmortem', title: 'Draft the incident postmortem', priority: 'medium' },
+    { id: 'archive', title: 'Archive stale dashboards', priority: 'low', status: 'done' }
+  ]}
+/>
+```
+
+**Props**
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| initialTasks | LaneTask[] | DEFAULT_TASKS | Priority-tagged agent subgoals distributed across urgency levels, each with a title, priority (critical, high, medium, low) and pending/done status. |
+| laneLabel | string | 'Engine Roadmap' | Name shown in the lane pill beside the green live dot. |
+| autoPlay | boolean | true | Resolves the top pending task on each interval, decaying its urgency into the resolved set. |
+| speed | number | 1 | Speed multiplier for automatic priority shift intervals. |
+| cycle | boolean | true | Resets the lane to its initial tasks once every pending task is sorted. |
+| pauseOnHover | boolean | true | Holds the automatic rebalance while the lane is hovered. |
+| onSequenceComplete | () => void | - | Callback fired when all pending tasks in the lane are sorted. |
+| theme | 'dark' \| 'light' | 'dark' | Lane theme. |
+| className | string | '' | Additional classes for the outer container. |
+| style | CSSProperties | - | Inline styles for the outer container. |
+
 ### Profile Card
 
 Canonical URL: https://kinora.dev/components/profile-card
@@ -6348,6 +6723,56 @@ const options = [
 | theme | 'dark' \| 'light' | "dark" | Surface palette for the pills and the picker. |
 | accentColor | string | "" | Overrides the accent used for your own reactions. |
 | className | string | "" | Extra classes for the root. |
+
+### Realtime Voice
+
+Canonical URL: https://kinora.dev/components/realtime-voice
+
+A self-playing voice conversation: a morphing bloop orb, live transcription, Speaking/Listening turn-taking, preset scenarios and a session timer.
+
+**Usage**
+
+```jsx
+import RealtimeVoice from './RealtimeVoice';
+
+<RealtimeVoice />
+
+// Or bring your own conversation:
+<RealtimeVoice
+  preset="support"
+  modelName="Relay Voice 3"
+  speed={1}
+  showWaveform
+  enableSounds
+  pauseOnHover
+  dialogues={[
+    { speaker: 'user', text: 'The export button stopped working this morning.' },
+    { speaker: 'agent', text: 'I can see a failed job at 08:14 — retrying it now with a clean queue binding.' },
+    { speaker: 'user', text: 'Will customers notice?' },
+    { speaker: 'agent', text: 'No. The export is queued and will finish in about ninety seconds.' }
+  ]}
+/>
+```
+
+**Props**
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| preset | VoicePresetKey | 'developer' | Active scenario preset (developer, designer, support). Each ships its own turns and model label. |
+| dialogues | VoiceDialogueTurn[] | Preset turns | Custom conversational turns (speaker: 'agent' \| 'user', text) overriding the preset dialogue. |
+| modelName | string | Preset model | Label for the AI voice model, exposed on the agent speaker badge's tooltip. |
+| autoPlay | boolean | true | Plays the conversation and advances through turns automatically. |
+| loop | boolean | true | Loops the conversation once every turn has been spoken. |
+| cyclePresets | boolean | true | Advances to the next scenario preset when a full cycle completes. |
+| speed | number | 1 | Multiplier for speech timing and turn transitions. |
+| showWaveform | boolean | true | Renders the animated waveform bars beneath the orb. |
+| enableSounds | boolean | true | Enables soft chimes on turn changes and mic toggles; audio only starts after a user interaction. |
+| targetLoops | number | - | Number of full cycles to play before halting (useful for recorder sync). |
+| pauseOnHover | boolean | true | Holds the conversation while the pointer is over the card. |
+| onSequenceComplete | () => void | - | Called each time a full pass of turns finishes. |
+| theme | 'dark' \| 'light' | 'dark' | Card theme. |
+| className | string | '' | Additional classes for the outer container. |
+| style | CSSProperties | - | Inline styles for the outer container. |
 
 ### Reflective Card
 
