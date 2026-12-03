@@ -142,18 +142,6 @@
   transform: scale(0.98);
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .ln-sp-cta:hover {
-    background: #ece9f2;
-  }
-
-  .ln-sp-star:hover {
-    border-color: var(--shell-border-strong, rgba(255, 255, 255, 0.28));
-    background: rgba(255, 255, 255, 0.05);
-    color: #fff;
-  }
-}
-
 @media (max-width: 560px) {
   .ln-sp-actions {
     flex-direction: column;
@@ -208,6 +196,16 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
+  .ln-sp-cta:hover {
+    background: #ece9f2;
+  }
+
+  .ln-sp-star:hover {
+    border-color: var(--shell-border-strong, rgba(255, 255, 255, 0.28));
+    background: rgba(255, 255, 255, 0.05);
+    color: #fff;
+  }
+
   :root[data-theme='light'] .ln-sp-cta:hover {
     background: #27272a;
   }

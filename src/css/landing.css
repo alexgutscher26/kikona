@@ -647,7 +647,6 @@
 .landing-wrapper .ln-demo-title,
 .landing-wrapper .ln-tools-title,
 .landing-wrapper .ln-how-title,
-.landing-wrapper .ln-sp-title,
 .landing-wrapper .ln-test-title,
 .landing-wrapper .ln-cta-headline {
   font-size: clamp(30px, 2.6vw, 42px);
@@ -661,7 +660,6 @@
   .landing-wrapper .ln-demo-title,
   .landing-wrapper .ln-tools-title,
   .landing-wrapper .ln-how-title,
-  .landing-wrapper .ln-sp-title,
   .landing-wrapper .ln-test-title,
   .landing-wrapper .ln-cta-headline {
     font-size: clamp(27px, 7.4vw, 34px);

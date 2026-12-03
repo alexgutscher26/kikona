@@ -1,7 +1,5 @@
 import { lazy, Suspense } from 'react';
 import { Link } from 'react-router-dom';
-import { HugeiconsIcon } from '@hugeicons/react';
-import { ArrowRight02Icon } from '@hugeicons/core-free-icons';
 import { useColorMode } from '../../setup/color-mode';
 import { toSlug } from '../../../utils/slug';
 import useNearOnce from '../../../hooks/useNearOnce';
@@ -63,7 +61,7 @@ const Library = () => {
   const [nearRef, near] = useNearOnce();
 
   return (
-    <section className="lnl" aria-labelledby="lnl-title">
+    <section className="lnl" aria-label="Built with the components it ships">
       <div className="lnl-inner">
         <header className="lnl-head">
           <div className="lnl-head-copy">
@@ -208,18 +206,13 @@ const Library = () => {
           <ul className="lnl-cats-list">
             {BROWSE.map(category => (
               <li key={category.name}>
-                <Link to={`/c/${toSlug(category.name)}`} className="lnl-cat">
+                <Link to={`/c/${toSlug(category.name)}`} className="lnl-catchip">
                   {category.name}
-                  <span className="lnl-cat-count">{category.subcategories.length}</span>
+                  <span className="lnl-catchip-count">{category.subcategories.length}</span>
+                  <span className="sr-only"> components</span>
                 </Link>
               </li>
             ))}
-            <li>
-              <Link to="/get-started/index" className="lnl-cat lnl-cat--all">
-                All {TOTAL_COMPONENTS} components
-                <HugeiconsIcon icon={ArrowRight02Icon} size={13} strokeWidth={1.9} />
-              </Link>
-            </li>
           </ul>
         </nav>
       </div>

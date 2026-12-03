@@ -19,7 +19,7 @@ const Workflow = () => {
   const light = resolvedTheme === 'light';
 
   return (
-    <section className="lnlw" aria-labelledby="lnlw-title">
+    <section className="lnlw" aria-label="One command. The code is yours.">
       <div className="lnlw-inner">
         <div className="lnlw-copy">
           <p className="ln-section-eyebrow">Getting started</p>

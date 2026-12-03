@@ -62,10 +62,12 @@
     color var(--transition-base);
 }
 
-.ln-demo-browse:hover {
-  border-color: rgba(255, 255, 255, 0.28);
-  background: rgba(255, 255, 255, 0.06);
-  color: #fff;
+@media (hover: hover) and (pointer: fine) {
+  .ln-demo-browse:hover {
+    border-color: rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.06);
+    color: #fff;
+  }
 }
 
 .ln-demo-grid {
@@ -266,10 +268,12 @@
   color: #3f3f46;
 }
 
-:root[data-theme='light'] .ln-demo-browse:hover {
-  border-color: #d4d4d8;
-  background: #f4f4f5;
-  color: #18181b;
+@media (hover: hover) and (pointer: fine) {
+  :root[data-theme='light'] .ln-demo-browse:hover {
+    border-color: #d4d4d8;
+    background: #f4f4f5;
+    color: #18181b;
+  }
 }
 
 :root[data-theme='light'] .ln-demo-caption:hover .ln-demo-caption-meta {

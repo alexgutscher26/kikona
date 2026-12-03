@@ -28,8 +28,6 @@ const CHIPS = ['SplitText', 'GradientText', 'BlurText', 'StarBorder', 'Spotlight
 const LEDE =
   'Animated backgrounds, text effects and interface details for React. Tune them yourself, or hand them to your agent.';
 
-const PROOF = ['4 flavours', 'No runtime dependency', 'MIT + Commons Clause'];
-
 const Hero = ({ ready }) => {
   const { resolvedTheme } = useColorMode();
   const light = resolvedTheme === 'light';
@@ -68,7 +66,8 @@ const Hero = ({ ready }) => {
           </p>
 
           <h1 className="lnlh-title" id="lnlh-title">
-            <span className="lnlh-title-line">
+            <span className="sr-only">Animated React components for websites people remember.</span>
+            <span className="lnlh-title-line" aria-hidden="true">
               {ready ? (
                 <SplitText
                   tag="span"
@@ -85,7 +84,7 @@ const Hero = ({ ready }) => {
                 'Animated React components for'
               )}
             </span>
-            <span className="lnlh-title-line lnlh-title-line--accent">
+            <span className="lnlh-title-line lnlh-title-line--accent" aria-hidden="true">
               <GradientText colors={colors} variant="flow" scale={2.2} animationSpeed={7} glow={0.35}>
                 websites people remember.
               </GradientText>
@@ -134,11 +133,7 @@ const Hero = ({ ready }) => {
             <CopyButton value={INSTALL} label="Copy" copiedLabel="Copied" size="sm" dark={!light} />
           </div>
 
-          <ul className="lnlh-proof" aria-label="What you get">
-            {PROOF.map(item => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
+          <p className="lnlh-note">MIT + Commons Clause · Free for personal and commercial use</p>
         </div>
 
         <div className="lnlh-stage">

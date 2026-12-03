@@ -67,10 +67,10 @@ const CARDS = [
     )
   },
   {
-    category: 'Components',
+    category: 'Galleries',
     component: 'Circular Carousel',
     poster: 'circularcarousel',
-    href: '/components/circular-carousel',
+    href: '/galleries/circular-carousel',
     span: 5,
     render: light => <CircularCarousel cardWidth={132} fadeColor={light ? WELL.light : WELL.dark} />
   },
@@ -112,7 +112,8 @@ const LiveDemo = () => {
               See them in action
             </h2>
             <p className="ln-demo-sub">
-              Every card is a component from the catalogue. Open one to tune its props and take the source.
+              Five components from across the catalogue, running live. Drag the carousel, hold the button, then open any
+              one to make it yours.
             </p>
           </div>
           <Link to="/get-started/index" className="ln-demo-browse">
