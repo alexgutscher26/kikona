@@ -19,6 +19,9 @@
     <loc>https://kinora.dev/c/backgrounds</loc>
   </url>
   <url>
+    <loc>https://kinora.dev/c/buttons</loc>
+  </url>
+  <url>
     <loc>https://kinora.dev/c/navigation</loc>
   </url>
   <url>
@@ -26,6 +29,9 @@
   </url>
   <url>
     <loc>https://kinora.dev/c/agents</loc>
+  </url>
+  <url>
+    <loc>https://kinora.dev/c/pricing</loc>
   </url>
   <url>
     <loc>https://kinora.dev/c/micro</loc>
@@ -157,6 +163,10 @@
   <url>
     <loc>https://kinora.dev/text-animations/count-up</loc>
     <lastmod>2026-10-13</lastmod>
+  </url>
+  <url>
+    <loc>https://kinora.dev/text-animations/flip-text</loc>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://kinora.dev/animations/pointer-highlight</loc>
@@ -299,6 +309,10 @@
     <lastmod>2026-11-26</lastmod>
   </url>
   <url>
+    <loc>https://kinora.dev/animations/distortion-wave</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
     <loc>https://kinora.dev/components/badge</loc>
     <lastmod>2026-11-28</lastmod>
   </url>
@@ -383,6 +397,10 @@
     <lastmod>2026-11-08</lastmod>
   </url>
   <url>
+    <loc>https://kinora.dev/components/border-beam</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
     <loc>https://kinora.dev/components/card-swap</loc>
     <lastmod>2026-10-10</lastmod>
   </url>
@@ -453,6 +471,58 @@
   <url>
     <loc>https://kinora.dev/components/shape</loc>
     <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://kinora.dev/components/share-sheet</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://kinora.dev/pricing/pricing-card</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://kinora.dev/pricing/pricing-table</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://kinora.dev/pricing/pricing-toggle</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://kinora.dev/pricing/pricing-slider</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://kinora.dev/pricing/pricing-stack</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://kinora.dev/pricing/pricing-panel</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://kinora.dev/buttons/aurora-button</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://kinora.dev/buttons/beam-button</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://kinora.dev/buttons/magnetic-button</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://kinora.dev/buttons/slice-button</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://kinora.dev/buttons/morph-button</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://kinora.dev/buttons/social-flip-button</loc>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://kinora.dev/navigation/breadcrumbs</loc>
@@ -573,6 +643,14 @@
   <url>
     <loc>https://kinora.dev/agents/realtime-voice</loc>
     <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://kinora.dev/agents/bot-avatar</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://kinora.dev/agents/voice-ring</loc>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://kinora.dev/micro/copy-button</loc>

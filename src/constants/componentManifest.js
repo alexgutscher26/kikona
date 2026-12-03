@@ -757,6 +757,23 @@ export const componentManifest = [
     }
   },
   {
+    "key": "TextAnimations/FlipText",
+    "name": "Flip Text",
+    "category": "Text Animations",
+    "categorySlug": "text-animations",
+    "slug": "flip-text",
+    "path": "/text-animations/flip-text",
+    "meta": {
+      "videoUrl": "/assets/video/fliptext.webm",
+      "description": "Every letter tumbles forward in turn, rolling a fresh face into place.",
+      "category": "TextAnimations",
+      "name": "FlipText",
+      "docsUrl": "https://kinora.dev/text-animations/flip-text",
+      "tags": [],
+      "added": "2026-12-01"
+    }
+  },
+  {
     "key": "Animations/PointerHighlight",
     "name": "Pointer Highlight",
     "category": "Animations",
@@ -1637,6 +1654,30 @@ export const componentManifest = [
     }
   },
   {
+    "key": "Animations/DistortionWave",
+    "name": "Distortion Wave",
+    "category": "Animations",
+    "categorySlug": "animations",
+    "slug": "distortion-wave",
+    "path": "/animations/distortion-wave",
+    "meta": {
+      "videoUrl": "/assets/video/distortionwave.webm",
+      "description": "A colourful wave that carries one screen into the next: the outgoing screen leans toward the trigger, then the front sweeps across with a refracted edge that leaves its colour behind.",
+      "category": "Animations",
+      "name": "DistortionWave",
+      "docsUrl": "https://kinora.dev/animations/distortion-wave",
+      "tags": [
+        "transition",
+        "wave",
+        "reveal",
+        "screen",
+        "canvas",
+        "morph"
+      ],
+      "added": "2026-12-03"
+    }
+  },
+  {
     "key": "Components/Badge",
     "name": "Badge",
     "category": "Components",
@@ -2120,6 +2161,23 @@ export const componentManifest = [
     }
   },
   {
+    "key": "Components/BorderBeam",
+    "name": "Border Beam",
+    "category": "Components",
+    "categorySlug": "components",
+    "slug": "border-beam",
+    "path": "/components/border-beam",
+    "meta": {
+      "videoUrl": "/assets/video/borderbeam.webm",
+      "description": "An arc of light that circles the border of any card, panel or button, with an optional outer glow.",
+      "category": "Components",
+      "name": "BorderBeam",
+      "docsUrl": "https://kinora.dev/components/border-beam",
+      "tags": [],
+      "added": "2026-12-03"
+    }
+  },
+  {
     "key": "Components/CardSwap",
     "name": "Card Swap",
     "category": "Components",
@@ -2551,6 +2609,319 @@ export const componentManifest = [
         "decoration"
       ],
       "added": "2026-11-30"
+    }
+  },
+  {
+    "key": "Components/ShareSheet",
+    "name": "Share Sheet",
+    "category": "Components",
+    "categorySlug": "components",
+    "slug": "share-sheet",
+    "path": "/components/share-sheet",
+    "meta": {
+      "videoUrl": "/assets/video/sharesheet.webm",
+      "description": "A share dialog with copy-link feedback, social destinations, an optional message and a downloadable QR code, all generated in the browser.",
+      "category": "Components",
+      "name": "ShareSheet",
+      "docsUrl": "https://kinora.dev/components/share-sheet",
+      "tags": [],
+      "added": "2026-12-01"
+    }
+  },
+  {
+    "key": "Pricing/PricingCard",
+    "name": "Pricing Card",
+    "category": "Pricing",
+    "categorySlug": "pricing",
+    "slug": "pricing-card",
+    "path": "/pricing/pricing-card",
+    "meta": {
+      "videoUrl": "/assets/video/pricing-card.webm",
+      "description": "A single plan card with a large price, feature checklist and accent button, plus an optional badge and recommended ring.",
+      "category": "Pricing",
+      "name": "PricingCard",
+      "docsUrl": "https://kinora.dev/pricing/pricing-card",
+      "tags": [
+        "pricing",
+        "plan",
+        "card",
+        "tier",
+        "subscription",
+        "saas",
+        "cta",
+        "features"
+      ],
+      "added": "2026-12-01"
+    }
+  },
+  {
+    "key": "Pricing/PricingTable",
+    "name": "Pricing Table",
+    "category": "Pricing",
+    "categorySlug": "pricing",
+    "slug": "pricing-table",
+    "path": "/pricing/pricing-table",
+    "meta": {
+      "videoUrl": "/assets/video/pricing-table.webm",
+      "description": "A plan comparison table that builds its feature rows from every plan, with a highlighted recommended column and check marks.",
+      "category": "Pricing",
+      "name": "PricingTable",
+      "docsUrl": "https://kinora.dev/pricing/pricing-table",
+      "tags": [
+        "pricing",
+        "table",
+        "comparison",
+        "plans",
+        "features",
+        "saas",
+        "matrix"
+      ],
+      "added": "2026-12-01"
+    }
+  },
+  {
+    "key": "Pricing/PricingToggle",
+    "name": "Pricing Toggle",
+    "category": "Pricing",
+    "categorySlug": "pricing",
+    "slug": "pricing-toggle",
+    "path": "/pricing/pricing-toggle",
+    "meta": {
+      "videoUrl": "/assets/video/pricing-toggle.webm",
+      "description": "A monthly and yearly billing switch that rolls the price to the new amount and reveals a saving pill when the year is selected.",
+      "category": "Pricing",
+      "name": "PricingToggle",
+      "docsUrl": "https://kinora.dev/pricing/pricing-toggle",
+      "tags": [
+        "pricing",
+        "toggle",
+        "billing",
+        "monthly",
+        "yearly",
+        "switch",
+        "savings"
+      ],
+      "added": "2026-12-01"
+    }
+  },
+  {
+    "key": "Pricing/PricingSlider",
+    "name": "Pricing Slider",
+    "category": "Pricing",
+    "categorySlug": "pricing",
+    "slug": "pricing-slider",
+    "path": "/pricing/pricing-slider",
+    "meta": {
+      "videoUrl": "/assets/video/pricing-slider.webm",
+      "description": "A usage-based pricing slider: choose seats or events and watch the workspace fee plus per-unit total update as it moves.",
+      "category": "Pricing",
+      "name": "PricingSlider",
+      "docsUrl": "https://kinora.dev/pricing/pricing-slider",
+      "tags": [
+        "pricing",
+        "slider",
+        "usage",
+        "seats",
+        "calculator",
+        "billing",
+        "range"
+      ],
+      "added": "2026-12-01"
+    }
+  },
+  {
+    "key": "Pricing/PricingStack",
+    "name": "Pricing Stack",
+    "category": "Pricing",
+    "categorySlug": "pricing",
+    "slug": "pricing-stack",
+    "path": "/pricing/pricing-stack",
+    "meta": {
+      "videoUrl": "/assets/video/pricing-stack.webm",
+      "description": "A fanned deck of three plan cards that spreads on hover, keeps the chosen plan selected and marks the recommended one.",
+      "category": "Pricing",
+      "name": "PricingStack",
+      "docsUrl": "https://kinora.dev/pricing/pricing-stack",
+      "tags": [
+        "pricing",
+        "stack",
+        "deck",
+        "plans",
+        "cards",
+        "hover",
+        "selection"
+      ],
+      "added": "2026-12-01"
+    }
+  },
+  {
+    "key": "Pricing/PricingPanel",
+    "name": "Pricing Panel",
+    "category": "Pricing",
+    "categorySlug": "pricing",
+    "slug": "pricing-panel",
+    "path": "/pricing/pricing-panel",
+    "meta": {
+      "videoUrl": "/assets/video/pricing-panel.webm",
+      "description": "A two-card pricing panel: plan card with a monthly/yearly toggle, an events slider and a feature grid beside a done-for-you add-on.",
+      "category": "Pricing",
+      "name": "PricingPanel",
+      "docsUrl": "https://kinora.dev/pricing/pricing-panel",
+      "tags": [
+        "pricing",
+        "plans",
+        "toggle",
+        "slider",
+        "addon",
+        "billing",
+        "saas",
+        "panel"
+      ],
+      "added": "2026-12-01"
+    }
+  },
+  {
+    "key": "Buttons/AuroraButton",
+    "name": "Aurora Button",
+    "category": "Buttons",
+    "categorySlug": "buttons",
+    "slug": "aurora-button",
+    "path": "/buttons/aurora-button",
+    "meta": {
+      "videoUrl": "/assets/video/aurorabutton.webm",
+      "description": "Pill button with a slow aurora of colour drifting behind the label, a bloom that follows the pointer and a soft ripple on click.",
+      "category": "Buttons",
+      "name": "AuroraButton",
+      "docsUrl": "https://kinora.dev/buttons/aurora-button",
+      "tags": [
+        "button",
+        "gradient",
+        "aurora",
+        "glow",
+        "cta",
+        "ripple"
+      ],
+      "added": "2026-12-01"
+    }
+  },
+  {
+    "key": "Buttons/BeamButton",
+    "name": "Beam Button",
+    "category": "Buttons",
+    "categorySlug": "buttons",
+    "slug": "beam-button",
+    "path": "/buttons/beam-button",
+    "meta": {
+      "videoUrl": "/assets/video/beambutton.webm",
+      "description": "Dark pill wrapped in a two-tone beam that orbits the border, with a glow on hover and any radius or speed.",
+      "category": "Buttons",
+      "name": "BeamButton",
+      "docsUrl": "https://kinora.dev/buttons/beam-button",
+      "tags": [
+        "button",
+        "border",
+        "beam",
+        "glow",
+        "gradient",
+        "cta"
+      ],
+      "added": "2026-12-01"
+    }
+  },
+  {
+    "key": "Buttons/MagneticButton",
+    "name": "Magnetic Button",
+    "category": "Buttons",
+    "categorySlug": "buttons",
+    "slug": "magnetic-button",
+    "path": "/buttons/magnetic-button",
+    "meta": {
+      "videoUrl": "/assets/video/magneticbutton.webm",
+      "description": "Button that eases toward the cursor with a spring, drifts its label the other way and settles back when the pointer leaves.",
+      "category": "Buttons",
+      "name": "MagneticButton",
+      "docsUrl": "https://kinora.dev/buttons/magnetic-button",
+      "tags": [
+        "button",
+        "magnetic",
+        "pointer",
+        "spring",
+        "hover",
+        "cta"
+      ],
+      "added": "2026-12-01"
+    }
+  },
+  {
+    "key": "Buttons/SliceButton",
+    "name": "Slice Button",
+    "category": "Buttons",
+    "categorySlug": "buttons",
+    "slug": "slice-button",
+    "path": "/buttons/slice-button",
+    "meta": {
+      "videoUrl": "/assets/video/slicebutton.webm",
+      "description": "Button whose label splits into two halves that slide apart on hover, revealing a tinted lower half, a centre rule and a nudging arrow.",
+      "category": "Buttons",
+      "name": "SliceButton",
+      "docsUrl": "https://kinora.dev/buttons/slice-button",
+      "tags": [
+        "button",
+        "split",
+        "hover",
+        "arrow",
+        "label",
+        "cta"
+      ],
+      "added": "2026-12-01"
+    }
+  },
+  {
+    "key": "Buttons/MorphButton",
+    "name": "Morph Button",
+    "category": "Buttons",
+    "categorySlug": "buttons",
+    "slug": "morph-button",
+    "path": "/buttons/morph-button",
+    "meta": {
+      "videoUrl": "/assets/video/morphbutton.webm",
+      "description": "Action button that morphs its width from idle to a spinner and then a drawn tick, with callbacks for the completed action.",
+      "category": "Buttons",
+      "name": "MorphButton",
+      "docsUrl": "https://kinora.dev/buttons/morph-button",
+      "tags": [
+        "button",
+        "loading",
+        "success",
+        "state",
+        "spinner",
+        "cta"
+      ],
+      "added": "2026-12-01"
+    }
+  },
+  {
+    "key": "Buttons/SocialFlipButton",
+    "name": "Social Flip Button",
+    "category": "Buttons",
+    "categorySlug": "buttons",
+    "slug": "social-flip-button",
+    "path": "/buttons/social-flip-button",
+    "meta": {
+      "videoUrl": "/assets/video/socialflipbutton.webm",
+      "description": "Row of social tiles that flip from a letter to the platform icon in sequence on hover, with tooltips and travelling edge lines.",
+      "category": "Buttons",
+      "name": "SocialFlipButton",
+      "docsUrl": "https://kinora.dev/buttons/social-flip-button",
+      "tags": [
+        "button",
+        "social",
+        "flip",
+        "icons",
+        "hover",
+        "links"
+      ],
+      "added": "2026-12-01"
     }
   },
   {
@@ -3211,6 +3582,53 @@ export const componentManifest = [
         "agents"
       ],
       "added": "2026-11-30"
+    }
+  },
+  {
+    "key": "Agents/BotAvatar",
+    "name": "Bot Avatar",
+    "category": "Agents",
+    "categorySlug": "agents",
+    "slug": "bot-avatar",
+    "path": "/agents/bot-avatar",
+    "meta": {
+      "videoUrl": "/assets/video/botavatar.webm",
+      "description": "Canvas-drawn plush bot avatars for AI agents: eighteen shapes with living faces that look around, hop while they work and doze off between tasks.",
+      "category": "Agents",
+      "name": "BotAvatar",
+      "docsUrl": "https://kinora.dev/agents/bot-avatar",
+      "tags": [
+        "agents",
+        "avatar",
+        "canvas",
+        "animation",
+        "ai"
+      ],
+      "added": "2026-12-03"
+    }
+  },
+  {
+    "key": "Agents/VoiceRing",
+    "name": "Voice Ring",
+    "category": "Agents",
+    "categorySlug": "agents",
+    "slug": "voice-ring",
+    "path": "/agents/voice-ring",
+    "meta": {
+      "videoUrl": "/assets/video/voicering.webm",
+      "description": "A ring of light for voice interfaces: a glassy spectrum that bends with the level, takes the colour of how it feels and leans toward whoever is speaking. Mono turns two grey loops into a turning globe.",
+      "category": "Agents",
+      "name": "VoiceRing",
+      "docsUrl": "https://kinora.dev/agents/voice-ring",
+      "tags": [
+        "voice",
+        "audio",
+        "ring",
+        "spectrum",
+        "mono",
+        "agents"
+      ],
+      "added": "2026-12-03"
     }
   },
   {

@@ -1,0 +1,196 @@
+.pricing-toggle {
+  --pgt-accent: #8b5cf6;
+  --pgt-surface: #14161c;
+  --pgt-panel: #1b1e26;
+  --pgt-text: #f4f5f8;
+  --pgt-muted: #969ba9;
+  --pgt-line: rgba(255, 255, 255, 0.09);
+  --pgt-shadow: 0 30px 60px -34px rgba(0, 0, 0, 0.85);
+  width: min(100%, 380px);
+  color: var(--pgt-text);
+  font-family: inherit;
+}
+
+.pricing-toggle[data-theme='light'] {
+  --pgt-surface: #ffffff;
+  --pgt-panel: #f3f4f8;
+  --pgt-text: #15171c;
+  --pgt-muted: #5f6474;
+  --pgt-line: rgba(21, 23, 28, 0.1);
+  --pgt-shadow: 0 26px 52px -34px rgba(21, 23, 28, 0.35);
+}
+
+.pricing-toggle__surface {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 26px 26px 24px;
+  border: 1px solid var(--pgt-line);
+  border-radius: 22px;
+  background:
+    radial-gradient(130% 70% at 50% -20%, color-mix(in srgb, var(--pgt-accent) 14%, transparent), transparent 65%),
+    var(--pgt-surface);
+  box-shadow: var(--pgt-shadow);
+  animation: pricing-toggle-rise 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.pricing-toggle__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.pricing-toggle__plan {
+  margin: 0;
+  color: var(--pgt-muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.pricing-toggle__saving {
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--pgt-accent) 18%, transparent);
+  color: color-mix(in srgb, var(--pgt-accent) 82%, var(--pgt-text));
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  opacity: 0;
+  transform: translateY(-4px) scale(0.9);
+  transition:
+    opacity 240ms ease,
+    transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.pricing-toggle__saving[data-visible='true'] {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.pricing-toggle__price {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  margin: 0;
+  overflow: hidden;
+}
+
+.pricing-toggle__currency {
+  align-self: flex-start;
+  margin-top: 9px;
+  color: var(--pgt-muted);
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.pricing-toggle__amount {
+  display: inline-block;
+  color: var(--pgt-text);
+  font-size: 54px;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  animation: pricing-toggle-roll 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.pricing-toggle__period {
+  color: var(--pgt-muted);
+  font-size: 13.5px;
+}
+
+.pricing-toggle__switch {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 4px;
+  border: 1px solid var(--pgt-line);
+  border-radius: 13px;
+  background: var(--pgt-panel);
+}
+
+.pricing-toggle__thumb {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc(50% - 4px);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--pgt-accent) 22%, var(--pgt-surface));
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--pgt-accent) 40%, transparent),
+    0 8px 18px -12px color-mix(in srgb, var(--pgt-accent) 80%, transparent);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pricing-toggle__thumb[data-period='yearly'] {
+  transform: translateX(100%);
+}
+
+.pricing-toggle__option {
+  position: relative;
+  z-index: 1;
+  height: 34px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--pgt-muted);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 220ms ease;
+}
+
+.pricing-toggle__option[aria-checked='true'] {
+  color: color-mix(in srgb, var(--pgt-accent) 78%, var(--pgt-text));
+}
+
+.pricing-toggle__option:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--pgt-accent) 70%, #ffffff);
+  outline-offset: 2px;
+}
+
+.pricing-toggle__note {
+  margin: -6px 0 0;
+  color: var(--pgt-muted);
+  font-size: 12px;
+}
+
+@keyframes pricing-toggle-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pricing-toggle-roll {
+  from {
+    opacity: 0;
+    transform: translateY(58%);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pricing-toggle__surface,
+  .pricing-toggle__amount {
+    animation: none;
+  }
+
+  .pricing-toggle__thumb,
+  .pricing-toggle__saving {
+    transition: none;
+  }
+}

@@ -1,0 +1,148 @@
+.beam-button {
+  --bb-radius: 999px;
+  --bb-a: #8b5cf6;
+  --bb-b: #22d3ee;
+  --bb-bg: #0b0b12;
+  --bb-text: #f8fafc;
+  --bb-speed: 3.2s;
+
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  isolation: isolate;
+  overflow: hidden;
+  margin: 0;
+  border: 0;
+  border-radius: var(--bb-radius);
+  background: color-mix(in srgb, var(--bb-a) 24%, transparent);
+  color: var(--bb-text);
+  font-family: inherit;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  cursor: pointer;
+  outline: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition:
+    transform 200ms ease,
+    box-shadow 320ms ease;
+}
+
+.beam-button--sm {
+  height: 36px;
+  padding: 2px;
+  font-size: 13px;
+}
+
+.beam-button--md {
+  height: 44px;
+  padding: 2px;
+  font-size: 15px;
+}
+
+.beam-button--lg {
+  height: 52px;
+  padding: 2px;
+  font-size: 17px;
+}
+
+.beam-button__beam {
+  position: absolute;
+  inset: -150%;
+  z-index: 0;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg 20deg,
+    var(--bb-a) 40deg,
+    var(--bb-b) 80deg,
+    transparent 120deg 200deg,
+    var(--bb-a) 220deg,
+    var(--bb-b) 260deg,
+    transparent 300deg 360deg
+  );
+  pointer-events: none;
+  animation: bb-spin var(--bb-speed) linear infinite;
+}
+
+.beam-button__fill {
+  position: absolute;
+  inset: 2px;
+  z-index: 1;
+  border-radius: calc(var(--bb-radius) - 2px);
+  background: var(--bb-bg);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  pointer-events: none;
+}
+
+.beam-button__label {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 22px;
+  white-space: nowrap;
+}
+
+.beam-button--sm .beam-button__label {
+  padding: 0 14px;
+}
+
+.beam-button--lg .beam-button__label {
+  padding: 0 28px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .beam-button:not(:disabled):hover {
+    transform: translateY(-1px);
+  }
+
+  .beam-button[data-glow='true']:not(:disabled):hover {
+    box-shadow: 0 0 32px -10px color-mix(in srgb, var(--bb-a) 80%, var(--bb-b));
+  }
+}
+
+.beam-button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.beam-button:focus-visible {
+  outline: 2px solid var(--bb-b);
+  outline-offset: 3px;
+}
+
+.beam-button:disabled {
+  opacity: 0.5;
+  cursor: default;
+  pointer-events: none;
+}
+
+@keyframes bb-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@media (prefers-contrast: more) {
+  .beam-button {
+    outline: 1px solid var(--bb-text);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .beam-button {
+    transition: none;
+  }
+
+  .beam-button:not(:disabled):hover,
+  .beam-button:active:not(:disabled) {
+    transform: none;
+  }
+
+  .beam-button__beam {
+    animation: none;
+    background: linear-gradient(90deg, var(--bb-a), var(--bb-b));
+  }
+}

@@ -54,7 +54,9 @@ const CATEGORY_LINES = {
   micro: 'Free micro-interaction for React/Next.js',
   navigation: 'Free navigation component for React/Next.js',
   galleries: 'Free gallery component for React/Next.js',
-  agents: 'Free AI agent interface for React/Next.js'
+  agents: 'Free AI agent interface for React/Next.js',
+  buttons: 'Free button component for React/Next.js',
+  pricing: 'Free pricing section for React/Next.js'
 };
 
 const MIME_TYPES = {

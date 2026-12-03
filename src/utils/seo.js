@@ -48,6 +48,15 @@ export const CATEGORY_SEO = {
     path: '/c/backgrounds',
     intro: ''
   },
+  buttons: {
+    title: 'Modern React Button Components — Free Library | Kinora',
+    description:
+      'Free modern React buttons: aurora gradients, orbiting beam borders, magnetic pull, split-slice labels and morphing loading states. Live demos and copyable source.',
+    heading: 'Buttons',
+    label: 'Buttons',
+    path: '/c/buttons',
+    intro: ''
+  },
   navigation: {
     title: 'React Navigation Components — Menus, Docks and Sidebars | Kinora',
     description:
@@ -75,6 +84,15 @@ export const CATEGORY_SEO = {
     path: '/c/agents',
     intro: ''
   },
+  pricing: {
+    title: 'React Pricing Sections — Free Components | Kinora',
+    description:
+      'Free React pricing sections: plan cards, comparison tables, a billing toggle, a usage slider and a stacked plan deck. Live demos with JavaScript or TypeScript source.',
+    heading: 'Pricing',
+    label: 'Pricing',
+    path: '/c/pricing',
+    intro: ''
+  },
   micro: {
     title: 'React Micro Interactions — Free Components | Kinora',
     description:
@@ -94,6 +112,8 @@ const componentTypes = {
   components: 'React Component',
   backgrounds: 'React Background',
   micro: 'React Micro Interaction',
+  pricing: 'React Pricing Section',
+  buttons: 'React Button Component',
   navigation: 'React Navigation Component',
   galleries: 'React Gallery',
   agents: 'React Agent Interface'

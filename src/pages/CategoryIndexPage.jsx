@@ -15,6 +15,8 @@ const CATEGORY_KEYS = {
   backgrounds: 'Backgrounds',
   'text-animations': 'TextAnimations',
   micro: 'Micro',
+  pricing: 'Pricing',
+  buttons: 'Buttons',
   navigation: 'Navigation',
   galleries: 'Galleries',
   agents: 'Agents'

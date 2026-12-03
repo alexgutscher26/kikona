@@ -1,0 +1,76 @@
+.distortion-wave {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: inherit;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+.distortion-wave__base {
+  position: relative;
+  z-index: 0;
+}
+
+.distortion-wave__revealed {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  clip-path: inset(100% 0px 0px 0px);
+  will-change: clip-path;
+}
+
+.distortion-wave__filtered {
+  position: absolute;
+  inset: 0;
+}
+
+.distortion-wave__filtered > * {
+  min-height: 100%;
+}
+
+.distortion-wave__ribbon {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.distortion-wave__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.distortion-wave__overlay > * {
+  pointer-events: auto;
+}
+
+.distortion-wave__filter {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .distortion-wave {
+    will-change: auto;
+  }
+}
+
+@media (forced-colors: active) {
+  .distortion-wave__ribbon {
+    display: none;
+  }
+
+  .distortion-wave__revealed {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+}

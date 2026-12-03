@@ -1,0 +1,215 @@
+.social-flip {
+  --sfb-size: 44px;
+  --sfb-radius: 12px;
+  --sfb-gap: 8px;
+  --sfb-dur: 650ms;
+  --sfb-surface: #ffffff;
+  --sfb-front: #f4f4f5;
+  --sfb-front-text: #18181b;
+  --sfb-back: #111118;
+  --sfb-back-text: #ffffff;
+  --sfb-accent: #8b5cf6;
+  --sfb-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sfb-gap);
+  padding: 12px;
+  border: 1px solid color-mix(in srgb, var(--sfb-accent) 22%, transparent);
+  border-radius: calc(var(--sfb-radius) + 10px);
+  background: var(--sfb-surface);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    0 20px 44px -30px rgba(0, 0, 0, 0.55);
+  isolation: isolate;
+}
+
+.social-flip__frame {
+  position: absolute;
+  inset: -1px;
+  z-index: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.social-flip__line {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--sfb-accent), transparent);
+  opacity: 0.7;
+  animation: sfb-slide 2.8s linear infinite;
+}
+
+.social-flip__line--top {
+  top: 0;
+}
+
+.social-flip__line--bottom {
+  bottom: 0;
+  animation-direction: reverse;
+}
+
+.social-flip__item {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: var(--sfb-size);
+  height: var(--sfb-size);
+  padding: 0;
+  border: 0;
+  border-radius: var(--sfb-radius);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  outline: none;
+  perspective: 700px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.social-flip__flip {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transform-style: preserve-3d;
+  transition: transform var(--sfb-dur) var(--sfb-ease) var(--sfb-delay, 0ms);
+}
+
+.social-flip:hover .social-flip__flip,
+.social-flip__item:focus-visible .social-flip__flip {
+  transform: rotateY(180deg);
+}
+
+.social-flip__face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: var(--sfb-radius);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.social-flip__face--front {
+  background: var(--sfb-front);
+  color: var(--sfb-front-text);
+  font-size: calc(var(--sfb-size) * 0.4);
+  font-weight: 700;
+  line-height: 1;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.social-flip__face--back {
+  background: var(--sfb-back);
+  color: var(--sfb-back-text);
+  transform: rotateY(180deg);
+}
+
+.social-flip__face--back svg {
+  display: block;
+  width: 54%;
+  height: 54%;
+}
+
+.social-flip__tooltip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 10px);
+  z-index: 5;
+  padding: 5px 9px;
+  border-radius: 7px;
+  background: var(--sfb-back);
+  color: var(--sfb-back-text);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 6px) scale(0.9);
+  transition:
+    opacity 160ms ease,
+    transform 200ms var(--sfb-ease);
+}
+
+.social-flip__tooltip::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -3px;
+  width: 7px;
+  height: 7px;
+  border-radius: 1px;
+  background: inherit;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.social-flip__item:hover .social-flip__tooltip,
+.social-flip__item:focus-visible .social-flip__tooltip {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+}
+
+.social-flip__item:focus-visible {
+  outline: 2px solid var(--sfb-accent);
+  outline-offset: 3px;
+}
+
+@keyframes sfb-slide {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-contrast: more) {
+  .social-flip__item {
+    outline: 1px solid var(--sfb-front-text);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .social-flip__line {
+    animation: none;
+    opacity: 0.45;
+  }
+
+  .social-flip__flip {
+    transition: none;
+    transform: none;
+  }
+
+  .social-flip__face {
+    transition: opacity 150ms ease;
+  }
+
+  .social-flip__face--back {
+    transform: none;
+    opacity: 0;
+  }
+
+  .social-flip:hover .social-flip__face--front,
+  .social-flip__item:focus-visible .social-flip__face--front {
+    opacity: 0;
+  }
+
+  .social-flip:hover .social-flip__face--back,
+  .social-flip__item:focus-visible .social-flip__face--back {
+    opacity: 1;
+  }
+
+  .social-flip__tooltip {
+    transition: opacity 150ms ease;
+    transform: translate(-50%, 0) scale(1);
+  }
+}

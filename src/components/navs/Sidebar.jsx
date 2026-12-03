@@ -1,40 +1,26 @@
-import { useRef, useState, useCallback, useMemo, memo, useEffect, Fragment, lazy, Suspense } from 'react';
+import { useRef, useState, useCallback, useMemo, useEffect, memo, lazy, Suspense } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Box, Flex, VStack, Text, Stack, Icon, IconButton, Drawer, Image, Separator } from '@chakra-ui/react';
-import { ArrowRight, LayoutGrid, SearchIcon, XIcon } from 'lucide-react';
-import { HugeiconsIcon } from '@hugeicons/react';
-import {
-  DashboardSquare01Icon,
-  Image01Icon,
-  Motion01Icon,
-  PuzzleIcon,
-  MousePointerClickIcon,
-  TextFontIcon
-} from '@hugeicons/core-free-icons';
+import { motion } from 'motion/react';
+import { LayoutGrid, Search as SearchIcon } from 'lucide-react';
 
-import { colors } from '../../constants/colors';
-
+import { Logo } from '../common/SVGComponents';
+import BorderBeam from '../../content/Components/BorderBeam/BorderBeam';
 import { useTransition } from '../../hooks/useTransition';
 import usePreviewMediaAllowed from '../../hooks/usePreviewMediaAllowed';
 import { CATEGORIES, TOTAL_COMPONENTS } from '../../constants/Categories';
 import { NEW, UPDATED } from '../../constants/Badges';
 import { componentMap } from '../../constants/Components';
 
-import Logo from '../../assets/logos/kinora-logo.svg';
-
 const SidebarHoverPreview = lazy(() => import('./SidebarHoverPreview'));
 
-// ─── Constants ───────────────────────────────────────────────────────────────
-const SCROLL_OFFSET = 100;
+const BEAM_COLORS = ['#b46bff', '#66d9ff', '#ff8ec9'];
 
-const ICON_BUTTON_STYLES = {
-  rounded: '10px',
-  border: '1px solid transparent',
-  bg: 'var(--surface-ghost-track)',
-  _hover: { bg: 'var(--surface-ghost-hover)' }
-};
-
-const ARROW_ICON_PROPS = { boxSize: 4, transform: 'rotate(-45deg)' };
+// ─── Geometry ────────────────────────────────────────────────────────────────
+const ROW_HEIGHT = 34;
+const GROUP_X = 13;
+const ITEM_X = 22;
+const FLOWER_SIZE = 16;
+const SCROLL_OFFSET = 40;
 
 const BOTTOM_ENTER_PX = 8;
 const BOTTOM_EXIT_PX = 48;
@@ -43,17 +29,62 @@ const PREVIEW_HEIGHT = 226;
 const PREVIEW_DELAY = 260;
 
 // ─── Utility Functions ───────────────────────────────────────────────────────
-const scrollToTop = () => window.scrollTo(0, 0);
 const slug = str => str.replace(/\s+/g, '-').toLowerCase();
+const pathFor = (category, sub) => `/${slug(category)}/${slug(sub)}`;
+const scrollToTop = () => window.scrollTo(0, 0);
 
-const PICKER = [
-  { key: 'all', label: 'All', icon: DashboardSquare01Icon },
-  { key: 'text-animations', label: 'Text Animations', icon: TextFontIcon },
-  { key: 'components', label: 'Components', icon: PuzzleIcon },
-  { key: 'micro', label: 'Micro', icon: MousePointerClickIcon },
-  { key: 'animations', label: 'Animations', icon: Motion01Icon },
-  { key: 'backgrounds', label: 'Backgrounds', icon: Image01Icon }
+const PETALS = [
+  [12, 5.8],
+  [17.4, 8.9],
+  [17.4, 15.1],
+  [12, 18.2],
+  [6.6, 15.1],
+  [6.6, 8.9]
 ];
+
+// The rail marker: a six-petal bloom that rides along the nav trail.
+const FlowerIcon = ({ className = 'h-4 w-4' }) => (
+  <svg viewBox="0 0 24 24" className={className} fill="none" aria-hidden="true">
+    {PETALS.map(([cx, cy]) => (
+      <circle
+        key={`${cx}-${cy}`}
+        cx={cx}
+        cy={cy}
+        r="3.4"
+        fill="currentColor"
+        fillOpacity="0.32"
+        stroke="currentColor"
+        strokeOpacity="0.75"
+        strokeWidth="0.7"
+      />
+    ))}
+    <circle cx="12" cy="12" r="3" fill="var(--bg-body)" stroke="currentColor" strokeWidth="0.9" />
+    <circle cx="12" cy="12" r="1.15" fill="currentColor" />
+  </svg>
+);
+
+/**
+ * Build the rail path that threads through the nav nodes.
+ *
+ * @param nodes The positioned nav nodes.
+ * @param upto Index of the last node to draw up to (defaults to the last one).
+ * @returns The SVG path data.
+ */
+const buildRailPath = (nodes, upto = nodes.length - 1) => {
+  if (!nodes.length) return '';
+  let d = `M ${nodes[0].x} ${nodes[0].y}`;
+  for (let i = 1; i <= upto && i < nodes.length; i++) {
+    const prev = nodes[i - 1];
+    const curr = nodes[i];
+    if (prev.x === curr.x) {
+      d += ` L ${curr.x} ${curr.y}`;
+    } else {
+      const midY = (prev.y + curr.y) / 2;
+      d += ` C ${prev.x} ${midY}, ${curr.x} ${midY}, ${curr.x} ${curr.y}`;
+    }
+  }
+  return d;
+};
 
 const useScrollEdges = ref => {
   const [edges, setEdges] = useState({ isAtTop: true, isAtBottom: false });
@@ -79,209 +110,81 @@ const useScrollEdges = ref => {
 };
 
 // ─── Sub-components ──────────────────────────────────────────────────────────
-const UsefulLinks = ({ onClose }) => (
-  <>
-    <Separator my={4} />
-    <Text color="#a6a6a6" mb={3}>
-      Useful Links
-    </Text>
-    <Flex direction="column" gap={2}>
-      {[
-        { to: '/whats-new', label: "What's new" },
-        { to: '/collections', label: 'Collections' },
-        { to: '/compare', label: 'Compare components' },
-        { to: '/showcase', label: 'Showcase' },
-        { to: 'https://github.com/kinora-ui/kinora', label: 'GitHub', external: true },
-        { to: 'https://x.com/kinora', label: 'Who made this?', external: true }
-      ].map(({ to, label, external }) => (
-        <Link key={to} to={to} target={external ? '_blank' : undefined} onClick={onClose} display="block" mb={2}>
-          <Flex alignItems="center" gap="4px">
-            <span>{label}</span>
-            <Icon as={ArrowRight} {...ARROW_ICON_PROPS} />
-          </Flex>
-        </Link>
-      ))}
-    </Flex>
-  </>
+const RailTrack = memo(({ railPath, coveredPath, nodes, activeIndex }) => (
+  <svg className="flower-rail__track" aria-hidden="true">
+    <path className="flower-rail__path" d={railPath} />
+    {coveredPath && <path className="flower-rail__path--covered" d={coveredPath} />}
+    {nodes.map(node => (
+      <circle
+        key={`node-${node.key}`}
+        className={`flower-rail__node${node.index <= activeIndex ? ' is-covered' : ''}`}
+        cx={node.x}
+        cy={node.y}
+        r={node.type === 'group' ? 2 : 1.6}
+      />
+    ))}
+  </svg>
+));
+
+RailTrack.displayName = 'RailTrack';
+
+const RailRows = memo(
+  ({ nodes, activePath, itemRefs, isTransitioning, onNavigate, onPreviewEnter, onPreviewMove, onPreviewLeave }) => (
+    <>
+      {nodes.map(node => {
+        if (node.type === 'group') {
+          return (
+            <div key={node.key} className="flower-rail__group">
+              {node.label}
+            </div>
+          );
+        }
+
+        const isActive = node.path === activePath;
+
+        return (
+          <Link
+            key={node.key}
+            ref={el => {
+              itemRefs.current[node.path] = el;
+            }}
+            to={node.path}
+            title={node.label}
+            className={`flower-rail__item${isActive ? ' flower-rail__item--active' : ''}${isTransitioning ? ' is-transitioning' : ''}`}
+            aria-current={isActive ? 'page' : undefined}
+            onClick={event => {
+              event.preventDefault();
+              onNavigate(node.path, node.label);
+            }}
+            onMouseEnter={event => onPreviewEnter(node.category, node.label, event)}
+            onMouseMove={onPreviewMove}
+            onMouseLeave={onPreviewLeave}
+            onFocus={event => onPreviewEnter(node.category, node.label, event)}
+            onBlur={onPreviewLeave}
+          >
+            <span className="flower-rail__label">{node.label}</span>
+            {node.isNew && <span className="flower-rail__badge is-new">New</span>}
+            {node.isUpdated && <span className="flower-rail__badge is-updated">Updated</span>}
+            {isActive && <span className="flower-rail__dot" aria-hidden="true" />}
+          </Link>
+        );
+      })}
+    </>
+  )
 );
 
-const MainDrawer = ({ isOpen, onClose, categories, location, pendingActivePath, onNavigation, isTransitioning }) => (
-  <Drawer.Root open={isOpen} onOpenChange={onClose} placement="left" size="full">
-    <Drawer.Backdrop mt="50px" h="calc(100vh - 50px)" />
-    <Drawer.Positioner
-      w="100vw"
-      maxW="100vw"
-      mt="50px"
-      h="calc(100vh - 50px)"
-      sx={{
-        transition: 'transform 0.3s ease',
-        "&[data-state='closed']": { transform: 'translateX(-100%)' },
-        "&[data-state='open']": { transform: 'translateX(0)' }
-      }}
-    >
-      <Drawer.Content bg={colors.bgBody} h="100%">
-        <Drawer.Header h="72px" py={2} borderBottom="1px solid #ffffff1c" className="sidebar-logo">
-          <Flex align="center" justify="space-between" w="100%">
-            <Link to="/">
-              <Image src={Logo} alt="Logo" h="28px" />
-            </Link>
-            <IconButton {...ICON_BUTTON_STYLES} aria-label="Close" onClick={onClose}>
-              <Icon as={XIcon} color="#fff" />
-            </IconButton>
-          </Flex>
-        </Drawer.Header>
-        <Drawer.Body pb="6em">
-          <VStack align="stretch" spacing={5} mt={8}>
-            {categories.map((cat, i) => (
-              <Box key={cat.name}>
-                <Category
-                  category={cat}
-                  location={location}
-                  pendingActivePath={pendingActivePath}
-                  handleClick={onClose}
-                  handleTransitionNavigation={onNavigation}
-                  itemRefs={{}}
-                  isTransitioning={isTransitioning}
-                  isFirstCategory={i === 0}
-                />
-              </Box>
-            ))}
-          </VStack>
-          <UsefulLinks onClose={onClose} />
-        </Drawer.Body>
-      </Drawer.Content>
-    </Drawer.Positioner>
-  </Drawer.Root>
-);
-
-const SponsorsDrawer = ({ isOpen, onClose }) => (
-  <Drawer.Root open={isOpen} onOpenChange={onClose} placement="left" size="full">
-    <Drawer.Backdrop />
-    <Drawer.Positioner
-      w="100vw"
-      maxW="100vw"
-      sx={{
-        transition: 'transform 0.3s ease',
-        "&[data-state='closed']": { transform: 'translateX(-100%)' },
-        "&[data-state='open']": { transform: 'translateX(0)' }
-      }}
-    >
-      <Drawer.Content bg={colors.bgBody}>
-        <Drawer.Body p={0}>
-          <Box position="relative" p="1em" pt="3.5em">
-            <IconButton
-              {...ICON_BUTTON_STYLES}
-              aria-label="Close"
-              onClick={onClose}
-              position="absolute"
-              top="1em"
-              right="1em"
-              zIndex={2}
-            >
-              <Icon as={XIcon} color="#fff" />
-            </IconButton>
-          </Box>
-        </Drawer.Body>
-      </Drawer.Content>
-    </Drawer.Positioner>
-  </Drawer.Root>
-);
-
-const Category = memo(
-  ({
-    category,
-    handleClick,
-    handleTransitionNavigation,
-    location,
-    pendingActivePath,
-    itemRefs,
-    isTransitioning,
-    isFirstCategory,
-    showFavorites,
-    onPreviewEnter,
-    onPreviewMove,
-    onPreviewLeave,
-    basePath = ''
-  }) => {
-    const prefix = category.name === 'Get Started' ? '' : basePath;
-    const items = useMemo(
-      () =>
-        category.subcategories.map(sub => {
-          const path = `${prefix}/${slug(category.name)}/${slug(sub)}`;
-          const activePath = pendingActivePath || location.pathname;
-          return {
-            sub,
-            path,
-            isActive: activePath === path,
-            isNew: NEW.includes(sub),
-            isUpdated: UPDATED.includes(sub)
-          };
-        }),
-      [category.name, category.subcategories, location.pathname, pendingActivePath, prefix]
-    );
-
-    return (
-      <Box>
-        <Text className="category-name" mb={2} mt={isFirstCategory ? 0 : 4}>
-          {category.name}
-        </Text>
-        <Stack className="sidebar-link-stack" spacing={0.5} pl={4} borderLeft="1px solid #2F293A" position="relative">
-          {items.map(({ sub, path, isActive, isNew, isUpdated }) => (
-            <Link
-              key={path}
-              ref={el => {
-                if (itemRefs.current) itemRefs.current[path] = el;
-              }}
-              to={path}
-              className={`sidebar-item ${isActive ? 'active-sidebar-item' : ''} ${isTransitioning ? 'transitioning' : ''}`}
-              onClick={e => {
-                e.preventDefault();
-                handleTransitionNavigation ? handleTransitionNavigation(path, sub) : handleClick();
-              }}
-              onMouseEnter={event => onPreviewEnter?.(category.name, sub, event)}
-              onMouseMove={event => onPreviewMove?.(event)}
-              onMouseLeave={onPreviewLeave}
-              onFocus={event => onPreviewEnter?.(category.name, sub, event)}
-              onBlur={onPreviewLeave}
-            >
-              {sub}
-              {isNew && <span className="new-tag">New</span>}
-              {isUpdated && <span className="updated-tag">Updated</span>}
-            </Link>
-          ))}
-          {showFavorites && (
-            <Link
-              ref={el => {
-                if (itemRefs.current) itemRefs.current['/favorites'] = el;
-              }}
-              to="/favorites"
-              className={`sidebar-item ${location.pathname === '/favorites' ? 'active-sidebar-item' : ''}`}
-              onClick={handleClick}
-            >
-              Favorites
-            </Link>
-          )}
-        </Stack>
-      </Box>
-    );
-  }
-);
-
-Category.displayName = 'Category';
+RailRows.displayName = 'RailRows';
 
 // ─── Main Component ──────────────────────────────────────────────────────────
 const Sidebar = () => {
   // State
-  const [isDrawerOpen, setDrawerOpen] = useState(false);
-  const [isSponsorsOpen, setSponsorsOpen] = useState(false);
+  const [filter, setFilter] = useState('');
   const [pendingActivePath, setPendingActivePath] = useState(null);
-  const [sidebarFilter, setSidebarFilter] = useState('');
-  const [sidebarPreview, setSidebarPreview] = useState(null);
-  const [pickerTip, setPickerTip] = useState(null);
+  const [preview, setPreview] = useState(null);
   const [previewPosition, setPreviewPosition] = useState({ x: 260, y: 100 });
 
   // Refs
-  const sidebarContainerRef = useRef(null);
+  const scrollRef = useRef(null);
   const itemRefs = useRef({});
   const previewShowTimerRef = useRef(null);
   const previewHideTimerRef = useRef(null);
@@ -292,108 +195,99 @@ const Sidebar = () => {
   const navigate = useNavigate();
   const previewMediaAllowed = usePreviewMediaAllowed();
   const { startTransition, isTransitioning } = useTransition();
-  const { isAtTop: isSidebarAtTop, isAtBottom: isSidebarAtBottom } = useScrollEdges(sidebarContainerRef);
-  const sidebarFilterQuery = sidebarFilter.trim().toLowerCase();
-  const focusSlug = location.pathname.match(/^\/c\/([^/]+)/)?.[1] ?? null;
-  const basePath = focusSlug ? '/c' : '';
+  const { isAtTop, isAtBottom } = useScrollEdges(scrollRef);
+
+  const query = filter.trim().toLowerCase();
+  const activePath = pendingActivePath || location.pathname;
   const onIndexPage = location.pathname === '/get-started/index';
-  const pickerIndex = Math.max(
-    0,
-    PICKER.findIndex(option => option.key === (focusSlug ?? 'all'))
-  );
-  const pickCategory = useCallback(
-    key => {
-      setPickerTip(null);
-      if (key === 'all') {
-        if (!focusSlug) return;
-        const rest = location.pathname.replace(/^\/c/, '');
-        navigate(rest.split('/').filter(Boolean).length >= 2 ? rest : '/get-started/index');
-        return;
-      }
-      if (key !== focusSlug) navigate(`/c/${key}`);
-    },
-    [focusSlug, location.pathname, navigate]
-  );
-  const filterCount = focusSlug
-    ? (CATEGORIES.find(category => slug(category.name) === focusSlug)?.subcategories.length ?? TOTAL_COMPONENTS)
-    : TOTAL_COMPONENTS;
-  const sidebarCategories = useMemo(
+
+  // Filtered navigation, grouped by category
+  const groups = useMemo(
     () =>
       CATEGORIES.map((category, index) => ({
-        ...category,
+        name: category.name,
         index,
         subcategories:
-          sidebarFilterQuery && !category.name.toLowerCase().includes(sidebarFilterQuery)
-            ? category.subcategories.filter(item => item.toLowerCase().includes(sidebarFilterQuery))
-            : category.subcategories
-      })).filter(category => !focusSlug || category.index === 0 || slug(category.name) === focusSlug),
-    [sidebarFilterQuery, focusSlug]
+          query && !category.name.toLowerCase().includes(query)
+            ? category.subcategories.filter(item => item.toLowerCase().includes(query))
+            : category.subcategories,
+        showFavorites: index === 0 && (!query || 'favorites saved'.includes(query))
+      })).filter(group => group.subcategories.length > 0 || group.showFavorites),
+    [query]
   );
-  const showSidebarFavorites = !sidebarFilterQuery || 'favorites saved'.includes(sidebarFilterQuery);
-  const sidebarHasResults =
-    showSidebarFavorites || sidebarCategories.some(category => category.subcategories.length > 0);
-  const sidebarResultCount =
-    sidebarCategories.reduce((total, category) => total + category.subcategories.length, 0) +
-    (showSidebarFavorites ? 1 : 0);
-  const firstVisibleCategory = sidebarCategories.find(
-    category => category.subcategories.length > 0 || (category.index === 0 && showSidebarFavorites)
-  )?.name;
 
-  // Helpers
-  const findActiveElement = useCallback(() => {
-    const activePath = pendingActivePath || location.pathname;
-    const directMatch = itemRefs.current[activePath];
-    if (directMatch) return directMatch;
-    for (const category of CATEGORIES) {
-      const prefix = category.name === 'Get Started' ? '' : basePath;
-      const activeItem = category.subcategories.find(
-        sub => activePath === `${prefix}/${slug(category.name)}/${slug(sub)}`
-      );
-      if (activeItem) return itemRefs.current[`${prefix}/${slug(category.name)}/${slug(activeItem)}`];
-    }
-    return null;
-  }, [location.pathname, pendingActivePath, basePath]);
+  // One flat list of rail nodes: category labels and their pages
+  const nodes = useMemo(() => {
+    const flat = [];
+    groups.forEach(group => {
+      flat.push({ type: 'group', key: `group-${group.name}`, label: group.name });
+      group.subcategories.forEach(sub => {
+        flat.push({
+          type: 'item',
+          key: pathFor(group.name, sub),
+          path: pathFor(group.name, sub),
+          label: sub,
+          category: group.name,
+          isNew: NEW.includes(sub),
+          isUpdated: UPDATED.includes(sub)
+        });
+      });
+      if (group.showFavorites) {
+        flat.push({ type: 'item', key: '/favorites', path: '/favorites', label: 'Favorites', category: '' });
+      }
+    });
 
+    return flat.map((node, index) => ({
+      ...node,
+      index,
+      x: node.type === 'group' ? GROUP_X : ITEM_X,
+      y: ROW_HEIGHT / 2 + index * ROW_HEIGHT
+    }));
+  }, [groups]);
+
+  const activeIndex = nodes.findIndex(node => node.path === activePath);
+  const markerIndex = activeIndex === -1 ? nodes.findIndex(node => node.type === 'item') : activeIndex;
+  const marker = markerIndex >= 0 ? nodes[markerIndex] : null;
+
+  const railPath = useMemo(() => buildRailPath(nodes), [nodes]);
+  const coveredPath = useMemo(() => (activeIndex > 0 ? buildRailPath(nodes, activeIndex) : ''), [nodes, activeIndex]);
+
+  const resultCount = nodes.filter(node => node.type === 'item').length;
+
+  // Home the active page in view when the route changes
   const scrollActiveItemIntoView = useCallback(() => {
-    const activeEl = findActiveElement();
-    if (!activeEl || !sidebarContainerRef.current) return;
+    const container = scrollRef.current;
+    const activeEl = itemRefs.current[activePath];
+    if (!container || !activeEl) return;
 
-    const containerRect = sidebarContainerRef.current.getBoundingClientRect();
+    const containerRect = container.getBoundingClientRect();
     const elementRect = activeEl.getBoundingClientRect();
 
     const isOutOfView =
       elementRect.top < containerRect.top + SCROLL_OFFSET || elementRect.bottom > containerRect.bottom - SCROLL_OFFSET;
 
     if (isOutOfView) {
-      sidebarContainerRef.current.scrollTo({
-        top: sidebarContainerRef.current.scrollTop + (elementRect.top - containerRect.top) - SCROLL_OFFSET,
+      container.scrollTo({
+        top: container.scrollTop + (elementRect.top - containerRect.top) - SCROLL_OFFSET,
         behavior: 'smooth'
       });
     }
-  }, [findActiveElement]);
+  }, [activePath]);
 
-  // Handlers
-  const closeDrawer = useCallback(() => setDrawerOpen(false), []);
-
-  const createNavigationHandler = useCallback(
-    shouldCloseDrawer => async (path, subcategory) => {
+  const handleNavigation = useCallback(
+    async (path, label) => {
       if (isTransitioning || location.pathname === path) return;
 
-      if (shouldCloseDrawer) closeDrawer();
       setPendingActivePath(path);
 
-      await startTransition(slug(subcategory), componentMap, () => {
+      await startTransition(slug(label), componentMap, () => {
         navigate(path);
         scrollToTop();
         setPendingActivePath(null);
       });
     },
-    [isTransitioning, location.pathname, startTransition, navigate, closeDrawer]
+    [isTransitioning, location.pathname, startTransition, navigate]
   );
-
-  const handleTransitionNavigation = useMemo(() => createNavigationHandler(false), [createNavigationHandler]);
-
-  const handleMobileNavigation = useMemo(() => createNavigationHandler(true), [createNavigationHandler]);
 
   const updatePreviewPosition = useCallback(event => {
     const itemRect = event.currentTarget.getBoundingClientRect();
@@ -415,7 +309,7 @@ const Sidebar = () => {
 
   const handlePreviewEnter = useCallback(
     async (categoryName, componentName, event) => {
-      if (!previewMediaAllowed || categoryName === 'Get Started') return;
+      if (!previewMediaAllowed || !categoryName || categoryName === 'Get Started') return;
 
       updatePreviewPosition(event);
       const key = `/${slug(categoryName)}/${slug(componentName)}`;
@@ -432,16 +326,16 @@ const Sidebar = () => {
       clearTimeout(previewHideTimerRef.current);
 
       const videoBase = metadata.videoUrl.replace(/\.(webm|mp4)$/i, '');
-      const delay = sidebarPreview ? 70 : PREVIEW_DELAY;
+      const delay = preview ? 70 : PREVIEW_DELAY;
       previewShowTimerRef.current = setTimeout(() => {
-        setSidebarPreview({
+        setPreview({
           key,
           title: componentName,
           items: [{ label: categoryName, videoBase }]
         });
       }, delay);
     },
-    [previewMediaAllowed, sidebarPreview, updatePreviewPosition]
+    [previewMediaAllowed, preview, updatePreviewPosition]
   );
 
   const handlePreviewMove = useCallback(
@@ -454,7 +348,7 @@ const Sidebar = () => {
   const handlePreviewLeave = useCallback(() => {
     clearTimeout(previewShowTimerRef.current);
     clearTimeout(previewHideTimerRef.current);
-    previewHideTimerRef.current = setTimeout(() => setSidebarPreview(null), 90);
+    previewHideTimerRef.current = setTimeout(() => setPreview(null), 90);
   }, []);
 
   // Effects
@@ -470,13 +364,13 @@ const Sidebar = () => {
   }, [location.pathname, pendingActivePath]);
 
   useEffect(() => {
-    setSidebarPreview(null);
+    setPreview(null);
     clearTimeout(previewShowTimerRef.current);
     clearTimeout(previewHideTimerRef.current);
-  }, [location.pathname, sidebarFilter]);
+  }, [location.pathname, filter]);
 
   useEffect(() => {
-    if (!previewMediaAllowed) setSidebarPreview(null);
+    if (!previewMediaAllowed) setPreview(null);
   }, [previewMediaAllowed]);
 
   useEffect(
@@ -489,148 +383,78 @@ const Sidebar = () => {
 
   return (
     <>
-      <MainDrawer
-        isOpen={isDrawerOpen}
-        onClose={closeDrawer}
-        categories={CATEGORIES}
-        location={location}
-        pendingActivePath={pendingActivePath}
-        onNavigation={handleMobileNavigation}
-        isTransitioning={isTransitioning}
-      />
-
-      <SponsorsDrawer isOpen={isSponsorsOpen} onClose={() => setSponsorsOpen(false)} />
-
-      <Box
-        as="nav"
-        position="fixed"
-        top="calc(var(--docs-header-height) + 16px)"
-        left="16px"
-        h="calc(100vh - var(--docs-header-height) - 32px)"
-        w={{ base: 0, md: '256px' }}
-        maxW="256px"
-        p={0}
-        overflow="hidden"
-        className="sidebar"
-      >
-        <Link
-          to="/get-started/index"
-          className="sidebar-browse"
-          aria-current={onIndexPage ? 'page' : undefined}
-          tabIndex={onIndexPage ? -1 : undefined}
-          onClick={scrollToTop}
-        >
-          <LayoutGrid size={13} strokeWidth={2} aria-hidden="true" className="sidebar-browse__icon" />
-          <span key={onIndexPage ? 'current' : 'browse'} className="sidebar-browse__label">
-            {onIndexPage ? 'Viewing all components' : 'Browse all components'}
-          </span>
-        </Link>
-
-        <div
-          className="sidebar-picker"
-          role="tablist"
-          aria-label="Category"
-          style={{ '--sp-i': pickerIndex, '--sp-n': PICKER.length }}
-          onMouseLeave={() => setPickerTip(null)}
-        >
-          <span className="sidebar-picker__pill" aria-hidden="true" />
-          {PICKER.map((option, i) => (
-            <button
-              key={option.key}
-              type="button"
-              role="tab"
-              aria-selected={i === pickerIndex}
-              aria-label={option.label}
-              className="sidebar-picker__item"
-              data-active={i === pickerIndex ? '' : undefined}
-              onClick={() => pickCategory(option.key)}
-              onMouseEnter={event => {
-                const item = event.currentTarget.getBoundingClientRect();
-                const nav = event.currentTarget.closest('nav')?.getBoundingClientRect();
-                setPickerTip({
-                  label: option.label,
-                  x: (nav?.right ?? item.right) + 10,
-                  y: item.top + item.height / 2
-                });
-              }}
-              onFocus={event => {
-                const item = event.currentTarget.getBoundingClientRect();
-                const nav = event.currentTarget.closest('nav')?.getBoundingClientRect();
-                setPickerTip({
-                  label: option.label,
-                  x: (nav?.right ?? item.right) + 10,
-                  y: item.top + item.height / 2
-                });
-              }}
-              onBlur={() => setPickerTip(null)}
-            >
-              <HugeiconsIcon icon={option.icon} size={18} strokeWidth={1.8} />
-            </button>
-          ))}
+      <nav className="sidebar flower-sidebar" aria-label="Components">
+        <div className="flower-sidebar__head">
+          <Link to="/" className="flower-sidebar__brand" aria-label="Kinora home">
+            <Logo />
+          </Link>
         </div>
 
         <label className="sidebar-filter">
           <SearchIcon size={13} aria-hidden="true" />
           <input
-            value={sidebarFilter}
-            onChange={event => setSidebarFilter(event.target.value)}
-            placeholder={`Filter ${filterCount} components...`}
+            value={filter}
+            onChange={event => setFilter(event.target.value)}
+            placeholder={`Filter ${TOTAL_COMPONENTS} components...`}
             aria-label="Filter sidebar navigation"
           />
         </label>
         <p className="sr-only" role="status" aria-live="polite" aria-atomic="true">
-          {sidebarFilterQuery
-            ? `${sidebarResultCount} ${sidebarResultCount === 1 ? 'page' : 'pages'} match ${sidebarFilter}`
-            : ''}
+          {query ? `${resultCount} ${resultCount === 1 ? 'page' : 'pages'} match ${filter}` : ''}
         </p>
 
-        <Box
-          className={`sidebar-scroll-shell ${isSidebarAtTop ? 'is-at-top' : ''} ${isSidebarAtBottom ? 'is-at-bottom' : ''}`}
-        >
-          <Box ref={sidebarContainerRef} className="sidebar-scroll">
-            <VStack align="stretch" spacing={4}>
-              {sidebarCategories.map(cat => (
-                <Fragment key={cat.name}>
-                  {(cat.subcategories.length > 0 || (cat.index === 0 && showSidebarFavorites)) && (
-                    <Category
-                      key={cat.name}
-                      category={cat}
-                      location={location}
-                      pendingActivePath={pendingActivePath}
-                      handleClick={scrollToTop}
-                      handleTransitionNavigation={handleTransitionNavigation}
-                      itemRefs={itemRefs}
-                      isTransitioning={isTransitioning}
-                      isFirstCategory={cat.name === firstVisibleCategory}
-                      showFavorites={cat.index === 0 && showSidebarFavorites}
-                      onPreviewEnter={handlePreviewEnter}
-                      onPreviewMove={handlePreviewMove}
-                      onPreviewLeave={handlePreviewLeave}
-                      basePath={basePath}
-                    />
-                  )}
-                </Fragment>
-              ))}
-              {!sidebarHasResults && <Text className="sidebar-filter-empty">No matching pages</Text>}
-            </VStack>
-          </Box>
-        </Box>
-      </Box>
+        <div className={`sidebar-scroll-shell ${isAtTop ? 'is-at-top' : ''} ${isAtBottom ? 'is-at-bottom' : ''}`}>
+          <div ref={scrollRef} className="sidebar-scroll">
+            <div className="flower-rail">
+              <RailTrack railPath={railPath} coveredPath={coveredPath} nodes={nodes} activeIndex={activeIndex} />
 
-      {pickerTip && (
-        <div
-          key="picker-tip"
-          className="sidebar-picker-tip"
-          role="tooltip"
-          style={{ left: pickerTip.x, top: pickerTip.y, transform: 'translateY(-50%)' }}
-        >
-          {pickerTip.label}
+              {marker && (
+                <motion.span
+                  className="flower-rail__flower"
+                  animate={{ x: marker.x - FLOWER_SIZE / 2, y: marker.y - FLOWER_SIZE / 2 }}
+                  transition={{ type: 'spring', stiffness: 420, damping: 30 }}
+                >
+                  <FlowerIcon className="h-4 w-4" />
+                </motion.span>
+              )}
+
+              <RailRows
+                nodes={nodes}
+                activePath={activePath}
+                itemRefs={itemRefs}
+                isTransitioning={isTransitioning}
+                onNavigate={handleNavigation}
+                onPreviewEnter={handlePreviewEnter}
+                onPreviewMove={handlePreviewMove}
+                onPreviewLeave={handlePreviewLeave}
+              />
+            </div>
+
+            {!nodes.length && <p className="flower-rail__empty">No matching pages</p>}
+          </div>
         </div>
-      )}
 
-      {previewMediaAllowed && sidebarPreview && (
+        <div className="flower-sidebar__foot">
+          <BorderBeam className="flower-sidebar__beam" colors={BEAM_COLORS} duration={7} borderRadius={10}>
+            <Link
+              to="/get-started/index"
+              className="sidebar-browse"
+              aria-current={onIndexPage ? 'page' : undefined}
+              tabIndex={onIndexPage ? -1 : undefined}
+              onClick={scrollToTop}
+            >
+              <LayoutGrid size={13} strokeWidth={2} aria-hidden="true" className="sidebar-browse__icon" />
+              <span className="sidebar-browse__label">
+                {onIndexPage ? 'Viewing all components' : 'Browse all components'}
+              </span>
+            </Link>
+          </BorderBeam>
+        </div>
+      </nav>
+
+      {previewMediaAllowed && preview && (
         <Suspense fallback={null}>
-          <SidebarHoverPreview preview={sidebarPreview} x={previewPosition.x} y={previewPosition.y} />
+          <SidebarHoverPreview preview={preview} x={previewPosition.x} y={previewPosition.y} />
         </Suspense>
       )}
     </>

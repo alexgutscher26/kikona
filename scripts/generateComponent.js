@@ -29,7 +29,9 @@ const CATEGORIES = {
     slug: 'text-animations',
     constant: 'textAnimations'
   },
-  Micro: { key: 'Micro', label: 'Micro', slug: 'micro', constant: 'micro' }
+  Micro: { key: 'Micro', label: 'Micro', slug: 'micro', constant: 'micro' },
+  Pricing: { key: 'Pricing', label: 'Pricing', slug: 'pricing', constant: 'pricing' },
+  Buttons: { key: 'Buttons', label: 'Buttons', slug: 'buttons', constant: 'buttons' }
 };
 
 const argv = process.argv.slice(2);

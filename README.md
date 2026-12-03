@@ -31,11 +31,12 @@ Every component has a live demo with controls, and comes in four flavors: JavaSc
 
 | Category                                                | Count | What you'll find                                                  |
 | ------------------------------------------------------- | ----: | ----------------------------------------------------------------- |
-| [Text Animations](https://kinora.dev/c/text-animations) |    32 | Split text, typewriters, rotating words and scroll reveals        |
-| [Animations](https://kinora.dev/c/animations)           |    34 | Cursor effects, hover interactions, borders and image effects     |
-| [Components](https://kinora.dev/c/components)           |    55 | Cards, navigation, carousels and galleries                        |
+| [Text Animations](https://kinora.dev/c/text-animations) |    33 | Split text, typewriters, rotating words and scroll reveals        |
+| [Animations](https://kinora.dev/c/animations)           |    35 | Cursor effects, hover interactions, borders and image effects     |
+| [Components](https://kinora.dev/c/components)           |    40 | Cards, navigation, carousels and galleries                        |
+| [Pricing](https://kinora.dev/c/pricing)                 |     5 | Plan cards, comparison tables, billing toggles and usage sliders  |
 | [Micro](https://kinora.dev/c/micro)                     |    33 | Buttons, toggles, indicators and other small interface details    |
-| [Backgrounds](https://kinora.dev/c/backgrounds)         |    45 | Gradients, particles, grids and shader effects for whole sections |
+| [Backgrounds](https://kinora.dev/c/backgrounds)         |    47 | Gradients, particles, grids and shader effects for whole sections |
 
 ## Installation
 

@@ -55,7 +55,8 @@ export const CATEGORIES = [
       'Glitch Text',
       'Scroll Velocity',
       'Variable Proximity',
-      'Count Up'
+      'Count Up',
+      'Flip Text'
     ]
   },
   {
@@ -95,7 +96,8 @@ export const CATEGORIES = [
       'Meta Balls',
       'Blob Cursor',
       'Star Border',
-      'Orbit Trail'
+      'Orbit Trail',
+      'Distortion Wave'
     ]
   },
   {
@@ -122,6 +124,7 @@ export const CATEGORIES = [
       'Pixel Card',
       'Spotlight Card',
       'Border Glow',
+      'Border Beam',
       'Card Swap',
       'Glass Icons',
       'Decay Card',
@@ -139,7 +142,30 @@ export const CATEGORIES = [
       'LinkedIn Card',
       'Avatar Stack',
       'Globe 3D',
-      'Shape'
+      'Shape',
+      'Share Sheet'
+    ]
+  },
+  {
+    name: 'Pricing',
+    subcategories: [
+      'Pricing Card',
+      'Pricing Table',
+      'Pricing Toggle',
+      'Pricing Slider',
+      'Pricing Stack',
+      'Pricing Panel'
+    ]
+  },
+  {
+    name: 'Buttons',
+    subcategories: [
+      'Aurora Button',
+      'Beam Button',
+      'Magnetic Button',
+      'Slice Button',
+      'Morph Button',
+      'Social Flip Button'
     ]
   },
   {
@@ -184,7 +210,11 @@ export const CATEGORIES = [
       'Capability Matrix',
       'Agent Usage Card',
       'Priority Sort Lane',
-      'Realtime Voice'
+      'Realtime Voice',
+      'Bot Avatar',
+      'Voice Ring',
+      'Thinking Orbs',
+      'Voice Glow'
     ]
   },
   {

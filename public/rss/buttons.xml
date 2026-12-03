@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
+  <channel>
+    <title>Kinora buttons changelog</title>
+    <link>https://kinora.dev/c/buttons</link>
+    <description>New and updated Kinora buttons.</description>
+    <language>en-us</language>
+    <lastBuildDate>Tue, 01 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <atom:link href="https://kinora.dev/rss/buttons.xml" rel="self" type="application/rss+xml" />
+    <image>
+      <url>https://kinora.dev/og.jpg</url>
+      <title>Kinora buttons changelog</title>
+      <link>https://kinora.dev/c/buttons</link>
+    </image>
+    <item>
+      <title>New: Aurora Button</title>
+      <link>https://kinora.dev/buttons/aurora-button</link>
+      <guid isPermaLink="false">kinora:Buttons/AuroraButton@added</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Buttons</category>
+      <description>Pill button with a slow aurora of colour drifting behind the label, a bloom that follows the pointer and a soft ripple on click.</description>
+      <enclosure url="https://kinora.dev/og/buttons/aurora-button.jpg" length="38219" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/buttons/aurora-button.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>New: Beam Button</title>
+      <link>https://kinora.dev/buttons/beam-button</link>
+      <guid isPermaLink="false">kinora:Buttons/BeamButton@added</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Buttons</category>
+      <description>Dark pill wrapped in a two-tone beam that orbits the border, with a glow on hover and any radius or speed.</description>
+      <enclosure url="https://kinora.dev/og/buttons/beam-button.jpg" length="33042" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/buttons/beam-button.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>New: Magnetic Button</title>
+      <link>https://kinora.dev/buttons/magnetic-button</link>
+      <guid isPermaLink="false">kinora:Buttons/MagneticButton@added</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Buttons</category>
+      <description>Button that eases toward the cursor with a spring, drifts its label the other way and settles back when the pointer leaves.</description>
+      <enclosure url="https://kinora.dev/og/buttons/magnetic-button.jpg" length="35329" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/buttons/magnetic-button.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>New: Morph Button</title>
+      <link>https://kinora.dev/buttons/morph-button</link>
+      <guid isPermaLink="false">kinora:Buttons/MorphButton@added</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Buttons</category>
+      <description>Action button that morphs its width from idle to a spinner and then a drawn tick, with callbacks for the completed action.</description>
+      <enclosure url="https://kinora.dev/og/buttons/morph-button.jpg" length="33846" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/buttons/morph-button.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>New: Slice Button</title>
+      <link>https://kinora.dev/buttons/slice-button</link>
+      <guid isPermaLink="false">kinora:Buttons/SliceButton@added</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Buttons</category>
+      <description>Button whose label splits into two halves that slide apart on hover, revealing a tinted lower half, a centre rule and a nudging arrow.</description>
+      <enclosure url="https://kinora.dev/og/buttons/slice-button.jpg" length="35175" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/buttons/slice-button.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>New: Social Flip Button</title>
+      <link>https://kinora.dev/buttons/social-flip-button</link>
+      <guid isPermaLink="false">kinora:Buttons/SocialFlipButton@added</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Buttons</category>
+      <description>Row of social tiles that flip from a letter to the platform icon in sequence on hover, with tooltips and travelling edge lines.</description>
+      <enclosure url="https://kinora.dev/og/buttons/social-flip-button.jpg" length="42946" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/buttons/social-flip-button.jpg" medium="image" type="image/jpeg" />
+    </item>
+  </channel>
+</rss>

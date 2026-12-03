@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
+  <channel>
+    <title>Kinora navigation changelog</title>
+    <link>https://kinora.dev/c/navigation</link>
+    <description>New and updated Kinora navigation.</description>
+    <language>en-us</language>
+    <lastBuildDate>Sat, 28 Nov 2026 12:00:00 GMT</lastBuildDate>
+    <atom:link href="https://kinora.dev/rss/navigation.xml" rel="self" type="application/rss+xml" />
+    <image>
+      <url>https://kinora.dev/og.jpg</url>
+      <title>Kinora navigation changelog</title>
+      <link>https://kinora.dev/c/navigation</link>
+    </image>
+    <item>
+      <title>New: Breadcrumbs</title>
+      <link>https://kinora.dev/navigation/breadcrumbs</link>
+      <guid isPermaLink="false">kinora:Navigation/Breadcrumbs@added</guid>
+      <pubDate>Sat, 28 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Navigation</category>
+      <description>A breadcrumb trail with chevron, slash, dot or arrow separators, plain or as chips.</description>
+      <enclosure url="https://kinora.dev/og/navigation/breadcrumbs.jpg" length="35132" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/navigation/breadcrumbs.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>New: Icon Dock</title>
+      <link>https://kinora.dev/navigation/icon-dock</link>
+      <guid isPermaLink="false">kinora:Navigation/IconDock@added</guid>
+      <pubDate>Thu, 26 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Navigation</category>
+      <description>Dock of tool icons whose liquid highlight pours between items, with an optional labelled pill layout.</description>
+      <enclosure url="https://kinora.dev/og/navigation/icon-dock.jpg" length="37016" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/navigation/icon-dock.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Card Nav</title>
+      <link>https://kinora.dev/navigation/card-nav</link>
+      <guid isPermaLink="false">kinora:Navigation/CardNav@2026-11-08</guid>
+      <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Navigation</category>
+      <description>Fixes TypeScript errors when rendering navigation links with custom components.</description>
+      <enclosure url="https://kinora.dev/og/navigation/card-nav.jpg" length="33863" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/navigation/card-nav.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Pill Nav</title>
+      <link>https://kinora.dev/navigation/pill-nav</link>
+      <guid isPermaLink="false">kinora:Navigation/PillNav@2026-11-08</guid>
+      <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Navigation</category>
+      <description>Fixes TypeScript errors when rendering navigation links with custom components.</description>
+      <enclosure url="https://kinora.dev/og/navigation/pill-nav.jpg" length="34047" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/navigation/pill-nav.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Card Nav</title>
+      <link>https://kinora.dev/navigation/card-nav</link>
+      <guid isPermaLink="false">kinora:Navigation/CardNav@2026-10-13</guid>
+      <pubDate>Tue, 13 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Navigation</category>
+      <description>Rebuilt with a springy open, cards that rise, unfold or fade in, sliding link arrows, open on hover, a stacked layout for small screens and a light mode.</description>
+      <enclosure url="https://kinora.dev/og/navigation/card-nav.jpg" length="33863" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/navigation/card-nav.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Pill Nav</title>
+      <link>https://kinora.dev/navigation/pill-nav</link>
+      <guid isPermaLink="false">kinora:Navigation/PillNav@2026-10-13</guid>
+      <pubDate>Tue, 13 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Navigation</category>
+      <description>Rebuilt with a smoother rising fill and rolling labels, a sliding active dot, a gliding pill option, a menu that folds in on small screens, and a light mode.</description>
+      <enclosure url="https://kinora.dev/og/navigation/pill-nav.jpg" length="34047" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/navigation/pill-nav.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Gooey Nav</title>
+      <link>https://kinora.dev/navigation/gooey-nav</link>
+      <guid isPermaLink="false">kinora:Navigation/GooeyNav@2026-10-10</guid>
+      <pubDate>Sat, 10 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Navigation</category>
+      <description>Rebuilt so the active pill melts into droplets that flow to the new item, with a light theme, icons and sizes.</description>
+      <enclosure url="https://kinora.dev/og/navigation/gooey-nav.jpg" length="34392" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/navigation/gooey-nav.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Dock</title>
+      <link>https://kinora.dev/navigation/dock</link>
+      <guid isPermaLink="false">kinora:Navigation/Dock@2026-10-08</guid>
+      <pubDate>Thu, 08 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Navigation</category>
+      <description>Rebuilt with smoother magnification, a right-click menu, badges, auto hide and placement on any edge.</description>
+      <enclosure url="https://kinora.dev/og/navigation/dock.jpg" length="33734" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/navigation/dock.jpg" medium="image" type="image/jpeg" />
+    </item>
+  </channel>
+</rss>

@@ -181,6 +181,7 @@ const categoryIconMapping = {
   'Text Animations': TextFontIcon,
   Animations: Motion01Icon,
   Components: PuzzleIcon,
+  Buttons: PuzzleIcon,
   Micro: MousePointerClickIcon,
   Backgrounds: Image01Icon
 };

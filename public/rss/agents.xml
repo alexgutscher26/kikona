@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
+  <channel>
+    <title>Kinora agents changelog</title>
+    <link>https://kinora.dev/c/agents</link>
+    <description>New and updated Kinora agents.</description>
+    <language>en-us</language>
+    <lastBuildDate>Thu, 03 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <atom:link href="https://kinora.dev/rss/agents.xml" rel="self" type="application/rss+xml" />
+    <image>
+      <url>https://kinora.dev/og.jpg</url>
+      <title>Kinora agents changelog</title>
+      <link>https://kinora.dev/c/agents</link>
+    </image>
+    <item>
+      <title>New: Bot Avatar</title>
+      <link>https://kinora.dev/agents/bot-avatar</link>
+      <guid isPermaLink="false">kinora:Agents/BotAvatar@added</guid>
+      <pubDate>Thu, 03 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Agents</category>
+      <description>Canvas-drawn plush bot avatars for AI agents: eighteen shapes with living faces that look around, hop while they work and doze off between tasks.</description>
+      <enclosure url="https://kinora.dev/og/agents/bot-avatar.jpg" length="40764" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/agents/bot-avatar.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>New: Voice Ring</title>
+      <link>https://kinora.dev/agents/voice-ring</link>
+      <guid isPermaLink="false">kinora:Agents/VoiceRing@added</guid>
+      <pubDate>Thu, 03 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Agents</category>
+      <description>A ring of light for voice interfaces: a glassy spectrum that bends with the level, takes the colour of how it feels and leans toward whoever is speaking.</description>
+      <enclosure url="https://kinora.dev/og/agents/voice-ring.jpg" length="39519" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/agents/voice-ring.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>New: Agent Activity Feed</title>
+      <link>https://kinora.dev/agents/agent-activity-feed</link>
+      <guid isPermaLink="false">kinora:Agents/AgentActivityFeed@added</guid>
+      <pubDate>Mon, 30 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Agents</category>
+      <description>A live agent telemetry feed grouped by recency, with running, failed and completed statuses and click-through status filters.</description>
+      <enclosure url="https://kinora.dev/og/agents/agent-activity-feed.jpg" length="60152" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/agents/agent-activity-feed.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>New: Agent Clearance Deck</title>
+      <link>https://kinora.dev/agents/agent-clearance-deck</link>
+      <guid isPermaLink="false">kinora:Agents/AgentClearanceDeck@added</guid>
+      <pubDate>Mon, 30 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Agents</category>
+      <description>An autonomous credential-approval deck: one elevation request at a time, risk-scoped permissions, an approval countdown, operator approve/reject and a decision trail.</description>
+      <enclosure url="https://kinora.dev/og/agents/agent-clearance-deck.jpg" length="46401" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/agents/agent-clearance-deck.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>New: Agent Pipeline</title>
+      <link>https://kinora.dev/agents/agent-pipeline</link>
+      <guid isPermaLink="false">kinora:Agents/AgentPipeline@added</guid>
+      <pubDate>Mon, 30 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Agents</category>
+      <description>A living multi-agent run: task routing, specialist handoffs, an approval gate, a timestamped activity feed and playback controls.</description>
+      <enclosure url="https://kinora.dev/og/agents/agent-pipeline.jpg" length="52508" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/agents/agent-pipeline.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>New: Agent Usage Card</title>
+      <link>https://kinora.dev/agents/agent-usage-card</link>
+      <guid isPermaLink="false">kinora:Agents/AgentUsageCard@added</guid>
+      <pubDate>Mon, 30 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Agents</category>
+      <description>An agent status and usage card with segmented hourly progress, live telemetry hours, a squish status avatar, and a collapsible hourly cost breakdown.</description>
+      <enclosure url="https://kinora.dev/og/agents/agent-usage-card.jpg" length="42918" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/agents/agent-usage-card.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>New: Capability Matrix</title>
+      <link>https://kinora.dev/agents/capability-matrix</link>
+      <guid isPermaLink="false">kinora:Agents/CapabilityMatrix@added</guid>
+      <pubDate>Mon, 30 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Agents</category>
+      <description>A live capability registry: active and available agent tools with risk tiers, moved between lists as sandbox health checks and verification passes run.</description>
+      <enclosure url="https://kinora.dev/og/agents/capability-matrix.jpg" length="54933" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/agents/capability-matrix.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>New: Cognitive Pulse Monitor</title>
+      <link>https://kinora.dev/agents/cognitive-pulse-monitor</link>
+      <guid isPermaLink="false">kinora:Agents/CognitivePulseMonitor@added</guid>
+      <pubDate>Mon, 30 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Agents</category>
+      <description>A neural-load monitor for one reasoning task at a time: ordered steps that check off as an epoch advances, a live phase pill and a liquid progress rail.</description>
+      <enclosure url="https://kinora.dev/og/agents/cognitive-pulse-monitor.jpg" length="51390" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/agents/cognitive-pulse-monitor.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>New: Priority Sort Lane</title>
+      <link>https://kinora.dev/agents/priority-sort-lane</link>
+      <guid isPermaLink="false">kinora:Agents/PrioritySortLane@added</guid>
+      <pubDate>Mon, 30 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Agents</category>
+      <description>A dynamic priority queue that resolves high-urgency agent goals on its own, with drag-to-prioritize reordering and live resolved, critical and total counters.</description>
+      <enclosure url="https://kinora.dev/og/agents/priority-sort-lane.jpg" length="53111" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/agents/priority-sort-lane.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>New: Realtime Voice</title>
+      <link>https://kinora.dev/agents/realtime-voice</link>
+      <guid isPermaLink="false">kinora:Agents/RealtimeVoice@added</guid>
+      <pubDate>Mon, 30 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Agents</category>
+      <description>A self-playing voice conversation: a morphing bloop orb, live transcription, Speaking/Listening turn-taking, preset scenarios and a session timer.</description>
+      <enclosure url="https://kinora.dev/og/agents/realtime-voice.jpg" length="44188" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/agents/realtime-voice.jpg" medium="image" type="image/jpeg" />
+    </item>
+  </channel>
+</rss>

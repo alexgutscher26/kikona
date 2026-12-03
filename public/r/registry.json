@@ -2216,6 +2216,72 @@
 			]
 		},
 		{
+			"name": "FlipText-JS-CSS",
+			"title": "FlipText",
+			"description": "Every letter tumbles forward in turn, rolling a fresh face into place.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "FlipText.css",
+					"target": "@components/FlipText.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "FlipText.jsx"
+				}
+			]
+		},
+		{
+			"name": "FlipText-JS-TW",
+			"title": "FlipText",
+			"description": "Every letter tumbles forward in turn, rolling a fresh face into place.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "FlipText/FlipText.jsx"
+				}
+			]
+		},
+		{
+			"name": "FlipText-TS-CSS",
+			"title": "FlipText",
+			"description": "Every letter tumbles forward in turn, rolling a fresh face into place.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "FlipText.css",
+					"target": "@components/FlipText.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "FlipText.tsx"
+				}
+			]
+		},
+		{
+			"name": "FlipText-TS-TW",
+			"title": "FlipText",
+			"description": "Every letter tumbles forward in turn, rolling a fresh face into place.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "FlipText/FlipText.tsx"
+				}
+			]
+		},
+		{
 			"name": "PointerHighlight-JS-CSS",
 			"title": "PointerHighlight",
 			"description": "Outlines a phrase as it scrolls into view, then glides a pointer icon to its corner.",
@@ -4540,6 +4606,72 @@
 			]
 		},
 		{
+			"name": "DistortionWave-JS-CSS",
+			"title": "DistortionWave",
+			"description": "A colourful wave that carries one screen into the next: the outgoing screen leans toward the trigger, then the front sweeps across with a refracted edge that leaves its colour behind.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "DistortionWave.css",
+					"target": "@components/DistortionWave.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "DistortionWave.jsx"
+				}
+			]
+		},
+		{
+			"name": "DistortionWave-JS-TW",
+			"title": "DistortionWave",
+			"description": "A colourful wave that carries one screen into the next: the outgoing screen leans toward the trigger, then the front sweeps across with a refracted edge that leaves its colour behind.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "DistortionWave/DistortionWave.jsx"
+				}
+			]
+		},
+		{
+			"name": "DistortionWave-TS-CSS",
+			"title": "DistortionWave",
+			"description": "A colourful wave that carries one screen into the next: the outgoing screen leans toward the trigger, then the front sweeps across with a refracted edge that leaves its colour behind.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "DistortionWave.css",
+					"target": "@components/DistortionWave.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "DistortionWave.tsx"
+				}
+			]
+		},
+		{
+			"name": "DistortionWave-TS-TW",
+			"title": "DistortionWave",
+			"description": "A colourful wave that carries one screen into the next: the outgoing screen leans toward the trigger, then the front sweeps across with a refracted edge that leaves its colour behind.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "DistortionWave/DistortionWave.tsx"
+				}
+			]
+		},
+		{
 			"name": "Badge-JS-CSS",
 			"title": "Badge",
 			"description": "A status pill with tinted, outline, solid and gradient fills, six tones and an optional pulsing dot.",
@@ -6004,6 +6136,72 @@
 			]
 		},
 		{
+			"name": "BorderBeam-JS-CSS",
+			"title": "BorderBeam",
+			"description": "An arc of light that circles the border of any card, panel or button, with an optional outer glow.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "BorderBeam.css",
+					"target": "@components/BorderBeam.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "BorderBeam.jsx"
+				}
+			]
+		},
+		{
+			"name": "BorderBeam-JS-TW",
+			"title": "BorderBeam",
+			"description": "An arc of light that circles the border of any card, panel or button, with an optional outer glow.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "BorderBeam/BorderBeam.jsx"
+				}
+			]
+		},
+		{
+			"name": "BorderBeam-TS-CSS",
+			"title": "BorderBeam",
+			"description": "An arc of light that circles the border of any card, panel or button, with an optional outer glow.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "BorderBeam.css",
+					"target": "@components/BorderBeam.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "BorderBeam.tsx"
+				}
+			]
+		},
+		{
+			"name": "BorderBeam-TS-TW",
+			"title": "BorderBeam",
+			"description": "An arc of light that circles the border of any card, panel or button, with an optional outer glow.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "BorderBeam/BorderBeam.tsx"
+				}
+			]
+		},
+		{
 			"name": "CardSwap-JS-CSS",
 			"title": "CardSwap",
 			"description": "A 3D stack of cards that sends the front card to the back on a timer, or when you fling it.",
@@ -7288,6 +7486,872 @@
 				{
 					"type": "registry:component",
 					"path": "Shape/Shape.tsx"
+				}
+			]
+		},
+		{
+			"name": "ShareSheet-JS-CSS",
+			"title": "ShareSheet",
+			"description": "A share dialog with copy-link feedback, social destinations, an optional message and a downloadable QR code, all generated in the browser.",
+			"type": "registry:component",
+			"dependencies": [
+				"qrcode-generator@^2.0.4"
+			],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "ShareSheet.css",
+					"target": "@components/ShareSheet.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "ShareSheet.jsx"
+				}
+			]
+		},
+		{
+			"name": "ShareSheet-JS-TW",
+			"title": "ShareSheet",
+			"description": "A share dialog with copy-link feedback, social destinations, an optional message and a downloadable QR code, all generated in the browser.",
+			"type": "registry:component",
+			"dependencies": [
+				"qrcode-generator@^2.0.4"
+			],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "ShareSheet/ShareSheet.jsx"
+				}
+			]
+		},
+		{
+			"name": "ShareSheet-TS-CSS",
+			"title": "ShareSheet",
+			"description": "A share dialog with copy-link feedback, social destinations, an optional message and a downloadable QR code, all generated in the browser.",
+			"type": "registry:component",
+			"dependencies": [
+				"qrcode-generator@^2.0.4"
+			],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "ShareSheet.css",
+					"target": "@components/ShareSheet.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "ShareSheet.tsx"
+				}
+			]
+		},
+		{
+			"name": "ShareSheet-TS-TW",
+			"title": "ShareSheet",
+			"description": "A share dialog with copy-link feedback, social destinations, an optional message and a downloadable QR code, all generated in the browser.",
+			"type": "registry:component",
+			"dependencies": [
+				"qrcode-generator@^2.0.4"
+			],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "ShareSheet/ShareSheet.tsx"
+				}
+			]
+		},
+		{
+			"name": "PricingCard-JS-CSS",
+			"title": "PricingCard",
+			"description": "A single plan card with a large price, feature checklist and accent button, plus an optional badge and recommended ring.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "PricingCard.css",
+					"target": "@components/PricingCard.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "PricingCard.jsx"
+				}
+			]
+		},
+		{
+			"name": "PricingCard-JS-TW",
+			"title": "PricingCard",
+			"description": "A single plan card with a large price, feature checklist and accent button, plus an optional badge and recommended ring.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "PricingCard/PricingCard.jsx"
+				}
+			]
+		},
+		{
+			"name": "PricingCard-TS-CSS",
+			"title": "PricingCard",
+			"description": "A single plan card with a large price, feature checklist and accent button, plus an optional badge and recommended ring.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "PricingCard.css",
+					"target": "@components/PricingCard.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "PricingCard.tsx"
+				}
+			]
+		},
+		{
+			"name": "PricingCard-TS-TW",
+			"title": "PricingCard",
+			"description": "A single plan card with a large price, feature checklist and accent button, plus an optional badge and recommended ring.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "PricingCard/PricingCard.tsx"
+				}
+			]
+		},
+		{
+			"name": "PricingTable-JS-CSS",
+			"title": "PricingTable",
+			"description": "A plan comparison table that builds its feature rows from every plan, with a highlighted recommended column and check marks.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "PricingTable.css",
+					"target": "@components/PricingTable.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "PricingTable.jsx"
+				}
+			]
+		},
+		{
+			"name": "PricingTable-JS-TW",
+			"title": "PricingTable",
+			"description": "A plan comparison table that builds its feature rows from every plan, with a highlighted recommended column and check marks.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "PricingTable/PricingTable.jsx"
+				}
+			]
+		},
+		{
+			"name": "PricingTable-TS-CSS",
+			"title": "PricingTable",
+			"description": "A plan comparison table that builds its feature rows from every plan, with a highlighted recommended column and check marks.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "PricingTable.css",
+					"target": "@components/PricingTable.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "PricingTable.tsx"
+				}
+			]
+		},
+		{
+			"name": "PricingTable-TS-TW",
+			"title": "PricingTable",
+			"description": "A plan comparison table that builds its feature rows from every plan, with a highlighted recommended column and check marks.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "PricingTable/PricingTable.tsx"
+				}
+			]
+		},
+		{
+			"name": "PricingToggle-JS-CSS",
+			"title": "PricingToggle",
+			"description": "A monthly and yearly billing switch that rolls the price to the new amount and reveals a saving pill when the year is selected.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "PricingToggle.css",
+					"target": "@components/PricingToggle.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "PricingToggle.jsx"
+				}
+			]
+		},
+		{
+			"name": "PricingToggle-JS-TW",
+			"title": "PricingToggle",
+			"description": "A monthly and yearly billing switch that rolls the price to the new amount and reveals a saving pill when the year is selected.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "PricingToggle/PricingToggle.jsx"
+				}
+			]
+		},
+		{
+			"name": "PricingToggle-TS-CSS",
+			"title": "PricingToggle",
+			"description": "A monthly and yearly billing switch that rolls the price to the new amount and reveals a saving pill when the year is selected.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "PricingToggle.css",
+					"target": "@components/PricingToggle.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "PricingToggle.tsx"
+				}
+			]
+		},
+		{
+			"name": "PricingToggle-TS-TW",
+			"title": "PricingToggle",
+			"description": "A monthly and yearly billing switch that rolls the price to the new amount and reveals a saving pill when the year is selected.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "PricingToggle/PricingToggle.tsx"
+				}
+			]
+		},
+		{
+			"name": "PricingSlider-JS-CSS",
+			"title": "PricingSlider",
+			"description": "A usage-based pricing slider: choose seats or events and watch the workspace fee plus per-unit total update as it moves.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "PricingSlider.css",
+					"target": "@components/PricingSlider.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "PricingSlider.jsx"
+				}
+			]
+		},
+		{
+			"name": "PricingSlider-JS-TW",
+			"title": "PricingSlider",
+			"description": "A usage-based pricing slider: choose seats or events and watch the workspace fee plus per-unit total update as it moves.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "PricingSlider/PricingSlider.jsx"
+				}
+			]
+		},
+		{
+			"name": "PricingSlider-TS-CSS",
+			"title": "PricingSlider",
+			"description": "A usage-based pricing slider: choose seats or events and watch the workspace fee plus per-unit total update as it moves.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "PricingSlider.css",
+					"target": "@components/PricingSlider.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "PricingSlider.tsx"
+				}
+			]
+		},
+		{
+			"name": "PricingSlider-TS-TW",
+			"title": "PricingSlider",
+			"description": "A usage-based pricing slider: choose seats or events and watch the workspace fee plus per-unit total update as it moves.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "PricingSlider/PricingSlider.tsx"
+				}
+			]
+		},
+		{
+			"name": "PricingStack-JS-CSS",
+			"title": "PricingStack",
+			"description": "A fanned deck of three plan cards that spreads on hover, keeps the chosen plan selected and marks the recommended one.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "PricingStack.css",
+					"target": "@components/PricingStack.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "PricingStack.jsx"
+				}
+			]
+		},
+		{
+			"name": "PricingStack-JS-TW",
+			"title": "PricingStack",
+			"description": "A fanned deck of three plan cards that spreads on hover, keeps the chosen plan selected and marks the recommended one.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "PricingStack/PricingStack.jsx"
+				}
+			]
+		},
+		{
+			"name": "PricingStack-TS-CSS",
+			"title": "PricingStack",
+			"description": "A fanned deck of three plan cards that spreads on hover, keeps the chosen plan selected and marks the recommended one.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "PricingStack.css",
+					"target": "@components/PricingStack.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "PricingStack.tsx"
+				}
+			]
+		},
+		{
+			"name": "PricingStack-TS-TW",
+			"title": "PricingStack",
+			"description": "A fanned deck of three plan cards that spreads on hover, keeps the chosen plan selected and marks the recommended one.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "PricingStack/PricingStack.tsx"
+				}
+			]
+		},
+		{
+			"name": "PricingPanel-JS-CSS",
+			"title": "PricingPanel",
+			"description": "A two-card pricing panel: plan card with a monthly/yearly toggle, an events slider and a feature grid beside a done-for-you add-on.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "PricingPanel.css",
+					"target": "@components/PricingPanel.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "PricingPanel.jsx"
+				}
+			]
+		},
+		{
+			"name": "PricingPanel-JS-TW",
+			"title": "PricingPanel",
+			"description": "A two-card pricing panel: plan card with a monthly/yearly toggle, an events slider and a feature grid beside a done-for-you add-on.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "PricingPanel/PricingPanel.jsx"
+				}
+			]
+		},
+		{
+			"name": "PricingPanel-TS-CSS",
+			"title": "PricingPanel",
+			"description": "A two-card pricing panel: plan card with a monthly/yearly toggle, an events slider and a feature grid beside a done-for-you add-on.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "PricingPanel.css",
+					"target": "@components/PricingPanel.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "PricingPanel.tsx"
+				}
+			]
+		},
+		{
+			"name": "PricingPanel-TS-TW",
+			"title": "PricingPanel",
+			"description": "A two-card pricing panel: plan card with a monthly/yearly toggle, an events slider and a feature grid beside a done-for-you add-on.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "PricingPanel/PricingPanel.tsx"
+				}
+			]
+		},
+		{
+			"name": "AuroraButton-JS-CSS",
+			"title": "AuroraButton",
+			"description": "Pill button with a slow aurora of colour drifting behind the label, a bloom that follows the pointer and a soft ripple on click.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "AuroraButton.css",
+					"target": "@components/AuroraButton.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "AuroraButton.jsx"
+				}
+			]
+		},
+		{
+			"name": "AuroraButton-JS-TW",
+			"title": "AuroraButton",
+			"description": "Pill button with a slow aurora of colour drifting behind the label, a bloom that follows the pointer and a soft ripple on click.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "AuroraButton/AuroraButton.jsx"
+				}
+			]
+		},
+		{
+			"name": "AuroraButton-TS-CSS",
+			"title": "AuroraButton",
+			"description": "Pill button with a slow aurora of colour drifting behind the label, a bloom that follows the pointer and a soft ripple on click.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "AuroraButton.css",
+					"target": "@components/AuroraButton.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "AuroraButton.tsx"
+				}
+			]
+		},
+		{
+			"name": "AuroraButton-TS-TW",
+			"title": "AuroraButton",
+			"description": "Pill button with a slow aurora of colour drifting behind the label, a bloom that follows the pointer and a soft ripple on click.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "AuroraButton/AuroraButton.tsx"
+				}
+			]
+		},
+		{
+			"name": "BeamButton-JS-CSS",
+			"title": "BeamButton",
+			"description": "Dark pill wrapped in a two-tone beam that orbits the border, with a glow on hover and any radius or speed.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "BeamButton.css",
+					"target": "@components/BeamButton.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "BeamButton.jsx"
+				}
+			]
+		},
+		{
+			"name": "BeamButton-JS-TW",
+			"title": "BeamButton",
+			"description": "Dark pill wrapped in a two-tone beam that orbits the border, with a glow on hover and any radius or speed.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "BeamButton/BeamButton.jsx"
+				}
+			]
+		},
+		{
+			"name": "BeamButton-TS-CSS",
+			"title": "BeamButton",
+			"description": "Dark pill wrapped in a two-tone beam that orbits the border, with a glow on hover and any radius or speed.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "BeamButton.css",
+					"target": "@components/BeamButton.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "BeamButton.tsx"
+				}
+			]
+		},
+		{
+			"name": "BeamButton-TS-TW",
+			"title": "BeamButton",
+			"description": "Dark pill wrapped in a two-tone beam that orbits the border, with a glow on hover and any radius or speed.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "BeamButton/BeamButton.tsx"
+				}
+			]
+		},
+		{
+			"name": "MagneticButton-JS-CSS",
+			"title": "MagneticButton",
+			"description": "Button that eases toward the cursor with a spring, drifts its label the other way and settles back when the pointer leaves.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "MagneticButton.css",
+					"target": "@components/MagneticButton.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "MagneticButton.jsx"
+				}
+			]
+		},
+		{
+			"name": "MagneticButton-JS-TW",
+			"title": "MagneticButton",
+			"description": "Button that eases toward the cursor with a spring, drifts its label the other way and settles back when the pointer leaves.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "MagneticButton/MagneticButton.jsx"
+				}
+			]
+		},
+		{
+			"name": "MagneticButton-TS-CSS",
+			"title": "MagneticButton",
+			"description": "Button that eases toward the cursor with a spring, drifts its label the other way and settles back when the pointer leaves.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "MagneticButton.css",
+					"target": "@components/MagneticButton.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "MagneticButton.tsx"
+				}
+			]
+		},
+		{
+			"name": "MagneticButton-TS-TW",
+			"title": "MagneticButton",
+			"description": "Button that eases toward the cursor with a spring, drifts its label the other way and settles back when the pointer leaves.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "MagneticButton/MagneticButton.tsx"
+				}
+			]
+		},
+		{
+			"name": "SliceButton-JS-CSS",
+			"title": "SliceButton",
+			"description": "Button whose label splits into two halves that slide apart on hover, revealing a tinted lower half, a centre rule and a nudging arrow.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "SliceButton.css",
+					"target": "@components/SliceButton.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "SliceButton.jsx"
+				}
+			]
+		},
+		{
+			"name": "SliceButton-JS-TW",
+			"title": "SliceButton",
+			"description": "Button whose label splits into two halves that slide apart on hover, revealing a tinted lower half, a centre rule and a nudging arrow.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "SliceButton/SliceButton.jsx"
+				}
+			]
+		},
+		{
+			"name": "SliceButton-TS-CSS",
+			"title": "SliceButton",
+			"description": "Button whose label splits into two halves that slide apart on hover, revealing a tinted lower half, a centre rule and a nudging arrow.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "SliceButton.css",
+					"target": "@components/SliceButton.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "SliceButton.tsx"
+				}
+			]
+		},
+		{
+			"name": "SliceButton-TS-TW",
+			"title": "SliceButton",
+			"description": "Button whose label splits into two halves that slide apart on hover, revealing a tinted lower half, a centre rule and a nudging arrow.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "SliceButton/SliceButton.tsx"
+				}
+			]
+		},
+		{
+			"name": "MorphButton-JS-CSS",
+			"title": "MorphButton",
+			"description": "Action button that morphs its width from idle to a spinner and then a drawn tick, with callbacks for the completed action.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "MorphButton.css",
+					"target": "@components/MorphButton.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "MorphButton.jsx"
+				}
+			]
+		},
+		{
+			"name": "MorphButton-JS-TW",
+			"title": "MorphButton",
+			"description": "Action button that morphs its width from idle to a spinner and then a drawn tick, with callbacks for the completed action.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "MorphButton/MorphButton.jsx"
+				}
+			]
+		},
+		{
+			"name": "MorphButton-TS-CSS",
+			"title": "MorphButton",
+			"description": "Action button that morphs its width from idle to a spinner and then a drawn tick, with callbacks for the completed action.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "MorphButton.css",
+					"target": "@components/MorphButton.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "MorphButton.tsx"
+				}
+			]
+		},
+		{
+			"name": "MorphButton-TS-TW",
+			"title": "MorphButton",
+			"description": "Action button that morphs its width from idle to a spinner and then a drawn tick, with callbacks for the completed action.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "MorphButton/MorphButton.tsx"
+				}
+			]
+		},
+		{
+			"name": "SocialFlipButton-JS-CSS",
+			"title": "SocialFlipButton",
+			"description": "Row of social tiles that flip from a letter to the platform icon in sequence on hover, with tooltips and travelling edge lines.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "SocialFlipButton.css",
+					"target": "@components/SocialFlipButton.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "SocialFlipButton.jsx"
+				}
+			]
+		},
+		{
+			"name": "SocialFlipButton-JS-TW",
+			"title": "SocialFlipButton",
+			"description": "Row of social tiles that flip from a letter to the platform icon in sequence on hover, with tooltips and travelling edge lines.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "SocialFlipButton/SocialFlipButton.jsx"
+				}
+			]
+		},
+		{
+			"name": "SocialFlipButton-TS-CSS",
+			"title": "SocialFlipButton",
+			"description": "Row of social tiles that flip from a letter to the platform icon in sequence on hover, with tooltips and travelling edge lines.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "SocialFlipButton.css",
+					"target": "@components/SocialFlipButton.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "SocialFlipButton.tsx"
+				}
+			]
+		},
+		{
+			"name": "SocialFlipButton-TS-TW",
+			"title": "SocialFlipButton",
+			"description": "Row of social tiles that flip from a letter to the platform icon in sequence on hover, with tooltips and travelling edge lines.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "SocialFlipButton/SocialFlipButton.tsx"
 				}
 			]
 		},
@@ -9364,6 +10428,138 @@
 				{
 					"type": "registry:component",
 					"path": "RealtimeVoice/RealtimeVoice.tsx"
+				}
+			]
+		},
+		{
+			"name": "BotAvatar-JS-CSS",
+			"title": "BotAvatar",
+			"description": "Canvas-drawn plush bot avatars for AI agents: eighteen shapes with living faces that look around, hop while they work and doze off between tasks.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "BotAvatar.css",
+					"target": "@components/BotAvatar.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "BotAvatar.jsx"
+				}
+			]
+		},
+		{
+			"name": "BotAvatar-JS-TW",
+			"title": "BotAvatar",
+			"description": "Canvas-drawn plush bot avatars for AI agents: eighteen shapes with living faces that look around, hop while they work and doze off between tasks.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "BotAvatar/BotAvatar.jsx"
+				}
+			]
+		},
+		{
+			"name": "BotAvatar-TS-CSS",
+			"title": "BotAvatar",
+			"description": "Canvas-drawn plush bot avatars for AI agents: eighteen shapes with living faces that look around, hop while they work and doze off between tasks.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "BotAvatar.css",
+					"target": "@components/BotAvatar.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "BotAvatar.tsx"
+				}
+			]
+		},
+		{
+			"name": "BotAvatar-TS-TW",
+			"title": "BotAvatar",
+			"description": "Canvas-drawn plush bot avatars for AI agents: eighteen shapes with living faces that look around, hop while they work and doze off between tasks.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "BotAvatar/BotAvatar.tsx"
+				}
+			]
+		},
+		{
+			"name": "VoiceRing-JS-CSS",
+			"title": "VoiceRing",
+			"description": "A ring of light for voice interfaces: a glassy spectrum that bends with the level, takes the colour of how it feels and leans toward whoever is speaking. Mono turns two grey loops into a turning globe.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "VoiceRing.css",
+					"target": "@components/VoiceRing.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "VoiceRing.jsx"
+				}
+			]
+		},
+		{
+			"name": "VoiceRing-JS-TW",
+			"title": "VoiceRing",
+			"description": "A ring of light for voice interfaces: a glassy spectrum that bends with the level, takes the colour of how it feels and leans toward whoever is speaking. Mono turns two grey loops into a turning globe.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "VoiceRing/VoiceRing.jsx"
+				}
+			]
+		},
+		{
+			"name": "VoiceRing-TS-CSS",
+			"title": "VoiceRing",
+			"description": "A ring of light for voice interfaces: a glassy spectrum that bends with the level, takes the colour of how it feels and leans toward whoever is speaking. Mono turns two grey loops into a turning globe.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:file",
+					"path": "VoiceRing.css",
+					"target": "@components/VoiceRing.css"
+				},
+				{
+					"type": "registry:component",
+					"path": "VoiceRing.tsx"
+				}
+			]
+		},
+		{
+			"name": "VoiceRing-TS-TW",
+			"title": "VoiceRing",
+			"description": "A ring of light for voice interfaces: a glassy spectrum that bends with the level, takes the colour of how it feels and leans toward whoever is speaking. Mono turns two grey loops into a turning globe.",
+			"type": "registry:component",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"type": "registry:component",
+					"path": "VoiceRing/VoiceRing.tsx"
 				}
 			]
 		},

@@ -1,0 +1,30 @@
+.voice-glow {
+  position: relative;
+  display: inline-flex;
+  isolation: isolate;
+}
+
+.voice-glow__canvas {
+  position: absolute;
+  left: -12%;
+  width: 124%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.voice-glow__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: 100%;
+}
+
+@media (forced-colors: active) {
+  .voice-glow__canvas {
+    display: none;
+  }
+
+  .voice-glow__content {
+    outline: 2px solid CanvasText;
+  }
+}

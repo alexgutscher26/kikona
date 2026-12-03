@@ -1,0 +1,22 @@
+.thinking-orbs {
+  display: inline-flex;
+  flex: none;
+  line-height: 0;
+  vertical-align: middle;
+  color: inherit;
+}
+
+.thinking-orbs__canvas {
+  display: block;
+}
+
+@media (forced-colors: active) {
+  .thinking-orbs__canvas {
+    display: none;
+  }
+
+  .thinking-orbs {
+    border: 2px solid CanvasText;
+    border-radius: 50%;
+  }
+}

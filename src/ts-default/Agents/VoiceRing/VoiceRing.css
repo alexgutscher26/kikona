@@ -1,0 +1,22 @@
+.voice-ring {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  line-height: 0;
+  vertical-align: middle;
+}
+
+.voice-ring__canvas {
+  display: block;
+}
+
+@media (forced-colors: active) {
+  .voice-ring__canvas {
+    display: none;
+  }
+
+  .voice-ring {
+    border: 2px solid CanvasText;
+    border-radius: 50%;
+  }
+}

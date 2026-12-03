@@ -1,0 +1,117 @@
+.border-beam {
+  --beam-radius: 16px;
+  --beam-width: 1px;
+  --beam-duration: 6s;
+  --beam-bleed: calc(var(--beam-width) * 7);
+  --beam-gradient: conic-gradient(from 0deg, transparent 0deg, #b46bff 145deg, transparent 310deg, transparent 360deg);
+
+  position: relative;
+  border-radius: var(--beam-radius);
+  isolation: isolate;
+}
+
+/* The arc lives in a padded, ring-masked box so only the border strip is painted. */
+.border-beam__ring,
+.border-beam__halo {
+  position: absolute;
+  border-radius: inherit;
+  padding: var(--beam-width);
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+.border-beam__ring {
+  inset: 0;
+  z-index: 0;
+}
+
+/* A blurred copy on a wider band, so the light bleeds just outside the border. */
+.border-beam__halo {
+  z-index: 0;
+  opacity: 0;
+}
+
+.border-beam--glow .border-beam__halo {
+  inset: calc(-1 * var(--beam-bleed));
+  padding: calc(var(--beam-width) + var(--beam-bleed));
+  border-radius: calc(var(--beam-radius) + var(--beam-bleed));
+  filter: blur(calc(var(--beam-bleed) * 0.6)) saturate(1.2);
+  opacity: 0.55;
+}
+
+/* Oversized, so the gradient's centre stays on the box centre at every rotation. */
+.border-beam__arc {
+  position: absolute;
+  inset: -100%;
+  background-image: var(--beam-gradient);
+  animation: border-beam-spin var(--beam-duration) linear infinite;
+  will-change: transform;
+}
+
+.border-beam--pulse .border-beam__ring,
+.border-beam--pulse .border-beam__halo {
+  animation: border-beam-pulse calc(var(--beam-duration) * 0.45) ease-in-out infinite;
+}
+
+.border-beam[data-active='false'] .border-beam__arc,
+.border-beam[data-active='false'] .border-beam__ring,
+.border-beam[data-active='false'] .border-beam__halo {
+  animation-play-state: paused;
+}
+
+.border-beam__content {
+  position: relative;
+  z-index: 1;
+  border-radius: inherit;
+}
+
+@keyframes border-beam-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@keyframes border-beam-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .border-beam__arc {
+    animation: none;
+  }
+
+  .border-beam--pulse .border-beam__ring,
+  .border-beam--pulse .border-beam__halo {
+    animation: none;
+  }
+
+  .border-beam--glow .border-beam__halo {
+    opacity: 0.45;
+  }
+}
+
+@media (forced-colors: active) {
+  .border-beam__ring {
+    display: none;
+  }
+
+  .border-beam__content {
+    outline: 1px solid CanvasText;
+    outline-offset: calc(-1 * var(--beam-width));
+  }
+}

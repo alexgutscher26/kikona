@@ -20,7 +20,12 @@ const CATEGORY_LABELS = {
   components: 'Components',
   backgrounds: 'Backgrounds',
   'text-animations': 'Text Animations',
-  micro: 'Micro'
+  micro: 'Micro',
+  pricing: 'Pricing',
+  buttons: 'Buttons',
+  navigation: 'Navigation',
+  galleries: 'Galleries',
+  agents: 'Agents'
 };
 
 const escapeXml = value =>

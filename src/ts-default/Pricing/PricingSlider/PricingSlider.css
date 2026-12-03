@@ -1,0 +1,206 @@
+.pricing-slider {
+  --psl-accent: #8b5cf6;
+  --psl-surface: #14161c;
+  --psl-track: #262a34;
+  --psl-text: #f4f5f8;
+  --psl-muted: #969ba9;
+  --psl-line: rgba(255, 255, 255, 0.09);
+  --psl-shadow: 0 30px 60px -34px rgba(0, 0, 0, 0.85);
+  --psl-progress: 40%;
+  width: min(100%, 420px);
+  color: var(--psl-text);
+  font-family: inherit;
+}
+
+.pricing-slider[data-theme='light'] {
+  --psl-surface: #ffffff;
+  --psl-track: #e4e6ee;
+  --psl-text: #15171c;
+  --psl-muted: #5f6474;
+  --psl-line: rgba(21, 23, 28, 0.1);
+  --psl-shadow: 0 26px 52px -34px rgba(21, 23, 28, 0.35);
+}
+
+.pricing-slider__surface {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 26px 26px 22px;
+  border: 1px solid var(--psl-line);
+  border-radius: 22px;
+  background:
+    radial-gradient(120% 70% at 50% -18%, color-mix(in srgb, var(--psl-accent) 14%, transparent), transparent 65%),
+    var(--psl-surface);
+  box-shadow: var(--psl-shadow);
+  animation: pricing-slider-rise 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.pricing-slider__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.pricing-slider__plan {
+  margin: 0;
+  color: var(--psl-muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.pricing-slider__hint {
+  color: var(--psl-muted);
+  font-size: 11.5px;
+}
+
+.pricing-slider__total {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  margin: 0;
+  overflow: hidden;
+}
+
+.pricing-slider__currency {
+  align-self: flex-start;
+  margin-top: 9px;
+  color: var(--psl-muted);
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.pricing-slider__amount {
+  display: inline-block;
+  color: var(--psl-text);
+  font-size: 52px;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  animation: pricing-slider-tick 220ms ease both;
+}
+
+.pricing-slider__period {
+  color: var(--psl-muted);
+  font-size: 13.5px;
+}
+
+.pricing-slider__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: -2px;
+  font-size: 12.5px;
+}
+
+.pricing-slider__units {
+  color: color-mix(in srgb, var(--psl-accent) 78%, var(--psl-text));
+  font-weight: 600;
+}
+
+.pricing-slider__rate {
+  color: var(--psl-muted);
+}
+
+.pricing-slider__input {
+  width: 100%;
+  height: 6px;
+  margin: 6px 0 0;
+  appearance: none;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    var(--psl-accent) 0%,
+    var(--psl-accent) var(--psl-progress),
+    var(--psl-track) var(--psl-progress),
+    var(--psl-track) 100%
+  );
+  cursor: pointer;
+}
+
+.pricing-slider__input::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 3px solid var(--psl-accent);
+  border-radius: 50%;
+  background: var(--psl-surface);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--psl-accent) 45%, transparent);
+  transition: transform 140ms ease;
+}
+
+.pricing-slider__input::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: 3px solid var(--psl-accent);
+  border-radius: 50%;
+  background: var(--psl-surface);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--psl-accent) 45%, transparent);
+}
+
+.pricing-slider__input:hover::-webkit-slider-thumb {
+  transform: scale(1.12);
+}
+
+.pricing-slider__input:active::-webkit-slider-thumb {
+  transform: scale(0.96);
+}
+
+.pricing-slider__input:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--psl-accent) 70%, #ffffff);
+  outline-offset: 5px;
+}
+
+.pricing-slider__scale {
+  display: flex;
+  justify-content: space-between;
+  margin-top: -6px;
+  color: var(--psl-muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.pricing-slider__note {
+  margin: 2px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--psl-line);
+  color: var(--psl-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+@keyframes pricing-slider-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pricing-slider-tick {
+  from {
+    opacity: 0.35;
+    transform: translateY(14%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pricing-slider__surface,
+  .pricing-slider__amount {
+    animation: none;
+  }
+
+  .pricing-slider__input::-webkit-slider-thumb {
+    transition: none;
+  }
+}

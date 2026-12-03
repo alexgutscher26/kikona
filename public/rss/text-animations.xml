@@ -5,7 +5,7 @@
     <link>https://kinora.dev/c/text-animations</link>
     <description>New and updated Kinora text animations.</description>
     <language>en-us</language>
-    <lastBuildDate>Tue, 10 Nov 2026 12:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 12:00:00 GMT</lastBuildDate>
     <atom:link href="https://kinora.dev/rss/text-animations.xml" rel="self" type="application/rss+xml" />
     <image>
       <url>https://kinora.dev/og.jpg</url>
@@ -13,13 +13,23 @@
       <link>https://kinora.dev/c/text-animations</link>
     </image>
     <item>
+      <title>New: Flip Text</title>
+      <link>https://kinora.dev/text-animations/flip-text</link>
+      <guid isPermaLink="false">kinora:TextAnimations/FlipText@added</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Text Animations</category>
+      <description>Every letter tumbles forward in turn, rolling a fresh face into place.</description>
+      <enclosure url="https://kinora.dev/og/text-animations/flip-text.jpg" length="35641" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/text-animations/flip-text.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
       <title>Updated: Tech Text</title>
       <link>https://kinora.dev/text-animations/tech-text</link>
       <guid isPermaLink="false">kinora:TextAnimations/TechText@2026-11-10</guid>
       <pubDate>Tue, 10 Nov 2026 12:00:00 GMT</pubDate>
       <category>Text Animations</category>
       <description>Keeps letters visible after the browser resets the canvas, such as after a graphics driver reset.</description>
-      <enclosure url="https://kinora.dev/og/text-animations/tech-text.jpg" length="38893" type="image/jpeg" />
+      <enclosure url="https://kinora.dev/og/text-animations/tech-text.jpg" length="37505" type="image/jpeg" />
       <media:content url="https://kinora.dev/og/text-animations/tech-text.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
@@ -39,7 +49,7 @@
       <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
       <category>Text Animations</category>
       <description>Fixes resize observer loops and TypeScript errors with custom heading tags.</description>
-      <enclosure url="https://kinora.dev/og/text-animations/masked-heading.jpg" length="50386" type="image/jpeg" />
+      <enclosure url="https://kinora.dev/og/text-animations/masked-heading.jpg" length="51869" type="image/jpeg" />
       <media:content url="https://kinora.dev/og/text-animations/masked-heading.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
@@ -49,7 +59,7 @@
       <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
       <category>Text Animations</category>
       <description>Keeps glyph motion and selection stable and prevents canvas flicker while resizing.</description>
-      <enclosure url="https://kinora.dev/og/text-animations/tech-text.jpg" length="38893" type="image/jpeg" />
+      <enclosure url="https://kinora.dev/og/text-animations/tech-text.jpg" length="37505" type="image/jpeg" />
       <media:content url="https://kinora.dev/og/text-animations/tech-text.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
@@ -59,7 +69,7 @@
       <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
       <category>Text Animations</category>
       <description>Keeps text visible while resizing and rebuilding its layout.</description>
-      <enclosure url="https://kinora.dev/og/text-animations/warp-text.jpg" length="46114" type="image/jpeg" />
+      <enclosure url="https://kinora.dev/og/text-animations/warp-text.jpg" length="48626" type="image/jpeg" />
       <media:content url="https://kinora.dev/og/text-animations/warp-text.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
@@ -69,7 +79,7 @@
       <pubDate>Tue, 13 Oct 2026 12:00:00 GMT</pubDate>
       <category>Text Animations</category>
       <description>Text can now zoom, tilt in 3D, pull into focus or drift in, starting from the middle, the end or at random. It can also loop, replay on hover or click, start in a second color and keep the hovered word sharp.</description>
-      <enclosure url="https://kinora.dev/og/text-animations/blur-text.jpg" length="32667" type="image/jpeg" />
+      <enclosure url="https://kinora.dev/og/text-animations/blur-text.jpg" length="36443" type="image/jpeg" />
       <media:content url="https://kinora.dev/og/text-animations/blur-text.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
@@ -79,7 +89,7 @@
       <pubDate>Tue, 13 Oct 2026 12:00:00 GMT</pubDate>
       <category>Text Animations</category>
       <description>Fling the ring and it coasts back to its cruising speed, leans toward the cursor in 3D and can sit back like a planet’s orbit. Add an icon in the middle, an inner circle and natural spacing with gaps.</description>
-      <enclosure url="https://kinora.dev/og/text-animations/circular-text.jpg" length="40520" type="image/jpeg" />
+      <enclosure url="https://kinora.dev/og/text-animations/circular-text.jpg" length="36710" type="image/jpeg" />
       <media:content url="https://kinora.dev/og/text-animations/circular-text.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
@@ -89,7 +99,7 @@
       <pubDate>Tue, 13 Oct 2026 12:00:00 GMT</pubDate>
       <category>Text Animations</category>
       <description>Numbers can roll into place like an odometer, settle with a spring, shorten to 1.2K or 3.4M and replay on hover.</description>
-      <enclosure url="https://kinora.dev/og/text-animations/count-up.jpg" length="33353" type="image/jpeg" />
+      <enclosure url="https://kinora.dev/og/text-animations/count-up.jpg" length="32286" type="image/jpeg" />
       <media:content url="https://kinora.dev/og/text-animations/count-up.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
@@ -99,7 +109,7 @@
       <pubDate>Tue, 13 Oct 2026 12:00:00 GMT</pubDate>
       <category>Text Animations</category>
       <description>Text can now travel along a wave, a closed ring or a straight line, with outlined letters and an accent mark between repeats. Scrolling the page gives the loop a burst of speed that eases off.</description>
-      <enclosure url="https://kinora.dev/og/text-animations/curved-loop.jpg" length="38100" type="image/jpeg" />
+      <enclosure url="https://kinora.dev/og/text-animations/curved-loop.jpg" length="38656" type="image/jpeg" />
       <media:content url="https://kinora.dev/og/text-animations/curved-loop.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
@@ -109,7 +119,7 @@
       <pubDate>Tue, 13 Oct 2026 12:00:00 GMT</pubDate>
       <category>Text Animations</category>
       <description>Letters can now roll in like a flip board or brighten out of faint glyphs, with an accent color that settles as they decode. Text can loop, and hovering can scramble just the letters near the cursor.</description>
-      <enclosure url="https://kinora.dev/og/text-animations/decrypted-text.jpg" length="37948" type="image/jpeg" />
+      <enclosure url="https://kinora.dev/og/text-animations/decrypted-text.jpg" length="37816" type="image/jpeg" />
       <media:content url="https://kinora.dev/og/text-animations/decrypted-text.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
@@ -119,7 +129,7 @@
       <pubDate>Tue, 13 Oct 2026 12:00:00 GMT</pubDate>
       <category>Text Animations</category>
       <description>The extrusion can now fade into the page, and the word presses in on hover and springs back. It can also float gently while idle.</description>
-      <enclosure url="https://kinora.dev/og/text-animations/depth-text.jpg" length="40231" type="image/jpeg" />
+      <enclosure url="https://kinora.dev/og/text-animations/depth-text.jpg" length="37632" type="image/jpeg" />
       <media:content url="https://kinora.dev/og/text-animations/depth-text.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
@@ -129,7 +139,7 @@
       <pubDate>Tue, 13 Oct 2026 12:00:00 GMT</pubDate>
       <category>Text Animations</category>
       <description>Click the text to send out a burst of echoes, or let the echoes drift on their own or trail behind page scrolling. Echoes can also fade between two colors.</description>
-      <enclosure url="https://kinora.dev/og/text-animations/echo-text.jpg" length="38753" type="image/jpeg" />
+      <enclosure url="https://kinora.dev/og/text-animations/echo-text.jpg" length="38405" type="image/jpeg" />
       <media:content url="https://kinora.dev/og/text-animations/echo-text.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
@@ -139,7 +149,7 @@
       <pubDate>Tue, 13 Oct 2026 12:00:00 GMT</pubDate>
       <category>Text Animations</category>
       <description>Letters can now open like blinds or flip over like cards, and fold away near the cursor as it passes. Looping text can hold as long as you like before folding back up.</description>
-      <enclosure url="https://kinora.dev/og/text-animations/fold-text.jpg" length="36716" type="image/jpeg" />
+      <enclosure url="https://kinora.dev/og/text-animations/fold-text.jpg" length="37059" type="image/jpeg" />
       <media:content url="https://kinora.dev/og/text-animations/fold-text.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
@@ -149,7 +159,7 @@
       <pubDate>Tue, 13 Oct 2026 12:00:00 GMT</pubDate>
       <category>Text Animations</category>
       <description>Text can now resolve out of heavy static when it first appears and tear into soft color fringes. The fuzz can follow the cursor, run all the time or fire in bursts on click.</description>
-      <enclosure url="https://kinora.dev/og/text-animations/fuzzy-text.jpg" length="47591" type="image/jpeg" />
+      <enclosure url="https://kinora.dev/og/text-animations/fuzzy-text.jpg" length="44722" type="image/jpeg" />
       <media:content url="https://kinora.dev/og/text-animations/fuzzy-text.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
@@ -159,7 +169,7 @@
       <pubDate>Tue, 13 Oct 2026 12:00:00 GMT</pubDate>
       <category>Text Animations</category>
       <description>Pick from four glitch styles: sliced bands, a jittering color split, a scanning tear or swapped glyphs. Set how hard it glitches, add skew and flicker, and play short bursts on click.</description>
-      <enclosure url="https://kinora.dev/og/text-animations/glitch-text.jpg" length="42747" type="image/jpeg" />
+      <enclosure url="https://kinora.dev/og/text-animations/glitch-text.jpg" length="43679" type="image/jpeg" />
       <media:content url="https://kinora.dev/og/text-animations/glitch-text.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
@@ -169,7 +179,7 @@
       <pubDate>Tue, 13 Oct 2026 12:00:00 GMT</pubDate>
       <category>Text Animations</category>
       <description>Two new entrances, letters growing in one by one and a focus pull, plus a soft light that follows the cursor and brings back full color. Letters can also be drawn as thin strokes that the image fills as it arrives.</description>
-      <enclosure url="https://kinora.dev/og/text-animations/masked-heading.jpg" length="50386" type="image/jpeg" />
+      <enclosure url="https://kinora.dev/og/text-animations/masked-heading.jpg" length="51869" type="image/jpeg" />
       <media:content url="https://kinora.dev/og/text-animations/masked-heading.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
@@ -179,7 +189,7 @@
       <pubDate>Tue, 13 Oct 2026 12:00:00 GMT</pubDate>
       <category>Text Animations</category>
       <description>Text can now rain in, swirl into place or print behind a sweeping line, and particles can be drawn as squares or short strokes. Click to blow the particles apart and watch them spring back.</description>
-      <enclosure url="https://kinora.dev/og/text-animations/particle-text.jpg" length="42369" type="image/jpeg" />
+      <enclosure url="https://kinora.dev/og/text-animations/particle-text.jpg" length="46441" type="image/jpeg" />
       <media:content url="https://kinora.dev/og/text-animations/particle-text.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
@@ -189,7 +199,7 @@
       <pubDate>Tue, 13 Oct 2026 12:00:00 GMT</pubDate>
       <category>Text Animations</category>
       <description>Words can now flip, blur, zoom or drop in with a small bounce, rolling up or down. A highlight block smoothly resizes to fit each word and keeps the text readable on any color.</description>
-      <enclosure url="https://kinora.dev/og/text-animations/rotating-text.jpg" length="45606" type="image/jpeg" />
+      <enclosure url="https://kinora.dev/og/text-animations/rotating-text.jpg" length="39410" type="image/jpeg" />
       <media:content url="https://kinora.dev/og/text-animations/rotating-text.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
@@ -199,7 +209,7 @@
       <pubDate>Tue, 13 Oct 2026 12:00:00 GMT</pubDate>
       <category>Text Animations</category>
       <description>Letters near the cursor can now rise, blur or swell like a lens, and a click sends a scramble wave through the text. Works with any typeface without the layout jumping.</description>
-      <enclosure url="https://kinora.dev/og/text-animations/scrambled-text.jpg" length="51197" type="image/jpeg" />
+      <enclosure url="https://kinora.dev/og/text-animations/scrambled-text.jpg" length="53068" type="image/jpeg" />
       <media:content url="https://kinora.dev/og/text-animations/scrambled-text.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
@@ -209,7 +219,7 @@
       <pubDate>Tue, 13 Oct 2026 12:00:00 GMT</pubDate>
       <category>Text Animations</category>
       <description>Letters can now flip, scatter, blur or wave into place, by letter or by word, from above or below. Pick which go first and let them arrive in an accent color.</description>
-      <enclosure url="https://kinora.dev/og/text-animations/scroll-float.jpg" length="31502" type="image/jpeg" />
+      <enclosure url="https://kinora.dev/og/text-animations/scroll-float.jpg" length="32499" type="image/jpeg" />
       <media:content url="https://kinora.dev/og/text-animations/scroll-float.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
@@ -219,7 +229,7 @@
       <pubDate>Tue, 13 Oct 2026 12:00:00 GMT</pubDate>
       <category>Text Animations</category>
       <description>Text can now reveal by word, letter or line, rising, flipping or popping into place, and light up in an accent color as it appears. It can also play once on entering view.</description>
-      <enclosure url="https://kinora.dev/og/text-animations/scroll-reveal.jpg" length="46405" type="image/jpeg" />
+      <enclosure url="https://kinora.dev/og/text-animations/scroll-reveal.jpg" length="33763" type="image/jpeg" />
       <media:content url="https://kinora.dev/og/text-animations/scroll-reveal.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
@@ -229,7 +239,7 @@
       <pubDate>Tue, 13 Oct 2026 12:00:00 GMT</pubDate>
       <category>Text Animations</category>
       <description>Rows can lean and stretch with scroll speed, be grabbed and thrown with inertia, and alternate with outlined text. Set the text size, weight, color and spacing directly.</description>
-      <enclosure url="https://kinora.dev/og/text-animations/scroll-velocity.jpg" length="48664" type="image/jpeg" />
+      <enclosure url="https://kinora.dev/og/text-animations/scroll-velocity.jpg" length="49039" type="image/jpeg" />
       <media:content url="https://kinora.dev/og/text-animations/scroll-velocity.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
@@ -239,7 +249,7 @@
       <pubDate>Tue, 13 Oct 2026 12:00:00 GMT</pubDate>
       <category>Text Animations</category>
       <description>Letters can now flip like cards in 3D or spin in place with motion blur, and hovering can reshuffle just the letters near the cursor. Adds text and accent colors and a motion blur for sliding letters, and up or left shuffles no longer land on random symbols.</description>
-      <enclosure url="https://kinora.dev/og/text-animations/shuffle.jpg" length="38112" type="image/jpeg" />
+      <enclosure url="https://kinora.dev/og/text-animations/shuffle.jpg" length="34101" type="image/jpeg" />
       <media:content url="https://kinora.dev/og/text-animations/shuffle.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
@@ -249,7 +259,7 @@
       <pubDate>Tue, 13 Oct 2026 12:00:00 GMT</pubDate>
       <category>Text Animations</category>
       <description>Boards can now cascade from the right, from the middle or in random order, with a soft sheen across falling flaps and adjustable depth. A new minimal style drops the tiles and flips bare characters split by a hinge line.</description>
-      <enclosure url="https://kinora.dev/og/text-animations/split-flap-text.jpg" length="44525" type="image/jpeg" />
+      <enclosure url="https://kinora.dev/og/text-animations/split-flap-text.jpg" length="45756" type="image/jpeg" />
       <media:content url="https://kinora.dev/og/text-animations/split-flap-text.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
@@ -259,7 +269,7 @@
       <pubDate>Tue, 13 Oct 2026 12:00:00 GMT</pubDate>
       <category>Text Animations</category>
       <description>Text can now flip, pop, blur, skew or wave into place, loop, and replay on hover or click. Pieces can arrive in an accent color, and letters lift or ripple under the cursor.</description>
-      <enclosure url="https://kinora.dev/og/text-animations/split-text.jpg" length="36669" type="image/jpeg" />
+      <enclosure url="https://kinora.dev/og/text-animations/split-text.jpg" length="36255" type="image/jpeg" />
       <media:content url="https://kinora.dev/og/text-animations/split-text.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
@@ -269,7 +279,7 @@
       <pubDate>Tue, 13 Oct 2026 12:00:00 GMT</pubDate>
       <category>Text Animations</category>
       <description>Outlines can now be dashed or dotted and keep flowing around the letters, and they redraw when hovered. Filled letters can also lift off the page with a soft offset shadow.</description>
-      <enclosure url="https://kinora.dev/og/text-animations/stroke-text.jpg" length="39166" type="image/jpeg" />
+      <enclosure url="https://kinora.dev/og/text-animations/stroke-text.jpg" length="41881" type="image/jpeg" />
       <media:content url="https://kinora.dev/og/text-animations/stroke-text.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
@@ -279,7 +289,7 @@
       <pubDate>Tue, 13 Oct 2026 12:00:00 GMT</pubDate>
       <category>Text Animations</category>
       <description>Click a letter to ripple the word, play a typed, assembled or font metrics intro, and show the font’s guide lines.</description>
-      <enclosure url="https://kinora.dev/og/text-animations/tech-text.jpg" length="38893" type="image/jpeg" />
+      <enclosure url="https://kinora.dev/og/text-animations/tech-text.jpg" length="37505" type="image/jpeg" />
       <media:content url="https://kinora.dev/og/text-animations/tech-text.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
@@ -289,7 +299,7 @@
       <pubDate>Tue, 13 Oct 2026 12:00:00 GMT</pubDate>
       <category>Text Animations</category>
       <description>Add a second band that crosses the first in an X with a soft shadow, drag or fling the loop, and let page scrolling speed it up or reverse it. Letters can now be drawn as outlines.</description>
-      <enclosure url="https://kinora.dev/og/text-animations/text-loop.jpg" length="49131" type="image/jpeg" />
+      <enclosure url="https://kinora.dev/og/text-animations/text-loop.jpg" length="52017" type="image/jpeg" />
       <media:content url="https://kinora.dev/og/text-animations/text-loop.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
@@ -299,7 +309,7 @@
       <pubDate>Tue, 13 Oct 2026 12:00:00 GMT</pubDate>
       <category>Text Animations</category>
       <description>Click to send a ripple of pressure through the letters, and let the word keep rolling or breathing while the cursor is away. Letters can warm toward an accent color as they swell, and you can set how softly they follow.</description>
-      <enclosure url="https://kinora.dev/og/text-animations/text-pressure.jpg" length="37076" type="image/jpeg" />
+      <enclosure url="https://kinora.dev/og/text-animations/text-pressure.jpg" length="37396" type="image/jpeg" />
       <media:content url="https://kinora.dev/og/text-animations/text-pressure.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
@@ -309,7 +319,7 @@
       <pubDate>Tue, 13 Oct 2026 12:00:00 GMT</pubDate>
       <category>Text Animations</category>
       <description>Pick a bar, block or underscore cursor that glides and blinks softly, and let letters fade, blur or rise in as they type. Add occasional typos that get corrected, or a fixed lead-in before rotating words.</description>
-      <enclosure url="https://kinora.dev/og/text-animations/text-type.jpg" length="43079" type="image/jpeg" />
+      <enclosure url="https://kinora.dev/og/text-animations/text-type.jpg" length="43277" type="image/jpeg" />
       <media:content url="https://kinora.dev/og/text-animations/text-type.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
@@ -319,7 +329,7 @@
       <pubDate>Tue, 13 Oct 2026 12:00:00 GMT</pubDate>
       <category>Text Animations</category>
       <description>Mark the focused word with a box, an underline or a soft highlight, and let it scale up slightly. The frame can spring between words and visit them in random order.</description>
-      <enclosure url="https://kinora.dev/og/text-animations/true-focus.jpg" length="35559" type="image/jpeg" />
+      <enclosure url="https://kinora.dev/og/text-animations/true-focus.jpg" length="34278" type="image/jpeg" />
       <media:content url="https://kinora.dev/og/text-animations/true-focus.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
@@ -329,7 +339,7 @@
       <pubDate>Tue, 13 Oct 2026 12:00:00 GMT</pubDate>
       <category>Text Animations</category>
       <description>Letters can now shift toward an accent color, grow and rise as the cursor gets close, and a gentle wave of weight runs through the text while idle. Adds a font size setting, and lines no longer rewrap while letters change weight.</description>
-      <enclosure url="https://kinora.dev/og/text-animations/variable-proximity.jpg" length="51397" type="image/jpeg" />
+      <enclosure url="https://kinora.dev/og/text-animations/variable-proximity.jpg" length="54084" type="image/jpeg" />
       <media:content url="https://kinora.dev/og/text-animations/variable-proximity.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
@@ -339,7 +349,7 @@
       <pubDate>Tue, 13 Oct 2026 12:00:00 GMT</pubDate>
       <category>Text Animations</category>
       <description>Clicking now sends a shockwave through the text, and the lens can keep wandering across the words when the cursor leaves. Adds glass-like color fringing inside the lens, with smoother fringe edges in light and dark mode.</description>
-      <enclosure url="https://kinora.dev/og/text-animations/warp-text.jpg" length="46114" type="image/jpeg" />
+      <enclosure url="https://kinora.dev/og/text-animations/warp-text.jpg" length="48626" type="image/jpeg" />
       <media:content url="https://kinora.dev/og/text-animations/warp-text.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
@@ -369,7 +379,7 @@
       <pubDate>Thu, 08 Oct 2026 12:00:00 GMT</pubDate>
       <category>Text Animations</category>
       <description>Rebuilt with new flow and conic styles, a soft glow and colors that drift toward the cursor.</description>
-      <enclosure url="https://kinora.dev/og/text-animations/gradient-text.jpg" length="43953" type="image/jpeg" />
+      <enclosure url="https://kinora.dev/og/text-animations/gradient-text.jpg" length="40612" type="image/jpeg" />
       <media:content url="https://kinora.dev/og/text-animations/gradient-text.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
@@ -379,7 +389,7 @@
       <pubDate>Thu, 08 Oct 2026 12:00:00 GMT</pubDate>
       <category>Text Animations</category>
       <description>Rebuilt with more control over the shine, a travelling glow and new ways to play it, like on hover or scroll.</description>
-      <enclosure url="https://kinora.dev/og/text-animations/shiny-text.jpg" length="36778" type="image/jpeg" />
+      <enclosure url="https://kinora.dev/og/text-animations/shiny-text.jpg" length="35669" type="image/jpeg" />
       <media:content url="https://kinora.dev/og/text-animations/shiny-text.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
@@ -389,7 +399,7 @@
       <pubDate>Thu, 24 Sep 2026 12:00:00 GMT</pubDate>
       <category>Text Animations</category>
       <description>A wordmark whose letters turn into dashed vector paths under the cursor.</description>
-      <enclosure url="https://kinora.dev/og/text-animations/tech-text.jpg" length="38893" type="image/jpeg" />
+      <enclosure url="https://kinora.dev/og/text-animations/tech-text.jpg" length="37505" type="image/jpeg" />
       <media:content url="https://kinora.dev/og/text-animations/tech-text.jpg" medium="image" type="image/jpeg" />
     </item>
   </channel>

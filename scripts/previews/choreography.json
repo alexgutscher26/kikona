@@ -8258,5 +8258,681 @@
         "at": 5.2
       }
     ]
+  },
+  {
+    "slug": "aurora-button",
+    "duration": 5.6,
+    "loop": "replay",
+    "frame": "auto",
+    "cursor": "auto",
+    "props": {},
+    "lightProps": {},
+    "actions": [
+      {
+        "type": "path",
+        "from": 0.1,
+        "to": 0.75,
+        "points": [
+          [0.46, 0.99],
+          [0.47, 0.7],
+          {
+            "selector": ".aurora-button"
+          }
+        ],
+        "ease": "inOut"
+      },
+      {
+        "type": "click",
+        "at": 0.95,
+        "selector": ".aurora-button",
+        "hold": 0.14
+      },
+      {
+        "type": "path",
+        "from": 1.5,
+        "to": 2.7,
+        "points": [
+          {
+            "selector": ".aurora-button"
+          },
+          [0.68, 0.58],
+          [0.34, 0.62],
+          {
+            "selector": ".aurora-button"
+          }
+        ],
+        "ease": "inOut"
+      },
+      {
+        "type": "click",
+        "at": 3,
+        "selector": ".aurora-button",
+        "hold": 0.14
+      },
+      {
+        "type": "leave",
+        "at": 4.4
+      }
+    ],
+    "warmup": 0
+  },
+  {
+    "slug": "beam-button",
+    "duration": 5.4,
+    "loop": "replay",
+    "frame": "auto",
+    "cursor": "auto",
+    "props": {},
+    "lightProps": {},
+    "actions": [
+      {
+        "type": "path",
+        "from": 0.1,
+        "to": 0.8,
+        "points": [
+          [0.42, 0.99],
+          [0.44, 0.72],
+          {
+            "selector": ".beam-button"
+          }
+        ],
+        "ease": "inOut"
+      },
+      {
+        "type": "click",
+        "at": 1,
+        "selector": ".beam-button",
+        "hold": 0.14
+      },
+      {
+        "type": "path",
+        "from": 1.5,
+        "to": 2.6,
+        "points": [
+          {
+            "selector": ".beam-button"
+          },
+          [0.7, 0.48],
+          [0.32, 0.58],
+          {
+            "selector": ".beam-button"
+          }
+        ],
+        "ease": "inOut"
+      },
+      {
+        "type": "click",
+        "at": 2.9,
+        "selector": ".beam-button",
+        "hold": 0.14
+      },
+      {
+        "type": "leave",
+        "at": 4.3
+      }
+    ],
+    "warmup": 0
+  },
+  {
+    "slug": "magnetic-button",
+    "duration": 5.6,
+    "loop": "replay",
+    "frame": "auto",
+    "cursor": "auto",
+    "props": {},
+    "lightProps": {},
+    "actions": [
+      {
+        "type": "path",
+        "from": 0.1,
+        "to": 0.9,
+        "points": [
+          [0.25, 0.2],
+          [0.4, 0.42],
+          {
+            "selector": ".magnetic-button",
+            "dx": -0.05,
+            "dy": -0.03
+          }
+        ],
+        "ease": "inOut"
+      },
+      {
+        "type": "path",
+        "from": 1,
+        "to": 2.2,
+        "points": [
+          {
+            "selector": ".magnetic-button",
+            "dx": -0.05,
+            "dy": -0.03
+          },
+          {
+            "selector": ".magnetic-button",
+            "dx": 0.05,
+            "dy": 0.03
+          },
+          {
+            "selector": ".magnetic-button",
+            "dx": -0.05,
+            "dy": 0.03
+          }
+        ],
+        "ease": "inOut"
+      },
+      {
+        "type": "click",
+        "at": 2.5,
+        "selector": ".magnetic-button",
+        "hold": 0.14
+      },
+      {
+        "type": "path",
+        "from": 2.8,
+        "to": 3.7,
+        "points": [
+          {
+            "selector": ".magnetic-button"
+          },
+          {
+            "selector": ".magnetic-button",
+            "dx": 0.07,
+            "dy": -0.05
+          }
+        ],
+        "ease": "inOut"
+      },
+      {
+        "type": "leave",
+        "at": 4.6
+      }
+    ],
+    "warmup": 0
+  },
+  {
+    "slug": "slice-button",
+    "duration": 5.2,
+    "loop": "replay",
+    "frame": "auto",
+    "cursor": "auto",
+    "props": {},
+    "lightProps": {},
+    "actions": [
+      {
+        "type": "path",
+        "from": 0.1,
+        "to": 0.7,
+        "points": [
+          [0.44, 0.99],
+          [0.46, 0.72],
+          {
+            "selector": ".slice-button"
+          }
+        ],
+        "ease": "inOut"
+      },
+      {
+        "type": "path",
+        "from": 0.85,
+        "to": 1.8,
+        "points": [
+          {
+            "selector": ".slice-button",
+            "dx": -0.04
+          },
+          {
+            "selector": ".slice-button",
+            "dx": 0.04
+          }
+        ],
+        "ease": "inOut"
+      },
+      {
+        "type": "click",
+        "at": 2.1,
+        "selector": ".slice-button",
+        "hold": 0.14
+      },
+      {
+        "type": "path",
+        "from": 2.6,
+        "to": 3.3,
+        "points": [
+          {
+            "selector": ".slice-button"
+          },
+          [0.72, 0.3]
+        ],
+        "ease": "inOut"
+      },
+      {
+        "type": "leave",
+        "at": 4.4
+      }
+    ],
+    "warmup": 0
+  },
+  {
+    "slug": "social-flip-button",
+    "duration": 5.4,
+    "loop": "replay",
+    "frame": "auto",
+    "cursor": "auto",
+    "props": {},
+    "lightProps": {},
+    "actions": [
+      {
+        "type": "path",
+        "from": 0.1,
+        "to": 0.8,
+        "points": [
+          [0.5, 0.99],
+          [0.5, 0.7],
+          {
+            "selector": ".social-flip",
+            "dx": -0.12
+          }
+        ],
+        "ease": "inOut"
+      },
+      {
+        "type": "path",
+        "from": 0.9,
+        "to": 2.4,
+        "points": [
+          {
+            "selector": ".social-flip",
+            "dx": -0.12
+          },
+          {
+            "selector": ".social-flip"
+          },
+          {
+            "selector": ".social-flip",
+            "dx": 0.12
+          }
+        ],
+        "ease": "inOut"
+      },
+      {
+        "type": "path",
+        "from": 2.6,
+        "to": 3.8,
+        "points": [
+          {
+            "selector": ".social-flip",
+            "dx": 0.12
+          },
+          {
+            "selector": ".social-flip",
+            "dx": -0.06
+          }
+        ],
+        "ease": "inOut"
+      },
+      {
+        "type": "leave",
+        "at": 4.6
+      }
+    ],
+    "warmup": 0
+  },
+  {
+    "slug": "morph-button",
+    "duration": 5.6,
+    "loop": "replay",
+    "frame": "auto",
+    "cursor": "auto",
+    "props": {},
+    "lightProps": {},
+    "actions": [
+      {
+        "type": "path",
+        "from": 0.1,
+        "to": 0.7,
+        "points": [
+          [0.45, 0.99],
+          [0.47, 0.72],
+          {
+            "selector": ".morph-button"
+          }
+        ],
+        "ease": "inOut"
+      },
+      {
+        "type": "click",
+        "at": 0.9,
+        "selector": ".morph-button",
+        "hold": 0.14
+      },
+      {
+        "type": "path",
+        "from": 1.2,
+        "to": 2.2,
+        "points": [
+          {
+            "selector": ".morph-button"
+          },
+          {
+            "selector": ".morph-button",
+            "dx": 0.03
+          }
+        ],
+        "ease": "inOut"
+      },
+      {
+        "type": "leave",
+        "at": 4.8
+      }
+    ],
+    "warmup": 0
+  },
+  {
+    "slug": "flip-text",
+    "duration": 5.2,
+    "loop": "replay",
+    "frame": "full",
+    "cursor": "none",
+    "props": {},
+    "lightProps": {},
+    "actions": [],
+    "warmup": 0
+  },
+  {
+    "slug": "share-sheet",
+    "duration": 7,
+    "loop": "replay",
+    "frame": "full",
+    "cursor": "auto",
+    "props": {},
+    "lightProps": {},
+    "actions": [
+      {
+        "type": "click",
+        "at": 1,
+        "selector": ".share-sheet__dest[aria-label='More']"
+      },
+      {
+        "type": "click",
+        "at": 2.4,
+        "selector": ".share-sheet__list button:nth-child(3)"
+      },
+      {
+        "type": "click",
+        "at": 4.4,
+        "selector": ".share-sheet__back"
+      },
+      {
+        "type": "click",
+        "at": 6,
+        "selector": ".share-sheet__close"
+      }
+    ],
+    "warmup": 0
+  },
+  {
+    "props": {},
+    "lightProps": {},
+    "warmup": 0,
+    "slug": "pricing-card",
+    "duration": 5,
+    "loop": "replay",
+    "frame": "full",
+    "cursor": "auto",
+    "actions": [
+      {
+        "type": "path",
+        "from": 1,
+        "to": 1.9,
+        "points": [
+          [0.5, 0.86],
+          [0.5, 0.5]
+        ],
+        "ease": "out"
+      },
+      {
+        "type": "leave",
+        "at": 3.4
+      }
+    ]
+  },
+  {
+    "props": {},
+    "lightProps": {},
+    "warmup": 0,
+    "slug": "pricing-table",
+    "duration": 5,
+    "loop": "replay",
+    "frame": "full",
+    "cursor": "auto",
+    "actions": [
+      {
+        "type": "path",
+        "from": 1,
+        "to": 1.9,
+        "points": [
+          [0.5, 0.86],
+          [0.601, 0.3]
+        ],
+        "ease": "out"
+      },
+      {
+        "type": "leave",
+        "at": 3.4
+      }
+    ]
+  },
+  {
+    "props": {},
+    "lightProps": {},
+    "warmup": 0,
+    "slug": "pricing-toggle",
+    "duration": 6,
+    "loop": "replay",
+    "frame": "full",
+    "cursor": "auto",
+    "actions": [
+      {
+        "type": "click",
+        "at": 1.2,
+        "x": 0.549,
+        "y": 0.572
+      },
+      {
+        "type": "click",
+        "at": 3.4,
+        "x": 0.451,
+        "y": 0.572
+      },
+      {
+        "type": "leave",
+        "at": 4.8
+      }
+    ]
+  },
+  {
+    "props": {},
+    "lightProps": {},
+    "warmup": 0,
+    "slug": "pricing-slider",
+    "duration": 6.5,
+    "loop": "replay",
+    "frame": "full",
+    "cursor": "auto",
+    "actions": [
+      {
+        "type": "drag",
+        "from": 1.2,
+        "to": 2.6,
+        "points": [
+          [0.4, 0.55],
+          [0.5, 0.55],
+          [0.62, 0.55]
+        ],
+        "ease": "out"
+      },
+      {
+        "type": "drag",
+        "from": 3.4,
+        "to": 4.2,
+        "points": [
+          [0.62, 0.55],
+          [0.52, 0.55],
+          [0.47, 0.55]
+        ],
+        "ease": "out"
+      },
+      {
+        "type": "leave",
+        "at": 5.2
+      }
+    ]
+  },
+  {
+    "slug": "pricing-stack",
+    "duration": 6,
+    "loop": "replay",
+    "frame": "full",
+    "cursor": "auto",
+    "props": {},
+    "lightProps": {},
+    "warmup": 0,
+    "actions": [
+      {
+        "type": "click",
+        "at": 1.2,
+        "x": 0.407,
+        "y": 0.64
+      },
+      {
+        "type": "path",
+        "from": 2.4,
+        "to": 2.9,
+        "points": [
+          [0.407, 0.64],
+          [0.5, 0.6]
+        ],
+        "ease": "out"
+      },
+      {
+        "type": "click",
+        "at": 3.4,
+        "x": 0.5,
+        "y": 0.6
+      },
+      {
+        "type": "leave",
+        "at": 4.8
+      }
+    ]
+  },
+  {
+    "slug": "pricing-panel",
+    "duration": 6,
+    "loop": "replay",
+    "frame": "full",
+    "cursor": "auto",
+    "props": {},
+    "lightProps": {},
+    "warmup": 0,
+    "actions": [
+      {
+        "type": "click",
+        "at": 1.2,
+        "x": 0.464,
+        "y": 0.211
+      },
+      {
+        "type": "path",
+        "from": 2.2,
+        "to": 2.5,
+        "points": [
+          [0.464, 0.211],
+          [0.16, 0.522]
+        ],
+        "ease": "out"
+      },
+      {
+        "type": "drag",
+        "from": 2.6,
+        "to": 4,
+        "points": [
+          [0.127, 0.522],
+          [0.33, 0.522],
+          [0.43, 0.522]
+        ],
+        "ease": "out"
+      },
+      {
+        "type": "leave",
+        "at": 5.2
+      }
+    ]
+  },
+  {
+    "slug": "border-beam",
+    "duration": 6,
+    "loop": "replay",
+    "frame": "auto",
+    "cursor": "none",
+    "props": {},
+    "lightProps": {},
+    "warmup": 0,
+    "actions": []
+  },
+  {
+    "slug": "bot-avatar",
+    "duration": 6,
+    "loop": "replay",
+    "frame": "auto",
+    "cursor": "none",
+    "props": {},
+    "lightProps": {},
+    "warmup": 0,
+    "actions": []
+  },
+  {
+    "slug": "distortion-wave",
+    "duration": 7,
+    "loop": "replay",
+    "frame": "auto",
+    "cursor": "none",
+    "props": {},
+    "lightProps": {},
+    "warmup": 0,
+    "actions": []
+  },
+  {
+    "slug": "voice-ring",
+    "duration": 6,
+    "loop": "replay",
+    "frame": "auto",
+    "cursor": "none",
+    "props": {},
+    "lightProps": {},
+    "warmup": 0,
+    "actions": []
+  },
+  {
+    "slug": "thinking-orbs",
+    "duration": 6,
+    "loop": "replay",
+    "frame": "auto",
+    "cursor": "none",
+    "props": {},
+    "lightProps": {},
+    "warmup": 0,
+    "actions": []
+  },
+  {
+    "slug": "voice-glow",
+    "duration": 6,
+    "loop": "replay",
+    "frame": "auto",
+    "cursor": "none",
+    "props": {},
+    "lightProps": {},
+    "warmup": 0,
+    "actions": []
   }
 ]

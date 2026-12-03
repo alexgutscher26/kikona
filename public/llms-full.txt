@@ -4,7 +4,7 @@
 
 Each section lists the canonical page, the published usage example, and every prop documented in the live demo. Prop types and defaults are copied from the demo prop table; an em dash means the demo does not document one.
 
-## Text Animations (32)
+## Text Animations (33)
 
 ### Blur Text
 
@@ -436,6 +436,49 @@ import FallingText from './FallingText';
 | wireframes | boolean | false | Outlines each piece to show its physics shape. |
 | className | string | '' | Extra class names for the container. |
 | style | CSSProperties | - | Inline styles for the container. |
+
+### Flip Text
+
+Canonical URL: https://kinora.dev/text-animations/flip-text
+
+Every letter tumbles forward in turn, rolling a fresh face into place.
+
+**Usage**
+
+```jsx
+import FlipText from './FlipText';
+
+<FlipText
+  text="Flip into view"
+  duration={2.2}
+  delay={0}
+  stagger={0.25}
+  loop
+  axis="x"
+  perspective={500}
+  fontSize="clamp(2.5rem, 8vw, 5rem)"
+  fontWeight={800}
+/>
+```
+
+**Props**
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| text | string | "Flip into view" | The text to flip. Every character becomes its own panel. |
+| duration | number | 2.2 | Length of one flip cycle, in seconds. The turn takes the first quarter of it and the letter rests afterwards. |
+| delay | number | 0 | How long every character waits before its first flip, in seconds. |
+| stagger | number | 0.25 | How far the characters trail each other, as a share of duration. Characters flip in a wave from the start of the text to its end. |
+| loop | boolean | true | Keeps the text flipping. Turn it off to play the wave once and hold. |
+| together | boolean | false | Flips every character at the same time instead of staggering them. |
+| axis | "x" \| "y" | "x" | Which way each letter tumbles. "x" rolls it forward, "y" spins it sideways. |
+| separator | string | " " | What the text is split on. Words never break across lines. |
+| perspective | number | 500 | Camera distance for the flip, in px. Lower values look deeper. |
+| fontSize | string \| number | 76 | Font size of the text. Numbers are in px. |
+| fontWeight | string \| number | 800 | Font weight of the text. |
+| color | string | "currentColor" | Colour of the letters. Follows the surrounding text colour by default. |
+| className | string | "" | Extra class names for the root element. |
+| style | CSSProperties | {} | Inline styles for the root element. |
 
 ### Fold Text
 
@@ -1794,7 +1837,7 @@ import WarpText from './WarpText';
 | className | string | "" | Optional class name for the root element. |
 | style | React.CSSProperties | undefined | Optional inline styles for sizing or layout. |
 
-## Animations (35)
+## Animations (36)
 
 ### Animated Content
 
@@ -2169,6 +2212,44 @@ import CursorGrid from './CursorGrid';
 | dpr | number | auto | Maximum device pixel ratio, capped at 2. |
 | className | string | '' | Extra class names for the container. |
 | style | CSSProperties | - | Inline styles for the container. |
+
+### Distortion Wave
+
+Canonical URL: https://kinora.dev/animations/distortion-wave
+
+A colourful wave that carries one screen into the next: the outgoing screen leans toward the trigger, then the front sweeps across with a refracted edge that leaves its colour behind.
+
+**Usage**
+
+```jsx
+import DistortionWave from './DistortionWave';
+
+<DistortionWave
+  revealed={sent}
+  type="vertical"
+  palette="colorful"
+  source={buttonRef}
+  revealedContent={<Sent />}
+>
+  <Draft />
+</DistortionWave>
+```
+
+**Props**
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| children | ReactNode | - | The screen being replaced. It stays in normal flow, so it sizes the component. |
+| revealedContent | ReactNode | - | The screen the wave carries in. It is clipped to the front and stays interactive. |
+| overlay | ReactNode | - | Content pinned above both screens, such as the trigger that starts the wave. |
+| revealed | boolean | false | Shows the incoming screen. Changing it plays the wave in either direction. |
+| type | 'vertical' \| 'horizontal' \| 'center' | 'vertical' | Travel direction. Center sends a ring out from the source in every direction. |
+| palette | 'colorful' \| 'ocean' \| 'sunset' \| 'green' \| 'mono' | 'colorful' | Colours the wave front leaves along the edge it crosses. |
+| source | RefObject \| { x, y, w, h } | - | Where the wave leaves from: a ref to an element, or a rect in 0–1 fractions of the box. Defaults to the edge nearest the direction. |
+| duration | number | 1.1 | Seconds for the wave to cross, in either direction. |
+| anticipation | number | 0.12 | Fraction of the duration the outgoing screen spends leaning toward the source before the wave leaves. 0 skips the pull. |
+| className | string | "" | Extra classes for the wrapper. |
+| style | CSSProperties | - | Inline styles for the wrapper. |
 
 ### Dither Veil
 
@@ -6348,7 +6429,7 @@ import WebThreads from './WebThreads';
 | className | string | '' | Extra class names for the container. |
 | style | CSSProperties | - | Inline styles for the container. |
 
-## Components (39)
+## Components (41)
 
 ### Animated List
 
@@ -6527,6 +6608,41 @@ import Badge from './Badge';
 | icon | ReactNode | — | Glyph shown before the label, sized to the text. |
 | className | string | '' | Extra classes for the badge. |
 | style | CSSProperties | - | Inline styles for the badge. |
+
+### Border Beam
+
+Canonical URL: https://kinora.dev/components/border-beam
+
+An arc of light that circles the border of any card, panel or button, with an optional outer glow.
+
+**Usage**
+
+```jsx
+import BorderBeam from './BorderBeam';
+
+<BorderBeam
+  size="small"
+  duration={6}
+  borderRadius={14}
+  colors={['#b46bff', '#66d9ff', '#ff8ec9']}
+>
+  <button className="my-button">Get started</button>
+</BorderBeam>
+```
+
+**Props**
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| children | ReactNode | - | The card, panel or button the beam wraps. |
+| className | string | "" | Extra classes for the wrapper. |
+| active | boolean | true | Pauses the animation in place when turned off. |
+| size | 'line' \| 'small' \| 'large' | 'line' | Width of the lit border in px (1, 1.5 or 3). |
+| variant | 'rotate' \| 'pulse' | 'rotate' | Rotate circles the arc; pulse fades the whole border in and out. |
+| colors | string[] | [...] | Colours the arc runs through, spread along its length. |
+| duration | number | 6 | Seconds for one full turn of the arc. |
+| borderRadius | number | 16 | Corner radius in px; match the content so the ring hugs its corners. |
+| glow | boolean | true | Adds the soft light that bleeds just outside the border. |
 
 ### Border Glow
 
@@ -8036,6 +8152,41 @@ import Shape from './Shape';
 | className | string | '' | Extra classes for the wrapper. |
 | style | CSSProperties | - | Inline styles merged into the wrapper. |
 
+### Share Sheet
+
+Canonical URL: https://kinora.dev/components/share-sheet
+
+A share dialog with copy-link feedback, social destinations, an optional message and a downloadable QR code, all generated in the browser.
+
+**Usage**
+
+```jsx
+import ShareSheet from './ShareSheet';
+
+<ShareSheet
+  url="https://your-site.example/story"
+  title="A story worth sharing"
+  variant="message"
+  theme="auto"
+  triggerLabel="Share"
+  onShare={({ channel, url, message }) => console.log(channel, url, message)}
+/>
+```
+
+**Props**
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| url | string | "https://kinora.dev/components/share-sheet" | The public http(s) link that gets shared, copied and encoded into the QR code. |
+| title | string | "Share this page" | Title used for the native share sheet and as the default message. |
+| triggerLabel | string | "Share" | Text on the button that opens the sheet. |
+| variant | "default" \| "message" \| "compact" | "default" | Sheet layout. "message" adds an optional message field above the destinations, "compact" turns the open sheet into a floating pill of icons. |
+| theme | "auto" \| "dark" \| "light" | "auto" | Follows the page theme by default, or forces one of the two palettes. |
+| initialOpen | boolean | false | Opens the sheet as soon as it mounts. |
+| onShare | (event) => void | - | Called with the channel, URL and message whenever a share action starts. |
+| className | string | "" | Extra class names for the root element. |
+| style | CSSProperties | {} | Inline styles for the root element. |
+
 ### Specular Button
 
 Canonical URL: https://kinora.dev/components/specular-button
@@ -8502,6 +8653,269 @@ import UsageMeter from './UsageMeter';
 | theme | 'dark' \| 'light' | 'dark' | Palette for the card, track, legend and status pill. |
 | className | string | '' | Extra classes for the root. |
 | style | CSSProperties | - | Inline styles for the root. |
+
+## Buttons (6)
+
+### Aurora Button
+
+Canonical URL: https://kinora.dev/buttons/aurora-button
+
+Pill button with a slow aurora of colour drifting behind the label, a bloom that follows the pointer and a soft ripple on click.
+
+**Usage**
+
+```jsx
+import AuroraButton from './AuroraButton';
+
+<AuroraButton
+  size="md"
+  radius={999}
+  colorA="#8b5cf6"
+  colorB="#22d3ee"
+  colorC="#f472b6"
+  baseColor="#0b0b12"
+  textColor="#f8fafc"
+  speed={9}
+  glow
+  onClick={() => generate()}
+>
+  Generate with Aurora
+</AuroraButton>
+```
+
+**Props**
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| children | ReactNode | "Aurora" | Button label. |
+| size | "sm" \| "md" \| "lg" | "md" | Height, padding and font size preset. |
+| radius | number | 999 | Corner radius in pixels. |
+| colorA | string | "#8b5cf6" | First colour in the drifting aurora. |
+| colorB | string | "#22d3ee" | Second colour in the aurora and the focus ring. |
+| colorC | string | "#f472b6" | Third colour in the aurora. |
+| baseColor | string | "#0b0b12" | Solid body colour under the aurora. |
+| textColor | string | "#f8fafc" | Label colour. |
+| speed | number | 9 | Seconds for the aurora to complete one turn. |
+| glow | boolean | true | Soft coloured glow around the button on hover. |
+| disabled | boolean | false | Dims the button and ignores input. |
+| onClick | () => void | - | Called on click, after the ripple starts. |
+| className | string | "" | Extra classes for the button. |
+
+### Beam Button
+
+Canonical URL: https://kinora.dev/buttons/beam-button
+
+Dark pill wrapped in a two-tone beam that orbits the border, with a glow on hover and any radius or speed.
+
+**Usage**
+
+```jsx
+import BeamButton from './BeamButton';
+
+<BeamButton
+  size="md"
+  radius={999}
+  colorA="#8b5cf6"
+  colorB="#22d3ee"
+  background="#0b0b12"
+  textColor="#f8fafc"
+  speed={3.2}
+  glow
+  onClick={() => ship()}
+>
+  Ship it
+</BeamButton>
+```
+
+**Props**
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| children | ReactNode | "Beam" | Button label. |
+| size | "sm" \| "md" \| "lg" | "md" | Height, padding and font size preset. |
+| radius | number | 999 | Corner radius in pixels. |
+| colorA | string | "#8b5cf6" | First colour of the travelling beam. |
+| colorB | string | "#22d3ee" | Second colour of the beam and the focus ring. |
+| background | string | "#0b0b12" | Fill colour inside the 2px beam border. |
+| textColor | string | "#f8fafc" | Label colour. |
+| speed | number | 3.2 | Seconds for the beam to complete one orbit. |
+| glow | boolean | true | Coloured glow on hover. |
+| disabled | boolean | false | Dims the button and ignores input. |
+| onClick | () => void | - | Called on click. |
+| className | string | "" | Extra classes for the button. |
+
+### Magnetic Button
+
+Canonical URL: https://kinora.dev/buttons/magnetic-button
+
+Button that eases toward the cursor with a spring, drifts its label the other way and settles back when the pointer leaves.
+
+**Usage**
+
+```jsx
+import MagneticButton from './MagneticButton';
+
+<MagneticButton
+  size="md"
+  radius={14}
+  strength={18}
+  background="#f8fafc"
+  textColor="#0b0b12"
+  hoverBackground="#ffffff"
+  onClick={() => open()}
+>
+  Pull me closer
+</MagneticButton>
+```
+
+**Props**
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| children | ReactNode | "Magnetic" | Button label. |
+| size | "sm" \| "md" \| "lg" | "md" | Height, padding and font size preset. |
+| radius | number | 14 | Corner radius in pixels. |
+| strength | number | 18 | Maximum pull toward the cursor, in pixels, at the edge of the button. |
+| background | string | "#f8fafc" | Button body colour. |
+| textColor | string | "#0b0b12" | Label and focus ring colour. |
+| hoverBackground | string | "#ffffff" | Body colour on hover. |
+| disabled | boolean | false | Dims the button and ignores input. |
+| onClick | () => void | - | Called on click. |
+| className | string | "" | Extra classes for the button. |
+
+### Morph Button
+
+Canonical URL: https://kinora.dev/buttons/morph-button
+
+Action button that morphs its width from idle to a spinner and then a drawn tick, with callbacks for the completed action.
+
+**Usage**
+
+```jsx
+import MorphButton from './MorphButton';
+
+<MorphButton
+  size="md"
+  radius={999}
+  background="#111118"
+  textColor="#f8fafc"
+  accentColor="#8b5cf6"
+  loadingDuration={1600}
+  successHold={1200}
+  onAction={() => createProject()}
+>
+  Generate
+</MorphButton>
+```
+
+**Props**
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| children | ReactNode | "Generate" | Label in the idle state. |
+| loadingLabel | ReactNode | "Working" | Label while the spinner runs. |
+| successLabel | ReactNode | "Done" | Label with the drawn tick. |
+| size | "sm" \| "md" \| "lg" | "md" | Height and font size preset. |
+| radius | number | 999 | Corner radius in pixels. |
+| background | string | "#111118" | Button body colour. |
+| textColor | string | "#f8fafc" | Label colour. |
+| accentColor | string | "#8b5cf6" | Spinner, tick, loading ring, success tint and focus ring. |
+| loadingDuration | number | 1600 | Milliseconds the loading state lasts before success. |
+| successHold | number | 1200 | Milliseconds the success state stays before returning to idle. |
+| disabled | boolean | false | Dims the button and ignores input. |
+| onAction | () => void | - | Called once when loading completes, as the success state begins. |
+| className | string | "" | Extra classes for the button. |
+
+### Slice Button
+
+Canonical URL: https://kinora.dev/buttons/slice-button
+
+Button whose label splits into two halves that slide apart on hover, revealing a tinted lower half, a centre rule and a nudging arrow.
+
+**Usage**
+
+```jsx
+import SliceButton from './SliceButton';
+
+<SliceButton
+  size="md"
+  radius={12}
+  background="#0b0b12"
+  textColor="#f8fafc"
+  accentColor="#c4b5fd"
+  arrow
+  onClick={() => openRelease()}
+>
+  View the release
+</SliceButton>
+```
+
+**Props**
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| children | ReactNode | "Split" | Button label. |
+| size | "sm" \| "md" \| "lg" | "md" | Height, padding and font size preset. |
+| radius | number | 12 | Corner radius in pixels. |
+| background | string | "#0b0b12" | Button body colour. |
+| textColor | string | "#f8fafc" | Top half of the label. |
+| accentColor | string | "#c4b5fd" | Bottom half of the label, the centre rule and the focus ring. |
+| arrow | boolean | true | Trailing arrow that nudges forward on hover. |
+| disabled | boolean | false | Dims the button and ignores input. |
+| onClick | () => void | - | Called on click. |
+| className | string | "" | Extra classes for the button. |
+
+### Social Flip Button
+
+Canonical URL: https://kinora.dev/buttons/social-flip-button
+
+Row of social tiles that flip from a letter to the platform icon in sequence on hover, with tooltips and travelling edge lines.
+
+**Usage**
+
+```jsx
+import SocialFlipButton from './SocialFlipButton';
+
+<SocialFlipButton
+  items={[
+    { platform: 'github', href: 'https://github.com' },
+    { platform: 'x', href: 'https://x.com' },
+    { platform: 'linkedin', href: 'https://www.linkedin.com' },
+    { platform: 'email', href: 'mailto:hello@example.com' }
+  ]}
+  size={44}
+  radius={12}
+  gap={8}
+  stagger={80}
+  flipDuration={650}
+  labels
+  surfaceColor="#ffffff"
+  frontColor="#f4f4f5"
+  frontTextColor="#18181b"
+  backColor="#111118"
+  backTextColor="#ffffff"
+  accentColor="#8b5cf6"
+/>
+```
+
+**Props**
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| items | SocialItem[] | - | Tiles to render, each with a platform, optional label or letter, and an href or onClick. Defaults to GitHub, X, LinkedIn, Instagram, Facebook, Email and YouTube. |
+| size | number | 44 | Tile width and height in pixels. |
+| radius | number | 12 | Tile corner radius in pixels. |
+| gap | number | 8 | Space between tiles in pixels. |
+| stagger | number | 80 | Milliseconds added per tile before its flip starts, so the row flips in sequence. |
+| flipDuration | number | 650 | Milliseconds one tile takes to turn over. |
+| labels | boolean | true | Platform tooltip above the tile on hover or focus. |
+| surfaceColor | string | "#ffffff" | Card colour behind the tiles. |
+| frontColor | string | "#f4f4f5" | Face shown before the flip. |
+| frontTextColor | string | "#18181b" | Letter on the front face. |
+| backColor | string | "#111118" | Face shown after the flip and the tooltip. |
+| backTextColor | string | "#ffffff" | Icon on the back face and tooltip text. |
+| accentColor | string | "#8b5cf6" | Card border, the travelling edge lines and the focus ring. |
+| className | string | "" | Extra classes for the card. |
 
 ## Navigation (9)
 
@@ -9798,7 +10212,7 @@ const items = [
 | className | string | '' | Extra class names for the grid. |
 | style | CSSProperties | - | Inline styles for the grid. |
 
-## Agents (8)
+## Agents (10)
 
 ### Agent Activity Feed
 
@@ -10011,6 +10425,38 @@ import AgentUsageCard from './AgentUsageCard';
 | className | string | '' | Additional class name applied to the outer section. |
 | style | CSSProperties | - | Inline styles for the outer section. |
 
+### Bot Avatar
+
+Canonical URL: https://kinora.dev/agents/bot-avatar
+
+Canvas-drawn plush bot avatars for AI agents: eighteen shapes with living faces that look around, hop while they work and doze off between tasks.
+
+**Usage**
+
+```jsx
+import BotAvatar from './BotAvatar';
+
+<BotAvatar
+  type="clover"
+  state="working"
+  size={96}
+  color="#c6b5ff"
+/>
+```
+
+**Props**
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| type | 'clover' \| 'flower' \| … | 'clover' | Silhouette of the bot: one of eighteen shapes from clover to puddle. |
+| state | 'idle' \| 'working' \| 'sleeping' | 'idle' | Idle looks around and blinks, working hops, sleeping dozes off with floating z’s. |
+| size | number | 96 | Rendered size in pixels, square. |
+| color | string | '#c6b5ff' | Plush colour; shading is derived from it. |
+| shading | 'fabric' \| 'plastic' \| 'flat' | 'fabric' | Fabric adds a fuzzy felt edge, plastic a crisp gloss, flat a solid fill. |
+| speed | number | 1 | Animation speed multiplier. |
+| paused | boolean | false | Freezes the bot on a single frame. |
+| className | string | '' | Extra classes for the wrapper. |
+
 ### Capability Matrix
 
 Canonical URL: https://kinora.dev/agents/capability-matrix
@@ -10213,6 +10659,279 @@ import RealtimeVoice from './RealtimeVoice';
 | theme | 'dark' \| 'light' | 'dark' | Card theme. |
 | className | string | '' | Additional classes for the outer container. |
 | style | CSSProperties | - | Inline styles for the outer container. |
+
+### Voice Ring
+
+Canonical URL: https://kinora.dev/agents/voice-ring
+
+A ring of light for voice interfaces: a glassy spectrum that bends with the level, takes the colour of how it feels and leans toward whoever is speaking. Mono turns two grey loops into a turning globe.
+
+**Usage**
+
+```jsx
+import VoiceRing from './VoiceRing';
+
+<VoiceRing
+  type="ring"
+  state="listening"
+  size={240}
+  level={() => microphoneLevel}
+  emotion="neutral"
+/>
+```
+
+**Props**
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| type | 'ring' \| 'mono' | 'ring' | Ring is the glassy spectrum; mono is two loops of grey tube that open into a globe. |
+| state | 'idle' \| 'listening' \| 'speaking' \| 'processing' | 'listening' | Idle and processing hold a low level; listening and speaking follow the voice. |
+| size | number | 240 | Width and height of the canvas in pixels. |
+| level | number \| (() => number) \| null | - | Voice amplitude from 0 to 1, or a getter read every frame. Leave empty for a built-in demo voice. |
+| emotion | 'neutral' \| 'positive' \| 'negative' | 'neutral' | Colour family the light takes. Positive runs green, negative runs red and orange. |
+| lean | number | 0.9 | How far the ring leans toward the speaker, from 0 to 1. The lean follows the level. |
+| direction | number | 0 | Angle in degrees the lean points to, measured from the centre of the stage. |
+| rings | number | 6 | Concentric bands in the ring, or tube loops in mono. |
+| gap | number | 0.02 | Spacing between bands as a fraction of size. |
+| halo | number | 0.5 | Strength of the soft glow around the light, from 0 to 1. |
+| paused | boolean | false | Freezes the animation on the current frame. |
+| className | string | "" | Extra classes for the wrapper. |
+| style | CSSProperties | - | Inline styles for the wrapper. |
+
+## Pricing (6)
+
+### Pricing Card
+
+Canonical URL: https://kinora.dev/pricing/pricing-card
+
+A single plan card with a large price, feature checklist and accent button, plus an optional badge and recommended ring.
+
+**Usage**
+
+```jsx
+import PricingCard from './PricingCard';
+
+<PricingCard
+  plan="Pro"
+  price={24}
+  period="month"
+  features={['Unlimited projects', 'Custom domains', 'Priority support']}
+  ctaLabel="Start free trial"
+  featured
+  accent="#8b5cf6"
+  onSelect={({ plan, price }) => console.log(plan, price)}
+/>
+```
+
+**Props**
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| plan | string | "Pro" | Plan name shown above the price. |
+| price | number | 24 | Amount charged for the billing period. |
+| currency | string | "$" | Currency symbol printed before the amount. |
+| period | string | "month" | Billing period printed after the amount. |
+| description | string | "For teams that ship every week and need room to grow." | One line under the plan name. |
+| features | string[] | ["Unlimited projects", "Custom domains", "Priority support"] | Checklist rendered below the button. |
+| ctaLabel | string | "Start free trial" | Primary button label. |
+| badge | string | "Most popular" | Pill in the top right; pass an empty string to hide it. |
+| featured | boolean | false | Removes the badge and adds an accent ring and glow for the recommended plan. |
+| accent | string | "#8b5cf6" | Any CSS colour: button, ring, checks and the top glow. |
+| theme | "auto" \| "dark" \| "light" | "auto" | Follows the page theme, or forces one of the two palettes. |
+| onSelect | (plan) => void | - | Called with { plan, price, period } when the button is pressed. |
+| className | string | "" | Extra classes for the root element. |
+| style | CSSProperties | {} | Inline styles for the root element. |
+
+### Pricing Panel
+
+Canonical URL: https://kinora.dev/pricing/pricing-panel
+
+A two-card pricing panel: plan card with a monthly/yearly toggle, an events slider and a feature grid beside a done-for-you add-on.
+
+**Usage**
+
+```jsx
+import PricingPanel from './PricingPanel';
+
+<PricingPanel
+  plan="Pro"
+  usageLabel="pageviews"
+  usageMax={20000000}
+  usageDefault={2000000}
+  onPeriodChange={period => console.log(period)}
+  onUsageChange={value => console.log(value)}
+/>
+```
+
+**Props**
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| plan | string | "Pro" | Plan name in the card header. |
+| description | string | "A single plan built for businesses of all sizes, with no locked functionality or complicated tiers." | Sentence under the toggle. |
+| monthlyLabel | string | "Monthly" | Label of the monthly option. |
+| yearlyLabel | string | "Yearly" | Label of the yearly option. |
+| yearlyNote | string | "2 months free" | Note shown under the toggle while yearly is on. |
+| initialPeriod | "monthly" \| "yearly" | "monthly" | Option selected on mount. |
+| usageLabel | string | "pageviews" | Noun above the usage slider. |
+| usageMax | number | 20000000 | Highest value the slider can reach. |
+| usageDefault | number | 2000000 | Value the slider starts on. |
+| usageContact | string | "Contact us" | Label shown next to the value at the maximum. |
+| features | Array<{ label, icon }> | 8 features | Feature rows, two per line. Icons: retention, api, revenue, block, profiles, sites, support, bot. |
+| ctaLabel | string | "Start your free 7-day trial" | Label of the plan button. |
+| addon | { title, description, note, price, features } \| null | done-for-you | Content of the second card. Pass null to hide it. |
+| accent | string | "#38bdf8" | Any CSS colour: toggle, slider and buttons. |
+| theme | "auto" \| "dark" \| "light" | "auto" | Follows the page theme, or forces one of the two palettes. |
+| onPeriodChange | (period) => void | - | Called with "monthly" or "yearly" when the toggle changes. |
+| onUsageChange | (value) => void | - | Called with the new value while the usage slider moves. |
+| onPrimary | () => void | - | Called when the plan button is pressed. |
+| onAddon | () => void | - | Called when the add-on button is pressed. |
+| className | string | "" | Extra classes for the root element. |
+| style | CSSProperties | {} | Inline styles for the root element. |
+
+### Pricing Slider
+
+Canonical URL: https://kinora.dev/pricing/pricing-slider
+
+A usage-based pricing slider: choose seats or events and watch the workspace fee plus per-unit total update as it moves.
+
+**Usage**
+
+```jsx
+import PricingSlider from './PricingSlider';
+
+<PricingSlider
+  plan="Team"
+  basePrice={29}
+  perUnit={6}
+  maxUnits={50}
+  defaultUnits={10}
+  unitLabel="seat"
+  onChange={({ units, total }) => console.log(units, total)}
+/>
+```
+
+**Props**
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| plan | string | "Team" | Plan name above the amount. |
+| basePrice | number | 29 | Flat workspace fee added to every total. |
+| perUnit | number | 6 | Price added for each unit on the slider. |
+| maxUnits | number | 50 | Highest value the slider can reach. |
+| defaultUnits | number | 10 | Units the slider starts on. |
+| unitLabel | string | "seat" | Noun used for the count, the rate and the label. |
+| currency | string | "$" | Currency symbol printed before each amount. |
+| accent | string | "#8b5cf6" | Any CSS colour: track fill, thumb and count. |
+| theme | "auto" \| "dark" \| "light" | "auto" | Follows the page theme, or forces one of the two palettes. |
+| onChange | (change) => void | - | Called with { units, total } while the slider moves. |
+| className | string | "" | Extra classes for the root element. |
+| style | CSSProperties | {} | Inline styles for the root element. |
+
+### Pricing Stack
+
+Canonical URL: https://kinora.dev/pricing/pricing-stack
+
+A fanned deck of three plan cards that spreads on hover, keeps the chosen plan selected and marks the recommended one.
+
+**Usage**
+
+```jsx
+import PricingStack from './PricingStack';
+
+<PricingStack
+  plans={[
+    { name: 'Solo', price: 9, features: ['1 project'] },
+    { name: 'Studio', price: 29, featured: true, features: ['Unlimited projects'] },
+    { name: 'Agency', price: 89, features: ['Team seats'] }
+  ]}
+  accent="#8b5cf6"
+  onSelect={(plan) => console.log(plan.name)}
+/>
+```
+
+**Props**
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| plans | Plan[] | 3 plans | Cards in the deck, back to front: { name, price, period, featured, features }. The first three entries are used; the featured plan starts selected and sits in the middle. |
+| currency | string | "$" | Currency symbol printed before each price. |
+| accent | string | "#8b5cf6" | Any CSS colour: selected ring, check mark and feature bullets. |
+| theme | "auto" \| "dark" \| "light" | "auto" | Follows the page theme, or forces one of the two palettes. |
+| onSelect | (plan) => void | - | Called with the full plan object when a card is chosen. |
+| className | string | "" | Extra classes for the root element. |
+| style | CSSProperties | {} | Inline styles for the root element. |
+
+### Pricing Table
+
+Canonical URL: https://kinora.dev/pricing/pricing-table
+
+A plan comparison table that builds its feature rows from every plan, with a highlighted recommended column and check marks.
+
+**Usage**
+
+```jsx
+import PricingTable from './PricingTable';
+
+<PricingTable
+  plans={[
+    { name: 'Starter', price: 0, features: ['3 projects', 'Community support'] },
+    { name: 'Pro', price: 24, featured: true, features: ['Unlimited projects', 'Priority support'] }
+  ]}
+  ctaLabel="Choose plan"
+  accent="#8b5cf6"
+  onSelect={(plan) => console.log(plan.name)}
+/>
+```
+
+**Props**
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| plans | Plan[] | 3 plans | One entry per column: { name, price, period, featured, features }. The body rows are the union of every plan features list, so a plan shows a check where it owns a row. |
+| currency | string | "$" | Currency symbol printed before each price. |
+| ctaLabel | string | "Choose plan" | Label on every plan button. |
+| accent | string | "#8b5cf6" | Any CSS colour: the highlighted column, checks and button glow. |
+| theme | "auto" \| "dark" \| "light" | "auto" | Follows the page theme, or forces one of the two palettes. |
+| onSelect | (plan) => void | - | Called with the full plan object when a button is pressed. |
+| className | string | "" | Extra classes for the root element. |
+| style | CSSProperties | {} | Inline styles for the root element. |
+
+### Pricing Toggle
+
+Canonical URL: https://kinora.dev/pricing/pricing-toggle
+
+A monthly and yearly billing switch that rolls the price to the new amount and reveals a saving pill when the year is selected.
+
+**Usage**
+
+```jsx
+import PricingToggle from './PricingToggle';
+
+<PricingToggle
+  plan="Pro"
+  monthlyPrice={19}
+  yearlyPrice={15}
+  savingLabel="Save 20%"
+  onChange={({ period, price }) => console.log(period, price)}
+/>
+```
+
+**Props**
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| plan | string | "Pro" | Plan name above the price. |
+| monthlyPrice | number | 19 | Price per month when billed monthly. |
+| yearlyPrice | number | 15 | Effective price per month when billed yearly. |
+| currency | string | "$" | Currency symbol printed before the amount. |
+| savingLabel | string | "Save 20%" | Pill that appears while the yearly period is active. |
+| initialPeriod | "monthly" \| "yearly" | "monthly" | Period the switch starts on. |
+| accent | string | "#8b5cf6" | Any CSS colour: thumb, pill and amount glow. |
+| theme | "auto" \| "dark" \| "light" | "auto" | Follows the page theme, or forces one of the two palettes. |
+| onChange | (change) => void | - | Called with { period, price } when the switch changes. |
+| className | string | "" | Extra classes for the root element. |
+| style | CSSProperties | {} | Inline styles for the root element. |
 
 ## Micro (33)
 

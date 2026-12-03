@@ -7,6 +7,7 @@ import {
   Motion01Icon,
   MousePointerClickIcon,
   PuzzleIcon,
+  SaleTag01Icon,
   TextFontIcon
 } from '@hugeicons/core-free-icons';
 import { CornerDownLeft, Search } from 'lucide-react';
@@ -24,7 +25,7 @@ export const SLIDERS = [
 export const QUICK_START_STEPS = [
   {
     title: 'Find a component',
-    description: 'Browse five categories or search for the effect you have in mind.',
+    description: 'Browse six categories or search for the effect you have in mind.',
     visual: (
       <>
         <span className="docs-qs-field">
@@ -78,6 +79,10 @@ export const CATEGORY_DETAILS = {
     icon: PuzzleIcon,
     description: 'Carousels, galleries, cards, menus and docks with the motion built in.'
   },
+  Pricing: {
+    icon: SaleTag01Icon,
+    description: 'Plan cards, comparison tables, billing toggles and usage sliders for pricing pages.'
+  },
   Micro: {
     icon: MousePointerClickIcon,
     description: 'Small interactive pieces like toggles, sliders, buttons and loaders.'
@@ -121,7 +126,7 @@ export const PRINCIPLES = [
   </p>
 
 <p className="docs-paragraph docs-intro-sublead">
-  There are {TOTAL_COMPONENTS} of them across five categories. Tune any of them in a live preview, then install the
+  There are {TOTAL_COMPONENTS} of them across six categories. Tune any of them in a live preview, then install the
   exact version your project uses.
 </p>
 
@@ -153,7 +158,7 @@ export const PRINCIPLES = [
 
 <h2 className="docs-section-title">What&apos;s inside</h2>
 
-<p className="docs-paragraph">Every component belongs to one of five categories. Open one to browse it.</p>
+<p className="docs-paragraph">Every component belongs to one of six categories. Open one to browse it.</p>
 
 <div className="docs-intro-cats">
   {LIBRARY.map(category => (

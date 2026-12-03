@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
+  <channel>
+    <title>Kinora pricing changelog</title>
+    <link>https://kinora.dev/c/pricing</link>
+    <description>New and updated Kinora pricing.</description>
+    <language>en-us</language>
+    <lastBuildDate>Tue, 01 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <atom:link href="https://kinora.dev/rss/pricing.xml" rel="self" type="application/rss+xml" />
+    <image>
+      <url>https://kinora.dev/og.jpg</url>
+      <title>Kinora pricing changelog</title>
+      <link>https://kinora.dev/c/pricing</link>
+    </image>
+    <item>
+      <title>New: Pricing Card</title>
+      <link>https://kinora.dev/pricing/pricing-card</link>
+      <guid isPermaLink="false">kinora:Pricing/PricingCard@added</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pricing</category>
+      <description>A single plan card with a large price, feature checklist and accent button, plus an optional badge and recommended ring.</description>
+      <enclosure url="https://kinora.dev/og/pricing/pricing-card.jpg" length="43485" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/pricing/pricing-card.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>New: Pricing Panel</title>
+      <link>https://kinora.dev/pricing/pricing-panel</link>
+      <guid isPermaLink="false">kinora:Pricing/PricingPanel@added</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pricing</category>
+      <description>A two-card pricing panel: plan card with a monthly/yearly toggle, an events slider and a feature grid beside a done-for-you add-on.</description>
+      <enclosure url="https://kinora.dev/og/pricing/pricing-panel.jpg" length="66741" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/pricing/pricing-panel.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>New: Pricing Slider</title>
+      <link>https://kinora.dev/pricing/pricing-slider</link>
+      <guid isPermaLink="false">kinora:Pricing/PricingSlider@added</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pricing</category>
+      <description>A usage-based pricing slider: choose seats or events and watch the workspace fee plus per-unit total update as it moves.</description>
+      <enclosure url="https://kinora.dev/og/pricing/pricing-slider.jpg" length="40584" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/pricing/pricing-slider.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>New: Pricing Stack</title>
+      <link>https://kinora.dev/pricing/pricing-stack</link>
+      <guid isPermaLink="false">kinora:Pricing/PricingStack@added</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pricing</category>
+      <description>A fanned deck of three plan cards that spreads on hover, keeps the chosen plan selected and marks the recommended one.</description>
+      <enclosure url="https://kinora.dev/og/pricing/pricing-stack.jpg" length="47068" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/pricing/pricing-stack.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>New: Pricing Table</title>
+      <link>https://kinora.dev/pricing/pricing-table</link>
+      <guid isPermaLink="false">kinora:Pricing/PricingTable@added</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pricing</category>
+      <description>A plan comparison table that builds its feature rows from every plan, with a highlighted recommended column and check marks.</description>
+      <enclosure url="https://kinora.dev/og/pricing/pricing-table.jpg" length="51085" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/pricing/pricing-table.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>New: Pricing Toggle</title>
+      <link>https://kinora.dev/pricing/pricing-toggle</link>
+      <guid isPermaLink="false">kinora:Pricing/PricingToggle@added</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Pricing</category>
+      <description>A monthly and yearly billing switch that rolls the price to the new amount and reveals a saving pill when the year is selected.</description>
+      <enclosure url="https://kinora.dev/og/pricing/pricing-toggle.jpg" length="39226" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/pricing/pricing-toggle.jpg" medium="image" type="image/jpeg" />
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,12 @@
+.bot-avatar {
+  display: inline-flex;
+  flex: none;
+  line-height: 0;
+  vertical-align: middle;
+}
+
+.bot-avatar__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}

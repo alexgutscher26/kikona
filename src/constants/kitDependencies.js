@@ -111,6 +111,12 @@ export const kitDependencies = {
     "TS-CSS": [],
     "TS-TW": []
   },
+  "AuroraButton": {
+    "JS-CSS": [],
+    "JS-TW": [],
+    "TS-CSS": [],
+    "TS-TW": []
+  },
   "AvatarStack": {
     "JS-CSS": [
       "motion@^12.23.12"
@@ -132,6 +138,12 @@ export const kitDependencies = {
     "TS-TW": []
   },
   "Ballpit": {
+    "JS-CSS": [],
+    "JS-TW": [],
+    "TS-CSS": [],
+    "TS-TW": []
+  },
+  "BeamButton": {
     "JS-CSS": [],
     "JS-TW": [],
     "TS-CSS": [],
@@ -187,7 +199,19 @@ export const kitDependencies = {
       "motion@^12.23.12"
     ]
   },
+  "BorderBeam": {
+    "JS-CSS": [],
+    "JS-TW": [],
+    "TS-CSS": [],
+    "TS-TW": []
+  },
   "BorderGlow": {
+    "JS-CSS": [],
+    "JS-TW": [],
+    "TS-CSS": [],
+    "TS-TW": []
+  },
+  "BotAvatar": {
     "JS-CSS": [],
     "JS-TW": [],
     "TS-CSS": [],
@@ -511,6 +535,12 @@ export const kitDependencies = {
     "TS-CSS": [],
     "TS-TW": []
   },
+  "DistortionWave": {
+    "JS-CSS": [],
+    "JS-TW": [],
+    "TS-CSS": [],
+    "TS-TW": []
+  },
   "DitherVeil": {
     "JS-CSS": [
       "ogl@^1.0.11"
@@ -690,6 +720,12 @@ export const kitDependencies = {
     ]
   },
   "FlickeringGrid": {
+    "JS-CSS": [],
+    "JS-TW": [],
+    "TS-CSS": [],
+    "TS-TW": []
+  },
+  "FlipText": {
     "JS-CSS": [],
     "JS-TW": [],
     "TS-CSS": [],
@@ -1115,6 +1151,12 @@ export const kitDependencies = {
     "TS-CSS": [],
     "TS-TW": []
   },
+  "MagneticButton": {
+    "JS-CSS": [],
+    "JS-TW": [],
+    "TS-CSS": [],
+    "TS-TW": []
+  },
   "MagnetLines": {
     "JS-CSS": [],
     "JS-TW": [],
@@ -1216,6 +1258,12 @@ export const kitDependencies = {
       "@react-three/fiber@^9.3.0",
       "three@^0.180.0"
     ]
+  },
+  "MorphButton": {
+    "JS-CSS": [],
+    "JS-TW": [],
+    "TS-CSS": [],
+    "TS-TW": []
   },
   "OptionWheel": {
     "JS-CSS": [],
@@ -1330,6 +1378,42 @@ export const kitDependencies = {
     "TS-TW": []
   },
   "PointerHighlight": {
+    "JS-CSS": [],
+    "JS-TW": [],
+    "TS-CSS": [],
+    "TS-TW": []
+  },
+  "PricingCard": {
+    "JS-CSS": [],
+    "JS-TW": [],
+    "TS-CSS": [],
+    "TS-TW": []
+  },
+  "PricingPanel": {
+    "JS-CSS": [],
+    "JS-TW": [],
+    "TS-CSS": [],
+    "TS-TW": []
+  },
+  "PricingSlider": {
+    "JS-CSS": [],
+    "JS-TW": [],
+    "TS-CSS": [],
+    "TS-TW": []
+  },
+  "PricingStack": {
+    "JS-CSS": [],
+    "JS-TW": [],
+    "TS-CSS": [],
+    "TS-TW": []
+  },
+  "PricingTable": {
+    "JS-CSS": [],
+    "JS-TW": [],
+    "TS-CSS": [],
+    "TS-TW": []
+  },
+  "PricingToggle": {
     "JS-CSS": [],
     "JS-TW": [],
     "TS-CSS": [],
@@ -1627,6 +1711,20 @@ export const kitDependencies = {
       "vgpu@^0.3.1"
     ]
   },
+  "ShareSheet": {
+    "JS-CSS": [
+      "qrcode-generator@^2.0.4"
+    ],
+    "JS-TW": [
+      "qrcode-generator@^2.0.4"
+    ],
+    "TS-CSS": [
+      "qrcode-generator@^2.0.4"
+    ],
+    "TS-TW": [
+      "qrcode-generator@^2.0.4"
+    ]
+  },
   "ShinyText": {
     "JS-CSS": [],
     "JS-TW": [],
@@ -1677,6 +1775,12 @@ export const kitDependencies = {
     "TS-CSS": [],
     "TS-TW": []
   },
+  "SliceButton": {
+    "JS-CSS": [],
+    "JS-TW": [],
+    "TS-CSS": [],
+    "TS-TW": []
+  },
   "SlideCommit": {
     "JS-CSS": [
       "@hugeicons/core-free-icons@^4.3.3",
@@ -1722,6 +1826,12 @@ export const kitDependencies = {
     ]
   },
   "SloshGauge": {
+    "JS-CSS": [],
+    "JS-TW": [],
+    "TS-CSS": [],
+    "TS-TW": []
+  },
+  "SocialFlipButton": {
     "JS-CSS": [],
     "JS-TW": [],
     "TS-CSS": [],
@@ -2114,6 +2224,12 @@ export const kitDependencies = {
       "@hugeicons/core-free-icons@^4.3.3",
       "@hugeicons/react@^1.1.10"
     ]
+  },
+  "VoiceRing": {
+    "JS-CSS": [],
+    "JS-TW": [],
+    "TS-CSS": [],
+    "TS-TW": []
   },
   "WakeSlider": {
     "JS-CSS": [

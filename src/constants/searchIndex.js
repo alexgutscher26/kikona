@@ -110,6 +110,30 @@ export const searchIndex = [
     ]
   },
   {
+    "path": "/agents/bot-avatar",
+    "name": "Bot Avatar",
+    "category": "Agents",
+    "categorySlug": "agents",
+    "description": "Canvas-drawn plush bot avatars for AI agents: eighteen shapes with living faces that look around, hop while they work and doze off between tasks.",
+    "tags": [
+      "agents",
+      "avatar",
+      "canvas",
+      "animation",
+      "ai"
+    ],
+    "props": [
+      "className",
+      "color",
+      "paused",
+      "shading",
+      "size",
+      "speed",
+      "state",
+      "type"
+    ]
+  },
+  {
     "path": "/agents/capability-matrix",
     "name": "Capability Matrix",
     "category": "Agents",
@@ -217,6 +241,36 @@ export const searchIndex = [
       "style",
       "targetLoops",
       "theme"
+    ]
+  },
+  {
+    "path": "/agents/voice-ring",
+    "name": "Voice Ring",
+    "category": "Agents",
+    "categorySlug": "agents",
+    "description": "A ring of light for voice interfaces: a glassy spectrum that bends with the level, takes the colour of how it feels and leans toward whoever is speaking. Mono turns two grey loops into a turning globe.",
+    "tags": [
+      "voice",
+      "audio",
+      "ring",
+      "spectrum",
+      "mono",
+      "agents"
+    ],
+    "props": [
+      "className",
+      "direction",
+      "emotion",
+      "gap",
+      "halo",
+      "lean",
+      "level",
+      "paused",
+      "rings",
+      "size",
+      "state",
+      "style",
+      "type"
     ]
   },
   {
@@ -458,6 +512,34 @@ export const searchIndex = [
       "radius",
       "spotlight",
       "style"
+    ]
+  },
+  {
+    "path": "/animations/distortion-wave",
+    "name": "Distortion Wave",
+    "category": "Animations",
+    "categorySlug": "animations",
+    "description": "A colourful wave that carries one screen into the next: the outgoing screen leans toward the trigger, then the front sweeps across with a refracted edge that leaves its colour behind.",
+    "tags": [
+      "transition",
+      "wave",
+      "reveal",
+      "screen",
+      "canvas",
+      "morph"
+    ],
+    "props": [
+      "anticipation",
+      "children",
+      "className",
+      "duration",
+      "overlay",
+      "palette",
+      "revealed",
+      "revealedContent",
+      "source",
+      "style",
+      "type"
     ]
   },
   {
@@ -3052,6 +3134,180 @@ export const searchIndex = [
     ]
   },
   {
+    "path": "/buttons/aurora-button",
+    "name": "Aurora Button",
+    "category": "Buttons",
+    "categorySlug": "buttons",
+    "description": "Pill button with a slow aurora of colour drifting behind the label, a bloom that follows the pointer and a soft ripple on click.",
+    "tags": [
+      "button",
+      "gradient",
+      "aurora",
+      "glow",
+      "cta",
+      "ripple"
+    ],
+    "props": [
+      "baseColor",
+      "children",
+      "className",
+      "colorA",
+      "colorB",
+      "colorC",
+      "disabled",
+      "glow",
+      "onClick",
+      "radius",
+      "size",
+      "speed",
+      "textColor"
+    ]
+  },
+  {
+    "path": "/buttons/beam-button",
+    "name": "Beam Button",
+    "category": "Buttons",
+    "categorySlug": "buttons",
+    "description": "Dark pill wrapped in a two-tone beam that orbits the border, with a glow on hover and any radius or speed.",
+    "tags": [
+      "button",
+      "border",
+      "beam",
+      "glow",
+      "gradient",
+      "cta"
+    ],
+    "props": [
+      "background",
+      "children",
+      "className",
+      "colorA",
+      "colorB",
+      "disabled",
+      "glow",
+      "onClick",
+      "radius",
+      "size",
+      "speed",
+      "textColor"
+    ]
+  },
+  {
+    "path": "/buttons/magnetic-button",
+    "name": "Magnetic Button",
+    "category": "Buttons",
+    "categorySlug": "buttons",
+    "description": "Button that eases toward the cursor with a spring, drifts its label the other way and settles back when the pointer leaves.",
+    "tags": [
+      "button",
+      "magnetic",
+      "pointer",
+      "spring",
+      "hover",
+      "cta"
+    ],
+    "props": [
+      "background",
+      "children",
+      "className",
+      "disabled",
+      "hoverBackground",
+      "onClick",
+      "radius",
+      "size",
+      "strength",
+      "textColor"
+    ]
+  },
+  {
+    "path": "/buttons/morph-button",
+    "name": "Morph Button",
+    "category": "Buttons",
+    "categorySlug": "buttons",
+    "description": "Action button that morphs its width from idle to a spinner and then a drawn tick, with callbacks for the completed action.",
+    "tags": [
+      "button",
+      "loading",
+      "success",
+      "state",
+      "spinner",
+      "cta"
+    ],
+    "props": [
+      "accentColor",
+      "background",
+      "children",
+      "className",
+      "disabled",
+      "loadingDuration",
+      "loadingLabel",
+      "onAction",
+      "radius",
+      "size",
+      "successHold",
+      "successLabel",
+      "textColor"
+    ]
+  },
+  {
+    "path": "/buttons/slice-button",
+    "name": "Slice Button",
+    "category": "Buttons",
+    "categorySlug": "buttons",
+    "description": "Button whose label splits into two halves that slide apart on hover, revealing a tinted lower half, a centre rule and a nudging arrow.",
+    "tags": [
+      "button",
+      "split",
+      "hover",
+      "arrow",
+      "label",
+      "cta"
+    ],
+    "props": [
+      "accentColor",
+      "arrow",
+      "background",
+      "children",
+      "className",
+      "disabled",
+      "onClick",
+      "radius",
+      "size",
+      "textColor"
+    ]
+  },
+  {
+    "path": "/buttons/social-flip-button",
+    "name": "Social Flip Button",
+    "category": "Buttons",
+    "categorySlug": "buttons",
+    "description": "Row of social tiles that flip from a letter to the platform icon in sequence on hover, with tooltips and travelling edge lines.",
+    "tags": [
+      "button",
+      "social",
+      "flip",
+      "icons",
+      "hover",
+      "links"
+    ],
+    "props": [
+      "accentColor",
+      "backColor",
+      "backTextColor",
+      "className",
+      "flipDuration",
+      "frontColor",
+      "frontTextColor",
+      "gap",
+      "items",
+      "labels",
+      "radius",
+      "size",
+      "stagger",
+      "surfaceColor"
+    ]
+  },
+  {
     "path": "/components/animated-list",
     "name": "Animated List",
     "category": "Components",
@@ -3160,6 +3416,25 @@ export const searchIndex = [
       "size",
       "style",
       "tone",
+      "variant"
+    ]
+  },
+  {
+    "path": "/components/border-beam",
+    "name": "Border Beam",
+    "category": "Components",
+    "categorySlug": "components",
+    "description": "An arc of light that circles the border of any card, panel or button, with an optional outer glow.",
+    "tags": [],
+    "props": [
+      "active",
+      "borderRadius",
+      "children",
+      "className",
+      "colors",
+      "duration",
+      "glow",
+      "size",
       "variant"
     ]
   },
@@ -4066,6 +4341,25 @@ export const searchIndex = [
       "speed",
       "strokeWidth",
       "style",
+      "variant"
+    ]
+  },
+  {
+    "path": "/components/share-sheet",
+    "name": "Share Sheet",
+    "category": "Components",
+    "categorySlug": "components",
+    "description": "A share dialog with copy-link feedback, social destinations, an optional message and a downloadable QR code, all generated in the browser.",
+    "tags": [],
+    "props": [
+      "className",
+      "initialOpen",
+      "onShare",
+      "style",
+      "theme",
+      "title",
+      "triggerLabel",
+      "url",
       "variant"
     ]
   },
@@ -6307,6 +6601,189 @@ export const searchIndex = [
     ]
   },
   {
+    "path": "/pricing/pricing-card",
+    "name": "Pricing Card",
+    "category": "Pricing",
+    "categorySlug": "pricing",
+    "description": "A single plan card with a large price, feature checklist and accent button, plus an optional badge and recommended ring.",
+    "tags": [
+      "pricing",
+      "plan",
+      "card",
+      "tier",
+      "subscription",
+      "saas",
+      "cta",
+      "features"
+    ],
+    "props": [
+      "accent",
+      "badge",
+      "className",
+      "ctaLabel",
+      "currency",
+      "description",
+      "featured",
+      "features",
+      "onSelect",
+      "period",
+      "plan",
+      "price",
+      "style",
+      "theme"
+    ]
+  },
+  {
+    "path": "/pricing/pricing-panel",
+    "name": "Pricing Panel",
+    "category": "Pricing",
+    "categorySlug": "pricing",
+    "description": "A two-card pricing panel: plan card with a monthly/yearly toggle, an events slider and a feature grid beside a done-for-you add-on.",
+    "tags": [
+      "pricing",
+      "plans",
+      "toggle",
+      "slider",
+      "addon",
+      "billing",
+      "saas",
+      "panel"
+    ],
+    "props": [
+      "accent",
+      "addon",
+      "className",
+      "ctaLabel",
+      "description",
+      "features",
+      "initialPeriod",
+      "monthlyLabel",
+      "onAddon",
+      "onPeriodChange",
+      "onPrimary",
+      "onUsageChange",
+      "plan",
+      "style",
+      "theme",
+      "usageContact",
+      "usageDefault",
+      "usageLabel",
+      "usageMax",
+      "yearlyLabel",
+      "yearlyNote"
+    ]
+  },
+  {
+    "path": "/pricing/pricing-slider",
+    "name": "Pricing Slider",
+    "category": "Pricing",
+    "categorySlug": "pricing",
+    "description": "A usage-based pricing slider: choose seats or events and watch the workspace fee plus per-unit total update as it moves.",
+    "tags": [
+      "pricing",
+      "slider",
+      "usage",
+      "seats",
+      "calculator",
+      "billing",
+      "range"
+    ],
+    "props": [
+      "accent",
+      "basePrice",
+      "className",
+      "currency",
+      "defaultUnits",
+      "maxUnits",
+      "onChange",
+      "perUnit",
+      "plan",
+      "style",
+      "theme",
+      "unitLabel"
+    ]
+  },
+  {
+    "path": "/pricing/pricing-stack",
+    "name": "Pricing Stack",
+    "category": "Pricing",
+    "categorySlug": "pricing",
+    "description": "A fanned deck of three plan cards that spreads on hover, keeps the chosen plan selected and marks the recommended one.",
+    "tags": [
+      "pricing",
+      "stack",
+      "deck",
+      "plans",
+      "cards",
+      "hover",
+      "selection"
+    ],
+    "props": [
+      "accent",
+      "className",
+      "currency",
+      "onSelect",
+      "plans",
+      "style",
+      "theme"
+    ]
+  },
+  {
+    "path": "/pricing/pricing-table",
+    "name": "Pricing Table",
+    "category": "Pricing",
+    "categorySlug": "pricing",
+    "description": "A plan comparison table that builds its feature rows from every plan, with a highlighted recommended column and check marks.",
+    "tags": [
+      "pricing",
+      "table",
+      "comparison",
+      "plans",
+      "features",
+      "saas",
+      "matrix"
+    ],
+    "props": [
+      "accent",
+      "className",
+      "ctaLabel",
+      "currency",
+      "onSelect",
+      "plans",
+      "style",
+      "theme"
+    ]
+  },
+  {
+    "path": "/pricing/pricing-toggle",
+    "name": "Pricing Toggle",
+    "category": "Pricing",
+    "categorySlug": "pricing",
+    "description": "A monthly and yearly billing switch that rolls the price to the new amount and reveals a saving pill when the year is selected.",
+    "tags": [
+      "pricing",
+      "toggle",
+      "billing",
+      "monthly",
+      "yearly",
+      "switch",
+      "savings"
+    ],
+    "props": [
+      "accent",
+      "className",
+      "currency",
+      "initialPeriod",
+      "monthlyPrice",
+      "onChange",
+      "plan",
+      "savingLabel",
+      "style",
+      "theme",
+      "yearlyPrice"
+    ]
+  },
+  {
     "path": "/text-animations/blur-text",
     "name": "Blur Text",
     "category": "Text Animations",
@@ -6375,6 +6852,15 @@ export const searchIndex = [
     "category": "Text Animations",
     "categorySlug": "text-animations",
     "description": "Text that breaks apart and tumbles into a pile you can drag, throw and swipe, then flies back into place.",
+    "tags": [],
+    "props": []
+  },
+  {
+    "path": "/text-animations/flip-text",
+    "name": "Flip Text",
+    "category": "Text Animations",
+    "categorySlug": "text-animations",
+    "description": "Every letter tumbles forward in turn, rolling a fresh face into place.",
     "tags": [],
     "props": []
   },

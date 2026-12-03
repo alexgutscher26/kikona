@@ -18,6 +18,8 @@ const CATEGORY_SLUGS = {
   Backgrounds: 'backgrounds',
   TextAnimations: 'text-animations',
   Micro: 'micro',
+  Pricing: 'pricing',
+  Buttons: 'buttons',
   Navigation: 'navigation',
   Galleries: 'galleries',
   Agents: 'agents'
@@ -28,9 +30,11 @@ const CATEGORY_ORDER = [
   'Animations',
   'Backgrounds',
   'Components',
+  'Buttons',
   'Navigation',
   'Galleries',
   'Agents',
+  'Pricing',
   'Micro'
 ];
 const FULL_CATEGORY_ORDER = [
@@ -38,9 +42,11 @@ const FULL_CATEGORY_ORDER = [
   'Animations',
   'Backgrounds',
   'Components',
+  'Buttons',
   'Navigation',
   'Galleries',
   'Agents',
+  'Pricing',
   'Micro'
 ];
 
@@ -89,7 +95,7 @@ const INTRO_LINES = [
 ];
 
 const AGENT_NOTES = [
-  'Components are organized by semantics first: Text Animations, Animations, Backgrounds, UI Components, Navigation, Galleries, Agents and Micro (small, satisfying micro-interactions such as switches, buttons and loaders).',
+  'Components are organized by semantics first: Text Animations, Animations, Backgrounds, UI Components, Buttons, Navigation, Galleries, Agents, Pricing and Micro (small, satisfying micro-interactions such as switches, buttons and loaders).',
   'Each component has 4 variants. All variants are kept in sync when updated.',
   'Dependencies vary by component (e.g., gsap, motion, three, ogl). Always check and install dependencies before usage.',
   'Everything on kinora.dev is free and open source.'
@@ -104,7 +110,7 @@ const DOC_LINKS = [
   {
     label: 'Introduction',
     url: `${SITE}/get-started/introduction`,
-    note: 'What Kinora is, its five categories, the four flavours (JS or TS, CSS or Tailwind), AI features and the license.'
+    note: 'What Kinora is, its six categories, the four flavours (JS or TS, CSS or Tailwind), AI features and the license.'
   },
   {
     label: 'Design Principles',

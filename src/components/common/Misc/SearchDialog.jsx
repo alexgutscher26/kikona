@@ -48,6 +48,7 @@ const categoryIconMapping = {
   'Text Animations': FiType,
   Animations: FiCircle,
   Components: FiLayers,
+  Buttons: FiLayers,
   Micro: FiToggleRight,
   Backgrounds: FiImage
 };

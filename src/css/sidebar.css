@@ -594,3 +594,230 @@
     transition: none;
   }
 }
+
+/* ─── Flower rail sidebar ───────────────────────────────────────────────────── */
+.flower-sidebar {
+  position: fixed;
+  top: calc(var(--docs-header-height) + 16px);
+  left: 16px;
+  height: calc(100vh - var(--docs-header-height) - 32px);
+  padding: 12px 0 10px !important;
+}
+
+.flower-sidebar .sidebar-filter {
+  margin-bottom: 10px;
+}
+
+.flower-sidebar__head {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 14px 10px;
+}
+
+.flower-sidebar__brand {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 4px;
+  color: var(--text-primary);
+  text-decoration: none;
+  outline: none;
+}
+
+.flower-sidebar__brand svg {
+  display: block;
+  width: auto;
+  height: 18px;
+}
+
+.flower-sidebar__brand:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+.flower-sidebar__foot {
+  flex: 0 0 auto;
+  margin-top: 2px;
+  padding-top: 8px;
+  border-top: 1px solid var(--shell-border);
+}
+
+.flower-sidebar__beam {
+  margin: 0 14px 10px;
+}
+
+.flower-sidebar__foot .sidebar-browse {
+  margin: 0;
+}
+
+.flower-rail {
+  position: relative;
+  min-height: 100%;
+}
+
+.flower-rail__track {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.flower-rail__path {
+  fill: none;
+  stroke: var(--border-primary);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.flower-rail__path--covered {
+  fill: none;
+  stroke: color-mix(in srgb, var(--color-accent) 72%, transparent);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.flower-rail__node {
+  fill: var(--border-primary);
+  transition: fill var(--transition-base);
+}
+
+.flower-rail__node.is-covered {
+  fill: var(--color-accent);
+}
+
+.flower-rail__flower {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  display: grid;
+  width: 16px;
+  height: 16px;
+  place-items: center;
+  color: var(--color-accent);
+  pointer-events: none;
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--color-accent) 45%, transparent));
+}
+
+.flower-rail__group {
+  display: flex;
+  align-items: center;
+  height: 34px;
+  padding-left: 36px;
+  color: var(--text-dimmed);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  user-select: none;
+}
+
+.flower-rail__item {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 8px 0 40px;
+  border-radius: 9px;
+  color: var(--text-link);
+  font-size: 12.5px;
+  font-weight: 400;
+  letter-spacing: -0.1px;
+  text-decoration: none;
+  outline: none;
+  transition:
+    background var(--transition-fast),
+    color var(--transition-fast),
+    transform var(--dur-press) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .flower-rail__item:hover {
+    background: var(--surface-ghost-track);
+    color: var(--text-primary);
+    text-decoration: none;
+  }
+}
+
+.flower-rail__item:active {
+  transform: scale(0.99);
+}
+
+.flower-rail__item:focus-visible {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-accent) 55%, transparent);
+  color: var(--text-primary);
+}
+
+.flower-rail__item--active {
+  background: color-mix(in srgb, var(--color-accent) 16%, transparent);
+  color: var(--text-primary);
+  font-weight: 550;
+}
+
+:root[data-theme='light'] .flower-rail__item--active {
+  background: color-mix(in srgb, var(--color-accent) 14%, transparent);
+  color: #18181b;
+}
+
+.flower-rail__item.is-transitioning {
+  opacity: 0.55;
+}
+
+.flower-rail__label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.flower-rail__dot {
+  flex: 0 0 auto;
+  width: 5px;
+  height: 5px;
+  margin-left: auto;
+  border-radius: 999px;
+  background: var(--color-accent);
+}
+
+.flower-rail__badge {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  height: 15px;
+  padding: 0 4px;
+  border-radius: 4px;
+  font-size: 8.5px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.flower-rail__badge.is-new {
+  color: var(--new-badge-text);
+  background: var(--new-badge-bg);
+}
+
+.flower-rail__badge.is-updated {
+  color: var(--text-muted);
+  background: var(--surface-ghost);
+}
+
+.flower-rail__empty {
+  padding: 24px 0;
+  color: var(--text-dimmed);
+  font-size: 12px;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flower-rail__item,
+  .flower-rail__node {
+    transition: none;
+  }
+}

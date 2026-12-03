@@ -52,6 +52,7 @@ const animations = {
   'electric-logo': () => import('../demo/Animations/ElectricLogoDemo'),
   'crystalized-ball': () => import('../demo/Animations/CrystalizedBallDemo'),
   'orbit-trail': () => import('../demo/Animations/OrbitTrailDemo'),
+  'distortion-wave': () => import('../demo/Animations/DistortionWaveDemo'),
   'pointer-highlight': () => import('../demo/Animations/PointerHighlightDemo')
 };
 
@@ -87,7 +88,8 @@ const textAnimations = {
   'fold-text': () => import('../demo/TextAnimations/FoldTextDemo'),
   'echo-text': () => import('../demo/TextAnimations/EchoTextDemo'),
   'text-loop': () => import('../demo/TextAnimations/TextLoopDemo'),
-  'tech-text': () => import('../demo/TextAnimations/TechTextDemo')
+  'tech-text': () => import('../demo/TextAnimations/TechTextDemo'),
+  'flip-text': () => import('../demo/TextAnimations/FlipTextDemo')
 };
 
 const components = {
@@ -95,6 +97,7 @@ const components = {
   'dock': () => import('../demo/Navigation/DockDemo'),
   'spotlight-card': () => import('../demo/Components/SpotlightCardDemo'),
   'border-glow': () => import('../demo/Components/BorderGlowDemo'),
+  'border-beam': () => import('../demo/Components/BorderBeamDemo'),
   'elastic-slider': () => import('../demo/Components/ElasticSliderDemo'),
   'decay-card': () => import('../demo/Components/DecayCardDemo'),
   'bounce-cards': () => import('../demo/Components/BounceCardsDemo'),
@@ -150,6 +153,10 @@ const components = {
   'rich-text-editor': () => import('../demo/Components/RichTextEditorDemo'),
   'usage-meter': () => import('../demo/Components/UsageMeterDemo'),
   'agent-pipeline': () => import('../demo/Agents/AgentPipelineDemo'),
+  'bot-avatar': () => import('../demo/Agents/BotAvatarDemo'),
+  'voice-ring': () => import('../demo/Agents/VoiceRingDemo'),
+  'thinking-orbs': () => import('../demo/Agents/ThinkingOrbsDemo'),
+  'voice-glow': () => import('../demo/Agents/VoiceGlowDemo'),
   'agent-clearance-deck': () => import('../demo/Agents/AgentClearanceDeckDemo'),
   'agent-activity-feed': () => import('../demo/Agents/AgentActivityFeedDemo'),
   'cognitive-pulse-monitor': () => import('../demo/Agents/CognitivePulseMonitorDemo'),
@@ -157,7 +164,17 @@ const components = {
   'agent-usage-card': () => import('../demo/Agents/AgentUsageCardDemo'),
   'priority-sort-lane': () => import('../demo/Agents/PrioritySortLaneDemo'),
   'realtime-voice': () => import('../demo/Agents/RealtimeVoiceDemo'),
-  'shape': () => import('../demo/Components/ShapeDemo')
+  'shape': () => import('../demo/Components/ShapeDemo'),
+  'share-sheet': () => import('../demo/Components/ShareSheetDemo')
+};
+
+const buttons = {
+  'aurora-button': () => import('../demo/Buttons/AuroraButtonDemo'),
+  'beam-button': () => import('../demo/Buttons/BeamButtonDemo'),
+  'magnetic-button': () => import('../demo/Buttons/MagneticButtonDemo'),
+  'slice-button': () => import('../demo/Buttons/SliceButtonDemo'),
+  'morph-button': () => import('../demo/Buttons/MorphButtonDemo'),
+  'social-flip-button': () => import('../demo/Buttons/SocialFlipButtonDemo')
 };
 
 const micro = {
@@ -197,6 +214,15 @@ const micro = {
   'deploy-pipeline': () => import('../demo/Components/DeployPipelineDemo'),
   'icon-dock': () => import('../demo/Navigation/IconDockDemo'),
   'copy-button': () => import('../demo/Micro/CopyButtonDemo')
+};
+
+const pricing = {
+  'pricing-card': () => import('../demo/Pricing/PricingCardDemo'),
+  'pricing-table': () => import('../demo/Pricing/PricingTableDemo'),
+  'pricing-toggle': () => import('../demo/Pricing/PricingToggleDemo'),
+  'pricing-slider': () => import('../demo/Pricing/PricingSliderDemo'),
+  'pricing-stack': () => import('../demo/Pricing/PricingStackDemo'),
+  'pricing-panel': () => import('../demo/Pricing/PricingPanelDemo')
 };
 
 const backgrounds = {
@@ -255,6 +281,8 @@ export const componentMap = {
   ...animations,
   ...textAnimations,
   ...components,
+  ...buttons,
+  ...pricing,
   ...micro,
   ...backgrounds
 };

@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
+  <channel>
+    <title>Kinora galleries changelog</title>
+    <link>https://kinora.dev/c/galleries</link>
+    <description>New and updated Kinora galleries.</description>
+    <language>en-us</language>
+    <lastBuildDate>Thu, 26 Nov 2026 12:00:00 GMT</lastBuildDate>
+    <atom:link href="https://kinora.dev/rss/galleries.xml" rel="self" type="application/rss+xml" />
+    <image>
+      <url>https://kinora.dev/og.jpg</url>
+      <title>Kinora galleries changelog</title>
+      <link>https://kinora.dev/c/galleries</link>
+    </image>
+    <item>
+      <title>New: Image Compare</title>
+      <link>https://kinora.dev/galleries/image-compare</link>
+      <guid isPermaLink="false">kinora:Galleries/ImageCompare@added</guid>
+      <pubDate>Thu, 26 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Galleries</category>
+      <description>Before and after image slider that follows the pointer or a drag, with labelled edges, autoplay and arrow key control.</description>
+      <enclosure url="https://kinora.dev/og/galleries/image-compare.jpg" length="74756" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/galleries/image-compare.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Circular Gallery</title>
+      <link>https://kinora.dev/galleries/circular-gallery</link>
+      <guid isPermaLink="false">kinora:Galleries/CircularGallery@2026-11-14</guid>
+      <pubDate>Sat, 14 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Galleries</category>
+      <description>No longer shows a blank canvas under React StrictMode, such as in Next.js or Vite during development.</description>
+      <enclosure url="https://kinora.dev/og/galleries/circular-gallery.jpg" length="69615" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/galleries/circular-gallery.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Circular Gallery</title>
+      <link>https://kinora.dev/galleries/circular-gallery</link>
+      <guid isPermaLink="false">kinora:Galleries/CircularGallery@2026-11-08</guid>
+      <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Galleries</category>
+      <description>Prevents canvas flicker while resizing the container.</description>
+      <enclosure url="https://kinora.dev/og/galleries/circular-gallery.jpg" length="69615" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/galleries/circular-gallery.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Flex Carousel</title>
+      <link>https://kinora.dev/galleries/flex-carousel</link>
+      <guid isPermaLink="false">kinora:Galleries/FlexCarousel@2026-11-08</guid>
+      <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Galleries</category>
+      <description>Prevents canvas flicker while resizing the container.</description>
+      <enclosure url="https://kinora.dev/og/galleries/flex-carousel.jpg" length="64855" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/galleries/flex-carousel.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Infinite Menu</title>
+      <link>https://kinora.dev/galleries/infinite-menu</link>
+      <guid isPermaLink="false">kinora:Galleries/InfiniteMenu@2026-11-08</guid>
+      <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Galleries</category>
+      <description>Prevents canvas flicker while resizing the container.</description>
+      <enclosure url="https://kinora.dev/og/galleries/infinite-menu.jpg" length="68681" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/galleries/infinite-menu.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Masonry</title>
+      <link>https://kinora.dev/galleries/masonry</link>
+      <guid isPermaLink="false">kinora:Galleries/Masonry@2026-10-13</guid>
+      <pubDate>Tue, 13 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Galleries</category>
+      <description>Rebuilt with springy reflow, tiles that appear as you scroll, hover zoom, lift and tilt, captions, a lightbox and drag to reorder. Columns now follow the container and tiles keep each image's shape.</description>
+      <enclosure url="https://kinora.dev/og/galleries/masonry.jpg" length="64351" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/galleries/masonry.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Circular Gallery</title>
+      <link>https://kinora.dev/galleries/circular-gallery</link>
+      <guid isPermaLink="false">kinora:Galleries/CircularGallery@2026-10-12</guid>
+      <pubDate>Mon, 12 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Galleries</category>
+      <description>Rebuilt with crisp, smooth edges and no extra dependencies. Cards now open to the full image, respond to hover and the keyboard, and the gallery can drift, snap, fade and change shape.</description>
+      <enclosure url="https://kinora.dev/og/galleries/circular-gallery.jpg" length="69615" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/galleries/circular-gallery.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Chroma Grid</title>
+      <link>https://kinora.dev/galleries/chroma-grid</link>
+      <guid isPermaLink="false">kinora:Galleries/ChromaGrid@2026-10-10</guid>
+      <pubDate>Sat, 10 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Galleries</category>
+      <description>Redesigned with responsive cards in both themes, a smoother color spotlight and borders that light up near the cursor.</description>
+      <enclosure url="https://kinora.dev/og/galleries/chroma-grid.jpg" length="76573" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/galleries/chroma-grid.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Carousel</title>
+      <link>https://kinora.dev/galleries/carousel</link>
+      <guid isPermaLink="false">kinora:Galleries/Carousel@2026-10-09</guid>
+      <pubDate>Fri, 09 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Galleries</category>
+      <description>Rebuilt with momentum swiping, five transitions, photo cards, an autoplay timer and a cleaner frame in both themes.</description>
+      <enclosure url="https://kinora.dev/og/galleries/carousel.jpg" length="33935" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/galleries/carousel.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Updated: Infinite Menu</title>
+      <link>https://kinora.dev/galleries/infinite-menu</link>
+      <guid isPermaLink="false">kinora:Galleries/InfiniteMenu@2026-10-09</guid>
+      <pubDate>Fri, 09 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Galleries</category>
+      <description>Rebuilt to be lighter, with more ways to shape the tiles, autoplay, keyboard support and click to select.</description>
+      <enclosure url="https://kinora.dev/og/galleries/infinite-menu.jpg" length="68681" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/galleries/infinite-menu.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>New: Circular Carousel</title>
+      <link>https://kinora.dev/galleries/circular-carousel</link>
+      <guid isPermaLink="false">kinora:Galleries/CircularCarousel@added</guid>
+      <pubDate>Tue, 29 Sep 2026 12:00:00 GMT</pubDate>
+      <category>Galleries</category>
+      <description>A 3D ring of images with bendable cards, momentum drag, snapping and click to focus.</description>
+      <enclosure url="https://kinora.dev/og/galleries/circular-carousel.jpg" length="52110" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/galleries/circular-carousel.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>New: Flex Carousel</title>
+      <link>https://kinora.dev/galleries/flex-carousel</link>
+      <guid isPermaLink="false">kinora:Galleries/FlexCarousel@added</guid>
+      <pubDate>Sat, 26 Sep 2026 12:00:00 GMT</pubDate>
+      <category>Galleries</category>
+      <description>An infinite image row that flows through invisible liquid glass at its edges.</description>
+      <enclosure url="https://kinora.dev/og/galleries/flex-carousel.jpg" length="64855" type="image/jpeg" />
+      <media:content url="https://kinora.dev/og/galleries/flex-carousel.jpg" medium="image" type="image/jpeg" />
+    </item>
+  </channel>
+</rss>

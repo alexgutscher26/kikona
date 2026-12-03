@@ -4,7 +4,7 @@
 
 Important notes for agents:
 
-- Components are organized by semantics first: Text Animations, Animations, Backgrounds, UI Components, Navigation, Galleries, Agents and Micro (small, satisfying micro-interactions such as switches, buttons and loaders).
+- Components are organized by semantics first: Text Animations, Animations, Backgrounds, UI Components, Buttons, Navigation, Galleries, Agents, Pricing and Micro (small, satisfying micro-interactions such as switches, buttons and loaders).
 - Each component has 4 variants. All variants are kept in sync when updated.
 - Dependencies vary by component (e.g., gsap, motion, three, ogl). Always check and install dependencies before usage.
 - Everything on kinora.dev is free and open source.
@@ -12,7 +12,7 @@ Important notes for agents:
 ## Docs
 
 - [Homepage](https://kinora.dev): Landing page, quick presentation of the library, testimonials.
-- [Introduction](https://kinora.dev/get-started/introduction): What Kinora is, its five categories, the four flavours (JS or TS, CSS or Tailwind), AI features and the license.
+- [Introduction](https://kinora.dev/get-started/introduction): What Kinora is, its six categories, the four flavours (JS or TS, CSS or Tailwind), AI features and the license.
 - [Design Principles](https://kinora.dev/get-started/design-principles): The ten rules behind every component: source ownership, props, four flavours, motion, accessibility, theming, dependencies, AI readability and licensing.
 - [Colors](https://kinora.dev/get-started/colors): The colour tokens: brand, background, surface, text, border, code and control groups, with light and dark values and the var() usage.
 - [Theming](https://kinora.dev/get-started/theming): Theme switching with data-theme and next-themes, token overrides, radius, motion, typography, custom themes and per-component themes.
@@ -48,7 +48,7 @@ Notes:
 - Component page URLs use kebab-case paths like /text-animations/split-text.
 - CLI component identifiers use PascalCase, e.g. SplitText.
 
-## Text Animations (32)
+## Text Animations (33)
 
 - [Blur Text](https://kinora.dev/text-animations/blur-text): Text starts blurred then crisply resolves for a soft-focus reveal effect. CLI: `BlurText`.
 - [Circular Text](https://kinora.dev/text-animations/circular-text): Layouts characters around a circle with optional rotation animation. CLI: `CircularText`.
@@ -58,6 +58,7 @@ Notes:
 - [Depth Text](https://kinora.dev/text-animations/depth-text): Layered extruded type with parallax that shifts against the pointer. CLI: `DepthText`.
 - [Echo Text](https://kinora.dev/text-animations/echo-text): Ghosted copies trail behind the text and settle into a single word. CLI: `EchoText`.
 - [Falling Text](https://kinora.dev/text-animations/falling-text): Text that breaks apart and tumbles into a pile you can drag, throw and swipe, then flies back into place. CLI: `FallingText`.
+- [Flip Text](https://kinora.dev/text-animations/flip-text): Every letter tumbles forward in turn, rolling a fresh face into place. CLI: `FlipText`.
 - [Fold Text](https://kinora.dev/text-animations/fold-text): Lines unfold into place like creased paper opening flat. CLI: `FoldText`.
 - [Fuzzy Text](https://kinora.dev/text-animations/fuzzy-text): Vibrating fuzzy text with controllable hover intensity. CLI: `FuzzyText`.
 - [Glitch Text](https://kinora.dev/text-animations/glitch-text): RGB split and distortion glitch effect with jitter effects. CLI: `GlitchText`.
@@ -83,7 +84,7 @@ Notes:
 - [Variable Proximity](https://kinora.dev/text-animations/variable-proximity): Letter styling changes continuously with pointer distance mapping. CLI: `VariableProximity`.
 - [Warp Text](https://kinora.dev/text-animations/warp-text): WebGL warp that bends and refracts the text around the pointer. CLI: `WarpText`.
 
-## Animations (35)
+## Animations (36)
 
 - [Animated Content](https://kinora.dev/animations/animated-content): Wrapper that reveals its content on scroll with slides, blur, 3D tilts, soft wipes and staggered children. CLI: `AnimatedContent`.
 - [Blob Cursor](https://kinora.dev/animations/blob-cursor): Liquid metal blob cursor that stretches, sloshes and bursts into droplets, in chrome, jelly, pearl or ink. CLI: `BlobCursor`.
@@ -92,6 +93,7 @@ Notes:
 - [Crystalized Ball](https://kinora.dev/animations/crystalized-ball): A glass ball with a crackling electric rim and glowing dust that swirls with the cursor. CLI: `CrystalizedBall`.
 - [Cubes](https://kinora.dev/animations/cubes): A grid of outlined 3D cubes that turn to face the cursor, spin when swept and ripple on click. CLI: `Cubes`.
 - [Cursor Grid](https://kinora.dev/animations/cursor-grid): A crisp grid whose cells light up and fade behind the cursor, with grid styles, tiles and click pulses. CLI: `CursorGrid`.
+- [Distortion Wave](https://kinora.dev/animations/distortion-wave): A colourful wave that carries one screen into the next: the outgoing screen leans toward the trigger, then the front sweeps across with a refracted edge that leaves its colour behind. CLI: `DistortionWave`.
 - [Dither Veil](https://kinora.dev/animations/dither-veil): A 1-bit dithered photo the cursor burns through to full colour, knitting back cell by cell. CLI: `DitherVeil`.
 - [Elastic Mesh](https://kinora.dev/animations/elastic-mesh): Turns text or any logo into a puffy inflated shape you can press, poke and stretch like jelly. CLI: `ElasticMesh`.
 - [Electric Border](https://kinora.dev/animations/electric-border): Wraps any element in crackling strands of current that surge near the cursor and leap off in sparks. CLI: `ElectricBorder`.
@@ -171,12 +173,13 @@ Notes:
 - [Waves](https://kinora.dev/backgrounds/waves): Dense flowing lines that sway like silk, bend around the cursor and spring back into place. CLI: `Waves`.
 - [Web Threads](https://kinora.dev/backgrounds/web-threads): Glowing threads woven through luminous pinch points that light up under the cursor and carry light on click. CLI: `WebThreads`.
 
-## Components (39)
+## Components (41)
 
 - [Animated List](https://kinora.dev/components/animated-list): A scrolling list whose rows spring into view, with a gliding selection and arrow keys. CLI: `AnimatedList`.
 - [Animated Tooltip](https://kinora.dev/components/animated-tooltip): Overlapping avatar row whose tooltip follows the cursor on a spring, tilts with its position and works from the keyboard. CLI: `AnimatedTooltip`.
 - [Avatar Stack](https://kinora.dev/components/avatar-stack): Overlapping avatar group that springs open on hover, with photo or gradient-initial faces and a +N overflow chip. CLI: `AvatarStack`.
 - [Badge](https://kinora.dev/components/badge): A status pill with tinted, outline, solid and gradient fills, six tones and an optional pulsing dot. CLI: `Badge`.
+- [Border Beam](https://kinora.dev/components/border-beam): An arc of light that circles the border of any card, panel or button, with an optional outer glow. CLI: `BorderBeam`.
 - [Border Glow](https://kinora.dev/components/border-glow): Glowing mesh-gradient border that follows cursor direction and intensifies near edges. CLI: `BorderGlow`.
 - [Bounce Cards](https://kinora.dev/components/bounce-cards): A fan of photo cards that bounce in, then spread apart and straighten the one you hover. CLI: `BounceCards`.
 - [Card Swap](https://kinora.dev/components/card-swap): A 3D stack of cards that sends the front card to the back on a timer, or when you fling it. CLI: `CardSwap`.
@@ -204,6 +207,7 @@ Notes:
 - [Rich Text Editor](https://kinora.dev/components/rich-text-editor): A light rich text editor with markdown shortcuts, a floating selection toolbar, a slash block menu and clean HTML plus Markdown output. CLI: `RichTextEditor`.
 - [Scroll Stack](https://kinora.dev/components/scroll-stack): Cards pin and stack as you scroll, settling back into a dimmed deck with smooth, jitter-free motion. CLI: `ScrollStack`.
 - [Shape](https://kinora.dev/components/shape): Twelve vector contours with solid, outline and gradient fills and a slow breathing motion, for card accents, empty states and dividers. CLI: `Shape`.
+- [Share Sheet](https://kinora.dev/components/share-sheet): A share dialog with copy-link feedback, social destinations, an optional message and a downloadable QR code, all generated in the browser. CLI: `ShareSheet`.
 - [Specular Button](https://kinora.dev/components/specular-button): Glass button whose edge catches the light, with a highlight that glides toward the cursor. CLI: `SpecularButton`.
 - [Spotlight Card](https://kinora.dev/components/spotlight-card): Card lit by a soft spotlight that follows the pointer, catches its edge and reaches nearby cards. CLI: `SpotlightCard`.
 - [Stack](https://kinora.dev/components/stack): Pile of cards you can drag, flick or click through, with thrown cards tucking underneath. CLI: `Stack`.
@@ -212,6 +216,15 @@ Notes:
 - [Trusted Brands](https://kinora.dev/components/trusted-brands): A logo cloud with a heading, as a scrolling marquee, a centred grid or an outlined table. CLI: `TrustedBrands`.
 - [Twitter Card](https://kinora.dev/components/twitter-card): X follow link that opens a profile card with cover, bio, location, join date, follower counts and a static mode. CLI: `TwitterCard`.
 - [Usage Meter](https://kinora.dev/components/usage-meter): A segmented allowance bar that shows what fills a quota, the space still free, and a hatched overage once the limit is passed. CLI: `UsageMeter`.
+
+## Buttons (6)
+
+- [Aurora Button](https://kinora.dev/buttons/aurora-button): Pill button with a slow aurora of colour drifting behind the label, a bloom that follows the pointer and a soft ripple on click. CLI: `AuroraButton`.
+- [Beam Button](https://kinora.dev/buttons/beam-button): Dark pill wrapped in a two-tone beam that orbits the border, with a glow on hover and any radius or speed. CLI: `BeamButton`.
+- [Magnetic Button](https://kinora.dev/buttons/magnetic-button): Button that eases toward the cursor with a spring, drifts its label the other way and settles back when the pointer leaves. CLI: `MagneticButton`.
+- [Morph Button](https://kinora.dev/buttons/morph-button): Action button that morphs its width from idle to a spinner and then a drawn tick, with callbacks for the completed action. CLI: `MorphButton`.
+- [Slice Button](https://kinora.dev/buttons/slice-button): Button whose label splits into two halves that slide apart on hover, revealing a tinted lower half, a centre rule and a nudging arrow. CLI: `SliceButton`.
+- [Social Flip Button](https://kinora.dev/buttons/social-flip-button): Row of social tiles that flip from a letter to the platform icon in sequence on hover, with tooltips and travelling edge lines. CLI: `SocialFlipButton`.
 
 ## Navigation (9)
 
@@ -241,16 +254,27 @@ Notes:
 - [Infinite Spiral](https://kinora.dev/galleries/infinite-spiral): An endlessly looping 3D helix of images with adjustable motion, depth and spacing. CLI: `InfiniteSpiral`.
 - [Masonry](https://kinora.dev/galleries/masonry): A masonry gallery that springs into place, reflows as it resizes and opens images in a lightbox. CLI: `Masonry`.
 
-## Agents (8)
+## Agents (10)
 
 - [Agent Activity Feed](https://kinora.dev/agents/agent-activity-feed): A live agent telemetry feed grouped by recency, with running, failed and completed statuses and click-through status filters. CLI: `AgentActivityFeed`.
 - [Agent Clearance Deck](https://kinora.dev/agents/agent-clearance-deck): An autonomous credential-approval deck: one elevation request at a time, risk-scoped permissions, an approval countdown, operator approve/reject and a decision trail. CLI: `AgentClearanceDeck`.
 - [Agent Pipeline](https://kinora.dev/agents/agent-pipeline): A living multi-agent run: task routing, specialist handoffs, an approval gate, a timestamped activity feed and playback controls. CLI: `AgentPipeline`.
 - [Agent Usage Card](https://kinora.dev/agents/agent-usage-card): An agent status and usage card with segmented hourly progress, live telemetry hours, a squish status avatar, and a collapsible hourly cost breakdown. CLI: `AgentUsageCard`.
+- [Bot Avatar](https://kinora.dev/agents/bot-avatar): Canvas-drawn plush bot avatars for AI agents: eighteen shapes with living faces that look around, hop while they work and doze off between tasks. CLI: `BotAvatar`.
 - [Capability Matrix](https://kinora.dev/agents/capability-matrix): A live capability registry: active and available agent tools with risk tiers, moved between lists as sandbox health checks and verification passes run. CLI: `CapabilityMatrix`.
 - [Cognitive Pulse Monitor](https://kinora.dev/agents/cognitive-pulse-monitor): A neural-load monitor for one reasoning task at a time: ordered steps that check off as an epoch advances, a live phase pill and a liquid progress rail. CLI: `CognitivePulseMonitor`.
 - [Priority Sort Lane](https://kinora.dev/agents/priority-sort-lane): A dynamic priority queue that resolves high-urgency agent goals on its own, with drag-to-prioritize reordering and live resolved, critical and total counters. CLI: `PrioritySortLane`.
 - [Realtime Voice](https://kinora.dev/agents/realtime-voice): A self-playing voice conversation: a morphing bloop orb, live transcription, Speaking/Listening turn-taking, preset scenarios and a session timer. CLI: `RealtimeVoice`.
+- [Voice Ring](https://kinora.dev/agents/voice-ring): A ring of light for voice interfaces: a glassy spectrum that bends with the level, takes the colour of how it feels and leans toward whoever is speaking. Mono turns two grey loops into a turning globe. CLI: `VoiceRing`.
+
+## Pricing (6)
+
+- [Pricing Card](https://kinora.dev/pricing/pricing-card): A single plan card with a large price, feature checklist and accent button, plus an optional badge and recommended ring. CLI: `PricingCard`.
+- [Pricing Panel](https://kinora.dev/pricing/pricing-panel): A two-card pricing panel: plan card with a monthly/yearly toggle, an events slider and a feature grid beside a done-for-you add-on. CLI: `PricingPanel`.
+- [Pricing Slider](https://kinora.dev/pricing/pricing-slider): A usage-based pricing slider: choose seats or events and watch the workspace fee plus per-unit total update as it moves. CLI: `PricingSlider`.
+- [Pricing Stack](https://kinora.dev/pricing/pricing-stack): A fanned deck of three plan cards that spreads on hover, keeps the chosen plan selected and marks the recommended one. CLI: `PricingStack`.
+- [Pricing Table](https://kinora.dev/pricing/pricing-table): A plan comparison table that builds its feature rows from every plan, with a highlighted recommended column and check marks. CLI: `PricingTable`.
+- [Pricing Toggle](https://kinora.dev/pricing/pricing-toggle): A monthly and yearly billing switch that rolls the price to the new amount and reveals a saving pill when the year is selected. CLI: `PricingToggle`.
 
 ## Micro (33)
 
