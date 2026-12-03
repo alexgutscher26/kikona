@@ -25,6 +25,11 @@ const ACCENTS = {
 
 const CHIPS = ['SplitText', 'GradientText', 'BlurText', 'StarBorder', 'SpotlightCard'];
 
+const LEDE =
+  'Animated backgrounds, text effects and interface details for React. Tune them yourself, or hand them to your agent.';
+
+const PROOF = ['4 flavours', 'No runtime dependency', 'MIT + Commons Clause'];
+
 const Hero = ({ ready }) => {
   const { resolvedTheme } = useColorMode();
   const light = resolvedTheme === 'light';
@@ -90,7 +95,7 @@ const Hero = ({ ready }) => {
           {ready ? (
             <BlurText
               className="lnlh-lede"
-              text="199 free animated components and backgrounds for React. Tune them yourself, or hand them to your agent."
+              text={LEDE}
               animateBy="words"
               effect="focus"
               trigger="load"
@@ -100,9 +105,7 @@ const Hero = ({ ready }) => {
               distance={16}
             />
           ) : (
-            <p className="lnlh-lede">
-              199 free animated components and backgrounds for React. Tune them yourself, or hand them to your agent.
-            </p>
+            <p className="lnlh-lede">{LEDE}</p>
           )}
 
           <div className="lnlh-actions">
@@ -127,9 +130,15 @@ const Hero = ({ ready }) => {
           </div>
 
           <div className="lnlh-install">
-            <code>{INSTALL}</code>
+            <code title={INSTALL}>{INSTALL}</code>
             <CopyButton value={INSTALL} label="Copy" copiedLabel="Copied" size="sm" dark={!light} />
           </div>
+
+          <ul className="lnlh-proof" aria-label="What you get">
+            {PROOF.map(item => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
         </div>
 
         <div className="lnlh-stage">

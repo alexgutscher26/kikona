@@ -3,6 +3,7 @@ import { m } from 'motion/react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { useColorMode } from '../../setup/color-mode';
+import { TOTAL_COMPONENTS } from '../../../constants/Categories';
 import useNearOnce from '../../../hooks/useNearOnce';
 import { mediaUrl } from '../../../utils/media';
 import logo from '../../../assets/logos/kinora-logo-small.svg';
@@ -102,9 +103,23 @@ const LiveDemo = () => {
   const lite = near && document.documentElement.hasAttribute('data-lite');
 
   return (
-    <section className="ln-demo-section" ref={sectionRef}>
+    <section className="ln-demo-section" aria-labelledby="ln-demo-title" ref={sectionRef}>
       <div className="ln-demo-inner">
-        <h2 className="ln-demo-title">See them in action</h2>
+        <header className="ln-demo-head">
+          <div className="ln-demo-head-copy">
+            <p className="ln-section-eyebrow">Live previews</p>
+            <h2 className="ln-demo-title" id="ln-demo-title">
+              See them in action
+            </h2>
+            <p className="ln-demo-sub">
+              Every card is a component from the catalogue. Open one to tune its props and take the source.
+            </p>
+          </div>
+          <Link to="/get-started/index" className="ln-demo-browse">
+            Browse all {TOTAL_COMPONENTS}
+            <ArrowUpRight size={14} aria-hidden="true" />
+          </Link>
+        </header>
 
         <div className="ln-demo-grid">
           {CARDS.map((card, i) => (

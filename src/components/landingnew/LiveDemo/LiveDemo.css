@@ -12,6 +12,18 @@
   padding: 0 24px;
 }
 
+.ln-demo-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: clamp(28px, 3.4vw, 40px);
+}
+
+.ln-demo-head-copy {
+  min-width: 0;
+}
+
 .ln-demo-title {
   font-family: 'Geist', sans-serif;
   font-size: clamp(28px, 4vw, 42px);
@@ -19,7 +31,41 @@
   line-height: 1.1;
   letter-spacing: -2px;
   color: #fff;
-  margin: 0 0 40px;
+  margin: 0;
+}
+
+.ln-demo-sub {
+  max-width: 54ch;
+  margin: 12px 0 0;
+  color: rgba(255, 255, 255, 0.55);
+  font-family: 'Geist', sans-serif;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.ln-demo-browse {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 15px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-full);
+  color: rgba(255, 255, 255, 0.78);
+  font-family: 'Geist', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    background var(--transition-base),
+    border-color var(--transition-base),
+    color var(--transition-base);
+}
+
+.ln-demo-browse:hover {
+  border-color: rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
 }
 
 .ln-demo-grid {
@@ -123,6 +169,14 @@
   height: 100%;
 }
 
+@media (max-width: 760px) {
+  .ln-demo-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+}
+
 @media (max-width: 1024px) {
   .ln-demo-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -174,7 +228,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .ln-demo-caption-meta,
-  .ln-demo-caption-meta svg {
+  .ln-demo-caption-meta svg,
+  .ln-demo-browse {
     transition: none;
   }
 }
@@ -200,6 +255,21 @@
 
 :root[data-theme='light'] .ln-demo-caption-meta {
   color: #71717a;
+}
+
+:root[data-theme='light'] .ln-demo-sub {
+  color: #52525b;
+}
+
+:root[data-theme='light'] .ln-demo-browse {
+  border-color: #e4e4e7;
+  color: #3f3f46;
+}
+
+:root[data-theme='light'] .ln-demo-browse:hover {
+  border-color: #d4d4d8;
+  background: #f4f4f5;
+  color: #18181b;
 }
 
 :root[data-theme='light'] .ln-demo-caption:hover .ln-demo-caption-meta {

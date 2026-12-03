@@ -1,6 +1,9 @@
 import { lazy, Suspense } from 'react';
 import { Link } from 'react-router-dom';
+import { HugeiconsIcon } from '@hugeicons/react';
+import { ArrowRight02Icon } from '@hugeicons/core-free-icons';
 import { useColorMode } from '../../setup/color-mode';
+import { toSlug } from '../../../utils/slug';
 import useNearOnce from '../../../hooks/useNearOnce';
 import { CATEGORIES, TOTAL_COMPONENTS } from '../../../constants/Categories';
 import SplitText from '../../../content/TextAnimations/SplitText/SplitText';
@@ -16,6 +19,8 @@ import './Library.css';
 const ShapeGrid = lazy(() => import('../../../content/Backgrounds/ShapeGrid/ShapeGrid'));
 
 const INSTALL = 'npx shadcn@latest add @kinora/ShapeGrid-TS-TW';
+
+const BROWSE = CATEGORIES.filter(category => category.name !== 'Get Started');
 
 const BACKGROUNDS = CATEGORIES.find(category => category.name === 'Backgrounds')?.subcategories.length ?? 0;
 
@@ -61,17 +66,20 @@ const Library = () => {
     <section className="lnl" aria-labelledby="lnl-title">
       <div className="lnl-inner">
         <header className="lnl-head">
-          <SplitText
-            tag="h2"
-            className="lnl-title"
-            text="Built with the components it ships."
-            splitType="words"
-            effect="blur"
-            trigger="view"
-            delay={45}
-            duration={0.9}
-            textAlign="left"
-          />
+          <div className="lnl-head-copy">
+            <p className="ln-section-eyebrow">The library</p>
+            <SplitText
+              tag="h2"
+              className="lnl-title"
+              text="Built with the components it ships."
+              splitType="words"
+              effect="blur"
+              trigger="view"
+              delay={45}
+              duration={0.9}
+              textAlign="left"
+            />
+          </div>
           <BlurText
             className="lnl-sub"
             text="Every panel below is a live component, not a screenshot. Hover, drag and copy — then take the source."
@@ -194,6 +202,26 @@ const Library = () => {
             </div>
           </Tile>
         </div>
+
+        <nav className="lnl-cats" aria-label="Browse components by category">
+          <span className="lnl-cats-label">Browse by category</span>
+          <ul className="lnl-cats-list">
+            {BROWSE.map(category => (
+              <li key={category.name}>
+                <Link to={`/c/${toSlug(category.name)}`} className="lnl-cat">
+                  {category.name}
+                  <span className="lnl-cat-count">{category.subcategories.length}</span>
+                </Link>
+              </li>
+            ))}
+            <li>
+              <Link to="/get-started/index" className="lnl-cat lnl-cat--all">
+                All {TOTAL_COMPONENTS} components
+                <HugeiconsIcon icon={ArrowRight02Icon} size={13} strokeWidth={1.9} />
+              </Link>
+            </li>
+          </ul>
+        </nav>
       </div>
     </section>
   );

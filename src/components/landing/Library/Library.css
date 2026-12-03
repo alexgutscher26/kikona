@@ -19,6 +19,10 @@
   margin-bottom: clamp(28px, 4vw, 44px);
 }
 
+.lnl-head-copy {
+  min-width: 0;
+}
+
 .lnl-title {
   max-width: 18ch;
   margin: 0;
@@ -285,6 +289,78 @@
   text-transform: uppercase;
 }
 
+/* Category rail */
+
+.lnl-cats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  margin-top: clamp(22px, 2.6vw, 30px);
+  padding-top: clamp(20px, 2.4vw, 26px);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.lnl-cats-label {
+  color: var(--text-dimmed);
+  font-family: var(--font-geist-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.lnl-cats-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lnl-cat {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 11px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-full);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none;
+  transition:
+    border-color var(--transition-base),
+    background var(--transition-base),
+    color var(--transition-base);
+}
+
+.lnl-cat-count {
+  color: var(--text-dimmed);
+  font-family: var(--font-geist-mono);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+.lnl-cat--all {
+  border-color: transparent;
+  background: var(--surface-ghost-track);
+  color: var(--text-primary);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lnl-cat:not(.lnl-cat--all):hover {
+    border-color: var(--border-primary);
+    color: var(--text-primary);
+  }
+
+  .lnl-cat--all:hover {
+    background: var(--surface-ghost);
+  }
+}
+
 @media (hover: hover) and (pointer: fine) {
   .lnl-tile:hover {
     border-color: var(--border-primary);
@@ -310,6 +386,12 @@
 }
 
 @media (max-width: 640px) {
+  .lnl-cats {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
   .lnl-grid {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -328,5 +410,9 @@
   .lnl-tile:hover {
     transition: none;
     transform: none;
+  }
+
+  .lnl-cat {
+    transition: none;
   }
 }

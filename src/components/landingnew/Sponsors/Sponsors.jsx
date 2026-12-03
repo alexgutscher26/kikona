@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom';
+import { FaGithub } from 'react-icons/fa6';
 import { useColorModeValue } from '../../setup/color-mode';
 import { sponsorTiers } from '../../../constants/Sponsors';
+import { GITHUB_URL } from '../../../constants/Site';
 import './Sponsors.css';
 
 const SponsorCard = ({ sponsor, detailed }) => {
@@ -44,12 +46,25 @@ const Sponsors = () => {
   return (
     <section className="ln-sp" aria-labelledby="ln-sp-title">
       <h2 className="ln-sp-title" id="ln-sp-title">
-        Supported by
+        {hasAny ? 'Supported by' : 'Sponsor Kinora'}
       </h2>
-      {hasAny ? <SponsorGrid /> : <p className="ln-sp-empty">No sponsors yet.</p>}
-      <Link to="/sponsors" className="ln-sp-cta">
-        Become a sponsor
-      </Link>
+      {hasAny ? (
+        <SponsorGrid />
+      ) : (
+        <p className="ln-sp-empty">
+          Kinora is free and open source. Sponsors cover the time it takes to keep every component reviewed, documented
+          and shipping — and are credited right here.
+        </p>
+      )}
+      <div className="ln-sp-actions">
+        <Link to="/sponsors" className="ln-sp-cta">
+          {hasAny ? 'Become a sponsor' : 'See sponsorship options'}
+        </Link>
+        <a className="ln-sp-star" href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
+          <FaGithub size={14} aria-hidden="true" />
+          Star on GitHub
+        </a>
+      </div>
     </section>
   );
 };

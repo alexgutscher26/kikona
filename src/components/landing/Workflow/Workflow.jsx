@@ -3,6 +3,7 @@ import { FiArrowRight, FiCheck } from 'react-icons/fi';
 import { HugeiconsIcon } from '@hugeicons/react';
 import { ArrowRight02Icon } from '@hugeicons/core-free-icons';
 import { useColorMode } from '../../setup/color-mode';
+import { TOTAL_COMPONENTS } from '../../../constants/Categories';
 import SplitText from '../../../content/TextAnimations/SplitText/SplitText';
 import BlurText from '../../../content/TextAnimations/BlurText/BlurText';
 import Stepper from '../../../content/Components/Stepper/Stepper';
@@ -21,6 +22,7 @@ const Workflow = () => {
     <section className="lnlw" aria-labelledby="lnlw-title">
       <div className="lnlw-inner">
         <div className="lnlw-copy">
+          <p className="ln-section-eyebrow">Getting started</p>
           <SplitText
             tag="h2"
             className="lnlw-title"
@@ -73,8 +75,8 @@ const Workflow = () => {
             <div className="lnlw-step">
               <h3>Pick a component</h3>
               <p>
-                Browse 199 live demos with controls. Every component ships in four flavors — JavaScript or TypeScript,
-                styled with CSS or Tailwind.
+                Browse {TOTAL_COMPONENTS} live demos with controls. Every component ships in four flavors — JavaScript
+                or TypeScript, styled with CSS or Tailwind.
               </p>
             </div>
             <div className="lnlw-step">

@@ -614,6 +614,18 @@
   animation-play-state: paused !important;
 }
 
+/* Small kicker above the landing section titles. */
+.ln-section-eyebrow {
+  margin: 0 0 12px;
+  color: var(--text-dimmed);
+  font-family: var(--font-geist-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
 .landing-wrapper {
   --ln-shell: rgba(28, 25, 34, 0.72);
   --ln-shell-edge: rgba(255, 255, 255, 0.08);
