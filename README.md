@@ -102,6 +102,18 @@ npm run dev
 
 Run the two processes in separate terminals when you want a fixed port: `npm run registry:dev` and `npx vite --port 5179`. The registry watcher must be running for `npx shadcn add @kinora/...` to see local edits.
 
+For that local shadcn flow, keep a `components.json` at the root (it is gitignored) with the standard shadcn fields and this registry, and leave the Vite server running:
+
+```json
+{
+  "registries": {
+    "@kinora": "http://127.0.0.1:5179/r/{name}.json"
+  }
+}
+```
+
+Run `npx shadcn init` first if the file does not exist; the registry key is the only local addition.
+
 Quality gates: `npm run lint`, `npm run format:check`, `npm test`, `npm run typecheck:scripts` and `npm run build`. The pre-commit hook runs ESLint and Prettier on staged files through `lint-staged`; `.github/workflows/pr.yml` runs the same checks plus the production build and `verify:seo` on every pull request.
 
 ## Deployment

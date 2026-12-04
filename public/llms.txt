@@ -4,7 +4,7 @@
 
 Important notes for agents:
 
-- Components are organized by semantics first: Text Animations, Animations, Backgrounds, UI Components, Buttons, Navigation, Galleries, Agents, Pricing and Micro (small, satisfying micro-interactions such as switches, buttons and loaders).
+- Components are organized by semantics first: Text Animations, Animations, Backgrounds, Components, Buttons, Navigation, Galleries, Agents, Pricing and Micro (small, satisfying micro-interactions such as switches, buttons and loaders).
 - Each component has 4 variants. All variants are kept in sync when updated.
 - Dependencies vary by component (e.g., gsap, motion, three, ogl). Always check and install dependencies before usage.
 - Everything on kinora.dev is free and open source.
@@ -12,7 +12,7 @@ Important notes for agents:
 ## Docs
 
 - [Homepage](https://kinora.dev): Landing page, quick presentation of the library, testimonials.
-- [Introduction](https://kinora.dev/get-started/introduction): What Kinora is, its six categories, the four flavours (JS or TS, CSS or Tailwind), AI features and the license.
+- [Introduction](https://kinora.dev/get-started/introduction): What Kinora is, its categories, the four flavours (JS or TS, CSS or Tailwind), AI features and the license.
 - [Design Principles](https://kinora.dev/get-started/design-principles): The ten rules behind every component: source ownership, props, four flavours, motion, accessibility, theming, dependencies, AI readability and licensing.
 - [Colors](https://kinora.dev/get-started/colors): The colour tokens: brand, background, surface, text, border, code and control groups, with light and dark values and the var() usage.
 - [Theming](https://kinora.dev/get-started/theming): Theme switching with data-theme and next-themes, token overrides, radius, motion, typography, custom themes and per-component themes.

@@ -3,10 +3,14 @@ import { HugeiconsIcon } from '@hugeicons/react';
 import {
   ArrowRight02Icon,
   ArrowUpRight01Icon,
+  CursorPointer01Icon,
+  GalleryHorizontalEndIcon,
   Image01Icon,
   Motion01Icon,
   MousePointerClickIcon,
+  Navigation01Icon,
   PuzzleIcon,
+  Robot01Icon,
   SaleTag01Icon,
   TextFontIcon
 } from '@hugeicons/core-free-icons';
@@ -15,6 +19,9 @@ import DocPage from '../components/docs/DocPage';
 import DocsButtonBar from './DocsButtonBar';
 import { FlavourGrid, VariantCommands } from '../components/docs/variantParts';
 import { CATEGORIES, TOTAL_COMPONENTS } from '../constants/Categories';
+import { toSlug } from '../utils/slug';
+
+export const BROWSE_CATEGORIES = CATEGORIES.filter(category => category.name !== 'Get Started');
 
 export const SLIDERS = [
   { label: 'Delay', value: 0.32 },
@@ -25,7 +32,7 @@ export const SLIDERS = [
 export const QUICK_START_STEPS = [
   {
     title: 'Find a component',
-    description: 'Browse six categories or search for the effect you have in mind.',
+    description: `Browse ${BROWSE_CATEGORIES.length} categories or search for the effect you have in mind.`,
     visual: (
       <>
         <span className="docs-qs-field">
@@ -77,15 +84,31 @@ export const CATEGORY_DETAILS = {
   },
   Components: {
     icon: PuzzleIcon,
-    description: 'Carousels, galleries, cards, menus and docks with the motion built in.'
+    description: 'Cards, badges, lists, inputs, avatars and embeds: the everyday surfaces, with the motion built in.'
   },
   Pricing: {
     icon: SaleTag01Icon,
     description: 'Plan cards, comparison tables, billing toggles and usage sliders for pricing pages.'
   },
+  Buttons: {
+    icon: CursorPointer01Icon,
+    description: 'Six treatments, from aurora and magnetic to morph and social flip, with the press state built in.'
+  },
+  Navigation: {
+    icon: Navigation01Icon,
+    description: 'Docks, nav bars, sidebars, menus and breadcrumbs with the motion built in.'
+  },
+  Galleries: {
+    icon: GalleryHorizontalEndIcon,
+    description: 'Carousels, walls and masonry grids for images, most with drag or scroll built in.'
+  },
+  Agents: {
+    icon: Robot01Icon,
+    description: 'Pipelines, activity feeds, status decks and voice surfaces for agent products.'
+  },
   Micro: {
     icon: MousePointerClickIcon,
-    description: 'Small interactive pieces like toggles, sliders, buttons and loaders.'
+    description: 'Toggles, sliders, loaders, ratings and small interactions you can drop into any component.'
   },
   Backgrounds: {
     icon: Image01Icon,
@@ -93,12 +116,27 @@ export const CATEGORY_DETAILS = {
   }
 };
 
-export const LIBRARY = CATEGORIES.filter(category => CATEGORY_DETAILS[category.name]).map(category => ({
-  name: category.name,
-  path: `/c/${category.name.replace(/\s+/g, '-').toLowerCase()}`,
-  count: category.subcategories.length,
-  ...CATEGORY_DETAILS[category.name]
-}));
+export const LIBRARY = BROWSE_CATEGORIES.map(category => {
+  const details = CATEGORY_DETAILS[category.name];
+  return {
+    name: category.name,
+    path: `/c/${toSlug(category.name)}`,
+    count: category.subcategories.length,
+    icon: details?.icon ?? PuzzleIcon,
+    description: details?.description ?? `${category.subcategories.length} components with the motion built in.`
+  };
+});
+
+export const SECTIONS = [
+  { id: 'quick-start', label: 'Quick start' },
+  { id: 'whats-inside', label: "What's inside" },
+  { id: 'flavours', label: 'Four flavours' },
+  { id: 'ai', label: 'Built for AI' },
+  { id: 'principles', label: 'Principles' },
+  { id: 'motion', label: 'Motion' },
+  { id: 'license', label: 'License' },
+  { id: 'next', label: 'Keep exploring' }
+];
 
 export const PRINCIPLES = [
   {
@@ -126,11 +164,20 @@ export const PRINCIPLES = [
   </p>
 
 <p className="docs-paragraph docs-intro-sublead">
-  There are {TOTAL_COMPONENTS} of them across six categories. Tune any of them in a live preview, then install the
-  exact version your project uses.
+  There are {TOTAL_COMPONENTS} of them across {LIBRARY.length} categories. Tune any of them in a live preview, then
+  install the exact version your project uses.
 </p>
 
-<div className="docs-quickstart">
+<nav className="docs-intro-nav" aria-label="On this page">
+  {SECTIONS.map((section, index) => (
+    <a key={section.id} href={`#${section.id}`}>
+      <span>{String(index + 1).padStart(2, '0')}</span> {section.label}
+    </a>
+  ))}
+</nav>
+
+<div className="docs-quickstart" id="quick-start">
+  <h2 className="sr-only">Quick start</h2>
   <div className="docs-quickstart-steps">
     {QUICK_START_STEPS.map(({ title, description, visual }, index) => (
       <div className="docs-quickstart-step" key={title}>
@@ -139,7 +186,7 @@ export const PRINCIPLES = [
         </div>
         <div className="docs-quickstart-text">
           <span className="docs-quickstart-index">Step {index + 1}</span>
-          <h2>{title}</h2>
+          <h3>{title}</h3>
           <p>{description}</p>
         </div>
       </div>
@@ -156,9 +203,11 @@ export const PRINCIPLES = [
   </div>
 </div>
 
-<h2 className="docs-section-title">What&apos;s inside</h2>
+<h2 className="docs-section-title" id="whats-inside">
+  What&apos;s inside
+</h2>
 
-<p className="docs-paragraph">Every component belongs to one of six categories. Open one to browse it.</p>
+<p className="docs-paragraph">Every component belongs to one of {LIBRARY.length} categories. Open one to browse it.</p>
 
 <div className="docs-intro-cats">
   {LIBRARY.map(category => (
@@ -169,6 +218,7 @@ export const PRINCIPLES = [
       <div className="docs-intro-cat-text">
         <h3>
           {category.name} <span className="docs-intro-count">{category.count}</span>
+          <span className="sr-only"> components</span>
         </h3>
         <p>{category.description}</p>
       </div>
@@ -177,7 +227,9 @@ export const PRINCIPLES = [
   ))}
 </div>
 
-<h2 className="docs-section-title">Four flavours of every component</h2>
+<h2 className="docs-section-title" id="flavours">
+  Four flavours of every component
+</h2>
 
 <p className="docs-paragraph">
   Each component comes in JavaScript or TypeScript, styled with plain CSS or Tailwind. Pick yours once in the
@@ -201,7 +253,9 @@ export const PRINCIPLES = [
   walks through each option.
 </p>
 
-<h2 className="docs-section-title">Built for AI workflows</h2>
+<h2 className="docs-section-title" id="ai">
+  Built for AI workflows
+</h2>
 
 <p className="docs-paragraph">
   Every component is plain, readable source, which makes it easy for coding agents to work with. A few extras help:
@@ -216,9 +270,17 @@ export const PRINCIPLES = [
     <strong>Copy as Markdown</strong> on every docs page, this one included, for pasting into a chat.
   </li>
   <li className="docs-list-item">
-    <strong>MCP</strong> through the shadcn MCP server lets your agent find and install components for you.{' '}
+    <strong>MCP</strong> — Kinora&apos;s read-only server gives your agent catalogue search, prop schemas and install
+    commands, and the shadcn server writes the files.{' '}
     <Link className="docs-inline-link" to="/get-started/mcp">
       Set it up
+    </Link>
+  </li>
+  <li className="docs-list-item">
+    <strong>Agent skill</strong> — install the Kinora skill so Claude Code, Cursor, Codex and other agents know how to
+    find, install and restyle components.{' '}
+    <Link className="docs-inline-link" to="/get-started/agent-skills">
+      Install it
     </Link>
   </li>
   <li className="docs-list-item">
@@ -229,7 +291,9 @@ export const PRINCIPLES = [
   </li>
 </ul>
 
-<h2 className="docs-section-title">Principles</h2>
+<h2 className="docs-section-title" id="principles">
+  Principles
+</h2>
 
 <p className="docs-paragraph">
   Kinora exists to make expressive interfaces easy to build, and free. Four ideas shape every component:
@@ -244,7 +308,9 @@ export const PRINCIPLES = [
   ))}
 </div>
 
-<h2 className="docs-section-title">Use motion with care</h2>
+<h2 className="docs-section-title" id="motion">
+  Use motion with care
+</h2>
 
 <ul className="docs-list docs-intro-list">
   <li className="docs-list-item">
@@ -260,7 +326,9 @@ export const PRINCIPLES = [
   </li>
 </ul>
 
-<h2 className="docs-section-title">License</h2>
+<h2 className="docs-section-title" id="license">
+  License
+</h2>
 
 <p className="docs-paragraph">
   Kinora is free for personal and commercial work under the MIT + Commons Clause license. Use the components in any app,
@@ -276,9 +344,36 @@ export const PRINCIPLES = [
   </a>
 </p>
 
-<h2 className="docs-section-title">Keep exploring</h2>
+<h2 className="docs-section-title" id="next">
+  Keep exploring
+</h2>
 
 <ul className="docs-list docs-intro-list">
+  <li className="docs-list-item">
+    <strong>Ready to install.</strong> The{' '}
+    <Link className="docs-inline-link" to="/get-started/installation">
+      Installation guide
+    </Link>{' '}
+    has the shadcn and jsrepo commands plus the manual copy path.
+  </li>
+  <li className="docs-list-item">
+    <strong>Choosing a stack.</strong>{' '}
+    <Link className="docs-inline-link" to="/get-started/frameworks">
+      Frameworks
+    </Link>{' '}
+    covers Next.js, Vite, Remix, React Router and Astro, including where a component is allowed to run.
+  </li>
+  <li className="docs-list-item">
+    <strong>Going deeper.</strong>{' '}
+    <Link className="docs-inline-link" to="/get-started/design-principles">
+      Design Principles
+    </Link>{' '}
+    explains what every component promises, and the{' '}
+    <Link className="docs-inline-link" to="/get-started/faq">
+      FAQ
+    </Link>{' '}
+    answers the questions that come up most.
+  </li>
   <li className="docs-list-item">
     <strong>What&apos;s new.</strong> The{' '}
     <Link className="docs-inline-link" to="/get-started/changelog">

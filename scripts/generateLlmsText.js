@@ -95,7 +95,7 @@ const INTRO_LINES = [
 ];
 
 const AGENT_NOTES = [
-  'Components are organized by semantics first: Text Animations, Animations, Backgrounds, UI Components, Buttons, Navigation, Galleries, Agents, Pricing and Micro (small, satisfying micro-interactions such as switches, buttons and loaders).',
+  'Components are organized by semantics first: Text Animations, Animations, Backgrounds, Components, Buttons, Navigation, Galleries, Agents, Pricing and Micro (small, satisfying micro-interactions such as switches, buttons and loaders).',
   'Each component has 4 variants. All variants are kept in sync when updated.',
   'Dependencies vary by component (e.g., gsap, motion, three, ogl). Always check and install dependencies before usage.',
   'Everything on kinora.dev is free and open source.'
@@ -110,7 +110,7 @@ const DOC_LINKS = [
   {
     label: 'Introduction',
     url: `${SITE}/get-started/introduction`,
-    note: 'What Kinora is, its six categories, the four flavours (JS or TS, CSS or Tailwind), AI features and the license.'
+    note: 'What Kinora is, its categories, the four flavours (JS or TS, CSS or Tailwind), AI features and the license.'
   },
   {
     label: 'Design Principles',

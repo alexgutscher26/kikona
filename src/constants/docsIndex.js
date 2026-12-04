@@ -8,7 +8,7 @@ export const docsIndex = [
     path: '/get-started/introduction',
     category: 'Get Started',
     description:
-      'What Kinora is, its six categories, the four flavours (JavaScript or TypeScript, CSS or Tailwind) and the license.',
+      'What Kinora is, its categories, the four flavours (JavaScript or TypeScript, CSS or Tailwind) and the license.',
     tags: ['overview', 'categories', 'flavours', 'license'],
     props: []
   },

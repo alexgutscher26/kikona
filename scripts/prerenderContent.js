@@ -61,7 +61,7 @@ const pageBody = page => {
     case '/get-started/introduction':
       return `<h2>What is inside</h2>${categories()}
         <h2>Four flavours of every component</h2>${paragraph('Each component comes in JavaScript or TypeScript, styled with plain CSS or Tailwind. The install name ends with the flavour: JS-CSS, JS-TW, TS-CSS or TS-TW.')}<pre><code>npx shadcn@latest add @kinora/SplitText-TS-TW</code></pre>
-        <h2>Built for AI workflows</h2>${paragraph('Copy for AI on every component, Copy as Markdown on every docs page, MCP through the shadcn MCP server and an llms.txt map of the whole library.')}
+        <h2>Built for AI workflows</h2>${paragraph('Copy for AI on every component, Copy as Markdown on every docs page, MCP through the Kinora and shadcn servers, an agent skill and an llms.txt map of the whole library.')}
         <h2>License</h2>${paragraph('Free for personal and commercial work under the MIT + Commons Clause license. Use the components in any app, website or product, but do not sell, sublicense or redistribute the components themselves.')}
         ${link('/get-started/installation', 'Installation guide')}`;
     case '/get-started/mcp':
